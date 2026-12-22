@@ -32,7 +32,7 @@ You do not need to complete every field. Honest and steady data is more valuable
 
 ## 3. Language Switching
 
-Open About to find the language buttons:
+Choose a language from Welcome or About:
 
 ```text
 TH | EN | 中文
@@ -58,7 +58,7 @@ You can open it again from About by clicking `Open Welcome`.
 
 ## 5. Light / Dark / Auto Theme
 
-About includes theme controls:
+Welcome and About both include theme controls:
 
 ```text
 Auto | Light | Dark

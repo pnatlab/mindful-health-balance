@@ -2477,6 +2477,28 @@ body.welcome-open {
   line-height: 1.7;
 }
 
+.welcome-preferences {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.welcome-preferences .language-toggle,
+.welcome-preferences .theme-toggle {
+  gap: 3px;
+  padding: 4px;
+}
+
+.welcome-preferences .language-toggle button,
+.welcome-preferences .theme-toggle button {
+  min-width: 42px;
+  min-height: 44px;
+  padding: 7px 9px;
+  font-size: 0.84rem;
+}
+
 .welcome-actions {
   display: flex;
   flex-wrap: wrap;
@@ -8608,7 +8630,21 @@ td:nth-child(10) {
 }
 .signal-constellation .signal-cockpit-item::before, .signal-constellation .signal-cockpit-item::after { content: none; }
 .signal-cockpit-item .signal-cockpit-icon { width: 28px; height: 28px; background: none; box-shadow: none; border: 0; }
-.signal-cockpit-item .signal-cockpit-summary { display: none; }
+.signal-constellation .signal-cockpit-item[data-today-signal] {
+  grid-template-columns: 30px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) 7px;
+  gap: 4px 9px;
+}
+.signal-constellation .signal-cockpit-icon { grid-column: 1; grid-row: 1; }
+.signal-constellation .signal-cockpit-copy { grid-column: 2; grid-row: 1 / span 2; }
+.signal-constellation .signal-cockpit-dots { grid-column: 1; grid-row: 2; justify-self: center; align-self: center; }
+.signal-cockpit-item .signal-cockpit-summary {
+  display: block;
+  max-width: 100%;
+  margin-top: 2px;
+  font-size: 0.73rem;
+  line-height: 1.3;
+}
 .signal-cockpit-item .signal-cockpit-label { font-size: .9rem; overflow-wrap: anywhere; }
 .signal-cockpit-item.is-active { border-color: var(--accent); background: var(--active-bg); }
 .today-signal-detail-card, .practice-context-card, .mind-note-card { border-radius: 20px; box-shadow: none; }

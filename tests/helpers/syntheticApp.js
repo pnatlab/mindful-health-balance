@@ -34,8 +34,8 @@ function syntheticApp(options = {}) {
     if (selector === '#mealComposerTemplate' || selector === '#mealReflectionContextTemplate') {
       return { content: { cloneNode: () => ({}) }, replaceWith() {} };
     }
-    if (!nodes.has(selector)) nodes.set(selector, { textContent: '', value: '', dataset: {}, classList: { add() {}, remove() {}, toggle() {} },
-      setAttribute() {}, addEventListener(type, handler) { listeners[selector + ':' + type] = handler; }, querySelectorAll: () => [], focus() {} });
+    if (!nodes.has(selector)) nodes.set(selector, { textContent: '', value: '', dataset: {}, attributes: {}, classList: { add() {}, remove() {}, toggle() {} },
+      setAttribute(name, value) { this.attributes[name] = String(value); }, addEventListener(type, handler) { listeners[selector + ':' + type] = handler; }, querySelectorAll: () => [], focus() {} });
     return nodes.get(selector);
   }
   const plain = value => structuredClone(value);
@@ -50,7 +50,12 @@ function syntheticApp(options = {}) {
       order.push('confirm'); confirmations.push(message);
       return options.confirm ? options.confirm(message, confirmations.length) : true;
     },
-    document: { hidden: false, addEventListener(type, handler) { listeners[type] = handler; }, querySelector: node, querySelectorAll: () => [] },
+    document: { hidden: false, addEventListener(type, handler) { listeners[type] = handler; }, querySelector: node,
+      querySelectorAll(selector) {
+        if (selector === '.language-toggle') return [node('.language-toggle'), node('.welcome-preferences .language-toggle')];
+        if (selector === '.theme-toggle') return [node('.theme-toggle'), node('.welcome-preferences .theme-toggle')];
+        return [];
+      } },
     FileReader: class { readAsArrayBuffer() { order.push('read'); this.onload({ target: { result: new ArrayBuffer(0) } }); } },
     XLSX: xlsx, window: { MHBMealRuntime: runtime, MHBMealExcelBridge: require('../../js/mealExcelBridge.js'), XLSX: xlsx,
       addEventListener(type, handler) { listeners[type] = handler; } }

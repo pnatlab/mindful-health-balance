@@ -428,6 +428,8 @@ const translations = {
     welcomeQuote: "สมดุลเริ่มจากการเห็น ไม่ใช่การฝืน",
     welcomeBegin: "เริ่มวันนี้",
     openWelcome: "Open Welcome",
+    languageControlLabel: "ภาษา",
+    themeControlLabel: "ธีม",
     themeAuto: "อัตโนมัติ",
     themeLight: "สว่าง",
     themeDark: "มืด",
@@ -1546,6 +1548,8 @@ const translations = {
     welcomeQuote: "Balance begins with noticing, not forcing.",
     welcomeBegin: "Begin Today",
     openWelcome: "Open Welcome",
+    languageControlLabel: "Language",
+    themeControlLabel: "Theme",
     themeAuto: "Auto",
     themeLight: "Light",
     themeDark: "Dark",
@@ -2664,6 +2668,8 @@ const translations = {
     welcomeQuote: "平衡始于看见，而不是强迫。",
     welcomeBegin: "开始今天",
     openWelcome: "打开欢迎页",
+    languageControlLabel: "语言",
+    themeControlLabel: "主题",
     themeAuto: "自动",
     themeLight: "浅色",
     themeDark: "深色",
@@ -3905,9 +3911,7 @@ function applyTranslations() {
     const label = button.querySelector(".choice-copy") || button;
     label.textContent = t(`options.mindNote.${button.dataset.mindNoteOption}`);
   });
-  document.querySelectorAll("[data-lang]").forEach((button) => {
-    button.classList.toggle("is-active", button.dataset.lang === currentLanguage);
-  });
+  updateLanguageToggle();
   updateThemeButtons();
   updateViewPanels();
   updateTodayInputStepUI();
@@ -5453,13 +5457,31 @@ function setThemePreference(preference) {
   applyThemePreference(preference);
 }
 
+function setLanguagePreference(language) {
+  if (!translations[language]) return false;
+  currentLanguage = language;
+  localStorage.setItem(LANGUAGE_KEY, currentLanguage);
+  updateLanguageToggle();
+  return true;
+}
+
+function updateLanguageToggle(language = currentLanguage) {
+  document.querySelectorAll("[data-lang]").forEach((button) => {
+    const isActive = button.dataset.lang === language;
+    button.classList.toggle("is-active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+  });
+}
+
 function updateThemeButtons() {
   updateThemeToggle(currentThemePreference, document.body.dataset.theme || resolveTheme(currentThemePreference));
 }
 
 function updateThemeToggle(preference, resolvedTheme) {
   document.querySelectorAll("[data-theme-value]").forEach((button) => {
-    button.classList.toggle("is-active", button.dataset.themeValue === preference);
+    const isActive = button.dataset.themeValue === preference;
+    button.classList.toggle("is-active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
   });
   updateThemeStatus(preference, resolvedTheme);
 }
@@ -5844,28 +5866,30 @@ function bindEvents() {
     scrollToSignalCockpit({ userInitiated: true });
   });
 
-  document.querySelector(".theme-toggle").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-theme-value]");
-    if (!button || !["auto", "light", "dark"].includes(button.dataset.themeValue)) return;
-    setThemePreference(button.dataset.themeValue);
+  document.querySelectorAll(".theme-toggle").forEach((toggle) => {
+    toggle.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-theme-value]");
+      if (!button || !["auto", "light", "dark"].includes(button.dataset.themeValue)) return;
+      setThemePreference(button.dataset.themeValue);
+    });
   });
 
-  document.querySelector(".language-toggle").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-lang]");
-    if (!button || !translations[button.dataset.lang]) return;
-    currentLanguage = button.dataset.lang;
-    localStorage.setItem(LANGUAGE_KEY, currentLanguage);
-    applyTranslations();
-    renderDate();
-    renderDrinkOptions();
-    renderActivityOptions();
-    renderEnergyCauseOptions();
-    renderPracticeOptions();
-	    applyThemePreference();
-	    syncUI();
-	    renderDailyLogTable();
-	    renderFieldReview();
-	  });
+  document.querySelectorAll(".language-toggle").forEach((toggle) => {
+    toggle.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-lang]");
+      if (!button || !setLanguagePreference(button.dataset.lang)) return;
+      applyTranslations();
+      renderDate();
+      renderDrinkOptions();
+      renderActivityOptions();
+      renderEnergyCauseOptions();
+      renderPracticeOptions();
+      applyThemePreference();
+      syncUI();
+      renderDailyLogTable();
+      renderFieldReview();
+    });
+  });
 
   document.querySelectorAll(".choice-group").forEach((group) => {
     group.addEventListener("click", (event) => {
@@ -6432,6 +6456,17 @@ function updateTodaySignalCockpitUI() {
     if (item) {
       item.dataset.signalStatus = entry.status;
       item.dataset.signalProgress = String(entry.progress);
+      const labelKey = {
+        state: "cockpitStateLabel",
+        hydration: "cockpitWaterLabel",
+        drinks: "cockpitDrinksLabel",
+        load: "cockpitWorkActivityLabel"
+      }[signalKey];
+      item.setAttribute("aria-label", [
+        t(labelKey),
+        entry.summary,
+        t(`cockpitStatus${entry.statusLabel}`)
+      ].filter(Boolean).join(". "));
     }
   });
   renderLivingBalance();

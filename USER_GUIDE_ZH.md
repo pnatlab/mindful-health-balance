@@ -32,7 +32,7 @@ Mindful Health Balance by MSxAI 是一款轻量、本地优先的日常自我照
 
 ## 2.1 切换语言
 
-在关于页面可以切换语言：
+可以在欢迎页或关于页面切换语言：
 
 ```text
 TH | EN | 中文
@@ -54,7 +54,7 @@ TH | EN | 中文
 
 ## 2.3 浅色 / 深色模式
 
-关于页面有 `自动`、`浅色` 和 `深色` 按钮。
+欢迎页和关于页面都有 `自动`、`浅色` 和 `深色` 按钮。
 
 应用会把所选主题保存在当前浏览器的 localStorage key `mindfulHealthTheme` 中。主题只改变外观，不会删除 Daily Log，也不会影响 Import / Export。
 

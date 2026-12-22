@@ -78,9 +78,9 @@ The app currently has five main views:
 - `Reflection/NuTuenSai`: deterministic Reflection generation, review, editing, and save
 - `Overview`: Local Field Review (Guided Field Rooms and Signal Engine over saved `Daily_Log`) and Log & Excel (Daily Log Table, Excel exchange, and explicit data management)
 - `Profile`: optional local name, address and Thai Reflection closing style
-- `About`: Record, Reflect and Understand, system disclosure, local data ownership, language, theme and Open Welcome
+- `About`: Record, Reflect and Understand, system disclosure, local data ownership, language, theme and Open Welcome. Language and theme can also be changed directly from Welcome.
 
-The three experiences Record, Reflect and Understand can each be used independently. Today’s Living Balance uses the currently displayed form, while the status line reports existing saved Daily Log layers. Each of seven visual layers appears only when its own input exists. There is no combined score. Mind Note shows your own text, and the existing edit and explicit Save actions remain authoritative.
+The three experiences Record, Reflect and Understand can each be used independently. Today’s Living Balance uses the currently displayed form, while the status line reports existing saved Daily Log layers. Each of seven visual layers appears only when its own input exists. There is no combined score. The four Daily Signal cards show the existing three-dot availability state and concise current-form values; their empty, partial and complete states describe input presence only. Mind Note shows your own text, and the existing edit and explicit Save actions remain authoritative.
 
 ## Core Principle
 
@@ -326,6 +326,7 @@ Thai documentation, field notes, and original design context remain available in
 
 ## Version History / Design Trace
 
+- **P1.5.1 — Welcome Accessibility & Signal Feedback**: exposes the existing Thai/English/Chinese and Auto/Light/Dark preferences on Welcome and restores the original Daily Signal card dots and value summaries. Product v2.5 and signal/data logic are unchanged; the PWA shell is `v0.1.7`.
 - **P1.5 — Living Balance**: visual summary, Mind Note preview, compact Reflection focus selection, Overview and About. Product v2.5 is unchanged; the separately versioned PWA shell is `v0.1.6`.
 
 - **MHB 2.3 — Gentle Meal Composition, design trace**: introduced the Today Meal Composer and its earlier composition and uncertainty-aware sodium research. P1.2 retained name-first entry and optional occasion/time. P1.4 suspends the complete Meal experience while retaining records, export and explicit historical management.

@@ -38,6 +38,18 @@
       <h2 id="welcomeTitle" data-i18n="welcomeTitle">ยินดีต้อนรับกลับมา</h2>
       <p class="welcome-subtitle" data-i18n="welcomeSubtitle">ดูแลคนอื่นมาเยอะแล้ว<br>อย่าลืมดูแลตัวเองด้วยน๊าา</p>
       <blockquote data-i18n="welcomeQuote">สมดุลเริ่มจากการเห็น ไม่ใช่การฝืน</blockquote>
+      <div class="welcome-preferences">
+        <div class="language-toggle" role="group" data-i18n-aria-label="languageControlLabel" aria-label="Language">
+          <button type="button" data-lang="th" aria-pressed="false">TH</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <div class="theme-toggle" role="group" data-i18n-aria-label="themeControlLabel" aria-label="Theme">
+          <button type="button" data-theme-value="auto" data-i18n="themeAuto" aria-pressed="false">อัตโนมัติ</button>
+          <button type="button" data-theme-value="light" data-i18n="themeLight" aria-pressed="false">สว่าง</button>
+          <button type="button" data-theme-value="dark" data-i18n="themeDark" aria-pressed="false">มืด</button>
+        </div>
+      </div>
       <div class="welcome-actions">
         <button type="button" class="primary-button" id="beginWelcome" data-i18n="welcomeBegin">เริ่มวันนี้</button>
         <button type="button" class="ghost-button welcome-intention-button" id="openIntentionProfile" data-i18n="profileTitle">ชื่อและคำเรียกของคุณ</button>
@@ -142,6 +154,7 @@
               <span class="signal-cockpit-label" data-i18n="cockpitStateLabel">ภาวะใจวันนี้</span>
               <span class="signal-cockpit-summary" id="cockpitStateSummary">ยังว่าง</span>
             </span>
+            <span class="signal-cockpit-dots" id="cockpitStateDots" aria-hidden="true"><span></span><span></span><span></span></span>
           </button>
           <button type="button" class="signal-cockpit-item" data-today-signal="hydration" aria-pressed="false" aria-controls="todaySignalHydrationDetail">
             <span class="signal-cockpit-icon" aria-hidden="true">💧</span>
@@ -149,6 +162,7 @@
               <span class="signal-cockpit-label" data-i18n="cockpitWaterLabel">น้ำ</span>
               <span class="signal-cockpit-summary" id="cockpitHydrationSummary">0 ml</span>
             </span>
+            <span class="signal-cockpit-dots" id="cockpitHydrationDots" aria-hidden="true"><span></span><span></span><span></span></span>
           </button>
           <button type="button" class="signal-cockpit-item" data-today-signal="drinks" aria-pressed="false" aria-controls="todaySignalDrinksDetail">
             <span class="signal-cockpit-icon" aria-hidden="true">☕</span>
@@ -156,6 +170,7 @@
               <span class="signal-cockpit-label" data-i18n="cockpitDrinksLabel">เครื่องดื่ม</span>
               <span class="signal-cockpit-summary" id="cockpitDrinksSummary">ยังไม่มีเครื่องดื่ม</span>
             </span>
+            <span class="signal-cockpit-dots" id="cockpitDrinksDots" aria-hidden="true"><span></span><span></span><span></span></span>
           </button>
           <button type="button" class="signal-cockpit-item" data-today-signal="load" aria-pressed="false" aria-controls="todaySignalLoadDetail">
             <span class="signal-cockpit-icon" aria-hidden="true">🏃</span>
@@ -163,6 +178,7 @@
               <span class="signal-cockpit-label" data-i18n="cockpitWorkActivityLabel">งาน / กิจกรรม</span>
               <span class="signal-cockpit-summary" id="cockpitLoadSummary">ยังไม่เลือกกิจกรรม</span>
             </span>
+            <span class="signal-cockpit-dots" id="cockpitLoadDots" aria-hidden="true"><span></span><span></span><span></span></span>
           </button>
         </div>
       </article>
@@ -847,15 +863,15 @@
         <p class="about-links"><a href="https://github.com/pnatlab/mindful-health-balance" data-i18n="aboutSource">Source code</a></p>
       </div>
       <div class="app-settings-controls">
-        <div class="language-toggle" aria-label="Language">
-          <button type="button" data-lang="th">TH</button>
-          <button type="button" data-lang="en">EN</button>
-          <button type="button" data-lang="zh">中文</button>
+        <div class="language-toggle" role="group" data-i18n-aria-label="languageControlLabel" aria-label="Language">
+          <button type="button" data-lang="th" aria-pressed="false">TH</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang="zh" aria-pressed="false">中文</button>
         </div>
-        <div class="theme-toggle" aria-label="Theme">
-          <button type="button" data-theme-value="auto" data-i18n="themeAuto">อัตโนมัติ</button>
-          <button type="button" data-theme-value="light" data-i18n="themeLight">สว่าง</button>
-          <button type="button" data-theme-value="dark" data-i18n="themeDark">มืด</button>
+        <div class="theme-toggle" role="group" data-i18n-aria-label="themeControlLabel" aria-label="Theme">
+          <button type="button" data-theme-value="auto" data-i18n="themeAuto" aria-pressed="false">อัตโนมัติ</button>
+          <button type="button" data-theme-value="light" data-i18n="themeLight" aria-pressed="false">สว่าง</button>
+          <button type="button" data-theme-value="dark" data-i18n="themeDark" aria-pressed="false">มืด</button>
         </div>
         <p class="theme-status" id="themeStatus" aria-live="polite"></p>
         <button type="button" class="open-welcome-button" id="openWelcome" data-i18n="openWelcome">Open Welcome</button>
