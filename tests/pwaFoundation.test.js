@@ -191,8 +191,35 @@ test('the shared manual-only release configuration is cached in both entry point
     assert.deepEqual(calls, [enabled ? 'initialize' : './index.html']);
   }
   const { CACHE_NAME, SHELL_ASSETS } = getWorkerConstants();
-  assert.equal(CACHE_NAME, 'mhb-app-shell-v0.1.2');
+  assert.equal(CACHE_NAME, 'mhb-app-shell-v0.1.3');
   assert.ok(SHELL_ASSETS.includes('./js/config/appCapabilities.js'));
+});
+
+test('the existing app information card discloses the rule-based reflection mechanism in each language', () => {
+  const f = syntheticApp({ values: { mhb_user_intention_profile_v1: JSON.stringify({ displayName: 'Synthetic', addressStyle: 'polite_name', preferredTone: 'concise' }) } });
+  const html = read('index.html');
+  const info = html.match(/<section class="app-info-settings"[\s\S]*?<\/section>/)[0];
+  assert.match(info, /data-i18n="noticeTitle"/);
+  assert.match(info, /data-i18n="noticeText"/);
+  assert.equal((html.match(/data-i18n="noticeText"/g) || []).length, 1);
+  assert.equal((html.match(/data-view="/g) || []).length, 5);
+  for (const [lang, noModel, rules, nonMedical] of [
+    ['th', /ไม่มีโมเดลภาษาขนาดใหญ่ \(LLM\)/, /กฎและรูปแบบภาษา/, /ไม่ใช่เครื่องมือทางการแพทย์/],
+    ['en', /without a live large language model \(LLM\)/, /predefined rules and language patterns/, /not a medical tool/],
+    ['zh', /没有实时运行的大语言模型（LLM）/, /预先设计的规则和语言模板/, /并非医疗工具/]
+  ]) {
+    f.run(`currentLanguage = '${lang}'`);
+    const body = f.run('t("noticeText")');
+    assert.match(body, /MindfulSystem × AI \(MSxAI\)/);
+    assert.match(body, /NuTuenSai/);
+    assert.match(body, noModel);
+    assert.match(body, rules);
+    assert.match(body, nonMedical);
+    assert.doesNotMatch(f.run('buildReflection()'), noModel);
+  }
+  f.run('currentLanguage = "th"');
+  assert.match(f.run('buildReflection()'), /คุณ Synthetic/);
+  assert.deepEqual(f.writes, []);
 });
 
 test('shell installation is complete before activation and keeps new releases waiting', async () => {

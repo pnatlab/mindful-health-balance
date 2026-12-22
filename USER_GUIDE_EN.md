@@ -2,7 +2,7 @@
 
 ## 1. What This App Is
 
-Mindful Health Balance by MSxAI is a lightweight, local-first application for everyday self-care and reflection. It shares selected experiences and principles from MindfulSystem × AI in an accessible form, focusing on daily awareness, human-controlled recording and personal data ownership. The core experience requires no AI runtime, account or centralized health-data backend.
+Mindful Health Balance by MSxAI is a lightweight, local-first application for everyday self-care and reflection. It shares selected experiences and principles from MindfulSystem × AI in an accessible form, focusing on daily awareness, human-controlled recording and personal data ownership. The core experience requires no AI runtime, account or centralized health-data backend. MHB shares part of NuTuenSai’s communication style: Reflection uses your recorded information, predefined rules and language patterns, including supported personalized wording, without a live large language model (LLM). You can find this explanation under **About NuTuenSai’s Reflections** in the application information and settings card below the main views.
 
 The app helps you record honest daily signals as structured local data across:
 
@@ -500,7 +500,7 @@ Opening `index.html` directly uses a separate, browser-dependent file storage co
 
 If `Export Master Excel` does not work, check that the browser can load the SheetJS CDN, because Excel export/import uses a browser-side library.
 
-On iPhone, open the [MHB web app](https://pnatlab.github.io/mindful-health-balance/) online, use Safari’s Share → Add to Home Screen, and let the app shell cache before recording offline. Desktop and mobile share the same manual experience. Excel still needs SheetJS online. Browser and Home Screen storage may differ, so use one consistent address and app. Test P1.2 with synthetic records until P2 establishes Excel continuity.
+On iPhone, open the [MHB web app](https://pnatlab.github.io/mindful-health-balance/) online, use Safari’s Share → Add to Home Screen, and let the app shell cache before recording offline. Desktop and mobile share the same manual experience. Excel still needs SheetJS online. Browser and Home Screen storage may differ, so use one consistent address and app. Test P1.3 with synthetic records until P2 establishes Excel continuity.
 
 ## 22. Important Reminders
 

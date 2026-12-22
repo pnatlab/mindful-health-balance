@@ -2,7 +2,7 @@
 
 ## 1. 这款应用是什么
 
-Mindful Health Balance by MSxAI 是一款轻量、本地优先的日常自我照顾与反思应用，以简单易用的方式分享 MindfulSystem × AI 的部分经验与理念。应用重视日常觉察、由用户主动记录和掌握个人数据，核心功能无需 AI 服务、账号或集中式健康数据后端。
+Mindful Health Balance by MSxAI 是一款轻量、本地优先的日常自我照顾与反思应用，以简单易用的方式分享 MindfulSystem × AI 的部分经验与理念。应用重视日常觉察、由用户主动记录和掌握个人数据，核心功能无需 AI 服务、账号或集中式健康数据后端。MHB 分享了 NuTuenSai 的部分沟通风格，反思反馈及支持的个性化措辞基于记录的信息，通过预先设计的规则和语言模板生成，后台没有实时运行的大语言模型（LLM）。可在各主视图下方的应用信息及设置区查看**关于 NuTuenSai 的反思反馈**。
 
 应用会把一天中真实记录的信号保存为结构化的本地数据，例如：
 
@@ -428,7 +428,7 @@ Start Mindful Health Balance.command
 
 Excel 功能仍依赖浏览器在线加载 SheetJS CDN。
 
-在 iPhone 上联网打开 [MHB 网页应用](https://pnatlab.github.io/mindful-health-balance/)，从 Safari 的分享菜单选择添加到主屏幕，并等待应用缓存完成再离线使用。桌面与移动端使用相同的手动记录体验。Safari 与主屏幕应用的本地存储可能不同，请保持使用同一应用和地址。P1.2 请使用模拟数据测试，真实数据迁移须等待 P2 Excel 连续性验证。
+在 iPhone 上联网打开 [MHB 网页应用](https://pnatlab.github.io/mindful-health-balance/)，从 Safari 的分享菜单选择添加到主屏幕，并等待应用缓存完成再离线使用。桌面与移动端使用相同的手动记录体验。Safari 与主屏幕应用的本地存储可能不同，请保持使用同一应用和地址。P1.3 请使用模拟数据测试，真实数据迁移须等待 P2 Excel 连续性验证。
 
 ### 记录日期与保存反馈
 
