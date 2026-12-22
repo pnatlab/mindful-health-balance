@@ -80,6 +80,7 @@ Field Review Slice A, future Field Review Companion, timeframe-aware review, v2 
 
 Runtime architecture, modularization planning, and implementation-safety notes for future MHB refactors.
 
+- [MHB_PERSONAL_MOBILE_PWA_FOUNDATION_V0_1.md](MHB_PERSONAL_MOBILE_PWA_FOUNDATION_V0_1.md) - P1 static PWA shell, project-relative manifest and scope, offline public-asset cache, update lifecycle, focused browser checks, and pending physical-device/deployment verification.
 - [SCRIPT_MODULARIZATION_PLAN.md](SCRIPT_MODULARIZATION_PLAN.md) - Audits the current monolithic `script.js` responsibilities and proposes a conservative GitHub Pages-compatible modularization path.
 - [MEAL_COMPOSITION_DATA_CONTRACT.md](MEAL_COMPOSITION_DATA_CONTRACT.md) - Locked MHB 2.3 Meal Composition contract: separate meal ownership, optional Meal Type descriptors, uncertainty-aware sodium ranges, and relational workbook direction.
 - [MEAL_COMPOSITION_RUNTIME_DATA_LAYER.md](MEAL_COMPOSITION_RUNTIME_DATA_LAYER.md) - Records the MHB 2.3 meal storage, immutable Food Reference pilot, derived summary, bounded Reflection context, and the explicit-match-only 2.3F-I named-dish runtime subset.

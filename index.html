@@ -3,12 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f6ff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MHB">
   <title>Mindful Health Balance by MSxAI</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/pwa/mhb-app-icon-180.png">
   <link rel="stylesheet" href="style.css">
-  <script defer src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+  <script async src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
   <script defer src="js/config/workbookSchema.js"></script>
   <script defer src="js/config/reflectionRootMatrix.js"></script>
   <script defer src="js/mealCompositionRuntime.js"></script>
@@ -24,6 +27,7 @@
   <script defer src="js/mealDraftReflectionContext.js"></script>
   <script defer src="js/mealCompositionUI.js"></script>
   <script defer src="js/drinkReflectionAcknowledgement.js"></script>
+  <script defer src="js/pwa.js"></script>
   <script defer src="script.js"></script>
 </head>
 <body>
@@ -45,6 +49,9 @@
   </section>
 
   <main class="app-shell">
+    <p class="pwa-update-notice" id="pwaUpdateNotice" role="status" aria-live="polite" data-i18n="pwaUpdateNotice" hidden>
+      A new version is ready. It will start after you close all MHB windows.
+    </p>
     <header class="app-topbar">
       <div class="app-title-lockup">
         <img class="app-brand-mark" src="assets/brand/mhb-header-mark.png" alt="" aria-hidden="true">

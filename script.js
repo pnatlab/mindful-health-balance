@@ -544,6 +544,7 @@ const translations = {
     dailyLogIntegrityBackupFailed: "ยังสำรองข้อมูลดิบไม่ได้ จึงยังไม่เปิดการกู้คืน",
     dailyLogIntegrityNeedsRecoveryShort: "ต้องกู้คืน Daily Log",
     sheetJsMissing: "ยังโหลด SheetJS ไม่สำเร็จ ลองเช็กอินเทอร์เน็ตแล้วกดอีกครั้ง",
+    pwaUpdateNotice: "มี MHB รุ่นใหม่แล้ว ระบบจะใช้รุ่นใหม่หลังปิดหน้าต่าง MHB ทั้งหมด",
     noExportableData: "ยังไม่มี Daily Log หรือมื้ออาหารที่บันทึกไว้ให้ส่งออก",
     mealExportDuplicate: "ยังส่งออกไม่ได้ เพราะพบ Meal_ID ซ้ำ ข้อมูลเดิมไม่ได้ถูกเปลี่ยน โปรดตรวจสอบก่อนลองใหม่",
     mealExportIntegrityFailed: "ยังส่งออกไม่ได้ เพราะอ่านมื้ออาหารเดิมให้ครบอย่างปลอดภัยไม่สำเร็จ ข้อมูลไม่ได้ถูกเปลี่ยนหรือลบ",
@@ -1592,6 +1593,7 @@ const translations = {
     dailyLogIntegrityBackupFailed: "MHB could not create a local raw backup, so recovery remains unavailable.",
     dailyLogIntegrityNeedsRecoveryShort: "Daily Log needs recovery",
     sheetJsMissing: "SheetJS has not loaded yet. Check your internet connection and try again.",
+    pwaUpdateNotice: "A new MHB version is ready. It will start after you close all MHB windows.",
     noExportableData: "There are no saved Daily Log rows or meals to export.",
     mealExportDuplicate: "Export paused: duplicate Meal_ID values were found. Your data is unchanged. Please review the records before retrying.",
     mealExportIntegrityFailed: "Export paused: saved meals could not be read completely and safely. No local data was changed or deleted.",
@@ -2640,6 +2642,7 @@ const translations = {
     dailyLogIntegrityBackupFailed: "MHB 无法创建本机原始备份，因此恢复仍不可用。",
     dailyLogIntegrityNeedsRecoveryShort: "Daily Log 需要恢复",
     sheetJsMissing: "SheetJS 还没有加载完成。请检查网络后再试一次。",
+    pwaUpdateNotice: "MHB 有新版本。关闭所有 MHB 窗口后将启用新版本。",
     noExportableData: "目前没有已保存的 Daily Log 或餐食可导出。",
     mealExportDuplicate: "导出已暂停：发现重复的 Meal_ID。原有数据未变更，请检查记录后重试。",
     mealExportIntegrityFailed: "导出已暂停：暂时无法完整、安全地读取餐食记录。本机数据未被修改或删除。",
@@ -13409,6 +13412,11 @@ function importMasterExcel(event) {
   delete event.target.dataset.dailyLogRecovery;
   if (!file) return;
   document.querySelector("#saveStatus").textContent = "";
+
+  if (!window.XLSX) {
+    document.querySelector("#saveStatus").textContent = t("sheetJsMissing");
+    return;
+  }
 
   if (hasMalformedDailyLogStorage() && (!isRecoveryImport || !dailyLogRecoveryBackupKey)) {
     showDailyLogWriteBlocked();

@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Mindful Health Balance",
+  "short_name": "MHB",
+  "description": "Personal daily health and mindful self-care recording.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f6ff",
+  "theme_color": "#f7f6ff",
+  "icons": [
+    {
+      "src": "./assets/pwa/mhb-app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/pwa/mhb-app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

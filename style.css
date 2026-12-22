@@ -4805,7 +4805,7 @@ body.drink-reflection-modal-open {
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 24px;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   background: rgba(29, 43, 78, 0.3);
   backdrop-filter: blur(3px);
 }
@@ -4814,6 +4814,7 @@ body.drink-reflection-modal-open {
   position: relative;
   width: min(100%, 470px);
   max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - max(32px, env(safe-area-inset-top) + env(safe-area-inset-bottom)));
   overflow: auto;
   padding: 30px;
   border: 1px solid rgba(111, 132, 219, 0.26);
@@ -4831,8 +4832,8 @@ body.drink-reflection-modal-open {
   top: 12px;
   right: 12px;
   display: inline-grid;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   place-items: center;
   padding: 0;
   border: 1px solid var(--border-soft);
@@ -4841,6 +4842,20 @@ body.drink-reflection-modal-open {
   color: var(--text-soft);
   font-size: 1.45rem;
   line-height: 1;
+}
+
+.pwa-update-notice {
+  margin: 10px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  color: var(--text-main);
+  background: var(--button-soft-bg);
+  line-height: 1.5;
+}
+
+.pwa-update-notice[hidden] {
+  display: none;
 }
 
 .drink-reflection-modal__icon {

@@ -3,15 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f6ff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="MHB">
   <title>Prepare a photo | Mindful Health Balance</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/pwa/mhb-app-icon-180.png">
   <link rel="stylesheet" href="style.css">
   <script defer src="js/localRuntimeGuard.js"></script>
   <script defer src="js/mealVisionImageNormalizer.js"></script>
   <script defer src="js/imagePrep/imagePrepBridge.js"></script>
   <script defer src="js/imagePrep/imagePrepUI.js"></script>
+  <script defer src="js/pwa.js"></script>
   <script defer>
     window.addEventListener("DOMContentLoaded", () => {
       window.MHBImagePrepUI?.createImagePrepUI({ root: document.querySelector("#imagePrepRoot") });

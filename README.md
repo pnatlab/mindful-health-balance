@@ -233,12 +233,18 @@ Mindful Health Balance is local-first and user-controlled.
 - `Save to Daily Log` is still required to write or update a saved row in the Daily Log table.
 - If the stored Daily Log cannot be read, MHB preserves the original local value and pauses Daily Log save, import, clear, restore, and export. The Log view offers a local raw backup step before an explicit Master Excel recovery; it never silently resets or uploads the data.
 - There is no backend and no automatic upload.
-- The page requests external Google Fonts and the SheetJS browser library. This does not send saved health records automatically, but it means fully offline operation is not guaranteed; CDN availability can affect Excel import/export. Optional image naming uses the existing local AI service.
+- The page uses a system font fallback and requests the SheetJS browser library for Excel Import/Export. SheetJS availability can affect those Excel controls; it is optional for opening MHB and recording daily data. Optional image naming uses the existing local AI service.
 - The exported Excel workbook belongs to the user.
 - AI can only read the workbook when the user intentionally exports and shares it.
 - Reflection text is rule-based and descriptive; it is not diagnosis, treatment, therapy, or health-risk prediction.
 
 Browser records belong to the origin. Switching between `file://`, `localhost`, another port and `http://127.0.0.1:4173` does not transfer data. Daily Log workbook import is an explicit replacement/recovery bridge; Meal_Log cannot restore full Meals. Stay on the canonical origin for continuity.
+
+## Personal Mobile Web App
+
+MHB includes a project-relative manifest and Service Worker for Home Screen use and an offline application shell. Open the deployed HTTPS site online once and allow its app shell to finish caching before trying offline use. The shell caches public application files only. Excel Import/Export still requires the SheetJS browser library to load online. Meal Vision and local-model naming are optional and may be unavailable on a phone.
+
+On iPhone, open the stable MHB HTTPS address in Safari, choose **Share**, then **Add to Home Screen**. Use the Home Screen app for ongoing recording because Safari and an installed Home Screen app may keep separate browser storage. Browser records remain tied to that app's origin and device. Export the workbook periodically for a human-owned copy. Live Pages configuration and actual iPhone behavior remain to be confirmed before using real records.
 
 The header's **Recording date** selects the Daily form and the default Meal date. Clean forms follow the local day at focus/visibility/control/save boundaries; overnight drafts retain their contents and date. An overnight Meal Save may explicitly use Today for that meal alone: neither day's Daily draft is written, and the Meal confirmation shows its actual saved date. An unsaved Daily form stays on its selected date. A deliberately kept historical date is respected; existing Meal edits keep their saved date.
 

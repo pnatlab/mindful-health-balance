@@ -1,0 +1,254 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+const vm = require('node:vm');
+const { syntheticApp } = require('./helpers/syntheticApp');
+
+const root = path.resolve(__dirname, '..');
+const read = relativePath => fs.readFileSync(path.join(root, relativePath), 'utf8');
+const manifest = JSON.parse(read('manifest.webmanifest'));
+const workerSource = read('sw.js');
+
+function getWorkerConstants() {
+  const context = {
+    self: { registration: { scope: 'https://example.test/mindful-health-balance/' }, addEventListener() {} },
+    caches: { open() {}, keys() {}, delete() {} },
+    fetch() {},
+    Request,
+    Response,
+    URL
+  };
+  vm.runInNewContext(`${workerSource}\n;globalThis.__mhbWorkerConstants = { CACHE_PREFIX, CACHE_NAME, SHELL_ASSETS };`, context);
+  return context.__mhbWorkerConstants;
+}
+
+function createWorkerHarness({ failingPath = '' } = {}) {
+  const constants = getWorkerConstants();
+  const listeners = new Map();
+  const deletedCaches = [];
+  const cacheData = new Map([
+    ['unrelated-app-cache-v4', new Map()],
+    ['mhb-app-shell-v0.0.9', new Map()]
+  ]);
+  let fetchCalls = 0;
+
+  const caches = {
+    async open(name) {
+      if (!cacheData.has(name)) cacheData.set(name, new Map());
+      const data = cacheData.get(name);
+      return {
+        async put(request, response) { data.set(request.url, response.clone()); },
+        async match(url) { return data.get(typeof url === 'string' ? url : url.url)?.clone(); },
+        async addAll(requests) {
+          const responses = await Promise.all(requests.map(async request => {
+            const response = await context.fetch(request);
+            if (!response.ok || response.type === 'opaque') throw Error('Shell asset unavailable');
+            return [request, response];
+          }));
+          responses.forEach(([request, response]) => data.set(request.url, response.clone()));
+        }
+      };
+    },
+    async keys() { return [...cacheData.keys()]; },
+    async delete(name) {
+      deletedCaches.push(name);
+      return cacheData.delete(name);
+    }
+  };
+  const self = {
+    registration: { scope: 'https://example.test/mindful-health-balance/' },
+    addEventListener(type, handler) { listeners.set(type, handler); }
+  };
+  const context = {
+    self,
+    caches,
+    Request,
+    Response,
+    URL,
+    async fetch(request) {
+      fetchCalls += 1;
+      const pathname = new URL(request.url).pathname;
+      if (pathname.endsWith(failingPath) && failingPath) return new Response('unavailable', { status: 503 });
+      const relativePath = pathname.slice('/mindful-health-balance/'.length);
+      const filePath = relativePath || 'index.html';
+      const absolutePath = path.join(root, filePath);
+      if (!fs.existsSync(absolutePath)) return new Response('missing', { status: 404 });
+      return new Response(fs.readFileSync(absolutePath), { status: 200 });
+    }
+  };
+  vm.runInNewContext(workerSource, context);
+
+  return {
+    constants,
+    listeners,
+    cacheData,
+    deletedCaches,
+    get fetchCalls() { return fetchCalls; },
+    async dispatchLifecycle(type) {
+      let pending;
+      listeners.get(type)({ waitUntil(promise) { pending = promise; } });
+      await pending;
+    },
+    async installAndCaptureError() {
+      let pending;
+      listeners.get('install')({ waitUntil(promise) { pending = promise; } });
+      await assert.rejects(pending);
+    },
+    async dispatchFetch(request) {
+      let responsePromise;
+      listeners.get('fetch')({ request, respondWith(promise) { responsePromise = promise; } });
+      return responsePromise;
+    }
+  };
+}
+
+test('manifest uses stable project-relative identity and all local icon sizes', () => {
+  assert.equal(manifest.id, './');
+  assert.equal(manifest.start_url, './');
+  assert.equal(manifest.scope, './');
+  assert.equal(manifest.name, 'Mindful Health Balance');
+  assert.equal(manifest.short_name, 'MHB');
+  assert.equal(manifest.display, 'standalone');
+  assert.equal(manifest.orientation, 'any');
+
+  const deploymentBase = 'https://example.test/mindful-health-balance/';
+  for (const icon of manifest.icons) {
+    const resolved = new URL(icon.src, new URL('manifest.webmanifest', deploymentBase));
+    assert.equal(resolved.pathname.startsWith('/mindful-health-balance/assets/pwa/'), true);
+    const dimensions = icon.sizes.split('x').map(Number);
+    assert.equal(dimensions[0], dimensions[1]);
+    assert.equal(fs.existsSync(path.join(root, resolved.pathname.slice('/mindful-health-balance/'.length))), true);
+    assert.equal(icon.purpose, 'any');
+  }
+
+  for (const size of [180, 192, 512]) {
+    const bytes = fs.readFileSync(path.join(root, `assets/pwa/mhb-app-icon-${size}.png`));
+    assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+    assert.equal(bytes.readUInt32BE(16), size);
+    assert.equal(bytes.readUInt32BE(20), size);
+  }
+});
+
+test('entry points use local PWA metadata and optional network dependencies cannot block startup', () => {
+  const index = read('index.html');
+  const imagePrep = read('image-prep.html');
+  const registration = read('js/pwa.js');
+
+  assert.match(index, /<link rel="manifest" href="\.\/manifest\.webmanifest">/);
+  assert.match(index, /apple-mobile-web-app-capable/);
+  assert.match(index, /apple-touch-icon[^>]+assets\/pwa\/mhb-app-icon-180\.png/);
+  assert.match(imagePrep, /<link rel="manifest" href="\.\/manifest\.webmanifest">/);
+  assert.match(index, /<script async src="https:\/\/cdn\.sheetjs\.com/);
+  assert.doesNotMatch(index, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
+  assert.match(registration, /register\("\.\/sw\.js"/);
+  assert.match(registration, /scope: "\.\/"/);
+  assert.match(registration, /updateViaCache: "none"/);
+  assert.doesNotMatch(registration, /localStorage|skipWaiting|location\.reload/);
+
+  const fixture = syntheticApp({ daily: '[]' });
+  fixture.context.window.XLSX = undefined;
+  fixture.import();
+  assert.match(fixture.status(), /SheetJS/);
+  assert.deepEqual(fixture.daily(), []);
+  assert.equal(fixture.writes.length, 0);
+});
+
+test('every declared shell asset is local, in scope and available in this checkout', () => {
+  const { SHELL_ASSETS } = getWorkerConstants();
+  assert.equal(new Set(SHELL_ASSETS).size, SHELL_ASSETS.length);
+
+  for (const asset of SHELL_ASSETS) {
+    assert.match(asset, /^\.\//);
+    assert.doesNotMatch(asset, /\.xlsx?$|\.csv$|\.tsv$|backup|health-record/i);
+    assert.doesNotMatch(asset, /^https?:/);
+    const localPath = asset === './' ? 'index.html' : asset.slice(2);
+    assert.equal(fs.existsSync(path.join(root, localPath)), true, `missing shell asset ${asset}`);
+  }
+
+  assert.doesNotMatch(workerSource, /localStorage|sessionStorage|\.skipWaiting\(|clients\.claim\(/);
+});
+
+test('shell installation is complete before activation and keeps new releases waiting', async () => {
+  const harness = createWorkerHarness();
+  await harness.dispatchLifecycle('install');
+
+  const cache = harness.cacheData.get(harness.constants.CACHE_NAME);
+  assert.equal(cache.size, harness.constants.SHELL_ASSETS.length);
+  assert.equal(harness.fetchCalls, harness.constants.SHELL_ASSETS.length);
+  assert.equal(harness.deletedCaches.length, 0);
+
+  await harness.dispatchLifecycle('activate');
+  assert.deepEqual(harness.deletedCaches, ['mhb-app-shell-v0.0.9']);
+  assert.equal(harness.cacheData.has('unrelated-app-cache-v4'), true);
+
+  const shellUrl = 'https://example.test/mindful-health-balance/script.js?release=ignored';
+  const cached = await harness.dispatchFetch(new Request(shellUrl));
+  assert.equal(cached.status, 200);
+  assert.match(await cached.text(), /saveCurrentDailyLog/);
+
+  const scriptUrl = new URL('./script.js', 'https://example.test/mindful-health-balance/').href;
+  harness.cacheData.get(harness.constants.CACHE_NAME).delete(scriptUrl);
+  const fetchCallsBeforeCacheMiss = harness.fetchCalls;
+  const incomplete = await harness.dispatchFetch(new Request(scriptUrl));
+  assert.equal(incomplete.status, 503);
+  assert.match(await incomplete.text(), /cannot be opened offline/);
+  assert.equal(harness.fetchCalls, fetchCallsBeforeCacheMiss);
+
+  let intercepted = false;
+  harness.listeners.get('fetch')({
+    request: new Request('https://example.test/another-app/data.json'),
+    respondWith() { intercepted = true; }
+  });
+  assert.equal(intercepted, false);
+});
+
+test('an incomplete shell install removes only its staging cache and leaves prior caches intact', async () => {
+  const harness = createWorkerHarness({ failingPath: 'image-prep.html' });
+  await harness.installAndCaptureError();
+
+  assert.deepEqual(harness.deletedCaches, [harness.constants.CACHE_NAME]);
+  assert.equal(harness.cacheData.has('mhb-app-shell-v0.0.9'), true);
+  assert.equal(harness.cacheData.has('unrelated-app-cache-v4'), true);
+});
+
+test('a waiting worker reports an update without forcing activation or reloading', async () => {
+  const notices = [];
+  const handlers = {};
+  const installedHandlers = {};
+  const installation = {
+    state: 'installing',
+    addEventListener(type, handler) { installedHandlers[type] = handler; }
+  };
+  const registration = {
+    waiting: {},
+    installing: installation,
+    addEventListener(type, handler) { handlers[type] = handler; }
+  };
+  const serviceWorker = {
+    controller: {},
+    async register(scriptUrl, options) {
+      assert.equal(scriptUrl, './sw.js');
+      assert.deepEqual({ ...options }, { scope: './', updateViaCache: 'none' });
+      return registration;
+    }
+  };
+  const context = {
+    window: { isSecureContext: true, navigator: { serviceWorker } },
+    document: { querySelector(selector) {
+      assert.equal(selector, '#pwaUpdateNotice');
+      const notice = { hidden: true };
+      notices.push(notice);
+      return notice;
+    } }
+  };
+  vm.runInNewContext(read('js/pwa.js'), context);
+  await new Promise(resolve => setImmediate(resolve));
+
+  assert.equal(notices[0].hidden, false);
+  assert.equal(typeof handlers.updatefound, 'function');
+  handlers.updatefound();
+  installation.state = 'installed';
+  installedHandlers.statechange();
+  assert.equal(notices[0].hidden, false);
+});
