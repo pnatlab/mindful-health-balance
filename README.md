@@ -40,22 +40,22 @@ Its portable data layer lets users review their own records and choose if and wh
 
 Latest refinements include:
 
-- Meal Moment v2 (S0–S4): enter a food name and save; classification, occasion, and time remain optional
-- manual meal names are the shared Desktop and mobile experience in P1.1; local Meal Vision and vocabulary research are retained internally and disabled
+- Meal Moment v2 (S0–S4): enter a food name and save; occasion and meal time remain optional; new food-type classification is dormant
+- manual meal names are the shared Desktop and mobile experience in P1.2; local Meal Vision and vocabulary research are retained internally and disabled
 - separate local Meal records with create, edit, and gentle targeted delete behavior; meal data does not expand `Daily_Log`
 - historical ingredient records, portions, condiments, named-dish references, and evidence remain preserved; these are not new-entry requirements
 - Today indicators and saved-meal context cues count both record forms and display human-confirmed names without changing Reflection generation
 - runtime-only awareness of the time since the latest earlier `Daily_Log` date, used once in the Reflection opening without schema changes, saved counters, streaks, rewards, or penalties
 - Gentle Mind Note with an Observe → Keep → Release writing invitation, balanced feeling groups, and softer support/practice wording without changing stored columns or historical compatibility
 - Mindful Practice Context before Mind Note using four simple bases: Body, Feeling tone, Mind / Thought, and Dhamma
-- five main views: Today, Reflection/NuTuenSai, Field Review / ประมวลข้อมูล, Log, and Intention Profile
+- five main views: Today, Reflection/NuTuenSai, Field Review / ประมวลข้อมูล, Log, and Profile
 - Field Review / ประมวลข้อมูล tab for deterministic multi-day review from saved `Daily_Log`
 - timeframe selector for 7 days, 14 days, 30 days, or all available saved rows
 - Guided Field Rooms for hydration, recovery, load, drinks, Mind Note, and missing data, using one-card-at-a-time Guided Reading rather than chat simulation
 - current-reading indicator, light read progress, left/right navigation grammar, and related-room transition cards for Guided Field Rooms
 - Field Review remains local-first, read-only, non-medical, non-chatbot, and non-LLM
 - Signal Engine for bounded numeric-to-numeric relationship review from `Daily_Log`, now shown as top relationship rows with semantic pair accents, a deterministic NuTuenSai Meaning Dictionary, raw column audit lines, pair-specific `MHB · NuTuenSai` meaning details, and a Gentle Next Observation layer, with no LLM, chart, matrix, or category mapping
-- User Intention Profile for optional display name, addressing style, preferred tone, user context note, do-not-assume boundary, and optional birth date/year
+- Profile for optional name, Thai form of address and Thai Reflection closing style
 - profile-aware Today/Hydration welcome text that uses only saved display name and address style
 - optional `User_Intention_Profile` workbook sheet, exported only when a saved profile exists and imported only after preview + human confirmation
 - `Practice_Note` for a short practice note, good action, or wholesome context, stored in `Daily_Log` and duplicated in `Practice_Context_JSON.note`
@@ -79,7 +79,7 @@ The app currently has five main views:
 - `Reflection/NuTuenSai`: deterministic Reflection generation, review, editing, and save
 - `Field Review / ประมวลข้อมูล`: Guided Field Rooms and Signal Engine over saved `Daily_Log`
 - `Log`: Daily Log Table, Export Master Excel, Import Master Excel, and Clear Daily Log
-- `Intention Profile`: optional local profile for display name, addressing, tone, user context, and do-not-assume boundaries
+- `Profile`: optional local name, address and Thai Reflection closing style
 
 ## Core Principle
 
@@ -156,13 +156,13 @@ This is a UX, copy, and presentation change only. `Daily_Log`, workbook export/i
 
 ## Meal Moment v2 — current S0–S4 implementation
 
-A meal is a human-authorized record, not a required ingredient decomposition. In Today, enter **Food name** and choose **Save meal**. Additional details starts collapsed and contains optional food type, meal occasion, and time. Time remains blank unless supplied; new values use `HH:mm`. Multiple records may share a date.
+A meal is a human-authorized record, not a required ingredient decomposition. In Today, enter **Food name** and choose **Save meal**. Additional details starts collapsed and contains optional meal occasion (including a custom label) and meal time. The existing recording date is used automatically, and save timestamps are generated. Meal time remains blank unless supplied; new values use `HH:mm`. Existing food-type classifications remain visible and preserved in history and export, while new classification is disabled. Multiple records may share a date.
 
 The existing `mhb_meal_records_v1` store accepts new `record_schema_version: "2"` records alongside unversioned historical compositions. There is no migration or startup rewrite. Historical items, evidence, notes, named-dish references, custom occasions, IDs, and creation timestamps survive metadata edits. Unnamed historical meals remain readable; editing them through the new form requires a human-entered name. Saved cards and Log History use a read-only ingredient fallback without persisting a generated name.
 
 Storage failures retain the draft and report failure. Unreadable storage blocks mutation without repair/reset; safely preservable unsupported records retain their original JSON text during unrelated saves. Older app versions cannot safely write a store containing v2 records.
 
-P1.1 exposes manual meal recording only, with optional existing details and an explicit Save. Meal Vision, local naming, photo preparation and the vocabulary audit remain dormant development capabilities. See [Lightweight Shared Experience](docs/design_notes/MHB_LIGHTWEIGHT_SHARED_EXPERIENCE_V0_1.md) for the product decision.
+P1.2 continues manual meal recording with optional occasion/time and an explicit Save. Meal Vision, local naming, photo preparation and the vocabulary audit remain dormant development capabilities. See [Lightweight Shared Experience](docs/design_notes/MHB_LIGHTWEIGHT_SHARED_EXPERIENCE_V0_1.md) for the product decision.
 
 Today indicators and post-generation saved context include Meal Moments. Meal data does not enter Reflection generation, Roots, signals, or `Daily_Log`. The old item-based unsaved draft action is deferred from active entry. S4 exports saved meals to a separate Meal_Log worksheet. Meal import remains unsupported; the protected Master workbook and templates remain unchanged. Human field acceptance is pending.
 
@@ -187,20 +187,13 @@ Current reflection behavior:
 
 Reflection output is companion text, not raw evidence. It is optional and is saved only when the user chooses to save today’s Reflection.
 
-## User Intention Profile
+## Profile (User Intention Profile)
 
-Intention Profile is an optional local profile layer for how the app addresses the user and frames deterministic wording. It can store:
+The optional profile in this browser contains a preferred name, Thai form of address (`senior_name`, `polite_name`, `name_only`) and an optional Thai Reflection closing style. Name and address personalize the Today/Hydration greeting, which uses Thai, and Thai Reflection wording. Tone selects a fixed closing phrase. Local rules and recorded signals generate Reflection without LLM interaction. English and Chinese Reflection do not use the Thai personalization formatter.
 
-- display name
-- address style: `senior_name`, `polite_name`, or `name_only`
-- preferred tone
-- optional birth date or birth year
-- User Context Note
-- Do Not Assume Note
+Previously recorded birth date/year, User Context Note and Do Not Assume Note remain stored and may be included in the existing `User_Intention_Profile` workbook sheet. The current interface does not collect these fields or use them to interpret the user's context. A compact explanation preserves the underlying MSxAI principle. Save and Clear personalization preserve older fields. Delete entire saved profile explicitly removes the local profile, including earlier context; previously saved logs, meals, reflections and exported files remain. Workbook profile import continues to require separate confirmation for whole-profile replacement.
 
-The profile is stored in this browser first. It can change greeting/addressing and limited Reflection wording, but it must not change source facts, calculations, Field Review evidence, Reflection Root selection, Signal Engine results, or safety boundaries. User notes are plain user-owned context; they are not hidden system instructions and are not parsed as commands. Custom addressing has been removed from the visible UI; legacy custom profiles normalize safely to `senior_name`.
-
-The Today/Hydration area can show a profile-aware welcome such as `สวัสดีค่ะ พี่ pnat 🩵`. This uses only display name and address style. It is not personality analysis.
+See [Capability & UX Alignment](docs/design_notes/MHB_CAPABILITY_AND_UX_ALIGNMENT_V0_1.md) for the current capability matrix.
 
 ## Features
 
@@ -218,7 +211,7 @@ The Today/Hydration area can show a profile-aware welcome such as `สวัส�
 - Optional Gentle Mind Note, balanced feeling choices, and softly worded support options
 - Rule-based NuTuenSai Reflection
 - Rule-based Field Review from saved `Daily_Log`
-- User Intention Profile for optional addressing, tone, user context, and do-not-assume boundaries
+- Profile for optional name, address and Thai Reflection closing style
 - Excel export/import for a user-owned portable workbook
 - Thai / English / Chinese UI
 - Light / dark / auto theme
@@ -243,7 +236,7 @@ Browser records belong to the origin. Switching between `file://`, `localhost`, 
 
 MHB includes a project-relative manifest and Service Worker for Home Screen use and an offline application shell. Open the deployed HTTPS site online once and allow its app shell to finish caching before trying offline use. The shell caches public application files only. Excel Import/Export still requires the SheetJS browser library to load online. Manual recording and rule-based Reflection are the same on Desktop and mobile and do not require AI.
 
-On iPhone, open the stable MHB HTTPS address in Safari, choose **Share**, then **Add to Home Screen**. Use the Home Screen app for ongoing recording because Safari and an installed Home Screen app may keep separate browser storage. Browser records remain tied to that app's origin and device. Export the workbook periodically for a human-owned copy. The owner has confirmed GitHub Pages at [the MHB web app](https://pnatlab.github.io/mindful-health-balance/). P1.1 physical-device verification and P2 Excel continuity are required before migrating real records.
+On iPhone, open the stable MHB HTTPS address in Safari, choose **Share**, then **Add to Home Screen**. Use the Home Screen app for ongoing recording because Safari and an installed Home Screen app may keep separate browser storage. Browser records remain tied to that app's origin and device. Export the workbook periodically for a human-owned copy. The owner has confirmed GitHub Pages at [the MHB web app](https://pnatlab.github.io/mindful-health-balance/). P1.2 physical-device verification and P2 Excel continuity are required before migrating real records.
 
 The header's **Recording date** selects the Daily form and the default Meal date. Clean forms follow the local day at focus/visibility/control/save boundaries; overnight drafts retain their contents and date. An overnight Meal Save may explicitly use Today for that meal alone: neither day's Daily draft is written, and the Meal confirmation shows its actual saved date. An unsaved Daily form stays on its selected date. A deliberately kept historical date is respected; existing Meal edits keep their saved date.
 
@@ -260,7 +253,7 @@ Each Daily Log save clears prior success and verifies the current write before r
 5. Optionally open Reflection/NuTuenSai, review or edit the generated Reflection, and click `Save Today’s Reflection`.
 6. If the current form is cleared by mistake, use `Restore Today’s Log` to load today’s saved row back into the form. If there is no row for today, the app asks before loading the latest saved row.
 7. Open Field Review to review saved `Daily_Log` patterns across 7, 14, 30, or all available days.
-8. Optionally open Intention Profile to save local addressing and communication preferences.
+8. Optionally open Profile to save local addressing and Thai Reflection closing preferences.
 9. Export or import the Excel workbook when needed.
 
 No backend, server, build step, or framework is required for normal use.
@@ -338,7 +331,7 @@ Thai documentation, field notes, and original design context remain available in
 
 ## Version History / Design Trace
 
-- **MHB 2.3 — Current release / Gentle Meal Composition**: adds the Today Meal Composer, multiple local meals per day, edit/delete, uncertainty-aware sodium ranges, and a derived Daily Meal Reflection Panel without changing `Daily_Log` or workbook contracts.
+- **MHB 2.3 — Gentle Meal Composition, design trace**: introduced the Today Meal Composer and its earlier composition and uncertainty-aware sodium research. P1.2 exposes manual meal names, occasion/time, saved history and bounded meal-context recall. The historical nutrition-oriented implementation remains dormant.
 - **MHB 2.2 — Daily Log Gap Awareness**: derives the latest earlier log date and the time between saved dates at runtime, then uses a five-state rhythm only to shape one gentle Reflection opening. It does not add schema fields, persistence, streaks, rewards, penalties, or new interpretation.
 - **MHB 2.1 — Gentle Mind Note**: refreshed Mind Note around Observe → Keep → Release, balanced feeling groups, and gentler support/practice wording without changing schema, export/import, Reflection, or historical data compatibility.
 - **MHB 2.0 — Locked foundation**: Field Review, Guided Field Rooms, Signal Engine, User Intention Profile, Excel profile bridge, and profile-aware Today welcome remain the release baseline under MHB 2.3.

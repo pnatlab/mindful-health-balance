@@ -11,6 +11,7 @@ const DAILY_LOG_STORAGE_INTEGRITY = window.MHBDailyLogStorageIntegrity;
 const MEAL_COMPOSITION_RUNTIME = window.MHBMealRuntime;
 const MEAL_COMPOSITION_UI = window.MHBMealUI;
 const MEAL_VISION_ENABLED = window.MHBAppCapabilities?.mealVision === true;
+const EXTENDED_PERSONAL_CONTEXT_ENABLED = window.MHBAppCapabilities?.extendedPersonalContext === true;
 const MEAL_VISION_IMAGE_NORMALIZER = window.MHBMealVisionImageNormalizer;
 const MEAL_VISION_REVIEW = window.MHBMealVisionReview;
 const MEAL_DRAFT_REFLECTION_CONTEXT = window.MHBMealDraftReflectionContext;
@@ -52,13 +53,43 @@ let excelImportGeneration = 0;
 const translations = {
   th: {
     code: "th",
+    tabProfile: "โปรไฟล์",
+    profileTitle: "ชื่อและคำเรียกของคุณ",
+    profileIntro: "เลือกชื่อและคำเรียกสำหรับคำทักทายและ Reflection ภาษาไทย ทุกอย่างไม่บังคับ",
+    profileName: "ชื่อที่อยากให้เรียก",
+    profileAddress: "รูปแบบคำเรียก",
+    profileAddressSenior: "พี่ + ชื่อ",
+    profileAddressPolite: "คุณ + ชื่อ",
+    profileAddressName: "ชื่ออย่างเดียว",
+    profileTone: "รูปแบบข้อความปิดท้าย Reflection ภาษาไทย (ไม่บังคับ)",
+    profileToneDefault: "ค่าเริ่มต้น",
+    profileToneGentle: "อ่อนโยน",
+    profileToneConcise: "กระชับ",
+    profileToneData: "เชิงข้อมูล",
+    profileToneFriendly: "เป็นเพื่อน",
+    profileToneMindful: "ภาวนาเบา ๆ",
+    profileGreetingPreview: "ตัวอย่างคำทักทาย: {greeting}",
+    profileSave: "บันทึก",
+    profileClearPersonalization: "ล้างชื่อ คำเรียก และโทน",
+    profileContextTitle: "พื้นที่สำหรับบริบทของคุณ",
+    profileContextTrace: "MindfulSystem × AI ให้ความสำคัญกับบริบทที่มนุษย์เลือกบอกและเคารพขอบเขตที่มนุษย์กำหนด MHB ใช้กฎและข้อมูลที่บันทึกไว้เพื่อช่วยทบทวน การตีความบริบทส่วนตัวเพิ่มเติมยังไม่ได้เปิดใช้งาน",
+    profileStoredDataNote: "ข้อมูลโปรไฟล์ที่เก็บไว้ก่อนหน้านี้ยังคงอยู่และอาจรวมอยู่ในไฟล์ Excel ที่ส่งออก",
+    profileDeleteAll: "ลบโปรไฟล์ทั้งหมดที่บันทึกไว้",
+    profileClearConfirm: "ล้างชื่อ คำเรียก และโทนในเครื่องนี้ไหม? บริบทเดิมและบันทึกสุขภาพจะยังอยู่",
+    profileDeleteConfirm: "ลบโปรไฟล์ทั้งหมดในเครื่องนี้ รวมถึงบริบทที่เคยเก็บไว้ไหม? Daily Log มื้ออาหาร Reflection ที่บันทึกแล้ว และไฟล์ที่ส่งออกไปแล้วจะยังอยู่",
+    profileUnreadable: "อ่านโปรไฟล์เดิมไม่สำเร็จ จึงหยุดการแก้ไขไว้ก่อน สามารถเลือกลบโปรไฟล์ทั้งหมดได้เมื่อพร้อม",
+    profileWriteFailed: "ยังยืนยันการบันทึกโปรไฟล์ไม่ได้ โปรดลองอีกครั้ง",
+    profileSaved: "บันทึกการตั้งค่าการเรียกแล้วค่ะ",
+    profileCleared: "ล้างชื่อ คำเรียก และโทนแล้ว บริบทเดิมยังอยู่ค่ะ",
+    profileDeleted: "ลบโปรไฟล์ทั้งหมดในเครื่องนี้แล้วค่ะ",
+    profileDeleteFailed: "ยังยืนยันการลบโปรไฟล์ไม่ได้ โปรดลองอีกครั้ง",
     locale: "th-TH",
     htmlLang: "th",
     eyebrow: "Personal mindful dashboard",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
     version: "v2.3 — Gentle Meal Composition",
-    subtitle: "แอปบันทึกจังหวะชีวิตแบบ local-first พร้อม Field Review และ Signal Engine",
+    subtitle: "บันทึกและทบทวนชีวิตประจำวัน โดยเก็บข้อมูลภายในอุปกรณ์ของคุณ",
     viewTabsAria: "เลือกมุมมองของแอป",
     tabToday: "วันนี้",
     tabReflection: "Reflection/NuTuenSai",
@@ -158,10 +189,10 @@ const translations = {
     backToTodayStepOne: "กลับ Today 1/2",
     backToTodayStepTwo: "กลับ Mind Note 2/2",
     logViewTitle: "Log & Export",
-    logViewHelper: "ดูบันทึกย้อนหลังและจัดการไฟล์ backup ของระบบ",
-    logControlsTitle: "Backup Controls",
+    logViewHelper: "ดูบันทึกย้อนหลังและแลกเปลี่ยนข้อมูล Excel (ยังนำเข้ามื้ออาหารจาก Meal_Log ไม่ได้)",
+    logControlsTitle: "Excel Import / Export",
     fieldReviewViewTitle: "ประมวลจังหวะจาก Daily_Log",
-    fieldReviewViewHelper: "หนูตื่นสายอ่านข้อมูลที่พี่บันทึกไว้ในช่วงที่เลือก เพื่อช่วยเห็น pattern อย่างมีขอบเขต",
+    fieldReviewViewHelper: "สรุปข้อมูลที่บันทึกไว้ในช่วงที่เลือกด้วยกฎและสถิติภายในแอป",
     fieldReviewBoundaryKicker: "LOCAL FIELD REVIEW",
     fieldReviewControlsTitle: "เลือกจังหวะที่จะอ่าน",
     fieldReviewSafetyCopy: "ไม่ใช่การวินิจฉัย ไม่ใช่คำแนะนำทางการแพทย์ และไม่สรุปว่าอะไรเป็นเหตุของอะไร",
@@ -438,7 +469,7 @@ const translations = {
     runPaceBadge: "Pace เฉลี่ย {pace}",
     mindfulReminder: "Mindful Reminder",
     nuTuenSaiNote: "NuTuenSai note",
-    nuTuenSaiRole: "NuTuenSai ช่วยค่อย ๆ อ่านสิ่งที่พี่บันทึกไว้ ไม่ใช่เครื่องมือวินิจฉัยหรือคำแนะนำแทนแพทย์",
+    nuTuenSaiRole: "NuTuenSai เรียบเรียง Reflection จากข้อมูลที่บันทึกด้วยกฎในแอป โดยไม่เรียกใช้ LLM เพื่อช่วยทบทวนในชีวิตประจำวัน ไม่ใช่เครื่องมือทางการแพทย์",
     nuTuenSaiEmptyReminder: "สวัสดีค่ะ วันนี้ยังมีข้อมูลไม่มาก ลองบันทึกสิ่งที่เกิดขึ้นจริงสักเล็กน้อย แล้วค่อยกลับมาอ่านวันนี้ด้วยกันนะคะ",
     reflectionGenerator: "Reflection Generator",
     endReflection: "End-of-Day Reflection",
@@ -1101,13 +1132,43 @@ const translations = {
   },
   en: {
     code: "en",
+    tabProfile: "Profile",
+    profileTitle: "Your name and address",
+    profileIntro: "Choose how you are addressed in the Today greeting and Thai Reflection. All choices are optional.",
+    profileName: "Preferred name",
+    profileAddress: "Form of address",
+    profileAddressSenior: "พี่ + name (familiar Thai)",
+    profileAddressPolite: "คุณ + name (polite Thai)",
+    profileAddressName: "Name only",
+    profileTone: "Thai Reflection closing style (optional)",
+    profileToneDefault: "Default",
+    profileToneGentle: "Gentle",
+    profileToneConcise: "Concise",
+    profileToneData: "Data-focused",
+    profileToneFriendly: "Friendly",
+    profileToneMindful: "Mindful",
+    profileGreetingPreview: "Today greeting (Thai): {greeting}",
+    profileSave: "Save",
+    profileClearPersonalization: "Clear name, address and tone",
+    profileContextTitle: "Space for Your Context",
+    profileContextTrace: "MindfulSystem × AI values the context people choose to share and the boundaries they set. MHB uses recorded signals and local rules to support reflection. Extended personal-context interpretation is currently inactive.",
+    profileStoredDataNote: "Previously saved profile details remain on this device and may be included in exported Excel files.",
+    profileDeleteAll: "Delete entire saved profile",
+    profileClearConfirm: "Clear name, form of address and tone on this device? Previously stored context and health records will remain.",
+    profileDeleteConfirm: "Delete the entire local profile, including previously stored context? Saved Daily Log, Meals, Reflections and exported files will remain.",
+    profileUnreadable: "The existing profile could not be read. Profile edits are paused. You can explicitly delete the entire profile if you choose.",
+    profileWriteFailed: "Profile save could not be confirmed. Please try again.",
+    profileSaved: "Personalization saved.",
+    profileCleared: "Name, form of address and tone cleared. Earlier context is retained.",
+    profileDeleted: "Entire local profile deleted.",
+    profileDeleteFailed: "Profile deletion could not be confirmed. Please try again.",
     locale: "en-US",
     htmlLang: "en",
     eyebrow: "Personal mindful dashboard",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
     version: "v2.3 — Gentle Meal Composition",
-    subtitle: "A local-first reflective health log with Field Review and Signal Engine.",
+    subtitle: "Local-first daily self-care recording and reflection.",
     viewTabsAria: "Choose app view",
     tabToday: "Today",
     tabReflection: "Reflection/NuTuenSai",
@@ -1207,10 +1268,10 @@ const translations = {
     backToTodayStepOne: "Back to Today 1/2",
     backToTodayStepTwo: "Back to Mind Note 2/2",
     logViewTitle: "Log & Export",
-    logViewHelper: "Review saved logs and manage your backup files.",
-    logControlsTitle: "Backup Controls",
+    logViewHelper: "Review saved records and exchange Excel workbooks. Meal_Log cannot restore saved meals.",
+    logControlsTitle: "Excel Import / Export",
     fieldReviewViewTitle: "Read rhythm from Daily_Log",
-    fieldReviewViewHelper: "NuTuenSai reads the selected saved data to surface patterns within clear boundaries.",
+    fieldReviewViewHelper: "Local rules and descriptive statistics summarize saved data for the selected period.",
     fieldReviewBoundaryKicker: "LOCAL FIELD REVIEW",
     fieldReviewControlsTitle: "Choose the rhythm to read",
     fieldReviewSafetyCopy: "Not diagnosis, not medical advice, and not cause-and-effect.",
@@ -1487,7 +1548,7 @@ const translations = {
     runPaceBadge: "Avg pace {pace}",
     mindfulReminder: "Mindful Reminder",
     nuTuenSaiNote: "NuTuenSai note",
-    nuTuenSaiRole: "NuTuenSai gently reads what you recorded. It is not a diagnostic tool or medical advice.",
+    nuTuenSaiRole: "NuTuenSai composes Reflection from recorded signals using local rules, without an LLM. Built for mindful daily awareness and reflection, not as a medical tool.",
     nuTuenSaiEmptyReminder: "Welcome back. There is not much recorded for today yet. Add only what feels true enough, then return when ready.",
     reflectionGenerator: "Reflection Generator",
     endReflection: "End-of-Day Reflection",
@@ -2150,13 +2211,43 @@ const translations = {
   },
   zh: {
     code: "zh",
+    tabProfile: "个人设置",
+    profileTitle: "你的名字与称呼",
+    profileIntro: "选择 Today 问候和泰语反思中的称呼。所有选项均为自愿填写。",
+    profileName: "希望被称呼的名字",
+    profileAddress: "称呼方式",
+    profileAddressSenior: "พี่ + 名字（泰语亲切称呼）",
+    profileAddressPolite: "คุณ + 名字（泰语礼貌称呼）",
+    profileAddressName: "仅名字",
+    profileTone: "泰语反思结束语风格（可选）",
+    profileToneDefault: "默认",
+    profileToneGentle: "温和",
+    profileToneConcise: "简洁",
+    profileToneData: "注重数据",
+    profileToneFriendly: "友好",
+    profileToneMindful: "正念",
+    profileGreetingPreview: "今日问候（泰语）：{greeting}",
+    profileSave: "保存",
+    profileClearPersonalization: "清除名字、称呼和语气",
+    profileContextTitle: "你的个人情境空间",
+    profileContextTrace: "MindfulSystem × AI 重视人们主动分享的情境，并尊重他们设定的边界。MHB 使用已记录的信号和本地规则辅助反思。扩展个人情境解读目前未启用。",
+    profileStoredDataNote: "此前保存的个人资料仍留在此设备上，可能包含在导出的 Excel 文件中。",
+    profileDeleteAll: "删除已保存的全部个人资料",
+    profileClearConfirm: "清除此设备上的名字、称呼和语气？此前保存的情境及健康记录将保留。",
+    profileDeleteConfirm: "删除此设备上的全部个人资料，包括此前保存的情境？已保存的 Daily Log、餐食、反思及已导出的文件将保留。",
+    profileUnreadable: "无法读取原有个人资料，已暂停编辑。你可以主动选择删除全部个人资料。",
+    profileWriteFailed: "无法确认个人资料已保存，请重试。",
+    profileSaved: "个性化设置已保存。",
+    profileCleared: "名字、称呼和语气已清除，此前的情境仍保留。",
+    profileDeleted: "本地个人资料已全部删除。",
+    profileDeleteFailed: "无法确认个人资料已删除，请重试。",
     locale: "zh-CN",
     htmlLang: "zh-CN",
     eyebrow: "个人正念健康仪表板",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
     version: "v2.3 — Gentle Meal Composition",
-    subtitle: "本地优先的反思型健康记录，包含 Field Review 与 Signal Engine。",
+    subtitle: "本地优先的日常自我照顾记录与反思。",
     viewTabsAria: "选择应用视图",
     tabToday: "今天",
     tabReflection: "反思/NuTuenSai",
@@ -2256,10 +2347,10 @@ const translations = {
     backToTodayStepOne: "返回 Today 1/2",
     backToTodayStepTwo: "返回 Mind Note 2/2",
     logViewTitle: "记录与导出",
-    logViewHelper: "查看已保存的记录，并管理备份文件。",
-    logControlsTitle: "备份控制",
+    logViewHelper: "查看已保存记录并交换 Excel 工作簿。Meal_Log 无法恢复已保存餐食。",
+    logControlsTitle: "Excel 导入 / 导出",
     fieldReviewViewTitle: "从 Daily_Log 读取节奏",
-    fieldReviewViewHelper: "NuTuenSai 读取所选保存数据，帮助在清楚边界内看见 pattern。",
+    fieldReviewViewHelper: "通过本地规则和描述性统计汇总所选期间的已保存数据。",
     fieldReviewBoundaryKicker: "LOCAL FIELD REVIEW",
     fieldReviewControlsTitle: "选择要读取的节奏",
     fieldReviewSafetyCopy: "不是诊断，不是医疗建议，也不把关系说成因果。",
@@ -2536,7 +2627,7 @@ const translations = {
     runPaceBadge: "平均配速 {pace}",
     mindfulReminder: "正念提醒",
     nuTuenSaiNote: "NuTuenSai 提醒",
-    nuTuenSaiRole: "NuTuenSai 会轻轻阅读你记录的内容，并不是诊断工具或医疗建议。",
+    nuTuenSaiRole: "NuTuenSai 根据记录的信号，通过本地规则编写反思，无需调用 LLM。用于日常觉察与反思，并非医疗工具。",
     nuTuenSaiEmptyReminder: "欢迎回来。今天记录的内容还不多，可以先写下一点真实确定的事情，准备好时再回来看看。",
     reflectionGenerator: "反思生成器",
     endReflection: "每日结束反思",
@@ -3596,6 +3687,10 @@ const REFLECTION_ROOT_ATTENTION_POLICY = {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
+  if (EXTENDED_PERSONAL_CONTEXT_ENABLED) {
+    const template = document.querySelector("#extendedPersonalContextTemplate");
+    if (template) template.replaceWith(template.content.cloneNode(true));
+  }
   applyThemePreference(currentThemePreference);
   applyTranslations();
   renderDate();
@@ -3707,6 +3802,7 @@ function initializeMealComposerUI() {
     date: appState.date,
     language: currentLanguage,
     visionEnabled: MEAL_VISION_ENABLED,
+    foodTypeEnabled: window.MHBAppCapabilities?.mealFoodType === true,
     visionImageNormalizer: MEAL_VISION_IMAGE_NORMALIZER,
     visionReview: MEAL_VISION_REVIEW,
     imagePrepBridgeFactory: IMAGE_PREP_BRIDGE?.createImagePrepBridge,
@@ -3751,16 +3847,9 @@ function initializeSavedMealHistoryPanel() {
 
 function getIntentionProfileAddressPreview() {
   const displayName = document.querySelector("#intentionDisplayName")?.value.trim() || "";
-  if (!displayName) return "ตัวอย่าง: พี่อยากให้หนูอ่านจังหวะน้ำจากมุมไหนคะ";
-
-  const style = normalizeUserIntentionAddressStyle(document.querySelector("#intentionAddressStyle")?.value || "senior_name");
-  const addressByStyle = {
-    senior_name: `พี่ ${displayName}`,
-    polite_name: `คุณ ${displayName}`,
-    name_only: displayName
-  };
-
-  return `ตัวอย่าง: ${addressByStyle[style] || `พี่ ${displayName}`} อยากให้หนูอ่านจังหวะน้ำจากมุมไหนคะ`;
+  const addressStyle = document.querySelector("#intentionAddressStyle")?.value || "senior_name";
+  const greeting = displayName ? `สวัสดีค่ะ ${formatUserAddress({ displayName, addressStyle })} 🩵` : "สวัสดีค่ะ 🩵";
+  return t("profileGreetingPreview", { greeting });
 }
 
 function getDefaultUserIntentionProfile() {
@@ -3836,9 +3925,12 @@ function validateUserIntentionProfile(profile) {
 function readStoredUserIntentionProfile() {
   try {
     const stored = localStorage.getItem(USER_INTENTION_PROFILE_KEY);
-    if (!stored) return { profile: getDefaultUserIntentionProfile(), malformed: false, exists: false };
+    if (stored === null) return { profile: getDefaultUserIntentionProfile(), raw: null, malformed: false, exists: false };
+    const raw = JSON.parse(stored);
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("Invalid profile");
     return {
-      profile: normalizeUserIntentionProfile(JSON.parse(stored)),
+      profile: normalizeUserIntentionProfile(raw),
+      raw,
       malformed: false,
       exists: true
     };
@@ -4294,26 +4386,42 @@ function personalizeReflectionOutput(text, { root = selectedReflectionRoot, rhyt
   return dedupeReflectionLines(blocks).join(separator);
 }
 
-function saveUserIntentionProfile(profile) {
-  const normalized = normalizeUserIntentionProfile({
-    ...profile,
+function saveUserIntentionProfile(profile, { includeExtended = false } = {}) {
+  const saved = readStoredUserIntentionProfile();
+  if (saved.malformed) return { ok: false, errors: [t("profileUnreadable")] };
+  const normalized = normalizeUserIntentionProfile(profile);
+  // Merge the active fields into the latest raw record. Older optional and
+  // unknown fields must survive edits even if their values no longer normalize.
+  const next = {
+    ...getDefaultUserIntentionProfile(),
+    ...saved.raw,
+    displayName: normalized.displayName,
+    addressStyle: normalized.addressStyle,
+    preferredTone: normalized.preferredTone,
     updatedAt: new Date().toISOString()
-  });
-  const validation = validateUserIntentionProfile(normalized);
-  if (!validation.ok) return { ok: false, errors: validation.errors, profile: normalized };
-  try {
-    localStorage.setItem(USER_INTENTION_PROFILE_KEY, JSON.stringify(normalized));
-  } catch {
-    return { ok: false, errors: ["ยังบันทึกใน browser นี้ไม่ได้ค่ะ"], profile: normalized };
+  };
+  if (includeExtended && EXTENDED_PERSONAL_CONTEXT_ENABLED) {
+    next.birthDate = normalized.birthDate;
+    next.birthYear = normalized.birthYear;
+    next.userContextNote = normalized.userContextNote;
+    next.doNotAssumeNote = normalized.doNotAssumeNote;
   }
-  return { ok: true, errors: [], profile: normalized };
+  try {
+    const serialized = JSON.stringify(next);
+    localStorage.setItem(USER_INTENTION_PROFILE_KEY, serialized);
+    if (localStorage.getItem(USER_INTENTION_PROFILE_KEY) !== serialized) throw new Error("Profile write not confirmed");
+  } catch {
+    return { ok: false, errors: [t("profileWriteFailed")] };
+  }
+  return { ok: true, errors: [], profile: normalizeUserIntentionProfile(next) };
 }
 
 function clearUserIntentionProfile() {
   try {
     localStorage.removeItem(USER_INTENTION_PROFILE_KEY);
+    return localStorage.getItem(USER_INTENTION_PROFILE_KEY) === null;
   } catch {
-    // Clearing the profile is best-effort and must never touch Daily_Log or app settings.
+    return false;
   }
 }
 
@@ -4358,10 +4466,11 @@ function readProfileForm() {
   setIntentionDateStatus("");
   const displayName = document.querySelector("#intentionDisplayName")?.value || "";
   const addressStyle = document.querySelector("#intentionAddressStyle")?.value || "senior_name";
+  const preferredTone = document.querySelector("#intentionPreferredTone")?.value || "";
+  if (!EXTENDED_PERSONAL_CONTEXT_ENABLED) return { profile: { displayName, addressStyle, preferredTone }, errors: [] };
   const birthDay = document.querySelector("#intentionBirthDay")?.value || "";
   const birthMonth = document.querySelector("#intentionBirthMonth")?.value || "";
   const birthYear = document.querySelector("#intentionBirthYear")?.value || "";
-  const preferredTone = document.querySelector("#intentionPreferredTone")?.value || "";
   const errors = [];
   let normalizedBirthDate = "";
   let normalizedBirthYear = "";
@@ -4405,13 +4514,16 @@ function writeProfileForm(profile = getDefaultUserIntentionProfile()) {
   setValue("#intentionDisplayName", normalized.displayName);
   setValue("#intentionAddressStyle", normalized.addressStyle);
   setValue("#intentionPreferredTone", normalized.preferredTone);
-  setValue("#intentionContextNote", normalized.userContextNote);
-  setValue("#intentionDoNotAssume", normalized.doNotAssumeNote);
-
-  const birthParts = normalized.birthDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  setValue("#intentionBirthDay", birthParts ? String(Number(birthParts[3])) : "");
-  setValue("#intentionBirthMonth", birthParts ? String(Number(birthParts[2])) : "");
-  setValue("#intentionBirthYear", birthParts ? birthParts[1] : normalized.birthYear);
+  if (EXTENDED_PERSONAL_CONTEXT_ENABLED) {
+    setValue("#intentionContextNote", normalized.userContextNote);
+    setValue("#intentionDoNotAssume", normalized.doNotAssumeNote);
+    const birthParts = normalized.birthDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    setValue("#intentionBirthDay", birthParts ? String(Number(birthParts[3])) : "");
+    setValue("#intentionBirthMonth", birthParts ? String(Number(birthParts[2])) : "");
+    setValue("#intentionBirthYear", birthParts ? birthParts[1] : normalized.birthYear);
+  }
+  const dataActions = document.querySelector("#intentionProfileDataActions");
+  if (dataActions) dataActions.hidden = !readStoredUserIntentionProfile().exists;
   updateProfilePreview();
   renderTodayHydrationWelcome();
 }
@@ -4428,14 +4540,14 @@ function saveUserIntentionProfileFromForm() {
     if (status) status.textContent = errors[0];
     return;
   }
-  const result = saveUserIntentionProfile(profile);
+  const result = saveUserIntentionProfile(profile, { includeExtended: EXTENDED_PERSONAL_CONTEXT_ENABLED });
   if (!result.ok) {
-    if (status) status.textContent = result.errors[0] || "ยังบันทึกข้อมูลนี้ไม่ได้ค่ะ";
+    if (status) status.textContent = result.errors[0] || t("profileWriteFailed");
     return;
   }
   writeProfileForm(result.profile);
   setIntentionDateStatus("");
-  if (status) status.textContent = "บันทึกข้อมูลที่พี่เลือกให้ระบบรู้จักไว้ใน browser นี้แล้วค่ะ";
+  if (status) status.textContent = t("profileSaved");
 }
 
 function loadUserIntentionProfileIntoForm({ showMalformedNotice = false } = {}) {
@@ -4443,17 +4555,33 @@ function loadUserIntentionProfileIntoForm({ showMalformedNotice = false } = {}) 
   writeProfileForm(result.profile);
   if (showMalformedNotice && result.malformed) {
     const status = document.querySelector("#intentionProfileStatus");
-    if (status) status.textContent = "ข้อมูลเดิมอ่านไม่ได้ครบค่ะ หนูเลยเปิดหน้าแบบว่างให้ก่อน โดยยังไม่ลบข้อมูลอื่นของพี่";
+    if (status) status.textContent = t("profileUnreadable");
   }
 }
 
 function clearSavedUserIntentionProfileFromForm() {
-  if (!confirm("ล้างเฉพาะข้อมูลที่ใช้ทำความรู้จักกันใน browser นี้ไหม? Daily Log และ Reflection จะไม่ถูกลบค่ะ")) return;
-  clearUserIntentionProfile();
+  const status = document.querySelector("#intentionProfileStatus");
+  if (!confirm(t("profileClearConfirm"))) return;
+  const saved = readStoredUserIntentionProfile();
+  const result = saved.exists ? saveUserIntentionProfile(getDefaultUserIntentionProfile()) : { ok: true, profile: getDefaultUserIntentionProfile() };
+  if (!result.ok) {
+    if (status) status.textContent = result.errors[0];
+    return;
+  }
+  writeProfileForm(result.profile);
+  if (status) status.textContent = t("profileCleared");
+}
+
+function deleteEntireUserIntentionProfileFromForm() {
+  if (!confirm(t("profileDeleteConfirm"))) return;
+  const status = document.querySelector("#intentionProfileStatus");
+  if (!clearUserIntentionProfile()) {
+    if (status) status.textContent = t("profileDeleteFailed");
+    return;
+  }
   writeProfileForm(getDefaultUserIntentionProfile());
   setIntentionDateStatus("");
-  const status = document.querySelector("#intentionProfileStatus");
-  if (status) status.textContent = "ล้างเฉพาะข้อมูลที่ใช้ทำความรู้จักกันแล้วค่ะ Daily Log และ Reflection ยังอยู่เหมือนเดิม";
+  if (status) status.textContent = t("profileDeleted");
 }
 
 function renderIntentionBirthPickerOptions() {
@@ -4486,7 +4614,7 @@ function renderIntentionProfileScaffold() {
   const preview = document.querySelector("#intentionAddressPreview");
   if (!addressStyle || !preview) return;
 
-  renderIntentionBirthPickerOptions();
+  if (EXTENDED_PERSONAL_CONTEXT_ENABLED) renderIntentionBirthPickerOptions();
   preview.textContent = getIntentionProfileAddressPreview();
 }
 
@@ -5515,6 +5643,7 @@ function bindEvents() {
   document.querySelector("#saveIntentionProfile")?.addEventListener("click", saveUserIntentionProfileFromForm);
   document.querySelector("#skipIntentionProfile")?.addEventListener("click", () => setActiveView("today"));
   document.querySelector("#clearIntentionProfile")?.addEventListener("click", clearSavedUserIntentionProfileFromForm);
+  document.querySelector("#deleteEntireIntentionProfile")?.addEventListener("click", deleteEntireUserIntentionProfileFromForm);
   document.querySelector("#backToWelcomeFromProfile")?.addEventListener("click", () => {
     setActiveView("today");
     showWelcome({ remember: false });

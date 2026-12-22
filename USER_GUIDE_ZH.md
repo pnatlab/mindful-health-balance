@@ -75,26 +75,15 @@ TH | EN | 中文
 - `Reflection`：查看简短 NuTuenSai note、生成/检查/轻微编辑 Reflection，并保存今日 Reflection
 - `处理数据`：从已保存的 `Daily_Log` 进行 rule-based Field Review，可选择 7、14、30 天或全部数据
 - `Log`：查看 Daily Log Table、Export Master Excel、Import Master Excel 与 Clear Daily Log
-- `Intention Profile`：保存用户自愿告诉系统的名字、称呼方式、偏好语气与不希望系统替自己推断的边界
+- `个人设置`：可选名字、称呼及泰语反思结束语风格
 
 切换 view 不会清除当前表单，也不会删除已有 Daily Log。
 
-### Intention Profile
+### 个人设置（Intention Profile）
 
-`Intention Profile` 是保存在当前浏览器中的可选信息，用于让应用的称呼与确定性文字更贴近用户的选择，例如：
+可选择名字、泰语称呼方式（`senior_name`、`polite_name`、`name_only`）以及可选的泰语反思结束语风格。Today 的泰语问候使用名字与称呼，泰语反思使用确定性的称呼格式和固定结束语。英语和中文反思不使用这一泰语格式。反思由记录的信号和本地规则生成，无需调用 LLM。
 
-- 希望应用如何称呼自己
-- 称呼方式：`senior_name`、`polite_name` 或 `name_only`
-- 可选的 preferred tone
-- 可选的出生日期或出生年份
-- User Context Note
-- Do Not Assume Note
-
-这些信息可以随时修改、清除或跳过。Profile 只用于问候、称呼和少量文字风格，不改变事实、计算、证据或 Signal Engine，也不会把用户笔记当作系统暗指令。
-
-自定义称呼已从 UI 移除。旧 profile 若含有 `custom`，系统会安全地 fallback 为 `senior_name`。
-
-Today/Hydration 区域可以根据已保存的名字和称呼显示问候，例如 `สวัสดีค่ะ พี่ pnat 🩵`。这里只使用 display name 与 address style，不分析人格、身份或健康。
+此前保存的出生日期/年份、情境及边界备注仍保存在浏览器中，可能包含在 Excel 导出的 `User_Intention_Profile` 中。当前表单不再收集这些资料，应用也不会据此进行解读。保存或清除名字、称呼和语气时保留旧资料。确认删除全部个人资料可以删除整个本地 profile，已保存的 Daily Log、餐食、反思文本及已导出的文件仍保留。用户可以自行选择向外部 AI 分享工作簿。
 
 从 v1.9.2 的 Today Input Step Flow 起，`清除当前表单` 只出现在 `今日信号 1/2`。`今日信号 1/2` 与 `Mind Note 2/2` 都可以直接点击 `保存到 Daily Log`。前往 Reflection/NuTuenSai 只是导航，不会自动保存。
 
@@ -209,11 +198,11 @@ Hydration card 会根据当天情境显示弹性范围，以基础饮水 + load/
 
 ### Meal Moment — 今天吃了什么？
 
-在 Today 填写 **食物名称**，然后选择 **保存这一餐** 即可。名称必填，无需选择食材或使用 AI。**更多详情** 默认收起，仅在需要时填写食物类型、用餐时段或时间。时间默认为空；填写时使用 `HH:mm`。同一天可以保存多餐。
+在 Today 填写 **食物名称**，然后选择 **保存这一餐** 即可。名称必填，无需选择食材或使用 AI。**更多详情** 默认收起，仅在需要时填写用餐时段或实际用餐时间。时间默认为空；填写时使用 `HH:mm`。同一天可以保存多餐。
 
 已保存的餐食显示名称及实际填写的可选信息。旧的食材记录仍然可读，并保留只读历史详情。没有名称的旧餐食以食材内容作为显示标题，不会将该标题保存为系统生成的名称。编辑无名旧记录时，请先自行填写名称。编辑会保留食材、证据、备注、自定义时段、ID 和原创建时间。
 
-当前版本在桌面和移动设备上统一使用手动餐食记录。填写名称，按需补充现有详情，然后主动保存。照片识别和本地 AI 名称建议作为内部开发能力保留，目前停用。
+当前版本在桌面和移动设备上统一使用手动餐食记录。记录日期和保存时间戳照常记录。食物类型输入已停用，此前的分类仍可在历史中查看且继续保留和导出。填写名称，按需补充现有详情，然后主动保存。照片识别和本地 AI 名称建议作为内部开发能力保留，目前停用。
 
 保存失败会保留草稿。无法安全读取原有存储时，修改会暂停，不会自动删除、重置或修复数据。请继续使用 `http://127.0.0.1:4173`，不要用旧版应用写入 Meal v2 数据。系统不会自动迁移历史记录。
 
@@ -389,7 +378,7 @@ Workbook 的主要 sheets 为：
 
 `Field_Review` 是基于已有数据的轻量摘要，不是疾病诊断或健康风险预测。
 
-只有当前浏览器中存在已保存 profile 时，才会导出 `User_Intention_Profile`。没有 profile 时，不建立空 sheet。该 sheet 保存用户选择的名字、称呼、语气、note 与边界；它不是 account、身份验证、medical profile 或隐藏 AI 指令。
+只有当前浏览器中存在已保存 profile 时，才会导出 `User_Intention_Profile`。没有 profile 时，不建立空 sheet。该 sheet 保留名字、称呼、语气及此前保存的出生日期/年份、情境和边界备注；它不是 account、身份验证、medical profile 或隐藏 AI 指令。
 
 当前 master data 文件是 `Mindful_Health_Balance_Master.xlsx`。`.xltx` 只是 template/local artifact，不是日常备份的 master data 文件。
 
@@ -439,7 +428,7 @@ Start Mindful Health Balance.command
 
 Excel 功能仍依赖浏览器在线加载 SheetJS CDN。
 
-在 iPhone 上联网打开 [MHB 网页应用](https://pnatlab.github.io/mindful-health-balance/)，从 Safari 的分享菜单选择添加到主屏幕，并等待应用缓存完成再离线使用。桌面与移动端使用相同的手动记录体验。Safari 与主屏幕应用的本地存储可能不同，请保持使用同一应用和地址。P1.1 请使用模拟数据测试，真实数据迁移须等待 P2 Excel 连续性验证。
+在 iPhone 上联网打开 [MHB 网页应用](https://pnatlab.github.io/mindful-health-balance/)，从 Safari 的分享菜单选择添加到主屏幕，并等待应用缓存完成再离线使用。桌面与移动端使用相同的手动记录体验。Safari 与主屏幕应用的本地存储可能不同，请保持使用同一应用和地址。P1.2 请使用模拟数据测试，真实数据迁移须等待 P2 Excel 连续性验证。
 
 ### 记录日期与保存反馈
 

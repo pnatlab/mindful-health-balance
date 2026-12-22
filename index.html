@@ -44,7 +44,7 @@
       <blockquote data-i18n="welcomeQuote">สมดุลเริ่มจากการเห็น ไม่ใช่การฝืน</blockquote>
       <div class="welcome-actions">
         <button type="button" class="primary-button" id="beginWelcome" data-i18n="welcomeBegin">เริ่มวันนี้</button>
-        <button type="button" class="ghost-button welcome-intention-button" id="openIntentionProfile">ทำความรู้จักกันก่อน</button>
+        <button type="button" class="ghost-button welcome-intention-button" id="openIntentionProfile" data-i18n="profileTitle">ชื่อและคำเรียกของคุณ</button>
       </div>
     </div>
   </section>
@@ -69,7 +69,7 @@
       <button type="button" data-view="reflection" data-i18n="tabReflection">Reflection/NuTuenSai</button>
       <button type="button" data-view="field-review" data-i18n="tabFieldReview">ประมวลข้อมูล</button>
       <button type="button" data-view="log" data-i18n="tabLog">Log</button>
-      <button type="button" data-view="intention-profile">Intention Profile</button>
+      <button type="button" data-view="intention-profile" data-i18n="tabProfile">โปรไฟล์</button>
     </nav>
     <div class="daily-save-status is-empty" id="dailySaveStatus" aria-live="polite">
       <span class="daily-save-status-dot" aria-hidden="true"></span>
@@ -540,101 +540,85 @@
 
     <section class="view-panel intention-profile-view" data-view-panel="intention-profile" aria-labelledby="intentionProfileTitle">
       <div class="view-heading">
-        <p class="section-kicker">USER-OWNED CONTEXT</p>
-        <h2 id="intentionProfileTitle">ทำความรู้จักกันก่อน</h2>
-        <p class="section-helper">ข้อมูลที่พี่เลือกบอกระบบเป็น optional และแก้ไขได้เสมอ</p>
+        <h2 id="intentionProfileTitle" data-i18n="profileTitle">ชื่อและคำเรียกของคุณ</h2>
+        <p class="section-helper" data-i18n="profileIntro">เลือกชื่อและคำเรียกสำหรับคำทักทายใน Today และ Reflection ภาษาไทย</p>
       </div>
-
       <div class="intention-profile-stack">
-        <article class="glass-card intention-profile-card intention-profile-intro">
-          <p class="section-kicker">MHB · NuTuenSai</p>
-          <h3>ทำความรู้จักกันก่อน</h3>
-          <p>แอปนี้ช่วยจัดข้อมูลของพี่ให้ AI อ่านได้ปลอดภัยขึ้น โดยยังให้ข้อมูลและความหมายสุดท้ายเป็นของพี่เสมอ</p>
-          <p>NuTuenSai จะอ่านเฉพาะข้อมูลที่พี่บันทึกไว้ ไม่เดาใจ ไม่วินิจฉัย ไม่ให้คะแนน และไม่สรุปแทนพี่</p>
-          <p>พี่จะบอกชื่อ โทนที่ชอบ หรือสิ่งที่ไม่อยากให้ระบบสรุปแทนก็ได้<br>ทุกอย่างเป็น optional และแก้ไขได้เสมอ 🩵</p>
-        </article>
-
         <article class="glass-card intention-profile-card">
-          <div class="card-heading">
-            <div>
-              <p class="section-kicker">NAME AND ADDRESS</p>
-              <h3>ชื่อและคำเรียก</h3>
-              <p class="section-helper">เลือกเฉพาะที่พี่อยากให้เห็นในข้อความของแอปก็พอค่ะ</p>
-            </div>
-          </div>
           <div class="intention-profile-grid">
-            <label class="field-label" for="intentionDisplayName">ชื่อที่อยากให้เรียก
-              <input id="intentionDisplayName" type="text" autocomplete="off" placeholder="เช่น pnat">
+            <label class="field-label" for="intentionDisplayName"><span data-i18n="profileName">ชื่อที่อยากให้เรียก</span>
+              <input id="intentionDisplayName" type="text" autocomplete="off">
             </label>
-            <label class="field-label" for="intentionAddressStyle">รูปแบบคำเรียก
+            <label class="field-label" for="intentionAddressStyle"><span data-i18n="profileAddress">รูปแบบคำเรียก</span>
               <select id="intentionAddressStyle">
-                <option value="senior_name">พี่ {name}</option>
-                <option value="polite_name">คุณ {name}</option>
-                <option value="name_only">{name}</option>
+                <option value="senior_name" data-i18n="profileAddressSenior">พี่ + ชื่อ</option>
+                <option value="polite_name" data-i18n="profileAddressPolite">คุณ + ชื่อ</option>
+                <option value="name_only" data-i18n="profileAddressName">ชื่ออย่างเดียว</option>
               </select>
             </label>
-          </div>
-          <p class="intention-preview" id="intentionAddressPreview" aria-live="polite">ตัวอย่าง: พี่อยากให้หนูอ่านจังหวะน้ำจากมุมไหนคะ</p>
-        </article>
-
-        <article class="glass-card intention-profile-card">
-          <div class="card-heading">
-            <div>
-              <p class="section-kicker">OPTIONAL PERSONAL CONTEXT</p>
-              <h3>บริบทส่วนตัวที่อยากบอกไว้</h3>
-              <p class="section-helper">วันเกิดหรือปีเกิดไม่จำเป็นต้องกรอก และจะยังไม่ถูกใช้คำนวณหรือสรุปอะไรค่ะ</p>
-            </div>
-          </div>
-          <div class="intention-profile-grid">
-            <div class="field-label">
-              <span>วันเกิด / ปีเกิด ถ้าอยากให้บันทึกไว้</span>
-              <div class="intention-date-picker" role="group" aria-label="วันเกิดหรือปีเกิด">
-                <select id="intentionBirthDay" aria-label="วัน"></select>
-                <select id="intentionBirthMonth" aria-label="เดือน"></select>
-                <select id="intentionBirthYear" aria-label="ปี"></select>
-              </div>
-              <span class="intention-field-note" id="intentionDateStatus" aria-live="polite"></span>
-            </div>
-            <label class="field-label" for="intentionPreferredTone">โทนที่ชอบ
+            <label class="field-label" for="intentionPreferredTone"><span data-i18n="profileTone">รูปแบบข้อความปิดท้าย Reflection ภาษาไทย (ไม่บังคับ)</span>
               <select id="intentionPreferredTone">
-                <option value="">ไม่ระบุ</option>
-                <option value="gentle">อ่อนโยน</option>
-                <option value="concise">กระชับ</option>
-                <option value="data_first">เชิงข้อมูล</option>
-                <option value="friendly">เป็นเพื่อน</option>
-                <option value="mindful">ภาวนาเบา ๆ</option>
+                <option value="" data-i18n="profileToneDefault">ค่าเริ่มต้น</option>
+                <option value="gentle" data-i18n="profileToneGentle">อ่อนโยน</option>
+                <option value="concise" data-i18n="profileToneConcise">กระชับ</option>
+                <option value="data_first" data-i18n="profileToneData">เชิงข้อมูล</option>
+                <option value="friendly" data-i18n="profileToneFriendly">เป็นเพื่อน</option>
+                <option value="mindful" data-i18n="profileToneMindful">ภาวนาเบา ๆ</option>
               </select>
             </label>
           </div>
-        </article>
+          <p class="intention-preview" id="intentionAddressPreview" aria-live="polite"></p>
+          <!-- The extended editor is an inert development template in the default release. -->
+          <template id="extendedPersonalContextTemplate">
+            <article class="glass-card intention-profile-card">
+              <div class="card-heading">
+                <div>
+                  <p class="section-kicker">OPTIONAL PERSONAL CONTEXT</p>
+                  <h3>บริบทส่วนตัวที่อยากบอกไว้</h3>
+                  <p class="section-helper">วันเกิดหรือปีเกิดไม่จำเป็นต้องกรอก และจะยังไม่ถูกใช้คำนวณหรือสรุปอะไรค่ะ</p>
+                </div>
+              </div>
+              <div class="intention-profile-grid">
+                <div class="field-label">
+                  <span>วันเกิด / ปีเกิด ถ้าอยากให้บันทึกไว้</span>
+                  <div class="intention-date-picker" role="group" aria-label="วันเกิดหรือปีเกิด">
+                    <select id="intentionBirthDay" aria-label="วัน"></select>
+                    <select id="intentionBirthMonth" aria-label="เดือน"></select>
+                    <select id="intentionBirthYear" aria-label="ปี"></select>
+                  </div>
+                  <span class="intention-field-note" id="intentionDateStatus" aria-live="polite"></span>
+                </div>
+              </div>
+            </article>
 
-        <article class="glass-card intention-profile-card">
-          <p class="section-kicker">NU TUEN SAI CONTEXT</p>
-          <h3>สิ่งที่อยากให้ระบบรับรู้</h3>
-          <label class="sr-only" for="intentionContextNote">สิ่งที่อยากให้ระบบรับรู้</label>
-          <textarea id="intentionContextNote" rows="4" placeholder="เช่น สิ่งที่อยากให้ NuTuenSai คำนึงถึงเวลาอ่านข้อมูลของพี่"></textarea>
-        </article>
+            <article class="glass-card intention-profile-card">
+              <p class="section-kicker">NU TUEN SAI CONTEXT</p>
+              <h3>สิ่งที่อยากให้ระบบรับรู้</h3>
+              <label class="sr-only" for="intentionContextNote">สิ่งที่อยากให้ระบบรับรู้</label>
+              <textarea id="intentionContextNote" rows="4" placeholder="เช่น สิ่งที่อยากให้ NuTuenSai คำนึงถึงเวลาอ่านข้อมูลของพี่"></textarea>
+            </article>
 
-        <article class="glass-card intention-profile-card">
-          <p class="section-kicker">USER-OWNED BOUNDARY</p>
-          <h3>สิ่งที่ไม่อยากให้ระบบสรุปแทน</h3>
-          <label class="sr-only" for="intentionDoNotAssume">สิ่งที่ไม่อยากให้ระบบสรุปแทน</label>
-          <textarea id="intentionDoNotAssume" rows="4" placeholder="เช่น ไม่ต้องสรุปว่าพี่ผิด ไม่ต้องให้คะแนน หรือไม่ต้องเดาใจแทนพี่"></textarea>
-        </article>
+            <article class="glass-card intention-profile-card">
+              <p class="section-kicker">USER-OWNED BOUNDARY</p>
+              <h3>สิ่งที่ไม่อยากให้ระบบสรุปแทน</h3>
+              <label class="sr-only" for="intentionDoNotAssume">สิ่งที่ไม่อยากให้ระบบสรุปแทน</label>
+              <textarea id="intentionDoNotAssume" rows="4" placeholder="เช่น ไม่ต้องสรุปว่าพี่ผิด ไม่ต้องให้คะแนน หรือไม่ต้องเดาใจแทนพี่"></textarea>
+            </article>
 
-        <section class="control-panel intention-profile-actions" aria-labelledby="intentionProfileActionTitle">
-          <div>
-            <p class="section-kicker">OPTIONAL SCAFFOLD</p>
-            <h3 id="intentionProfileActionTitle">เลือกเมื่อพร้อม</h3>
-            <p>ข้อมูลนี้เก็บไว้ใน browser นี้ และยังเป็นของพี่ค่ะ</p>
-          </div>
-          <div class="control-buttons">
-            <button type="button" class="action-button" id="saveIntentionProfile">บันทึกข้อมูลนี้</button>
-            <button type="button" class="ghost-button" id="skipIntentionProfile">ข้ามก่อน</button>
-            <button type="button" class="ghost-button" id="clearIntentionProfile">ล้างข้อมูลนี้</button>
-            <button type="button" class="ghost-button" id="backToWelcomeFromProfile">กลับหน้าเริ่มต้น</button>
+          </template>
+          <div class="control-buttons intention-profile-actions">
+            <button type="button" class="action-button" id="saveIntentionProfile" data-i18n="profileSave">บันทึก</button>
+            <button type="button" class="ghost-button" id="clearIntentionProfile" data-i18n="profileClearPersonalization">ล้างชื่อ คำเรียก และโทน</button>
           </div>
           <p class="save-status" id="intentionProfileStatus" aria-live="polite"></p>
+        </article>
+        <aside class="intention-context-trace" aria-labelledby="intentionContextTitle">
+          <h3 id="intentionContextTitle" data-i18n="profileContextTitle">พื้นที่สำหรับบริบทของคุณ</h3>
+          <p data-i18n="profileContextTrace">MindfulSystem × AI ให้ความสำคัญกับบริบทที่มนุษย์เลือกบอกและขอบเขตที่มนุษย์กำหนด MHB ใช้กฎจากข้อมูลที่บันทึกเพื่อช่วยทบทวน ความสามารถในการตีความบริบทเพิ่มเติมยังไม่ได้เปิดใช้งาน</p>
+        </aside>
+        <section id="intentionProfileDataActions" class="intention-profile-data-actions" hidden>
+          <p data-i18n="profileStoredDataNote">ข้อมูลโปรไฟล์ที่เคยบันทึกไว้ยังอยู่ในเครื่องและอาจรวมอยู่ในไฟล์ Excel ที่ส่งออก</p>
+          <button type="button" class="subtle-link-button danger-action" id="deleteEntireIntentionProfile" data-i18n="profileDeleteAll">ลบโปรไฟล์ทั้งหมดที่บันทึกไว้</button>
         </section>
       </div>
     </section>
@@ -789,14 +773,13 @@
       <div class="view-heading">
         <p class="section-kicker" data-i18n="tabLog">Log</p>
         <h2 id="logViewTitle" data-i18n="logViewTitle">Log & Export</h2>
-        <p class="section-helper" data-i18n="logViewHelper">ดูบันทึกย้อนหลังและจัดการไฟล์ backup ของระบบ</p>
+        <p class="section-helper" data-i18n="logViewHelper">ดูบันทึกย้อนหลังและแลกเปลี่ยนข้อมูล Excel (ยังนำเข้ามื้ออาหารจาก Meal_Log ไม่ได้)</p>
       </div>
 
       <section class="control-panel log-actions">
         <div>
           <p class="section-kicker" data-i18n="localOnly">Local only</p>
-          <h2 data-i18n="logControlsTitle">Backup Controls</h2>
-          <p data-i18n="logViewHelper">ดูบันทึกย้อนหลังและจัดการไฟล์ backup ของระบบ</p>
+          <h2 data-i18n="logControlsTitle">Excel Import / Export</h2>
         </div>
         <div class="control-buttons">
           <button type="button" class="action-button" id="exportMasterExcel" data-i18n="exportMasterExcel">Export Master Excel</button>

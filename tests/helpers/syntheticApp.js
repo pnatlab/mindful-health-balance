@@ -58,6 +58,7 @@ function syntheticApp(options = {}) {
   }
   const run = code => vm.runInContext(code, context);
   const productionSyncUI = context.syncUI;
+  const productionWriteProfileForm = context.writeProfileForm;
   run('renderDailyLogTable = () => {}; syncUI = () => {}; resetTodayInputStep = () => {}; writeProfileForm = () => {};');
   const model = ui.createMealComposerModel({ runtime, storage, date: run('appState.date'), now: () => new Clock().toISOString() });
   context.fixtureMealPanel = {
@@ -85,6 +86,7 @@ function syntheticApp(options = {}) {
   }
   return { context, run, storage, values, writes, failures, order, confirmations, alerts, listeners, node, model,
     mountMealUI,
+    useProductionProfileForm() { context.writeProfileForm = productionWriteProfileForm; },
     useProductionFormSync() {
       // Keep the production state-to-form assignments. Only unrelated composed
       // widgets are omitted from this small synthetic DOM (no browser claimed).

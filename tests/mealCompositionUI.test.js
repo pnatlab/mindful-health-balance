@@ -68,6 +68,7 @@ function setup(initial=null,language='en',extras={}) {
 const {root,model,panel,storage}=setup();
 assert.doesNotMatch(root.content(), /data-image-prep-open|data-vision-image|data-meal-photo-content|data-meal-name-proposals/);
 assert.match(root.content(),/<details[^>]*data-meal-details>/,'additional details initially collapsed');
+assert.doesNotMatch(root.content(), /data-meal-moment-type/);
 assert.match(root.content(),/data-meal-name required aria-required="true"/);
 assert.match(root.content(),/data-meal-time value=""/);
 assert.doesNotMatch(root.content(),/data-add-food|data-meal-portion|data-meal-preparation|data-confirm-named-dish|meal-estimate|data-reflect-meal-draft/,'active entry contains no composition or sodium prompts');
@@ -108,10 +109,10 @@ root.change('data-meal-time','12:05');
 root.input('data-meal-name','Second');
 root.handlers.submit({target:{matches:()=>true},preventDefault(){}});
 assert.equal(model.getMeals().length,2);
-assert.deepEqual([model.getMeals()[1].meal_type,model.getMeals()[1].meal_label,model.getMeals()[1].time],['grilled','lunch','12:05']);
+assert.deepEqual([model.getMeals()[1].meal_type,model.getMeals()[1].meal_label,model.getMeals()[1].time],['unspecified','lunch','12:05']);
 assert.match(root.content(),/<details[^>]*data-meal-details>/,'success resets optional disclosure');
 
-const legacy={meal_id:'legacy',date,meal_label:'custom',custom_meal_label:'Picnic',meal_note:'Keep note',items:[runtime.createMealItem({food_id:'egg'})],created_at:'old',updated_at:'old'};
+const legacy={meal_id:'legacy',date,meal_label:'custom',custom_meal_label:'Picnic',meal_type:'grilled',meal_note:'Keep note',items:[runtime.createMealItem({food_id:'egg'})],created_at:'old',updated_at:'old'};
 const historic=setup(JSON.stringify([legacy]));
 assert.match(historic.root.content(),/<h4>Egg<\/h4>/,'unnamed history has a read-only item heading');
 assert.match(historic.root.content(),/Historical details/);
@@ -123,7 +124,16 @@ assert.equal(historic.model.getMeals()[0].meal_name,'');
 historic.root.input('data-meal-name','Human name');
 historic.root.click('data-save-meal');
 assert.equal(JSON.parse(historic.storage.snapshot())[0].custom_meal_label,'Picnic');
+assert.equal(JSON.parse(historic.storage.snapshot())[0].meal_type,'grilled');
 assert.deepEqual(JSON.parse(historic.storage.snapshot())[0].items,legacy.items);
+
+const foodTypeOptIn = setup(null, 'en', { foodTypeEnabled: true });
+assert.match(foodTypeOptIn.root.content(), /data-meal-moment-type/);
+foodTypeOptIn.root.change('data-meal-moment-type', 'grilled');
+foodTypeOptIn.root.input('data-meal-name', 'Synthetic classified meal');
+foodTypeOptIn.root.click('data-save-meal');
+assert.equal(foodTypeOptIn.model.getMeals()[0].meal_type, 'grilled');
+foodTypeOptIn.panel.destroy();
 
 // Persistence failures cannot clear the draft or show success feedback.
 const failStorage={getItem:()=>null,setItem:()=>{throw new Error('quota');}};

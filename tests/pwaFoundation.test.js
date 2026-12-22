@@ -169,7 +169,7 @@ test('every declared shell asset is local, in scope and available in this checko
   assert.doesNotMatch(workerSource, /localStorage|sessionStorage|\.skipWaiting\(|clients\.claim\(/);
 });
 
-test('P1.1 uses the shared manual-only release configuration in both cached entry points', () => {
+test('the shared manual-only release configuration is cached in both entry points', () => {
   const fixture = syntheticApp();
   assert.equal(fixture.run('MEAL_VISION_ENABLED'), false);
   assert.equal(fixture.context.window.MHBAppCapabilities.mealVision, false);
@@ -191,7 +191,7 @@ test('P1.1 uses the shared manual-only release configuration in both cached entr
     assert.deepEqual(calls, [enabled ? 'initialize' : './index.html']);
   }
   const { CACHE_NAME, SHELL_ASSETS } = getWorkerConstants();
-  assert.equal(CACHE_NAME, 'mhb-app-shell-v0.1.1');
+  assert.equal(CACHE_NAME, 'mhb-app-shell-v0.1.2');
   assert.ok(SHELL_ASSETS.includes('./js/config/appCapabilities.js'));
 });
 

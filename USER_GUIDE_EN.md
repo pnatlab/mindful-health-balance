@@ -81,7 +81,7 @@ When `Auto` is selected, the app uses the time on your device:
 
 If you choose Light or Dark manually, that choice stays active until you switch back to Auto.
 
-## 7. Main Views: Today / Reflection / Field Review / Log / Intention Profile
+## 7. Main Views: Today / Reflection / Field Review / Log / Profile
 
 After the Welcome Glass, the app is organized into five main views:
 
@@ -89,26 +89,15 @@ After the Welcome Glass, the app is organized into five main views:
 - `Reflection/NuTuenSai` for the compact NuTuenSai note strip, generated reflection preview/editing, and `Save Today’s Reflection`
 - `Field Review` for rule-based review from saved `Daily_Log`, with 7-day, 14-day, 30-day, and all-available timeframes
 - `Log` for the Daily Log Table, Export Master Excel, Import Master Excel, and Clear Daily Log
-- `Intention Profile` for optional user-provided addressing, tone, context, and do-not-assume boundaries
+- `Profile` for optional name, form of address and Thai Reflection closing style
 
 Switching views does not reset current inputs and does not delete saved Daily Logs.
 
-### Intention Profile
+### Profile (Intention Profile)
 
-`Intention Profile` is optional local data saved in this browser. It helps the app address the user and adjust deterministic wording more gently. It can include:
+Choose a preferred name, Thai form of address (`senior_name`, `polite_name`, `name_only`), and optionally a Thai Reflection closing style. The Today greeting is Thai and uses your name and form of address. Thai Reflection uses deterministic address formatting and a selected fixed closing phrase. English and Chinese Reflection do not use that formatter. The recorded signals and calculations remain the basis of local rule-generated Reflection.
 
-- display name
-- address style: `senior_name`, `polite_name`, or `name_only`
-- optional preferred tone
-- optional birth date or birth year
-- User Context Note
-- Do Not Assume Note
-
-The profile can be edited, cleared, or skipped. It affects greeting/addressing and limited wording only. It does not change source facts, calculations, evidence, Signal Engine results, or safety boundaries. Profile notes are user-owned text; they are not hidden system instructions.
-
-Custom addressing has been removed from the visible UI. If an older profile contains `custom`, the app falls back safely to `senior_name`.
-
-The Today/Hydration area may greet you using the saved display name and address style, such as `สวัสดีค่ะ พี่ pnat 🩵`. This is only addressing, not personality or health analysis.
+Earlier birth date/year, context and boundary notes remain in browser storage and may be included in `User_Intention_Profile` when exporting a workbook. They are not collected in the current form or interpreted by the app. Save and Clear name, address and tone preserve these older fields. Delete entire saved profile removes the local profile after confirmation; prior Daily Logs, Meals, Reflection text and exported workbooks remain. Optional external AI review requires the user to share the workbook separately.
 
 Starting in v1.9.2 — Today Input Step Flow, `Clear Current Form` appears only on Today’s Signals 1/2. Today’s Signals 1/2 and Mind Note 2/2 now include `Save to Daily Log`, so you can save the Daily Log without visiting Reflection first. Going to Reflection/NuTuenSai is navigation only; it does not save data.
 
@@ -233,11 +222,11 @@ The system separates activity load from recovery-only signals such as low sleep,
 
 ## 10.1 Meal Moment — What did you eat?
 
-In Today, enter **Food name** and choose **Save meal**. The name is required; ingredients and AI are not. **Additional details** starts collapsed. Open it only to record optional food type, meal occasion, or time. Time is blank by default; use `HH:mm` if supplied. You can save several meals on the same date.
+In Today, enter **Food name** and choose **Save meal**. The name is required; ingredients and AI are not. **Additional details** starts collapsed. Open it only to record optional meal occasion or meal time. Time is blank by default; use `HH:mm` if supplied. You can save several meals on the same date.
 
 Saved meals show their names and any optional metadata you recorded. Older ingredient records remain visible, with read-only historical details and an ingredient-based heading when no name was recorded. That heading is never saved as a generated name. Editing an unnamed old record requires you to type a name. Editing preserves its ingredients, evidence, notes, custom occasion, ID, and creation timestamp.
 
-The current release uses manual meal recording on Desktop and mobile. Type the name, add optional details if helpful, and save explicitly. Meal photo recognition and local AI naming are dormant development capabilities.
+The current release uses manual meal recording on Desktop and mobile. The recording date and save timestamps are captured as usual. Food-type entry is disabled; earlier classifications remain visible and are preserved in records and exports. Type the name, add optional details if helpful, and save explicitly. Meal photo recognition and local AI naming are dormant development capabilities.
 
 A failed save keeps your draft. If existing storage cannot be read safely, changes are paused without clearing or repairing data. Stay on the canonical local origin `http://127.0.0.1:4173`; do not use older app versions to write v2 Meal records. No migration runs automatically.
 
@@ -461,7 +450,7 @@ LLM outputs from this workbook should still be audited by the user. The context 
 
 `Field_Review` is a lightweight descriptive summary of available entries, such as review period, average water, high-load days, common mind/support patterns, drink-load summary, and days with Mind Note or Reflection. It is for gentle pattern reflection, not disease diagnosis or health-risk prediction.
 
-`User_Intention_Profile` is exported only when a saved profile exists in this browser. If there is no saved profile, the app does not create an empty sheet. The profile sheet stores user-chosen name, address style, tone, notes, and boundaries. It is user-owned data, not an account, identity verification, medical profile, or hidden AI instruction engine.
+`User_Intention_Profile` is exported only when a saved profile exists in this browser. If there is no saved profile, the app does not create an empty sheet. The existing profile sheet carries the saved name, address style, tone and any earlier birth/context/boundary values. It is user-owned data, not an account, identity verification, medical profile, or hidden AI instruction engine.
 
 The current master data file is `Mindful_Health_Balance_Master.xlsx`. `.xltx` is a template/local artifact, not the current master backup data file.
 
@@ -511,7 +500,7 @@ Opening `index.html` directly uses a separate, browser-dependent file storage co
 
 If `Export Master Excel` does not work, check that the browser can load the SheetJS CDN, because Excel export/import uses a browser-side library.
 
-On iPhone, open the [MHB web app](https://pnatlab.github.io/mindful-health-balance/) online, use Safari’s Share → Add to Home Screen, and let the app shell cache before recording offline. Desktop and mobile share the same manual experience. Excel still needs SheetJS online. Browser and Home Screen storage may differ, so use one consistent address and app. Test P1.1 with synthetic records until P2 establishes Excel continuity.
+On iPhone, open the [MHB web app](https://pnatlab.github.io/mindful-health-balance/) online, use Safari’s Share → Add to Home Screen, and let the app shell cache before recording offline. Desktop and mobile share the same manual experience. Excel still needs SheetJS online. Browser and Home Screen storage may differ, so use one consistent address and app. Test P1.2 with synthetic records until P2 establishes Excel continuity.
 
 ## 22. Important Reminders
 

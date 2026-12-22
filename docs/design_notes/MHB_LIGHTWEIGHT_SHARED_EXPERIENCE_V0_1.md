@@ -1,5 +1,7 @@
 # MHB — Lightweight Shared Experience v0.1
 
+**Subsequent release:** [P1.2 Capability & UX Alignment](MHB_CAPABILITY_AND_UX_ALIGNMENT_V0_1.md) further simplifies meal details and profile presentation, preserving existing records and dormant implementations. The evidence below describes P1.1.
+
 ## 1. Product decision (P1.1, 22 December 2026)
 
 After the initial PWA deployment, pnat reported from physical iPhone use that the Meal Vision interface added avoidable friction. Photo selection, preview, model availability feedback, recognition, retry and dismissal made the meal recorder appear incomplete when the local AI runtime was unavailable. Entering a food name manually was faster for ordinary use. This is owner-reported physical-device evidence from P1; the P1.1 interface still needs its own device acceptance.

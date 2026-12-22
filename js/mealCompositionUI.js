@@ -1115,6 +1115,7 @@
     const runtime = options.runtime;
     const model = options.model || createMealComposerModel(options);
     const visionEnabled = options.visionEnabled === true;
+    const foodTypeEnabled = options.foodTypeEnabled === true;
     const visionImageNormalizer = options.visionImageNormalizer || globalScope.MHBMealVisionImageNormalizer || null;
     const visionReview = options.visionReview || globalScope.MHBMealVisionReview || null;
     const visionProviderFactory = options.visionProviderFactory || null;
@@ -1844,7 +1845,7 @@
           <details class="meal-moment-details" data-meal-details${detailsOpen ? " open" : ""}>
             <summary>${escapeHtml(copy.additionalDetails)}</summary>
             <div class="meal-meta-controls">
-              <label class="meal-meta-control"><span>${escapeHtml(copy.mealType)}</span><select data-meal-moment-type>${renderOptions(copy.mealTypes, draft.mealType)}</select></label>
+              ${foodTypeEnabled ? `<label class="meal-meta-control"><span>${escapeHtml(copy.mealType)}</span><select data-meal-moment-type>${renderOptions(copy.mealTypes, draft.mealType)}</select></label>` : ""}
               <label class="meal-meta-control"><span>${escapeHtml(copy.mealLabel)}</span><select data-meal-label>${renderOptions(labels, draft.mealLabel)}</select></label>
               ${draft.mealLabel === "custom" ? `<label class="meal-meta-control"><span>${escapeHtml(copy.customOccasion)}</span><input type="text" data-meal-custom-label value="${escapeHtml(draft.customMealLabel)}"></label>` : ""}
               <label class="meal-meta-control"><span>${escapeHtml(copy.mealTime)}</span><input type="time" step="60" data-meal-time value="${escapeHtml(draft.time)}" aria-describedby="mealMomentValidation" aria-invalid="${validationCode === "invalid_time"}"></label>
@@ -2106,7 +2107,7 @@
         if (isReflectionEligible(draft)) onReflectDraft(draft);
         return;
       }
-      if (action.dataset.mealTypeChoice) {
+      if (foodTypeEnabled && action.dataset.mealTypeChoice) {
         model.setDraftMeta({ mealType: action.dataset.mealTypeChoice });
         foodItemsDisclosure = reduceFoodItemsDisclosureState(foodItemsDisclosure, { type: "meal_type_selected" });
         render();
@@ -2223,7 +2224,10 @@
         if (visionEnabled && file) observeVisionImage(file);
         return;
       }
-      if (event.target.matches("[data-meal-moment-type]")) model.setDraftMeta({ mealType: event.target.value });
+      if (event.target.matches("[data-meal-moment-type]")) {
+        if (!foodTypeEnabled) return;
+        model.setDraftMeta({ mealType: event.target.value });
+      }
       if (event.target.matches("[data-meal-label]")) model.setDraftMeta({ mealLabel: event.target.value });
       if (event.target.matches("[data-meal-time]")) model.setDraftMeta({ time: event.target.value });
       if (event.target.matches("[data-meal-condiment-unknown]")) {

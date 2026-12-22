@@ -8,7 +8,8 @@ Future folder migration may happen later as a dedicated docs patch.
 
 ## Current Meal contract
 
-- [MHB_LIGHTWEIGHT_SHARED_EXPERIENCE_V0_1.md](MHB_LIGHTWEIGHT_SHARED_EXPERIENCE_V0_1.md) — P1.1 current shared manual meal experience and dormant Meal Vision boundary.
+- [MHB_CAPABILITY_AND_UX_ALIGNMENT_V0_1.md](MHB_CAPABILITY_AND_UX_ALIGNMENT_V0_1.md) — P1.2 current capability matrix, compact profile, dormant context and lightweight meal inputs.
+- [MHB_LIGHTWEIGHT_SHARED_EXPERIENCE_V0_1.md](MHB_LIGHTWEIGHT_SHARED_EXPERIENCE_V0_1.md) — P1.1 shared manual meal decision and dormant Meal Vision boundary, subsequently refined by P1.2.
 - [MEAL_MOMENT_V2_CONTRACT.md](MEAL_MOMENT_V2_CONTRACT.md) — Approved S0–S4 name-first entry, mixed-history storage preservation, explicit write outcomes and export-only Meal_Log. The S3 inline AI naming path is retained internally and disabled by P1.1.
 
 ## 00 Foundation
