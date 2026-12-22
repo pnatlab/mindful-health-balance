@@ -91,11 +91,6 @@ else
   print "Local server: reused"
 fi
 
-if curl --silent --fail --max-time 1 "http://127.0.0.1:11434/api/tags" >/dev/null 2>&1; then
-  print "Vision: optional local Ollama detected"
-else
-  print "Vision: optional (manual MHB is ready)"
-fi
 print "URL: $URL"
 
 if [[ "${MHB_LAUNCHER_SKIP_OPEN:-0}" != "1" ]]; then

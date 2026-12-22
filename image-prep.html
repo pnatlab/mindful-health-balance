@@ -11,6 +11,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/pwa/mhb-app-icon-180.png">
   <link rel="stylesheet" href="style.css">
+  <script defer src="js/config/appCapabilities.js"></script>
   <script defer src="js/localRuntimeGuard.js"></script>
   <script defer src="js/mealVisionImageNormalizer.js"></script>
   <script defer src="js/imagePrep/imagePrepBridge.js"></script>
@@ -18,6 +19,10 @@
   <script defer src="js/pwa.js"></script>
   <script defer>
     window.addEventListener("DOMContentLoaded", () => {
+      if (window.MHBAppCapabilities?.mealVision !== true) {
+        window.location.replace("./index.html");
+        return;
+      }
       window.MHBImagePrepUI?.createImagePrepUI({ root: document.querySelector("#imagePrepRoot") });
     });
   </script>

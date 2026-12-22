@@ -2,7 +2,7 @@
 
 ## 1. What This App Is
 
-Mindful Health Balance by MSxAI is a local-first personal rhythm research prototype and user-owned field memory for AI-assisted self-reflection. It is not designed to judge you, pressure you, or make you rush to fix numbers.
+Mindful Health Balance by MSxAI is a lightweight, local-first application for everyday self-care and reflection. It shares selected experiences and principles from MindfulSystem × AI in an accessible form, focusing on daily awareness, human-controlled recording and personal data ownership. The core experience requires no AI runtime, account or centralized health-data backend.
 
 The app helps you record honest daily signals as structured local data across:
 
@@ -16,7 +16,7 @@ This app is not a medical tool, not a diagnosis system, and not a replacement fo
 
 This guide describes **MHB 2.3 — Gentle Meal Composition**, with the current name-first Meal Moment v2 workflow. Meal records remain separate from `Daily_Log`. Generated Excel exports include Meal_Log; protected Master workbooks/templates and historical records are not automatically modified or migrated.
 
-Its value is not in being a production SaaS platform. Its value is in a portable, user-owned data layer that can later be reviewed by the user or intentionally shared with AI without handing agency to the system.
+You can review your records yourself or intentionally share an exported workbook with AI. You retain authority over the meaning of your data.
 
 ## 2. When To Use It
 
@@ -237,7 +237,7 @@ In Today, enter **Food name** and choose **Save meal**. The name is required; in
 
 Saved meals show their names and any optional metadata you recorded. Older ingredient records remain visible, with read-only historical details and an ingredient-based heading when no name was recorded. That heading is never saved as a generated name. Editing an unnamed old record requires you to type a name. Editing preserves its ingredients, evidence, notes, custom occasion, ID, and creation timestamp.
 
-Optionally choose **Prepare a photo for AI** through the local launcher, prepare the image and explicitly select it. Validated **Suggested names** appear beside Food Name. Choose a name to copy it into the editable field, adjust the wording if needed, then click **Save meal**. Existing text is never replaced when suggestions arrive. AI does not set the type, occasion, date or time, apply ingredients, or save automatically. If no suggestion is available, enter a name manually. Name retry is explicit and reuses the observation. Closing the helper or changing the draft/date discards old suggestions. Local Vision vocabulary history remains separate from saved meals.
+The current release uses manual meal recording on Desktop and mobile. Type the name, add optional details if helpful, and save explicitly. Meal photo recognition and local AI naming are dormant development capabilities.
 
 A failed save keeps your draft. If existing storage cannot be read safely, changes are paused without clearing or repairing data. Stay on the canonical local origin `http://127.0.0.1:4173`; do not use older app versions to write v2 Meal records. No migration runs automatically.
 
@@ -505,13 +505,13 @@ Then open the supported launcher:
 Start Mindful Health Balance.command
 ```
 
-Use the canonical local address `http://127.0.0.1:4173`. The launcher uses local Python 3 to serve this static app; no application backend or account is required. Optional local AI requires the existing separately running Ollama service and configured models; manual naming needs neither.
+Use the canonical local address `http://127.0.0.1:4173`. The launcher uses local Python 3 to serve this static app; no application backend or account is required. Daily recording and reflection require no local AI service.
 
-Opening `index.html` directly uses a separate, browser-dependent file storage context. Records do not automatically transfer between it, `localhost`, other ports and the canonical address. Prefer the launcher for ongoing use and image preparation.
+Opening `index.html` directly uses a separate, browser-dependent file storage context. Records do not automatically transfer between it, `localhost`, other ports and the canonical address. Prefer the launcher for ongoing Desktop use.
 
 If `Export Master Excel` does not work, check that the browser can load the SheetJS CDN, because Excel export/import uses a browser-side library.
 
-The page also requests Google Fonts. Personal records remain locally controlled with no automatic health-data upload, but these external library/font requests mean fully offline operation is not guaranteed.
+On iPhone, open the [MHB web app](https://pnatlab.github.io/mindful-health-balance/) online, use Safari’s Share → Add to Home Screen, and let the app shell cache before recording offline. Desktop and mobile share the same manual experience. Excel still needs SheetJS online. Browser and Home Screen storage may differ, so use one consistent address and app. Test P1.1 with synthetic records until P2 establishes Excel continuity.
 
 ## 22. Important Reminders
 

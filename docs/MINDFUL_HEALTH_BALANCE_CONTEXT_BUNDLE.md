@@ -2,6 +2,10 @@
 
 This bundle combines the key design notes for Mindful Health Balance v1.9 and the future v2.0 direction. It is intended for AI/dev context handoff only. The source files remain the canonical modular notes.
 
+## Current release context (P1.1)
+
+MHB is a lightweight, local-first application for everyday self-care and reflection, sharing selected experiences and principles of MindfulSystem × AI. Its shared Desktop and mobile experience uses manual meal names, optional details and explicit Save. Local Meal Vision, photo preparation and the Vision vocabulary audit remain dormant internal capabilities. Core recording and rule-based reflection require no AI runtime, account or central health-data backend. Workbook ownership remains with the user; historical Meal restoration and complete Excel continuity remain P2 work. See [the P1.1 decision record](design_notes/MHB_LIGHTWEIGHT_SHARED_EXPERIENCE_V0_1.md). The bundled source sections below retain their original historical context.
+
 ## Table of Contents
 
 1. [AI_READY_REFLECTION_SYSTEM_DEFINITION.md](#source-ai-ready-reflection-system-definition-md)

@@ -12,6 +12,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/pwa/mhb-app-icon-180.png">
   <link rel="stylesheet" href="style.css">
   <script async src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+  <script defer src="js/config/appCapabilities.js"></script>
   <script defer src="js/config/workbookSchema.js"></script>
   <script defer src="js/config/reflectionRootMatrix.js"></script>
   <script defer src="js/mealCompositionRuntime.js"></script>
@@ -860,7 +861,7 @@
       <p class="empty-state" id="emptyLogState" data-i18n="emptyLog">ยังไม่มี log วันนี้ เริ่มจาก Save to Daily Log ได้เลย</p>
       </section>
       <section id="savedMealHistory"></section>
-      <section id="visionVocabularyAudit"></section>
+      <section id="visionVocabularyAudit" hidden></section>
     </section>
 
     <section class="app-info-settings" aria-labelledby="appInfoTitle">

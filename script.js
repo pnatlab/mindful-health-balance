@@ -10,6 +10,7 @@ const USER_INTENTION_PROFILE_SHEET_NAME = "User_Intention_Profile";
 const DAILY_LOG_STORAGE_INTEGRITY = window.MHBDailyLogStorageIntegrity;
 const MEAL_COMPOSITION_RUNTIME = window.MHBMealRuntime;
 const MEAL_COMPOSITION_UI = window.MHBMealUI;
+const MEAL_VISION_ENABLED = window.MHBAppCapabilities?.mealVision === true;
 const MEAL_VISION_IMAGE_NORMALIZER = window.MHBMealVisionImageNormalizer;
 const MEAL_VISION_REVIEW = window.MHBMealVisionReview;
 const MEAL_DRAFT_REFLECTION_CONTEXT = window.MHBMealDraftReflectionContext;
@@ -3705,6 +3706,7 @@ function initializeMealComposerUI() {
     normalizeDate: normalizeExcelDate,
     date: appState.date,
     language: currentLanguage,
+    visionEnabled: MEAL_VISION_ENABLED,
     visionImageNormalizer: MEAL_VISION_IMAGE_NORMALIZER,
     visionReview: MEAL_VISION_REVIEW,
     imagePrepBridgeFactory: IMAGE_PREP_BRIDGE?.createImagePrepBridge,
@@ -3724,8 +3726,10 @@ function initializeMealComposerUI() {
 }
 
 function initializeVisionVocabularyAuditPanel() {
+  if (!MEAL_VISION_ENABLED) return;
   const root = document.querySelector("#visionVocabularyAudit");
   if (!root || !VISION_VOCABULARY_AUDIT_UI || !VISION_OBSERVATION_VOCABULARY || !MEAL_COMPOSITION_RUNTIME) return;
+  root.hidden = false;
   visionVocabularyAuditPanel = VISION_VOCABULARY_AUDIT_UI.createVisionVocabularyAuditPanel({
     root,
     store: VISION_OBSERVATION_VOCABULARY.createVisionVocabularyEvidenceStore(localStorage),

@@ -12,7 +12,10 @@ grep -Fq 'HOST="127.0.0.1"' "$SHARED_LAUNCHER"
 grep -Fq 'PORT="4173"' "$SHARED_LAUNCHER"
 grep -Fq 'nohup "$PYTHON_BIN" -m http.server "$PORT" --bind "$HOST"' "$SHARED_LAUNCHER"
 grep -Fq 'MHB_LAUNCHER_SKIP_OPEN' "$SHARED_LAUNCHER"
-grep -Fq 'Vision: optional (manual MHB is ready)' "$SHARED_LAUNCHER"
+if grep -Eq '11434|/api/tags|Ollama' "$SHARED_LAUNCHER"; then
+  print "Manual MHB startup must not probe a Vision runtime." >&2
+  exit 1
+fi
 grep -Fq 'will not switch to another port automatically' "$SHARED_LAUNCHER"
 if grep -Fq '0.0.0.0' "$LAUNCHER" "$SHARED_LAUNCHER"; then
   print "Launcher must not bind to 0.0.0.0" >&2

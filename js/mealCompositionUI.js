@@ -1114,16 +1114,17 @@
     if (!root) return null;
     const runtime = options.runtime;
     const model = options.model || createMealComposerModel(options);
+    const visionEnabled = options.visionEnabled === true;
     const visionImageNormalizer = options.visionImageNormalizer || globalScope.MHBMealVisionImageNormalizer || null;
     const visionReview = options.visionReview || globalScope.MHBMealVisionReview || null;
     const visionProviderFactory = options.visionProviderFactory || null;
     const mealNameProposalFactory = typeof options.mealNameProposalFactory === "function" ? options.mealNameProposalFactory : null;
-    const namingTraceEnabled = Boolean(options.namingTrace || globalScope.location?.search?.includes("mhbNamingTrace=1"));
+    const namingTraceEnabled = visionEnabled && Boolean(options.namingTrace || globalScope.location?.search?.includes("mhbNamingTrace=1"));
     const imagePrepBridgeFactory = options.imagePrepBridgeFactory || globalScope.MHBImagePrepBridge?.createImagePrepBridge || null;
     const localRuntimeGuard = options.localRuntimeGuard || globalScope.MHBLocalRuntimeGuard || null;
     const visionVocabulary = options.visionVocabulary || globalScope.MHBVisionObservationVocabulary || null;
-    const visionVocabularyEvidenceStore = options.visionVocabularyEvidenceStore || visionVocabulary?.createVisionVocabularyEvidenceStore?.(options.storage) || null;
-    const runtimeEnvironment = localRuntimeGuard?.detectLocalRuntime?.(globalScope.location) || { isFileMode: false, supportsVisionAndImagePrep: true };
+    const visionVocabularyEvidenceStore = visionEnabled ? options.visionVocabularyEvidenceStore || visionVocabulary?.createVisionVocabularyEvidenceStore?.(options.storage) || null : null;
+    const runtimeEnvironment = visionEnabled ? localRuntimeGuard?.detectLocalRuntime?.(globalScope.location) || { isFileMode: false, supportsVisionAndImagePrep: true } : null;
     const confirmAction = options.confirmAction || ((message) => globalScope.confirm(message));
     const onReflectDraft = typeof options.onReflectDraft === "function" ? options.onReflectDraft : () => {};
     const isReflectionEligible = typeof options.isReflectionEligible === "function"
@@ -1200,6 +1201,7 @@
     }
 
     function clearVisionSession() {
+      if (!visionEnabled) return;
       visionRequestId += 1;
       clearMealNameProposalSession();
       revokeVisionPreview();
@@ -1209,7 +1211,7 @@
     }
 
     function isCurrentVisionRequest(requestId) {
-      return !destroyed && requestId === visionRequestId
+      return visionEnabled && !destroyed && requestId === visionRequestId
         && visionSession.draftRevision === model.getDraftRevision();
     }
 
@@ -1403,6 +1405,7 @@
     }
 
     async function observeVisionImage(file) {
+      if (!visionEnabled) return;
       clearVisionSession();
       status = "";
       const requestId = visionRequestId;
@@ -1441,7 +1444,7 @@
     }
 
     function openImagePrep() {
-      if (destroyed) return;
+      if (!visionEnabled || destroyed) return;
       if (!runtimeEnvironment.supportsVisionAndImagePrep) return;
       clearVisionSession();
       status = "";
@@ -1834,8 +1837,10 @@
             <input type="text" data-meal-name required aria-required="true" value="${escapeHtml(draft.mealName)}" aria-describedby="mealNameHelper mealMomentValidation" aria-invalid="${validationCode === "name_required"}">
             <small id="mealNameHelper">${escapeHtml(copy.mealNameHelper)}</small>
           </label>
-          <div data-meal-name-proposals>${renderMealNameProposalInline()}</div>
-          <div class="meal-moment-photo" data-meal-photo-content>${renderVisionHelper()}</div>
+          ${visionEnabled ? `
+            <div data-meal-name-proposals>${renderMealNameProposalInline()}</div>
+            <div class="meal-moment-photo" data-meal-photo-content>${renderVisionHelper()}</div>
+          ` : ""}
           <details class="meal-moment-details" data-meal-details${detailsOpen ? " open" : ""}>
             <summary>${escapeHtml(copy.additionalDetails)}</summary>
             <div class="meal-meta-controls">
@@ -1936,7 +1941,7 @@
 
     function renderStatus() {
       const copy = getText(language);
-      const aiStatus = visionSession.phase === "review" ? namingStatusMessage()
+      const aiStatus = !visionEnabled ? "" : visionSession.phase === "review" ? namingStatusMessage()
         : visionSession.phase === "failure" ? visionFailureMessage(visionSession.failureStatus)
         : visionSession.phase === "cancelled" ? copy.namingCancelled
         : visionSession.phase === "preparing" ? copy.visionPreparing
@@ -1947,8 +1952,8 @@
     }
 
     function renderVisionState() {
-      if (destroyed) return;
-      if (!isCurrentVisionRequest(visionRequestId)) clearVisionSession();
+      if (!visionEnabled || destroyed) return;
+      if (visionEnabled && !isCurrentVisionRequest(visionRequestId)) clearVisionSession();
       const proposals = root.querySelector("[data-meal-name-proposals]");
       const photo = root.querySelector("[data-meal-photo-content]");
       if (proposals) proposals.innerHTML = renderMealNameProposalInline();
@@ -1958,7 +1963,7 @@
 
     function render() {
       if (destroyed) return;
-      if (!isCurrentVisionRequest(visionRequestId)) clearVisionSession();
+      if (visionEnabled && !isCurrentVisionRequest(visionRequestId)) clearVisionSession();
       renderHeader();
       if (isOpen) content.innerHTML = `${renderDraft()}${renderSavedMeals()}`;
       renderReflection();
@@ -2049,7 +2054,7 @@
         if (isOpen) workspace.focus({ preventScroll: true });
         return;
       }
-      if (action.hasAttribute("data-vision-clear")) {
+      if (visionEnabled && action.hasAttribute("data-vision-clear")) {
         clearVisionSession();
         visionSession.phase = "cancelled";
         status = "";
@@ -2057,19 +2062,19 @@
         root.querySelector("[data-meal-name]")?.focus();
         return;
       }
-      if (action.hasAttribute("data-image-prep-open")) {
+      if (visionEnabled && action.hasAttribute("data-image-prep-open")) {
         openImagePrep();
         return;
       }
-      if (action.hasAttribute("data-vision-retry") && visionSession.file) {
+      if (visionEnabled && action.hasAttribute("data-vision-retry") && visionSession.file) {
         observeVisionImage(visionSession.file);
         return;
       }
-      if (action.dataset.mealNameAccept) {
+      if (visionEnabled && action.dataset.mealNameAccept) {
         acceptMealName(action.dataset.mealNameAccept, action.dataset.namingRequest);
         return;
       }
-      if (action.hasAttribute("data-meal-name-retry") && visionSession.phase === "review"
+      if (visionEnabled && action.hasAttribute("data-meal-name-retry") && visionSession.phase === "review"
         && isCurrentVisionRequest(visionRequestId) && visionSession.namingStatus !== "pending") {
         status = "";
         beginMealNameProposal(visionSession.observation, visionSession.review);
@@ -2215,7 +2220,7 @@
       if (event.target.matches("[data-meal-name]")) return;
       if (event.target.matches("[data-vision-image]")) {
         const file = event.target.files?.[0];
-        if (file) observeVisionImage(file);
+        if (visionEnabled && file) observeVisionImage(file);
         return;
       }
       if (event.target.matches("[data-meal-moment-type]")) model.setDraftMeta({ mealType: event.target.value });

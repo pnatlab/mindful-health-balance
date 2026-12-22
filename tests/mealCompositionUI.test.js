@@ -66,7 +66,7 @@ function setup(initial=null,language='en',extras={}) {
   f.panel.destroy();
 }
 const {root,model,panel,storage}=setup();
-assert.ok(root.content().indexOf('data-meal-name')<root.content().indexOf('data-image-prep-open') || root.content().indexOf('data-meal-name')<root.content().indexOf('data-vision-image'));
+assert.doesNotMatch(root.content(), /data-image-prep-open|data-vision-image|data-meal-photo-content|data-meal-name-proposals/);
 assert.match(root.content(),/<details[^>]*data-meal-details>/,'additional details initially collapsed');
 assert.match(root.content(),/data-meal-name required aria-required="true"/);
 assert.match(root.content(),/data-meal-time value=""/);
@@ -161,12 +161,46 @@ assert.doesNotMatch(activeRender,/renderFoodPicker|renderNamedDishReference|rend
 assert.doesNotMatch(source,/data-vision-apply|applyVisionReviewToDraft/);
 const manualSave=source.match(/function saveDraft\([^\n]*\) \{[^]*?\n    \}/)[0];
 assert.doesNotMatch(manualSave,/draft\.items|meal_note|named_dish_id|condiment_knowledge/,'active metadata edits never rebuild hidden history');
+// Disabled is fail-closed even if the dormant dependencies are supplied.
+{
+  const calls = [];
+  const unexpected = name => () => { calls.push(name); };
+  const f = setup(JSON.stringify([legacy]), 'en', {
+    visionVocabulary: { createVisionVocabularyEvidenceStore: unexpected('vocabulary') },
+    localRuntimeGuard: { detectLocalRuntime: unexpected('runtime guard') },
+    visionImageNormalizer: { normalizeVisionImage: unexpected('normalize') },
+    visionProviderFactory: unexpected('provider'),
+    mealNameProposalFactory: unexpected('naming'),
+    imagePrepBridgeFactory: unexpected('image prep')
+  });
+  for (const language of ['en', 'th', 'zh']) {
+    f.panel.setLanguage(language);
+    assert.doesNotMatch(f.root.content(), /data-vision-|data-meal-name-proposals|data-meal-name-retry|data-image-prep-open|data-meal-photo-content|meal-vision-helper/);
+    assert.match(f.root.content(), /data-meal-name required/);
+  }
+  f.root.click('data-image-prep-open');
+  f.root.click('data-vision-clear');
+  f.root.click('data-vision-retry');
+  f.root.click('data-meal-name-retry');
+  f.root.handlers.change({ target: { files: [new Blob(['synthetic photo'])], matches: selector => selector === '[data-vision-image]' } });
+  assert.deepEqual(calls, []);
+  assert.equal(f.root.querySelector('[data-meal-status]').textContent, '');
+  const original = f.storage.snapshot();
+  f.root.input('data-meal-name', 'Manual only');
+  assert.equal(f.storage.snapshot(), original);
+  f.root.click('data-save-meal');
+  assert.equal(f.model.getMeals().length, 2);
+  assert.deepEqual(JSON.parse(f.storage.snapshot())[0], JSON.parse(original)[0]);
+  assert.deepEqual(calls, []);
+  f.panel.destroy();
+}
 // Retained helper remains available for historical/module regression coverage.
 const review=vision.createVisionReviewModel({observation_id:'synthetic',visible_components:[{label:'rice'}]});
 assert.equal(review.components[0].selectedFoodId,'rice');
 async function checkNameOnlyReview() {
   let observations=0;
   const observed=setup(null,'en',{
+    visionEnabled:true,
     visionReview:vision,
     visionImageNormalizer:{normalizeVisionImage:async(image)=>({status:'ready',image})},
     visionProviderFactory:async()=>({isAvailable:async()=>({status:'ready'}),observeMeal:async()=>{

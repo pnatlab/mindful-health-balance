@@ -1,14 +1,14 @@
 # Mindful Health Balance by MSxAI
 
-**A local-first personal rhythm research prototype for user-owned, AI-readable self-reflection data.**
+**A lightweight, local-first application for everyday self-care and reflection.**
 
-Mindful Health Balance is a user-owned field memory that helps AI read daily self-care context without taking ownership of the user's meaning. It records honest daily signals — hydration, drinks, sleep, load/recovery, mind state, practice context, Mind Note, and Reflection — as structured local data that can later be reviewed by the user or intentionally shared with AI.
+MHB shares selected experiences and principles developed within the MindfulSystem × AI (MSxAI) ecosystem in a simple, accessible form. It focuses on daily awareness, human-controlled recording and personal data ownership. The core experience requires no AI runtime, account or centralized health-data backend. Users can review their local records and optionally share an exported workbook with AI. MHB supports mindful daily awareness and reflection; it is not a medical tool.
 
 > Self-care begins from seeing, not forcing.
 
 ## What This App Is
 
-Mindful Health Balance is a static, local-first web app for building a personal rhythm dataset. It helps users observe daily patterns around:
+Mindful Health Balance is a static web app for everyday self-care. It helps users observe daily patterns around:
 
 - hydration and water rhythm
 - caffeine, sweetness, and drink context
@@ -32,7 +32,7 @@ The app is designed around honest data, human agency, and non-coercive UX. It do
 - Not a chatbot, AI authority, or hidden profiling system
 - Not a production SaaS platform with accounts, cloud backend, or subscriptions
 
-The fact that it is not SaaS is intentional. Its value is in the design of a user-owned personal data layer: local-first, inspectable, portable, and safe for AI-assisted reflection.
+Its portable data layer lets users review their own records and choose if and when to share them for assisted reflection.
 
 ## Current Version
 
@@ -41,8 +41,7 @@ The fact that it is not SaaS is intentional. Its value is in the design of a use
 Latest refinements include:
 
 - Meal Moment v2 (S0–S4): enter a food name and save; classification, occasion, and time remain optional
-- optional local photo help offers inline food-name suggestions; select a name, edit it if needed, then save explicitly
-- a small collapsed read-only local Vision vocabulary view in Log that shows observed labels, counts, and mapping status without adding Food References or changing meals
+- manual meal names are the shared Desktop and mobile experience in P1.1; local Meal Vision and vocabulary research are retained internally and disabled
 - separate local Meal records with create, edit, and gentle targeted delete behavior; meal data does not expand `Daily_Log`
 - historical ingredient records, portions, condiments, named-dish references, and evidence remain preserved; these are not new-entry requirements
 - Today indicators and saved-meal context cues count both record forms and display human-confirmed names without changing Reflection generation
@@ -163,7 +162,7 @@ The existing `mhb_meal_records_v1` store accepts new `record_schema_version: "2"
 
 Storage failures retain the draft and report failure. Unreadable storage blocks mutation without repair/reset; safely preservable unsupported records retain their original JSON text during unrelated saves. Older app versions cannot safely write a store containing v2 records.
 
-The optional local photo/preparation entry now offers inline food-name suggestions. Select a candidate to copy it into Food Name, edit if needed, then explicitly Save. Suggestions never overwrite existing text on arrival, set other metadata, apply ingredients, or save automatically. If AI is unavailable or cannot suggest a name, type it manually. Explicit name retry reuses the validated observation; AI is never required. Existing local provider, parser, naming model, and image infrastructure are unchanged. The canonical launcher origin remains `http://127.0.0.1:4173`; direct file mode still supports manual entry.
+P1.1 exposes manual meal recording only, with optional existing details and an explicit Save. Meal Vision, local naming, photo preparation and the vocabulary audit remain dormant development capabilities. See [Lightweight Shared Experience](docs/design_notes/MHB_LIGHTWEIGHT_SHARED_EXPERIENCE_V0_1.md) for the product decision.
 
 Today indicators and post-generation saved context include Meal Moments. Meal data does not enter Reflection generation, Roots, signals, or `Daily_Log`. The old item-based unsaved draft action is deferred from active entry. S4 exports saved meals to a separate Meal_Log worksheet. Meal import remains unsupported; the protected Master workbook and templates remain unchanged. Human field acceptance is pending.
 
@@ -233,7 +232,7 @@ Mindful Health Balance is local-first and user-controlled.
 - `Save to Daily Log` is still required to write or update a saved row in the Daily Log table.
 - If the stored Daily Log cannot be read, MHB preserves the original local value and pauses Daily Log save, import, clear, restore, and export. The Log view offers a local raw backup step before an explicit Master Excel recovery; it never silently resets or uploads the data.
 - There is no backend and no automatic upload.
-- The page uses a system font fallback and requests the SheetJS browser library for Excel Import/Export. SheetJS availability can affect those Excel controls; it is optional for opening MHB and recording daily data. Optional image naming uses the existing local AI service.
+- The page uses a system font fallback and requests the SheetJS browser library for Excel Import/Export. SheetJS availability can affect those Excel controls; it is optional for opening MHB and recording daily data.
 - The exported Excel workbook belongs to the user.
 - AI can only read the workbook when the user intentionally exports and shares it.
 - Reflection text is rule-based and descriptive; it is not diagnosis, treatment, therapy, or health-risk prediction.
@@ -242,9 +241,9 @@ Browser records belong to the origin. Switching between `file://`, `localhost`, 
 
 ## Personal Mobile Web App
 
-MHB includes a project-relative manifest and Service Worker for Home Screen use and an offline application shell. Open the deployed HTTPS site online once and allow its app shell to finish caching before trying offline use. The shell caches public application files only. Excel Import/Export still requires the SheetJS browser library to load online. Meal Vision and local-model naming are optional and may be unavailable on a phone.
+MHB includes a project-relative manifest and Service Worker for Home Screen use and an offline application shell. Open the deployed HTTPS site online once and allow its app shell to finish caching before trying offline use. The shell caches public application files only. Excel Import/Export still requires the SheetJS browser library to load online. Manual recording and rule-based Reflection are the same on Desktop and mobile and do not require AI.
 
-On iPhone, open the stable MHB HTTPS address in Safari, choose **Share**, then **Add to Home Screen**. Use the Home Screen app for ongoing recording because Safari and an installed Home Screen app may keep separate browser storage. Browser records remain tied to that app's origin and device. Export the workbook periodically for a human-owned copy. Live Pages configuration and actual iPhone behavior remain to be confirmed before using real records.
+On iPhone, open the stable MHB HTTPS address in Safari, choose **Share**, then **Add to Home Screen**. Use the Home Screen app for ongoing recording because Safari and an installed Home Screen app may keep separate browser storage. Browser records remain tied to that app's origin and device. Export the workbook periodically for a human-owned copy. The owner has confirmed GitHub Pages at [the MHB web app](https://pnatlab.github.io/mindful-health-balance/). P1.1 physical-device verification and P2 Excel continuity are required before migrating real records.
 
 The header's **Recording date** selects the Daily form and the default Meal date. Clean forms follow the local day at focus/visibility/control/save boundaries; overnight drafts retain their contents and date. An overnight Meal Save may explicitly use Today for that meal alone: neither day's Daily draft is written, and the Meal confirmation shows its actual saved date. An unsaved Daily form stays on its selected date. A deliberately kept historical date is respected; existing Meal edits keep their saved date.
 

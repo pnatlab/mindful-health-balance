@@ -8,11 +8,12 @@ Future folder migration may happen later as a dedicated docs patch.
 
 ## Current Meal contract
 
-- [MEAL_MOMENT_V2_CONTRACT.md](MEAL_MOMENT_V2_CONTRACT.md) — Approved S0–S4 name-first entry, mixed-history storage preservation, explicit write outcomes, human-confirmed inline AI names, and export-only Meal_Log. Earlier composition notes remain historical.
+- [MHB_LIGHTWEIGHT_SHARED_EXPERIENCE_V0_1.md](MHB_LIGHTWEIGHT_SHARED_EXPERIENCE_V0_1.md) — P1.1 current shared manual meal experience and dormant Meal Vision boundary.
+- [MEAL_MOMENT_V2_CONTRACT.md](MEAL_MOMENT_V2_CONTRACT.md) — Approved S0–S4 name-first entry, mixed-history storage preservation, explicit write outcomes and export-only Meal_Log. The S3 inline AI naming path is retained internally and disabled by P1.1.
 
 ## 00 Foundation
 
-Core identity, public definition, portable field memory, local-first behavior, and AI-ready reflection boundaries. The current positioning is a local-first personal rhythm research prototype and user-owned field memory for AI-assisted self-reflection.
+Core identity, public definition, portable field memory, local-first behavior, and AI-ready reflection boundaries. P1.1 positions MHB as a lightweight application for everyday self-care, human-controlled recording and reflection, with a portable user-owned field memory.
 
 - [AI_READY_REFLECTION_SYSTEM_DEFINITION.md](AI_READY_REFLECTION_SYSTEM_DEFINITION.md) - Public-facing definition of the app as an AI-ready, local-first self-care reflection system.
 - [PORTABLE_FIELD_MEMORY_DESIGN.md](PORTABLE_FIELD_MEMORY_DESIGN.md) - Foundation for the exported workbook as portable, user-owned field memory.
@@ -90,7 +91,7 @@ Runtime architecture, modularization planning, and implementation-safety notes f
 - [THAI_NAMED_DISH_SODIUM_EVIDENCE_PILOT.md](THAI_NAMED_DISH_SODIUM_EVIDENCE_PILOT.md) - MHB 2.3F-D evidence pilot: two Thai FCD fried-rice references are human-approved and implemented at a fixed 100-g source basis; green curry and incomplete identities remain outside runtime.
 - [MEAL_COMPOSER_UI.md](MEAL_COMPOSER_UI.md) - Defines the MHB 2.3 Today workspace, illustrated Meal Type cards, progressive component discovery including the compact Food Items disclosure, explicit named-dish confirmation, symbolic draft/saved-meal presence, dynamic recorded-meal panel, responsive presentation, and deferred Reflection/workbook boundaries.
 - [MEAL_DRAFT_GENTLE_REFLECTION_CONTEXT_BRIDGE.md](MEAL_DRAFT_GENTLE_REFLECTION_CONTEXT_BRIDGE.md) - MHB 2.6I defines both the explicit memory-only draft bridge and bounded read-only current-day saved-meal recall, each secondary to Reflection and without adding a Root, signal, generated content, canonical Reflection record, or persistence.
-- [MEAL_NAME_AI_PROPOSAL_MINI_SPEC.md](MEAL_NAME_AI_PROPOSAL_MINI_SPEC.md) - Current S3 reuse of the bounded local naming adapter, validator and session with explicit name-only acceptance; original Phase A and implementation traces remain historical.
+- [MEAL_NAME_AI_PROPOSAL_MINI_SPEC.md](MEAL_NAME_AI_PROPOSAL_MINI_SPEC.md) - Historical S3 implementation of the bounded local naming adapter, validator and session with explicit name-only acceptance. The capability is dormant in P1.1.
 - [LOCAL_VISION_MEAL_CAPTURE_FEASIBILITY.md](LOCAL_VISION_MEAL_CAPTURE_FEASIBILITY.md) - MHB 2.4A local-only feasibility probe for vision-proposed meal observations; it documents the optional-provider boundary, local environment findings, corpus requirement, and no-evidence-routing rule.
 - [LOCAL_VISION_MEAL_OBSERVATION_PILOT.md](LOCAL_VISION_MEAL_OBSERVATION_PILOT.md) - MHB 2.4B measured local-only observation pilot on an authorized nine-image corpus; vision is feasible only as a validated, user-reviewed proposal source.
 - [LOCAL_VISION_OBSERVATION_CONTRACT.md](LOCAL_VISION_OBSERVATION_CONTRACT.md) - MHB 2.4C contract lock for transient vision proposals, explicit human acceptance, local-only optional providers, and the named-dish/evidence firewall.

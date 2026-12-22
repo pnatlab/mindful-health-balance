@@ -53,7 +53,7 @@ function syntheticApp(options = {}) {
       addEventListener(type, handler) { listeners[type] = handler; } }
   };
   vm.createContext(context);
-  for (const file of ['js/config/workbookSchema.js', 'js/config/reflectionRootMatrix.js', 'js/dailyLogStorageIntegrity.js', 'script.js']) {
+  for (const file of ['js/config/appCapabilities.js', 'js/config/workbookSchema.js', 'js/config/reflectionRootMatrix.js', 'js/dailyLogStorageIntegrity.js', 'script.js']) {
     vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), context, { filename: file });
   }
   const run = code => vm.runInContext(code, context);

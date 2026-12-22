@@ -169,6 +169,32 @@ test('every declared shell asset is local, in scope and available in this checko
   assert.doesNotMatch(workerSource, /localStorage|sessionStorage|\.skipWaiting\(|clients\.claim\(/);
 });
 
+test('P1.1 uses the shared manual-only release configuration in both cached entry points', () => {
+  const fixture = syntheticApp();
+  assert.equal(fixture.run('MEAL_VISION_ENABLED'), false);
+  assert.equal(fixture.context.window.MHBAppCapabilities.mealVision, false);
+  assert.equal(Object.isFrozen(fixture.context.window.MHBAppCapabilities), true);
+  const index = read('index.html');
+  const imagePrep = read('image-prep.html');
+  for (const entry of [index, imagePrep]) {
+    assert.match(entry, /<script defer src="js\/config\/appCapabilities\.js"><\/script>/);
+  }
+  assert.match(index, /id="visionVocabularyAudit" hidden/);
+  assert.match(read('script.js'), /visionEnabled: MEAL_VISION_ENABLED/);
+  assert.match(read('script.js'), /function initializeVisionVocabularyAuditPanel\(\) \{\s*if \(!MEAL_VISION_ENABLED\) return;/);
+  const inline = imagePrep.match(/<script defer>\s*([^]*?)<\/script>/)[1];
+  for (const enabled of [false, true]) {
+    const calls = [];
+    const window = { MHBAppCapabilities: { mealVision: enabled }, location: { replace: url => calls.push(url) },
+      MHBImagePrepUI: { createImagePrepUI: () => calls.push('initialize') }, addEventListener: (_type, callback) => callback() };
+    vm.runInNewContext(inline, { window, document: { querySelector: () => ({}) } });
+    assert.deepEqual(calls, [enabled ? 'initialize' : './index.html']);
+  }
+  const { CACHE_NAME, SHELL_ASSETS } = getWorkerConstants();
+  assert.equal(CACHE_NAME, 'mhb-app-shell-v0.1.1');
+  assert.ok(SHELL_ASSETS.includes('./js/config/appCapabilities.js'));
+});
+
 test('shell installation is complete before activation and keeps new releases waiting', async () => {
   const harness = createWorkerHarness();
   await harness.dispatchLifecycle('install');

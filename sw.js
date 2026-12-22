@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "mhb-app-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v0.1.0`;
+const CACHE_NAME = `${CACHE_PREFIX}v0.1.1`;
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -16,6 +16,7 @@ const SHELL_ASSETS = [
   "./assets/field-review/field-room-mind-note.png",
   "./assets/field-review/field-room-missing-blank.png",
   "./assets/field-review/field-room-sleep-recovery.png",
+  "./js/config/appCapabilities.js",
   "./js/config/workbookSchema.js",
   "./js/config/reflectionRootMatrix.js",
   "./js/mealCompositionRuntime.js",

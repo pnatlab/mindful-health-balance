@@ -149,6 +149,8 @@ Use synthetic data before onboarding any real records.
 
 Review the diff and confirm the actual Pages URL. Then use the synthetic iPhone checklist to qualify Home Screen installation and especially first-tap Meal Composer behavior. Complete P2 Excel and data continuity verification before importing or recording real health records on a new device.
 
+**Later release context (P1.1):** The owner confirmed Pages publishing and reported initial physical iPhone use. The [Lightweight Shared Experience decision](MHB_LIGHTWEIGHT_SHARED_EXPERIENCE_V0_1.md) records the subsequent change to manual-only meal entry across devices, with dormant Meal Vision preserved and the shell cache advanced to `v0.1.1`. The P1 evidence in this report describes the earlier release.
+
 ## 16. Final Acceptance Audit
 
 **Audit verdict — PASS WITH CONDITIONS.** No P1 scope or data-integrity blocker was found. The changes are suitable for Human Owner staging/commit and, after Pages configuration is confirmed, a push for synthetic-data iPhone testing. This is not approval to migrate real records.

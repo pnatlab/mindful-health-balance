@@ -57,6 +57,7 @@ function setup(options = {}) {
   let observations = 0, normalizations = 0;
   const model = options.model || ui.createMealComposerModel({ runtime, storage, date, language: options.language || 'en', createId: () => `meal-${++id}`, now: () => `${date}T00:00:00Z` });
   const panel = ui.createMealComposerUI({ root, model, runtime, language: options.language || 'en', scheduleFrame: (fn) => fn(),
+    visionEnabled: true,
     beforeSave: options.beforeSave, onSaved: options.onSaved,
     visionReview: vision,
     visionImageNormalizer: { async normalizeVisionImage(blob) { normalizations++; return { status: 'ready', image: blob }; } },
