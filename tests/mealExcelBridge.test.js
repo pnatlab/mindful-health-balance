@@ -79,7 +79,7 @@ function app(options = {}) {
     alert:(text)=>alerts.push(text), confirm:()=>true,
     document:{ addEventListener() {}, querySelector:()=>status },
     FileReader:class { readAsArrayBuffer() { this.onload({ target:{result:new ArrayBuffer(0)} }); } },
-    window:{ MHBMealRuntime:runtime, MHBMealExcelBridge:bridge, XLSX:xlsx }, XLSX:xlsx
+    window:{ MHBAppCapabilities:{ meal: options.mealEnabled === true }, MHBMealRuntime:runtime, MHBMealExcelBridge:bridge, XLSX:xlsx }, XLSX:xlsx
   };
   vm.createContext(context);
   for (const file of ['js/config/workbookSchema.js','js/config/reflectionRootMatrix.js','js/dailyLogStorageIntegrity.js','script.js']) vm.runInContext(read(file),context,{filename:file});
@@ -127,6 +127,13 @@ function app(options = {}) {
   profile.storage.setItem('mhb_user_intention_profile_v1',JSON.stringify({schemaVersion:'1.0',displayName:'Synthetic',updatedAt:'2026-11-02T12:00:00Z'}));
   await profile.export();
   assert.ok(profile.xlsx.book.SheetNames.includes('User_Intention_Profile'),'optional profile preserved');
+
+  const enabled = app({ daily, meals: raw, mealEnabled: true });
+  const suspended = app({ daily, meals: raw });
+  await enabled.export(); await suspended.export();
+  assert.deepEqual(plain(suspended.xlsx.book), plain(enabled.xlsx.book), 'suspension preserves all workbook sheets and exact historical Meal_Log projection');
+  assert.equal(suspended.storage.raw(), raw);
+  assert.deepEqual(suspended.storage.writes, []);
 
   for(const [label,overrides,key] of [
     ['malformed meals',{meals:'{bad'},'mealExportIntegrityFailed'],

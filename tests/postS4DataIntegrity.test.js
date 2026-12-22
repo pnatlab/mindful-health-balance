@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const { syntheticApp } = require('./helpers/syntheticApp.js');
+const { syntheticApp: createSyntheticApp } = require('./helpers/syntheticApp.js');
+const syntheticApp = options => createSyntheticApp({ mealEnabled: true, ...options });
 const daily = JSON.stringify([{ Date: '2026-10-31', Water_ml: 1000 }, { Date: '2026-11-01', Water_ml: 1200 }]);
 const book = (rows = [], meals = true) => ({ Sheets: { Daily_Log: { rows }, ...(meals ? { Meal_Log: { rows: [{ Meal_ID: 'synthetic-meal' }] } } : {}) } });
 

@@ -14,7 +14,7 @@ The app helps you record honest daily signals as structured local data across:
 
 This app is not a medical tool, not a diagnosis system, and not a replacement for professional care or medical follow-up.
 
-This guide describes **MHB 2.3 — Gentle Meal Composition**, with the current name-first Meal Moment v2 workflow. Meal records remain separate from `Daily_Log`. Generated Excel exports include Meal_Log; protected Master workbooks/templates and historical records are not automatically modified or migrated.
+This guide describes **MHB 2.3 — Daily self-care (P1.4)**. Meal recording is suspended. Earlier Meal records remain separate from `Daily_Log` and eligible for Excel export to `Meal_Log`; the app does not migrate historical data or modify the protected Master workbook.
 
 You can review your records yourself or intentionally share an exported workbook with AI. You retain authority over the meaning of your data.
 
@@ -85,7 +85,7 @@ If you choose Light or Dark manually, that choice stays active until you switch 
 
 After the Welcome Glass, the app is organized into five main views:
 
-- `Today` for current-day signals in two steps: `Today’s Signals 1/2` is Energy, Mind, Sleep Hours/Sleep, Hydration, Drink Profile, Load & Recovery, and a collapsible Meal Composer; `Mind Note 2/2` is Practice Context, Mind Note, and the shortcut to Reflection/NuTuenSai
+- `Today` for current-day signals in two steps: `Today’s Signals 1/2` is Energy, Mind, Sleep Hours/Sleep, Hydration, Drink Profile, Load & Recovery; `Mind Note 2/2` is Practice Context, Mind Note, and the shortcut to Reflection/NuTuenSai
 - `Reflection/NuTuenSai` for the compact NuTuenSai note strip, generated reflection preview/editing, and `Save Today’s Reflection`
 - `Field Review` for rule-based review from saved `Daily_Log`, with 7-day, 14-day, 30-day, and all-available timeframes
 - `Log` for the Daily Log Table, Export Master Excel, Import Master Excel, and Clear Daily Log
@@ -105,9 +105,9 @@ The button labeled `Restore Today’s Log` appears beside `Clear Current Form`. 
 
 During the day, the current form autosaves as a local browser draft when you enter or select data, so a reload can bring the form back. If the draft is missing but today already has a saved Daily_Log row, the app loads today’s row back into the form on startup, except after an intentional `Clear Current Form`. This draft is not a saved Daily_Log row until you click `Save to Daily Log` or `Save Today’s Reflection`.
 
-The header's **Recording date** selects the Daily form and default Meal date. Clean forms follow Today when you return to the page or use a control after midnight. An overnight Meal Save can explicitly use Today for that meal alone without writing either day's Daily draft; its confirmation shows the saved date. An unsaved Daily form keeps its selected date, and deliberately retained historical dates remain respected. Existing Meal edits keep their saved date.
+The header's **Recording date** selects the Daily form. Clean forms follow Today when you return to the page or use a control after midnight. Unsaved Daily forms keep their selected date and deliberately retained historical dates are respected.
 
-Use **Use Today for this draft** to change the shared selected date after saving/canceling an existing Meal edit. A different existing destination Daily draft is protected: Cancel keeps both drafts and the original date. OK retains current source input under its original date and opens the existing destination for review; the current Daily Save stops, so choose Save again when ready. If source persistence fails or a draft cannot be read safely, the transition stops with the form retained. A date choice alone writes no destination draft or blank record; there is no automatic merge. Saved history and meal time do not move. Reload opens today's Daily draft/saved row rather than finding older drafts automatically. Unsaved Meal drafts remain in memory only.
+Use **Use Today for this draft** to change the selected Daily date. A different existing destination Daily draft is protected: Cancel keeps both drafts and the original date. OK retains current source input under its original date and opens the existing destination for review; the current Daily Save stops, so choose Save again when ready. If source persistence fails or a draft cannot be read safely, the transition stops with the form retained. A date choice alone writes no destination draft or blank record; there is no automatic merge. Saved history does not move. Reload opens today's Daily draft/saved row rather than finding older drafts automatically.
 
 Each Daily Log save replaces stale success with the current result. Storage space, permission or verification failures retain the in-memory draft and show failure rather than success. If draft autosave fails, keep the page open and avoid reloading until you can retry. Malformed Daily Log storage still requires the local raw backup and explicit known-good workbook recovery; the app does not clear or repair it automatically.
 
@@ -220,17 +220,9 @@ On a long-run day, around 3.0 L is treated as a good zone, with gentle cues to n
 
 The system separates activity load from recovery-only signals such as low sleep, low energy, or a very heavy/uneasy/pressured overall mind state. If only a recovery signal is present, it should not describe the day as heavy activity load; it should keep hydration as a gentle base alongside rest. This guidance uses existing signals, adds no new inputs, and is not medical advice, diagnosis, or an exact requirement.
 
-## 10.1 Meal Moment — What did you eat?
+## 10.1 Previously saved meals
 
-In Today, enter **Food name** and choose **Save meal**. The name is required; ingredients and AI are not. **Additional details** starts collapsed. Open it only to record optional meal occasion or meal time. Time is blank by default; use `HH:mm` if supplied. You can save several meals on the same date.
-
-Saved meals show their names and any optional metadata you recorded. Older ingredient records remain visible, with read-only historical details and an ingredient-based heading when no name was recorded. That heading is never saved as a generated name. Editing an unnamed old record requires you to type a name. Editing preserves its ingredients, evidence, notes, custom occasion, ID, and creation timestamp.
-
-The current release uses manual meal recording on Desktop and mobile. The recording date and save timestamps are captured as usual. Food-type entry is disabled; earlier classifications remain visible and are preserved in records and exports. Type the name, add optional details if helpful, and save explicitly. Meal photo recognition and local AI naming are dormant development capabilities.
-
-A failed save keeps your draft. If existing storage cannot be read safely, changes are paused without clearing or repairing data. Stay on the canonical local origin `http://127.0.0.1:4173`; do not use older app versions to write v2 Meal records. No migration runs automatically.
-
-Meal Moments remain separate from Daily Log and Reflection generation. Saved meal names may appear only as a read-only context cue after normal generation. Saved Meals now export to Meal_Log. Meal import and human field acceptance remain deferred; Meal_Log is not a complete Meal backup.
+P1.4 suspends new meal recording and editing as well as meal cues in Reflection. Earlier Meal records remain in browser storage. When history exists, use **Log → Manage previously saved meals** to review existing records or confirm deletion of a particular meal. This leaves Daily Log, existing Reflection text and exported workbooks unchanged. Unreadable or ambiguous records are protected from unsafe deletion. The existing `Meal_Log` export remains available but cannot restore full Meals on import.
 
 ## 11. Drinks / Drink Profile
 
@@ -500,7 +492,7 @@ Opening `index.html` directly uses a separate, browser-dependent file storage co
 
 If `Export Master Excel` does not work, check that the browser can load the SheetJS CDN, because Excel export/import uses a browser-side library.
 
-On iPhone, open the [MHB web app](https://pnatlab.github.io/mindful-health-balance/) online, use Safari’s Share → Add to Home Screen, and let the app shell cache before recording offline. Desktop and mobile share the same manual experience. Excel still needs SheetJS online. Browser and Home Screen storage may differ, so use one consistent address and app. Test P1.3 with synthetic records until P2 establishes Excel continuity.
+On iPhone, open the [MHB web app](https://pnatlab.github.io/mindful-health-balance/) online, use Safari’s Share → Add to Home Screen, and let the app shell cache before recording offline. Desktop and mobile share the same manual experience. Excel still needs SheetJS online. Browser and Home Screen storage may differ, so use one consistent address and app. Test P1.4 with synthetic records until P2 establishes Excel continuity.
 
 ## 22. Important Reminders
 

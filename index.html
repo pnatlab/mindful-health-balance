@@ -486,27 +486,29 @@
       </article>
       </section>
 
-      <section class="glass-card meal-composer-card" id="mealComposer" data-today-step="1" aria-labelledby="mealComposerTitle">
-        <div class="meal-composer-header">
-          <div class="meal-composer-heading">
-            <span class="meal-composer-mark" aria-hidden="true">🍽️</span>
-            <div>
-              <p class="section-kicker">MEAL MOMENT</p>
-              <h2 id="mealComposerTitle" data-meal-title>มื้ออาหารวันนี้</h2>
-              <p class="section-helper" data-meal-intro>เก็บชื่ออาหารไว้เท่าที่อยากจำ</p>
+      <template id="mealComposerTemplate">
+        <section class="glass-card meal-composer-card" id="mealComposer" data-today-step="1" aria-labelledby="mealComposerTitle">
+          <div class="meal-composer-header">
+            <div class="meal-composer-heading">
+              <span class="meal-composer-mark" aria-hidden="true">🍽️</span>
+              <div>
+                <p class="section-kicker">MEAL MOMENT</p>
+                <h2 id="mealComposerTitle" data-meal-title>มื้ออาหารวันนี้</h2>
+                <p class="section-helper" data-meal-intro>เก็บชื่ออาหารไว้เท่าที่อยากจำ</p>
+              </div>
+            </div>
+            <div class="meal-composer-header-actions">
+              <span class="soft-badge" data-meal-count>0 มื้อที่บันทึกไว้</span>
+              <button type="button" class="ghost-button meal-composer-toggle" data-meal-toggle aria-expanded="false" aria-controls="mealComposerWorkspace">บันทึกมื้ออาหาร</button>
             </div>
           </div>
-          <div class="meal-composer-header-actions">
-            <span class="soft-badge" data-meal-count>0 มื้อที่บันทึกไว้</span>
-            <button type="button" class="ghost-button meal-composer-toggle" data-meal-toggle aria-expanded="false" aria-controls="mealComposerWorkspace">บันทึกมื้ออาหาร</button>
+          <div class="meal-composer-workspace" id="mealComposerWorkspace" data-meal-workspace tabindex="-1" hidden>
+            <p class="meal-composer-status" data-meal-status aria-live="polite"></p>
+            <div data-meal-content></div>
           </div>
-        </div>
-        <div class="meal-composer-workspace" id="mealComposerWorkspace" data-meal-workspace tabindex="-1" hidden>
-          <p class="meal-composer-status" data-meal-status aria-live="polite"></p>
-          <div data-meal-content></div>
-        </div>
-        <article class="meal-daily-reflection" data-meal-reflection aria-live="polite"></article>
-      </section>
+          <article class="meal-daily-reflection" data-meal-reflection aria-live="polite"></article>
+        </section>
+      </template>
 
       <section class="control-panel today-actions" data-today-step="1">
         <div>
@@ -692,15 +694,17 @@
             <button type="button" class="primary-button reflection-zen-button" id="generateReflection" data-i18n="reflectToday">สรุปวันนี้</button>
             <button type="button" class="subtle-link-button is-hidden" id="clearReflection" data-i18n="clearReflection">ล้าง Reflection</button>
           </div>
-          <aside class="meal-reflection-context-cue is-hidden" id="mealReflectionContextCue" aria-labelledby="mealReflectionContextTitle" hidden>
-            <span class="meal-reflection-context-icon" aria-hidden="true">🍽️</span>
-            <div class="meal-reflection-context-copy">
-              <p id="mealReflectionContextTitle"></p>
-              <p class="meal-reflection-context-items" id="mealReflectionContextItems"></p>
-              <p class="meal-reflection-context-meta" id="mealReflectionContextMeta"></p>
-            </div>
-            <button type="button" class="subtle-link-button" id="returnToMealDraft"></button>
-          </aside>
+          <template id="mealReflectionContextTemplate">
+            <aside class="meal-reflection-context-cue is-hidden" id="mealReflectionContextCue" aria-labelledby="mealReflectionContextTitle" hidden>
+              <span class="meal-reflection-context-icon" aria-hidden="true">🍽️</span>
+              <div class="meal-reflection-context-copy">
+                <p id="mealReflectionContextTitle"></p>
+                <p class="meal-reflection-context-items" id="mealReflectionContextItems"></p>
+                <p class="meal-reflection-context-meta" id="mealReflectionContextMeta"></p>
+              </div>
+              <button type="button" class="subtle-link-button" id="returnToMealDraft"></button>
+            </aside>
+          </template>
         </div>
         <div class="reflection-edit-actions">
           <button type="button" class="subtle-link-button" id="toggleReflectionEdit" data-i18n="editReflection">แก้ไขเล็กน้อย</button>
@@ -785,6 +789,7 @@
           <button type="button" class="action-button" id="exportMasterExcel" data-i18n="exportMasterExcel">Export Master Excel</button>
           <button type="button" class="action-button" id="importMasterExcel" data-i18n="importMasterExcel">Import Master Excel</button>
           <button type="button" class="ghost-button danger-action" id="clearDailyLog" data-i18n="clearDailyLog">Clear Daily Log</button>
+          <button type="button" class="ghost-button" id="manageHistoricalMeals" aria-expanded="false" aria-controls="savedMealHistory" hidden data-i18n="manageHistoricalMeals">จัดการข้อมูลมื้ออาหารเดิม</button>
           <input type="file" id="importExcelFile" accept=".xlsx,.xls" hidden>
         </div>
       </section>
@@ -843,7 +848,7 @@
       </div>
       <p class="empty-state" id="emptyLogState" data-i18n="emptyLog">ยังไม่มี log วันนี้ เริ่มจาก Save to Daily Log ได้เลย</p>
       </section>
-      <section id="savedMealHistory"></section>
+      <section id="savedMealHistory" hidden></section>
       <section id="visionVocabularyAudit" hidden></section>
     </section>
 
@@ -851,7 +856,7 @@
       <div class="app-info-copy">
         <p class="eyebrow" data-i18n="eyebrow">Personal mindful dashboard</p>
         <h2 id="appInfoTitle" data-i18n="title">Mindful Health Balance by MSxAI</h2>
-        <p class="version" data-i18n="version">v2.3 — Gentle Meal Composition</p>
+        <p class="version" data-i18n="version">v2.3 — ดูแลตัวเองในชีวิตประจำวัน</p>
         <p class="subtitle" data-i18n="subtitle">แอปบันทึกจังหวะชีวิตแบบ local-first พร้อม Field Review และ Signal Engine</p>
         <p class="app-info-note">
           <strong data-i18n="noticeTitle">เกี่ยวกับการสะท้อนของ NuTuenSai</strong>

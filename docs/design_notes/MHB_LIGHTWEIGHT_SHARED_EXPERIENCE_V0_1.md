@@ -1,6 +1,6 @@
 # MHB — Lightweight Shared Experience v0.1
 
-**Subsequent release:** [P1.2 Capability & UX Alignment](MHB_CAPABILITY_AND_UX_ALIGNMENT_V0_1.md) further simplifies meal details and profile presentation, preserving existing records and dormant implementations. The evidence below describes P1.1.
+**Subsequent releases:** [P1.2 Capability & UX Alignment](MHB_CAPABILITY_AND_UX_ALIGNMENT_V0_1.md) further simplifies meal details and profile presentation, preserving existing records and dormant implementations. [P1.4 Back to the Core](MHB_BACK_TO_THE_CORE_V0_1.md) suspends the whole default Meal workflow while preserving historic data, export and explicit management. The evidence below describes P1.1.
 
 ## 1. Product decision (P1.1, 22 December 2026)
 

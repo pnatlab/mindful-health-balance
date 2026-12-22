@@ -149,7 +149,7 @@ Use synthetic data before onboarding any real records.
 
 Review the diff and confirm the actual Pages URL. Then use the synthetic iPhone checklist to qualify Home Screen installation and especially first-tap Meal Composer behavior. Complete P2 Excel and data continuity verification before importing or recording real health records on a new device.
 
-**Later release context (P1.1/P1.2):** The owner confirmed Pages publishing and reported initial physical iPhone use. The [Lightweight Shared Experience decision](MHB_LIGHTWEIGHT_SHARED_EXPERIENCE_V0_1.md) records manual-only meal entry across devices with dormant Meal Vision preserved. The [Capability & UX Alignment decision](MHB_CAPABILITY_AND_UX_ALIGNMENT_V0_1.md) further simplifies profile and meal inputs and advances the shell cache to `v0.1.2`. The P1 evidence in this report describes the earlier release.
+**Later release context (P1.1/P1.2):** The owner confirmed Pages publishing and reported initial physical iPhone use. The [Lightweight Shared Experience decision](MHB_LIGHTWEIGHT_SHARED_EXPERIENCE_V0_1.md) records manual-only meal entry across devices with dormant Meal Vision preserved. The [Capability & UX Alignment decision](MHB_CAPABILITY_AND_UX_ALIGNMENT_V0_1.md) further simplifies profile and meal inputs and advances the shell cache to `v0.1.2`. P1.3 subsequently clarifies the reflection mechanism without a live LLM. [P1.4 Back to the Core](MHB_BACK_TO_THE_CORE_V0_1.md) suspends the default Meal experience, keeps historical data and export, and advances the shell cache to `v0.1.4`. The P1 evidence in this report describes the earlier release.
 
 ## 16. Final Acceptance Audit
 

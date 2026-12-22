@@ -262,7 +262,7 @@ const source = fs.readFileSync(new URL('../js/mealCompositionUI.js', import.meta
 // either day's Daily draft, even while the selected Daily form stays historical.
 const sourceDraft='{ "date":"2026-11-01", "waterMl":700 }';
 const destinationDraft='{ "date":"2026-11-02", "waterMl":1700 }';
-const app=fixtures.syntheticApp({values:{'mindfulHealthBalance:2026-11-01':sourceDraft,'mindfulHealthBalance:2026-11-02':destinationDraft}});
+const app=fixtures.syntheticApp({mealEnabled:true,values:{'mindfulHealthBalance:2026-11-01':sourceDraft,'mindfulHealthBalance:2026-11-02':destinationDraft}});
 const named=setup({model:app.model,autoResponse:wire,beforeSave:input=>app.context.prepareRecordingDateForSave(input),onSaved:()=>app.context.refreshRecordingDate()});
 app.context.fixtureMealPanel=named.panel;app.run('mealComposerUI=fixtureMealPanel;');
 named.prepare();await named.ready();assert.deepEqual(app.writes,[]);

@@ -183,15 +183,15 @@ test('the shared manual-only release configuration is cached in both entry point
   assert.match(read('script.js'), /visionEnabled: MEAL_VISION_ENABLED/);
   assert.match(read('script.js'), /function initializeVisionVocabularyAuditPanel\(\) \{\s*if \(!MEAL_VISION_ENABLED\) return;/);
   const inline = imagePrep.match(/<script defer>\s*([^]*?)<\/script>/)[1];
-  for (const enabled of [false, true]) {
+  for (const [meal, enabled] of [[false, false], [false, true], [true, false], [true, true]]) {
     const calls = [];
-    const window = { MHBAppCapabilities: { mealVision: enabled }, location: { replace: url => calls.push(url) },
+    const window = { MHBAppCapabilities: { meal, mealVision: enabled }, location: { replace: url => calls.push(url) },
       MHBImagePrepUI: { createImagePrepUI: () => calls.push('initialize') }, addEventListener: (_type, callback) => callback() };
     vm.runInNewContext(inline, { window, document: { querySelector: () => ({}) } });
-    assert.deepEqual(calls, [enabled ? 'initialize' : './index.html']);
+    assert.deepEqual(calls, [meal && enabled ? 'initialize' : './index.html']);
   }
   const { CACHE_NAME, SHELL_ASSETS } = getWorkerConstants();
-  assert.equal(CACHE_NAME, 'mhb-app-shell-v0.1.3');
+  assert.equal(CACHE_NAME, 'mhb-app-shell-v0.1.4');
   assert.ok(SHELL_ASSETS.includes('./js/config/appCapabilities.js'));
 });
 

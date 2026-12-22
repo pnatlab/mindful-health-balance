@@ -885,6 +885,12 @@
       if (!state.ok) return failure(state.code);
       const target = findTarget(state, mealId);
       if (!target) return failure("record_not_editable");
+      try {
+        // Reuse the edit path's top-level ambiguity check before a targeted delete.
+        patchRecord(target.raw, {});
+      } catch {
+        return failure("record_not_editable");
+      }
       return persist(state, state.entries.filter((entry) => entry !== target).map((entry) => entry.raw), { mealId });
     }
 

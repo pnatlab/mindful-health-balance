@@ -10,7 +10,8 @@ const USER_INTENTION_PROFILE_SHEET_NAME = "User_Intention_Profile";
 const DAILY_LOG_STORAGE_INTEGRITY = window.MHBDailyLogStorageIntegrity;
 const MEAL_COMPOSITION_RUNTIME = window.MHBMealRuntime;
 const MEAL_COMPOSITION_UI = window.MHBMealUI;
-const MEAL_VISION_ENABLED = window.MHBAppCapabilities?.mealVision === true;
+const MEAL_ENABLED = window.MHBAppCapabilities?.meal === true;
+const MEAL_VISION_ENABLED = MEAL_ENABLED && window.MHBAppCapabilities?.mealVision === true;
 const EXTENDED_PERSONAL_CONTEXT_ENABLED = window.MHBAppCapabilities?.extendedPersonalContext === true;
 const MEAL_VISION_IMAGE_NORMALIZER = window.MHBMealVisionImageNormalizer;
 const MEAL_VISION_REVIEW = window.MHBMealVisionReview;
@@ -88,7 +89,10 @@ const translations = {
     eyebrow: "Personal mindful dashboard",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.3 — Gentle Meal Composition",
+    version: "v2.3 — ดูแลตัวเองในชีวิตประจำวัน",
+    manageHistoricalMeals: "จัดการข้อมูลมื้ออาหารเดิม",
+    closeHistoricalMeals: "ปิดข้อมูลมื้ออาหารเดิม",
+    recordingDateDailyRollover: "ร่างนี้เป็นของวันที่ {date} ตอนนี้เป็นวันที่ {today}\nตกลง: ใช้วันที่วันนี้กับร่าง Daily Log\nยกเลิก: คงวันที่เดิมสำหรับการบันทึกครั้งนี้\nข้อมูลในร่างยังอยู่ การเลือกนี้ใช้กับการบันทึกที่เพิ่งกด",
     subtitle: "บันทึกและทบทวนชีวิตประจำวัน โดยเก็บข้อมูลภายในอุปกรณ์ของคุณ",
     viewTabsAria: "เลือกมุมมองของแอป",
     tabToday: "วันนี้",
@@ -1167,7 +1171,10 @@ const translations = {
     eyebrow: "Personal mindful dashboard",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.3 — Gentle Meal Composition",
+    version: "v2.3 — Daily self-care",
+    manageHistoricalMeals: "Manage previously saved meals",
+    closeHistoricalMeals: "Close previous meal records",
+    recordingDateDailyRollover: "This draft belongs to {date}. Today is {today}.\nOK: use Today for this Daily Log draft.\nCancel: keep the original date for this save.\nDraft contents are retained. This choice applies to the Save action you just selected.",
     subtitle: "Local-first daily self-care recording and reflection.",
     viewTabsAria: "Choose app view",
     tabToday: "Today",
@@ -2246,7 +2253,10 @@ const translations = {
     eyebrow: "个人正念健康仪表板",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.3 — Gentle Meal Composition",
+    version: "v2.3 — 日常自我照顾",
+    manageHistoricalMeals: "管理以前保存的餐食记录",
+    closeHistoricalMeals: "关闭历史餐食记录",
+    recordingDateDailyRollover: "此草稿属于 {date}，今天是 {today}。\n确定：Daily Log 草稿使用今天。\n取消：本次保存保留原日期。\n草稿内容会保留，此选择用于刚才点击的保存操作。",
     subtitle: "本地优先的日常自我照顾记录与反思。",
     viewTabsAria: "选择应用视图",
     tabToday: "今天",
@@ -3596,9 +3606,10 @@ const guidedReadingStateByRoom = {};
 let guidedReadingTimeframe = "";
 let selectedReflectionRoot = "auto";
 let mealComposerUI = null;
-let mealDraftReflectionBridgeState = MEAL_DRAFT_REFLECTION_CONTEXT?.createBridgeState?.() || { snapshot: null, cueVisible: false };
+let mealDraftReflectionBridgeState = MEAL_ENABLED ? MEAL_DRAFT_REFLECTION_CONTEXT?.createBridgeState?.() || { snapshot: null, cueVisible: false } : null;
 let savedMealReflectionContext = null;
 let savedMealHistoryPanel;
+let historicalMealManagementOpen = false;
 let isEditingReflection = false;
 let isGeneratingReflection = false;
 let reflectionGenerationTimerId;
@@ -3687,6 +3698,12 @@ const REFLECTION_ROOT_ATTENTION_POLICY = {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
+  if (MEAL_ENABLED) {
+    for (const id of ["mealComposerTemplate", "mealReflectionContextTemplate"]) {
+      const template = document.querySelector(`#${id}`);
+      if (template) template.replaceWith(template.content.cloneNode(true));
+    }
+  }
   if (EXTENDED_PERSONAL_CONTEXT_ENABLED) {
     const template = document.querySelector("#extendedPersonalContextTemplate");
     if (template) template.replaceWith(template.content.cloneNode(true));
@@ -3700,9 +3717,11 @@ document.addEventListener("DOMContentLoaded", () => {
   renderPracticeOptions();
   bindEvents();
   loadUserIntentionProfileIntoForm();
-  initializeMealComposerUI();
-  initializeSavedMealHistoryPanel();
-  initializeVisionVocabularyAuditPanel();
+  if (MEAL_ENABLED) {
+    initializeMealComposerUI();
+    initializeSavedMealHistoryPanel();
+    initializeVisionVocabularyAuditPanel();
+  }
   initWelcome();
   startThemeAutoRefresh();
   updateTodayStateOrb();
@@ -3787,11 +3806,13 @@ function applyTranslations() {
   renderIntentionProfileScaffold();
   renderTodayHydrationWelcome();
   mealComposerUI?.setLanguage(currentLanguage);
-  savedMealHistoryPanel?.setLanguage(currentLanguage);
+  if (MEAL_ENABLED || historicalMealManagementOpen) savedMealHistoryPanel?.setLanguage(currentLanguage);
+  if (historicalMealManagementOpen) updateHistoricalMealManagementButton();
   visionVocabularyAuditPanel?.setLanguage(currentLanguage);
 }
 
 function initializeMealComposerUI() {
+  if (!MEAL_ENABLED) return;
   const root = document.querySelector("#mealComposer");
   if (!root || !MEAL_COMPOSITION_RUNTIME || !MEAL_COMPOSITION_UI) return;
   mealComposerUI = MEAL_COMPOSITION_UI.createMealComposerUI({
@@ -3834,15 +3855,57 @@ function initializeVisionVocabularyAuditPanel() {
   });
 }
 
-function initializeSavedMealHistoryPanel() {
+function initializeSavedMealHistoryPanel({ management = false } = {}) {
+  if (management ? MEAL_ENABLED : !MEAL_ENABLED) return;
   const root = document.querySelector("#savedMealHistory");
   if (!root || !MHBSavedMealHistoryUI || !MEAL_COMPOSITION_RUNTIME) return;
+  root.hidden = false;
   savedMealHistoryPanel = MHBSavedMealHistoryUI.createSavedMealHistoryPanel({
     root,
     getMeals: getMealRecords,
     runtime: MEAL_COMPOSITION_RUNTIME,
-    language: currentLanguage
+    language: currentLanguage,
+    ...(management ? { inspectHistorical: inspectHistoricalMeals, onDeleteHistorical: deleteMeal } : {})
   });
+}
+
+function inspectHistoricalMeals() {
+  try {
+    return getMealCompositionStore()?.inspectStorage() || { ok: false, records: [] };
+  } catch {
+    return { ok: false, records: [] };
+  }
+}
+
+function updateHistoricalMealManagementButton() {
+  const button = document.querySelector("#manageHistoricalMeals");
+  if (!button || MEAL_ENABLED) return;
+  const state = inspectHistoricalMeals();
+  button.hidden = !historicalMealManagementOpen && state.ok && state.entries.length === 0;
+  button.setAttribute("aria-expanded", String(historicalMealManagementOpen));
+  button.textContent = t(historicalMealManagementOpen ? "closeHistoricalMeals" : "manageHistoricalMeals");
+}
+
+function closeHistoricalMealManagement() {
+  if (MEAL_ENABLED || !historicalMealManagementOpen) return;
+  historicalMealManagementOpen = false;
+  savedMealHistoryPanel?.destroy();
+  savedMealHistoryPanel = undefined;
+  const root = document.querySelector("#savedMealHistory");
+  if (root) root.hidden = true;
+  updateHistoricalMealManagementButton();
+}
+
+function toggleHistoricalMealManagement() {
+  if (MEAL_ENABLED || currentView !== "log") return;
+  if (historicalMealManagementOpen) {
+    closeHistoricalMealManagement();
+    return;
+  }
+  initializeSavedMealHistoryPanel({ management: true });
+  historicalMealManagementOpen = Boolean(savedMealHistoryPanel);
+  updateHistoricalMealManagementButton();
+  document.querySelector("#savedMealHistoryTitle")?.focus();
 }
 
 function getIntentionProfileAddressPreview() {
@@ -5517,7 +5580,7 @@ function refreshRecordingDate({ beforeSave = false, editingMeal = false } = {}) 
     recordingDateDecisionPending = false;
   }
   if (beforeSave && recordingDateDecisionPending && recordingDateFollowsToday) {
-    const useToday = confirm(t("recordingDateRollover", { date: appState.date, today: todayIso }));
+    const useToday = confirm(t(MEAL_ENABLED ? "recordingDateRollover" : "recordingDateDailyRollover", { date: appState.date, today: todayIso }));
     if (useToday) {
       if (!setRecordingDate(todayIso, { explicit: false, preserveDraft: true })) return false;
     } else {
@@ -5531,6 +5594,7 @@ function refreshRecordingDate({ beforeSave = false, editingMeal = false } = {}) 
 
 function prepareRecordingDateForSave({ editingMeal = false, mealSave = false, saveDate } = {}) {
   if (mealSave) {
+    if (!MEAL_ENABLED) return { ok: false };
     refreshRecordingDate({ editingMeal, beforeSave: false });
     if (editingMeal) {
       recordingDateFollowsToday = false;
@@ -5768,7 +5832,8 @@ function bindEvents() {
 
   document.querySelector("#generateReflection").addEventListener("click", generateReflectionWithPulse);
   document.querySelector("#clearReflection").addEventListener("click", clearGeneratedReflection);
-  document.querySelector("#returnToMealDraft")?.addEventListener("click", returnToMealDraft);
+  if (MEAL_ENABLED) document.querySelector("#returnToMealDraft")?.addEventListener("click", returnToMealDraft);
+  else document.querySelector("#manageHistoricalMeals")?.addEventListener("click", toggleHistoricalMealManagement);
   document.querySelector("#reflectionRootOptions")?.addEventListener("click", (event) => {
     const button = event.target.closest("[data-reflection-root]");
     if (!button) return;
@@ -6002,6 +6067,7 @@ function hideWelcome({ remember = true, instant = false } = {}) {
 
 	function setActiveView(view) {
 	  if (!["today", "intention-profile", "reflection", "field-review", "log"].includes(view)) return;
+	  if (view !== "log") closeHistoricalMealManagement();
 	  if (view === "today") {
 	    clearMealDraftReflectionBridge();
 	    prepareTodayStepForOpen();
@@ -6015,7 +6081,8 @@ function hideWelcome({ remember = true, instant = false } = {}) {
 	    renderFieldReview();
 	  }
 	  if (view === "log") {
-	    savedMealHistoryPanel?.render();
+	    if (MEAL_ENABLED) savedMealHistoryPanel?.render();
+	    else updateHistoricalMealManagementButton();
 	  }
 	}
 
@@ -6454,6 +6521,7 @@ function goToReflectionFromToday() {
 }
 
 function beginMealDraftReflection(draft) {
+  if (!MEAL_ENABLED) return false;
   const snapshot = MEAL_DRAFT_REFLECTION_CONTEXT?.buildMealDraftReflectionSnapshot?.(draft);
   if (!snapshot) return false;
   mealDraftReflectionBridgeState = MEAL_DRAFT_REFLECTION_CONTEXT.beginBridge(snapshot);
@@ -6465,11 +6533,13 @@ function beginMealDraftReflection(draft) {
 }
 
 function clearMealDraftReflectionBridge() {
+  if (!MEAL_ENABLED) return;
   mealDraftReflectionBridgeState = MEAL_DRAFT_REFLECTION_CONTEXT?.clearBridge?.() || { snapshot: null, cueVisible: false };
   renderMealDraftReflectionCue();
 }
 
 function returnToMealDraft() {
+  if (!MEAL_ENABLED) return;
   clearMealDraftReflectionBridge();
   setActiveView("today");
   mealComposerUI?.open();
@@ -6479,6 +6549,7 @@ function returnToMealDraft() {
 }
 
 function renderMealDraftReflectionCue() {
+  if (!MEAL_ENABLED) return;
   const cue = document.querySelector("#mealReflectionContextCue");
   if (!cue) return;
   const snapshot = mealDraftReflectionBridgeState?.snapshot;
@@ -6537,6 +6608,7 @@ function renderMealDraftReflectionCue() {
 }
 
 function readTodaySavedMealReflectionContext() {
+  if (!MEAL_ENABLED) return null;
   const date = normalizeMealDate(appState.date || todayIso);
   return MEAL_COMPOSITION_RUNTIME?.buildSavedMealReflectionContext?.(
     date,
@@ -6546,6 +6618,7 @@ function readTodaySavedMealReflectionContext() {
 }
 
 function resolveMealReflectionContextAfterGeneration() {
+  if (!MEAL_ENABLED) return;
   if (mealDraftReflectionBridgeState?.snapshot) {
     mealDraftReflectionBridgeState = MEAL_DRAFT_REFLECTION_CONTEXT?.revealCue?.(mealDraftReflectionBridgeState)
       || mealDraftReflectionBridgeState;
@@ -9110,8 +9183,10 @@ function clearGeneratedReflection() {
   isGeneratingReflection = false;
   isEditingReflection = false;
   appState.generatedReflection = "";
-  mealDraftReflectionBridgeState = MEAL_DRAFT_REFLECTION_CONTEXT?.hideCue?.(mealDraftReflectionBridgeState)
-    || mealDraftReflectionBridgeState;
+  if (MEAL_ENABLED) {
+    mealDraftReflectionBridgeState = MEAL_DRAFT_REFLECTION_CONTEXT?.hideCue?.(mealDraftReflectionBridgeState)
+      || mealDraftReflectionBridgeState;
+  }
   savedMealReflectionContext = null;
   updateReflectionPreview();
   persistCurrentFormDraft();

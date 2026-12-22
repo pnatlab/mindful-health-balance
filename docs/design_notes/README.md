@@ -6,9 +6,10 @@ Source files are currently kept flat in this folder for path stability. This REA
 
 Future folder migration may happen later as a dedicated docs patch.
 
-## Current Meal contract
+## Current capability boundary and historical Meal contract
 
-- [MHB_CAPABILITY_AND_UX_ALIGNMENT_V0_1.md](MHB_CAPABILITY_AND_UX_ALIGNMENT_V0_1.md) — P1.2 current capability matrix, compact profile, dormant context and lightweight meal inputs.
+- [MHB_BACK_TO_THE_CORE_V0_1.md](MHB_BACK_TO_THE_CORE_V0_1.md) — P1.4 current core experience, dormant Meal implementation, historical data management and unchanged Meal_Log export.
+- [MHB_CAPABILITY_AND_UX_ALIGNMENT_V0_1.md](MHB_CAPABILITY_AND_UX_ALIGNMENT_V0_1.md) — P1.2 capability matrix, compact profile, dormant context and lightweight meal inputs; P1.3 transparency and P1.4 follow-up.
 - [MHB_LIGHTWEIGHT_SHARED_EXPERIENCE_V0_1.md](MHB_LIGHTWEIGHT_SHARED_EXPERIENCE_V0_1.md) — P1.1 shared manual meal decision and dormant Meal Vision boundary, subsequently refined by P1.2.
 - [MEAL_MOMENT_V2_CONTRACT.md](MEAL_MOMENT_V2_CONTRACT.md) — Approved S0–S4 name-first entry, mixed-history storage preservation, explicit write outcomes and export-only Meal_Log. The S3 inline AI naming path is retained internally and disabled by P1.1.
 

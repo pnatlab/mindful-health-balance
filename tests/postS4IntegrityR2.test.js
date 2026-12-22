@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const { syntheticApp } = require('./helpers/syntheticApp.js');
+const { syntheticApp: createSyntheticApp } = require('./helpers/syntheticApp.js');
+const syntheticApp = options => createSyntheticApp({ mealEnabled: true, ...options });
 const mealKey = 'mhb_meal_records_v1';
 const dailyKey = 'mindfulHealthDailyLog';
 const sourceKey = 'mindfulHealthBalance:2026-11-01';

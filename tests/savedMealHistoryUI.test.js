@@ -91,7 +91,8 @@ assert.match(emptyRoot.innerHTML, />0<\/strong> 0 มื้อ/);
 assert.match(emptyRoot.innerHTML, /ยังไม่มีมื้อที่บันทึกไว้/);
 
 const source = fs.readFileSync(path.join(__dirname, "../js/savedMealHistoryUI.js"), "utf8");
-assert.doesNotMatch(source, /localStorage|setItem|removeItem|addFood|saveDraft|deleteMeal|updateMeal|named_dish|sodium|Daily_Log|Excel/i, "history adapter is strictly display-only and has no persistence or mutation path");
+assert.doesNotMatch(source, /localStorage|setItem|removeItem|addFood|saveDraft|deleteMeal|updateMeal|named_dish|sodium|Daily_Log|Excel/i, "history adapter has no direct persistence or meal creation/editing path");
+assert.doesNotMatch(root.innerHTML, /data-historical-meal-delete/, "the internally enabled ordinary history remains read-only");
 assert.match(source, /data-saved-meal-history-toggle/);
 assert.match(source, /aria-expanded/);
 assert.match(source, /aria-controls/);
@@ -106,7 +107,7 @@ assert.ok(htmlSource.indexOf('id="savedMealHistory"') < htmlSource.indexOf('id="
 const appSource = fs.readFileSync(path.join(__dirname, "../script.js"), "utf8");
 assert.match(appSource, /createSavedMealHistoryPanel/);
 assert.match(appSource, /getMeals: getMealRecords/);
-assert.match(appSource, /if \(view === "log"\) \{\s*savedMealHistoryPanel\?\.render\(\);/, "Log open refreshes the read-only projection without adding write behavior");
+assert.match(appSource, /if \(view === "log"\) \{\s*if \(MEAL_ENABLED\) savedMealHistoryPanel\?\.render\(\);/, "enabled Log open refreshes the existing read-only projection");
 
 const momentRoot = { innerHTML: "", addEventListener() {} };
 history.createSavedMealHistoryPanel({ root: momentRoot, getMeals: () => [{ meal_id: "moment", date: "2026-11-02", meal_name: "Human food name", meal_type: "unspecified", meal_label: "unnamed", items: [] }], language: "en" });

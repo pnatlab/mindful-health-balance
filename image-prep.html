@@ -19,7 +19,7 @@
   <script defer src="js/pwa.js"></script>
   <script defer>
     window.addEventListener("DOMContentLoaded", () => {
-      if (window.MHBAppCapabilities?.mealVision !== true) {
+      if (window.MHBAppCapabilities?.meal !== true || window.MHBAppCapabilities?.mealVision !== true) {
         window.location.replace("./index.html");
         return;
       }

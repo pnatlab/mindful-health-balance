@@ -101,6 +101,9 @@ assert.equal(duplicateStore.updateMeal('legacy',{meal_name:'Test'}).ok,false);
 assert.equal(duplicateStore.deleteMeal('legacy').ok,false);
 const ambiguous = storage(`[${JSON.stringify({...legacy,meal_id:'ambiguous'}).slice(0,-1)},"meal_note":"duplicate"}]`);
 assert.equal(runtime.createMealStore(ambiguous,options).updateMeal('ambiguous',{meal_name:'Test'}).ok,false);
+const ambiguousBeforeDelete = ambiguous.snapshot();
+assert.equal(runtime.createMealStore(ambiguous,options).deleteMeal('ambiguous').ok,false);
+assert.equal(ambiguous.snapshot(),ambiguousBeforeDelete,'ambiguous historical object cannot be deleted through a parsed identity');
 
 // Editing through the active model changes metadata only, including legacy custom occasions.
 const editMemory=storage(JSON.stringify([legacy]));

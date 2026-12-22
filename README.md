@@ -36,15 +36,12 @@ Its portable data layer lets users review their own records and choose if and wh
 
 ## Current Version
 
-**MHB 2.3 — Gentle Meal Composition**
+**MHB 2.3 — Daily self-care (P1.4 Back to the Core)**
 
 Latest refinements include:
 
-- Meal Moment v2 (S0–S4): enter a food name and save; occasion and meal time remain optional; new food-type classification is dormant
-- manual meal names are the shared Desktop and mobile experience in P1.2; local Meal Vision and vocabulary research are retained internally and disabled
-- separate local Meal records with create, edit, and gentle targeted delete behavior; meal data does not expand `Daily_Log`
-- historical ingredient records, portions, condiments, named-dish references, and evidence remain preserved; these are not new-entry requirements
-- Today indicators and saved-meal context cues count both record forms and display human-confirmed names without changing Reflection generation
+- lightweight daily self-care on Desktop and mobile: hydration, drinks, load/recovery, sleep, energy, mind state, Reflection and Daily Log
+- Meal recording, history as a routine view, and post-generation meal cues are suspended; historical records remain eligible for `Meal_Log` export and explicitly requested management from Log
 - runtime-only awareness of the time since the latest earlier `Daily_Log` date, used once in the Reflection opening without schema changes, saved counters, streaks, rewards, or penalties
 - Gentle Mind Note with an Observe → Keep → Release writing invitation, balanced feeling groups, and softer support/practice wording without changing stored columns or historical compatibility
 - Mindful Practice Context before Mind Note using four simple bases: Body, Feeling tone, Mind / Thought, and Dhamma
@@ -69,13 +66,13 @@ Latest refinements include:
 - Input-grounded Reflection composer that remains deterministic, rule-based, and local-first
 - Practice Context and Practice Note stored for Field Review context and bounded `practice_context` Reflection, never as spiritual scoring
 
-MHB 2.3 retains the MHB 2.2 Reflection rhythm and locked MHB 2.0 foundation with the current name-first Meal Moment v2 workflow. Meal records remain separate from `Daily_Log`; ingredients and nutrition evidence are historical details rather than new-entry requirements. It is not an AI companion, nutrition dashboard, calorie tracker, medical review layer, causation analysis, or production SaaS release.
+MHB P1.4 returns to the original daily self-care experience while retaining the MHB 2.2 Reflection rhythm and the MHB 2.0 foundation. Previously recorded Meal data remains separate from `Daily_Log`. The earlier Meal composition and nutrition research is preserved internally.
 
 ## Main Navigation
 
 The app currently has five main views:
 
-- `Today`: signals for the displayed recording date, hydration, drinks, load/recovery, name-first Meal Moment, Practice Context, and Mind Note
+- `Today`: signals for the displayed recording date, hydration, drinks, load/recovery, sleep, energy, mind state, Practice Context and Mind Note
 - `Reflection/NuTuenSai`: deterministic Reflection generation, review, editing, and save
 - `Field Review / ประมวลข้อมูล`: Guided Field Rooms and Signal Engine over saved `Daily_Log`
 - `Log`: Daily Log Table, Export Master Excel, Import Master Excel, and Clear Daily Log
@@ -154,19 +151,13 @@ Feeling choices are presented in three light groups: gentle/supportive, neutral/
 
 This is a UX, copy, and presentation change only. `Daily_Log`, workbook export/import, Reflection, Signal Engine, Field Review, and historical rows keep their existing contracts.
 
-## Meal Moment v2 — current S0–S4 implementation
+## Previously saved Meal data
 
-A meal is a human-authorized record, not a required ingredient decomposition. In Today, enter **Food name** and choose **Save meal**. Additional details starts collapsed and contains optional meal occasion (including a custom label) and meal time. The existing recording date is used automatically, and save timestamps are generated. Meal time remains blank unless supplied; new values use `HH:mm`. Existing food-type classifications remain visible and preserved in history and export, while new classification is disabled. Multiple records may share a date.
+P1.4 suspends Meal recording, editing and meal-context cues in the default application. Existing Meal records and the original name-first, composition, classification and Vision implementation are preserved internally. The app performs no migration and does not change previously saved Reflection text.
 
-The existing `mhb_meal_records_v1` store accepts new `record_schema_version: "2"` records alongside unversioned historical compositions. There is no migration or startup rewrite. Historical items, evidence, notes, named-dish references, custom occasions, IDs, and creation timestamps survive metadata edits. Unnamed historical meals remain readable; editing them through the new form requires a human-entered name. Saved cards and Log History use a read-only ingredient fallback without persisting a generated name.
+If this browser has historical Meal records (or cannot read their store safely), **Log → Manage previously saved meals** opens a historical-data view. You may review supported existing records and explicitly confirm deletion of an individual record. This does not remove Daily Log records, prior Reflection text or files already exported. Unsupported or ambiguous records are retained and reported rather than silently skipped for export or deleted. New meal recording and editing are suspended.
 
-Storage failures retain the draft and report failure. Unreadable storage blocks mutation without repair/reset; safely preservable unsupported records retain their original JSON text during unrelated saves. Older app versions cannot safely write a store containing v2 records.
-
-P1.2 continues manual meal recording with optional occasion/time and an explicit Save. Meal Vision, local naming, photo preparation and the vocabulary audit remain dormant development capabilities. See [Lightweight Shared Experience](docs/design_notes/MHB_LIGHTWEIGHT_SHARED_EXPERIENCE_V0_1.md) for the product decision.
-
-Today indicators and post-generation saved context include Meal Moments. Meal data does not enter Reflection generation, Roots, signals, or `Daily_Log`. The old item-based unsaved draft action is deferred from active entry. S4 exports saved meals to a separate Meal_Log worksheet. Meal import remains unsupported; the protected Master workbook and templates remain unchanged. Human field acceptance is pending.
-
-See [the approved contract](docs/design_notes/MEAL_MOMENT_V2_CONTRACT.md). Earlier MHB 2.3 composition descriptions in release history document the previous workflow; the public version badge is unchanged by this slice.
+The unchanged `Meal_Log` sheet remains export-only, including when only historical meals are present. It cannot restore full Meal records. See [Back to the Core](docs/design_notes/MHB_BACK_TO_THE_CORE_V0_1.md) for the current boundary and [the earlier Meal contract](docs/design_notes/MEAL_MOMENT_V2_CONTRACT.md) for retained engineering details.
 
 ## Reflection/NuTuenSai
 
@@ -236,11 +227,11 @@ Browser records belong to the origin. Switching between `file://`, `localhost`, 
 
 MHB includes a project-relative manifest and Service Worker for Home Screen use and an offline application shell. Open the deployed HTTPS site online once and allow its app shell to finish caching before trying offline use. The shell caches public application files only. Excel Import/Export still requires the SheetJS browser library to load online. Manual recording and rule-based Reflection are the same on Desktop and mobile and do not require AI.
 
-On iPhone, open the stable MHB HTTPS address in Safari, choose **Share**, then **Add to Home Screen**. Use the Home Screen app for ongoing recording because Safari and an installed Home Screen app may keep separate browser storage. Browser records remain tied to that app's origin and device. Export the workbook periodically for a human-owned copy. The owner has confirmed GitHub Pages at [the MHB web app](https://pnatlab.github.io/mindful-health-balance/). P1.3 physical-device verification and P2 Excel continuity are required before migrating real records.
+On iPhone, open the stable MHB HTTPS address in Safari, choose **Share**, then **Add to Home Screen**. Use the Home Screen app for ongoing recording because Safari and an installed Home Screen app may keep separate browser storage. Browser records remain tied to that app's origin and device. Export the workbook periodically for a human-owned copy. The owner has confirmed GitHub Pages at [the MHB web app](https://pnatlab.github.io/mindful-health-balance/). P1.4 physical-device verification and P2 Excel continuity are required before migrating real records.
 
-The header's **Recording date** selects the Daily form and the default Meal date. Clean forms follow the local day at focus/visibility/control/save boundaries; overnight drafts retain their contents and date. An overnight Meal Save may explicitly use Today for that meal alone: neither day's Daily draft is written, and the Meal confirmation shows its actual saved date. An unsaved Daily form stays on its selected date. A deliberately kept historical date is respected; existing Meal edits keep their saved date.
+The header's **Recording date** selects the Daily form. Clean forms follow the local day at focus/visibility/control/save boundaries; overnight unsaved Daily forms retain their selected date and contents. A deliberately kept historical date is respected.
 
-**Use Today for this draft** and Daily Save date choices never silently replace another date's draft. If a different meaningful destination draft exists, Cancel preserves both drafts and the original date. Proceeding retains changed source input under its original date, opens the existing destination for review, and pauses the current Save; choose Save again after reviewing. A source-write failure or unreadable draft blocks that transition without losing the in-memory form. Date selection without a collision writes no destination draft, including blanks. There is no automatic merge. No saved history or meal time is reassigned. Meal drafts remain in-memory; reload starts from today's Daily draft/saved row rather than automatically finding older drafts.
+**Use Today for this draft** and Daily Save date choices never silently replace another date's draft. If a different meaningful destination draft exists, Cancel preserves both drafts and the original date. Proceeding retains changed source input under its original date, opens the existing destination for review, and pauses the current Save; choose Save again after reviewing. A source-write failure or unreadable draft blocks that transition without losing the in-memory form. Date selection without a collision writes no destination draft, including blanks. There is no automatic merge. No saved history is reassigned. Reload starts from today's Daily draft/saved row rather than automatically finding older drafts.
 
 Each Daily Log save clears prior success and verifies the current write before reporting success. A quota, permission or readback failure retains the in-memory draft and reports that saving could not be confirmed. Draft autosave can also fail: keep the page open and retry after restoring storage access. Malformed storage still requires an explicit raw backup and known-good workbook recovery; nothing is automatically cleared or repaired. These browser checks are not a cross-tab transaction lock or a backup guarantee.
 
@@ -331,7 +322,7 @@ Thai documentation, field notes, and original design context remain available in
 
 ## Version History / Design Trace
 
-- **MHB 2.3 — Gentle Meal Composition, design trace**: introduced the Today Meal Composer and its earlier composition and uncertainty-aware sodium research. P1.2 exposes manual meal names, occasion/time, saved history and bounded meal-context recall. The historical nutrition-oriented implementation remains dormant.
+- **MHB 2.3 — Gentle Meal Composition, design trace**: introduced the Today Meal Composer and its earlier composition and uncertainty-aware sodium research. P1.2 retained name-first entry and optional occasion/time. P1.4 suspends the complete Meal experience while retaining records, export and explicit historical management.
 - **MHB 2.2 — Daily Log Gap Awareness**: derives the latest earlier log date and the time between saved dates at runtime, then uses a five-state rhythm only to shape one gentle Reflection opening. It does not add schema fields, persistence, streaks, rewards, penalties, or new interpretation.
 - **MHB 2.1 — Gentle Mind Note**: refreshed Mind Note around Observe → Keep → Release, balanced feeling groups, and gentler support/practice wording without changing schema, export/import, Reflection, or historical data compatibility.
 - **MHB 2.0 — Locked foundation**: Field Review, Guided Field Rooms, Signal Engine, User Intention Profile, Excel profile bridge, and profile-aware Today welcome remain the release baseline under MHB 2.3.

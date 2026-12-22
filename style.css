@@ -6038,6 +6038,11 @@ body[data-theme="dark"] .reflection-zen-button {
   margin-top: 18px;
 }
 
+#savedMealHistory[hidden],
+#manageHistoricalMeals[hidden] {
+  display: none;
+}
+
 #savedMealHistory .saved-meal-history {
   display: grid;
   gap: 12px;

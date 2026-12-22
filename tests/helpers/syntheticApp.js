@@ -31,6 +31,9 @@ function syntheticApp(options = {}) {
   };
   const nodes = new Map();
   function node(selector) {
+    if (selector === '#mealComposerTemplate' || selector === '#mealReflectionContextTemplate') {
+      return { content: { cloneNode: () => ({}) }, replaceWith() {} };
+    }
     if (!nodes.has(selector)) nodes.set(selector, { textContent: '', value: '', dataset: {}, classList: { add() {}, remove() {}, toggle() {} },
       setAttribute() {}, addEventListener(type, handler) { listeners[selector + ':' + type] = handler; }, querySelectorAll: () => [], focus() {} });
     return nodes.get(selector);
@@ -54,6 +57,9 @@ function syntheticApp(options = {}) {
   };
   vm.createContext(context);
   for (const file of ['js/config/appCapabilities.js', 'js/config/workbookSchema.js', 'js/config/reflectionRootMatrix.js', 'js/dailyLogStorageIntegrity.js', 'script.js']) {
+    if (file === 'script.js' && options.mealEnabled === true) {
+      context.window.MHBAppCapabilities = Object.freeze({ ...context.window.MHBAppCapabilities, meal: true });
+    }
     vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), context, { filename: file });
   }
   const run = code => vm.runInContext(code, context);
@@ -66,9 +72,10 @@ function syntheticApp(options = {}) {
     hasUnsavedDraft: () => Boolean(model.getDraft().mealId || model.getDraft().mealName || model.getDraft().items.length || model.getDraft().time || model.getDraft().mealType !== 'unspecified' || model.getDraft().mealLabel !== 'unnamed'),
     setDate: (date, settings) => model.setDate(date, settings)
   };
-  run('mealComposerUI = fixtureMealPanel;');
+  if (options.mealEnabled === true) run('mealComposerUI = fixtureMealPanel;');
   writes.length = 0; order.length = 0;
   function mountMealUI() {
+    if (options.mealEnabled !== true) throw Error('Meal UI tests must explicitly enable the capability');
     const handlers = {}, elements = new Map();
     const root = { contains: () => true, addEventListener: (type, handler) => { handlers[type] = handler; }, querySelector(selector) {
       if (!elements.has(selector)) elements.set(selector, { value: '', textContent: '', innerHTML: '', setAttribute() {}, focus() {}, scrollIntoView() {} });
