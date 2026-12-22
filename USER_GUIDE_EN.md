@@ -14,7 +14,7 @@ The app helps you record honest daily signals as structured local data across:
 
 This app is not a medical tool, not a diagnosis system, and not a replacement for professional care or medical follow-up.
 
-This guide describes **MHB 2.3 — Daily self-care (P1.4)**. Meal recording is suspended. Earlier Meal records remain separate from `Daily_Log` and eligible for Excel export to `Meal_Log`; the app does not migrate historical data or modify the protected Master workbook.
+This guide describes **v2.5 — Back to Balance** (P1.4 follow-up). Meal recording is suspended. Earlier Meal records remain separate from `Daily_Log` and eligible for Excel export to `Meal_Log`; the app does not migrate historical data or modify the protected Master workbook.
 
 You can review your records yourself or intentionally share an exported workbook with AI. You retain authority over the meaning of your data.
 

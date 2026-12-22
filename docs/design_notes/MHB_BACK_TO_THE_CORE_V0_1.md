@@ -56,3 +56,9 @@ To reconsider Meal internally, set `meal: true` in `js/config/appCapabilities.js
 ## 7. Remaining limitations and owner acceptance
 
 Physical iPhone P1.4 acceptance and deployed-revision verification remain pending. Recommended owner test after approved publication: verify absence of Meal controls in Today/Reflection, record synthetic hydration and drink, save daily data, check historical management only in Log if the test device has historical Meals, validate Home Screen offline reopen and local-day rollover. Actual iOS workbook download/import behavior, full historical Meal restoration, offline SheetJS, storage eviction recovery and P2 continuity remain outstanding. The scope did not introduce synchronization, a new backend, storage migration, nutrition or LLM integration. No owner health data, real Master workbook or existing browser store was accessed; no Git staging, commit, push, deployment or macOS bundle rebuild took place.
+
+## 8. Product version alignment follow-up — 2026-12-22
+
+The Human Owner selected **v2.5 — Back to Balance** as the current product identity, reflecting the cumulative move to a lightweight, mobile-accessible, local-first daily self-care experience. The older Meal implementation and research remain historical and internally preserved; v2.3 references in earlier design and research records continue to describe that earlier Meal release and were not rewritten. No v2.4 public release is asserted.
+
+The About and application information card and maintained current-release documentation now use `v2.5 — Back to Balance` consistently in Thai, English and Chinese. P1.4 remains the engineering milestone. The Service Worker shell advances from `v0.1.4` to `v0.1.5` only to deliver the updated label; it is a separate cache version and does not change product identity, lifecycle behavior or user storage.

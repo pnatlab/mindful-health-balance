@@ -36,7 +36,7 @@ Its portable data layer lets users review their own records and choose if and wh
 
 ## Current Version
 
-**MHB 2.3 — Daily self-care (P1.4 Back to the Core)**
+**v2.5 — Back to Balance** (P1.4 follow-up)
 
 Latest refinements include:
 
@@ -325,7 +325,7 @@ Thai documentation, field notes, and original design context remain available in
 - **MHB 2.3 — Gentle Meal Composition, design trace**: introduced the Today Meal Composer and its earlier composition and uncertainty-aware sodium research. P1.2 retained name-first entry and optional occasion/time. P1.4 suspends the complete Meal experience while retaining records, export and explicit historical management.
 - **MHB 2.2 — Daily Log Gap Awareness**: derives the latest earlier log date and the time between saved dates at runtime, then uses a five-state rhythm only to shape one gentle Reflection opening. It does not add schema fields, persistence, streaks, rewards, penalties, or new interpretation.
 - **MHB 2.1 — Gentle Mind Note**: refreshed Mind Note around Observe → Keep → Release, balanced feeling groups, and gentler support/practice wording without changing schema, export/import, Reflection, or historical data compatibility.
-- **MHB 2.0 — Locked foundation**: Field Review, Guided Field Rooms, Signal Engine, User Intention Profile, Excel profile bridge, and profile-aware Today welcome remain the release baseline under MHB 2.3.
+- **MHB 2.0 — Locked foundation**: Field Review, Guided Field Rooms, Signal Engine, User Intention Profile, Excel profile bridge, and profile-aware Today welcome remain part of the release foundation under v2.5.
 - **MHB 2.0 design trace**: Earlier internal slices such as Field Review Slice A, Field Review UI v2/v2.1/v2.2/v2.3, Guided Reading, and User Intention Profile U0-U4 are historical implementation steps inside the MHB 2.0 release, not separate current versions.
 - **v1.9.9 — Mindful Practice Context and User-Owned Field Memory Refinement**: adds Practice Context, `Practice_Note`, honest data copy, source-aware safe merge, three-layer save status, ordered mind scale, NuTuenSai voice cadence, low-data micro-continuity, and Reflection anti-repetition.
 - **v1.9.8c — Reflection Sentence Smoothing**: reduces repeated connectors and uses short paragraphs so input-grounded reflection reads more naturally.

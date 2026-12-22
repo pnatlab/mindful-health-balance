@@ -1,6 +1,6 @@
 # Mindful Health Balance Design Notes
 
-This folder contains design notes for Mindful Health Balance history, the current MHB 2.3 runtime direction, and bounded future work.
+This folder contains design notes for Mindful Health Balance history, the current v2.5 — Back to Balance release direction, and bounded future work. P1.4 is the engineering milestone; the PWA application-shell cache version is maintained separately.
 
 Source files are currently kept flat in this folder for path stability. This README groups them by topic for easier reading, but it is organizational only. Do not treat this grouping as a physical folder migration yet.
 

@@ -191,8 +191,46 @@ test('the shared manual-only release configuration is cached in both entry point
     assert.deepEqual(calls, [meal && enabled ? 'initialize' : './index.html']);
   }
   const { CACHE_NAME, SHELL_ASSETS } = getWorkerConstants();
-  assert.equal(CACHE_NAME, 'mhb-app-shell-v0.1.4');
+  assert.equal(CACHE_NAME, 'mhb-app-shell-v0.1.5');
   assert.ok(SHELL_ASSETS.includes('./js/config/appCapabilities.js'));
+});
+
+test('the current product identity is aligned across locales and distinct from the PWA cache version', () => {
+  const fixture = syntheticApp({
+    daily: JSON.stringify([{ Date: '2026-12-22', Water_ml: 250, Energy: 'steady' }]),
+    values: {
+      mhb_user_intention_profile_v1: JSON.stringify({ displayName: 'Synthetic', addressStyle: 'neutral' }),
+      mhb_meal_records_v1: JSON.stringify([{ id: 'synthetic-meal-1', mealName: 'Synthetic meal' }])
+    }
+  });
+  const persistedBefore = [...fixture.values.entries()];
+  const productLabel = 'v2.5 — Back to Balance';
+  assert.equal(fixture.context.window.MHBAppCapabilities.meal, false);
+  assert.equal(fixture.run('MEAL_ENABLED'), false);
+
+  for (const language of ['th', 'en', 'zh']) {
+    fixture.run(`currentLanguage = '${language}'`);
+    assert.equal(fixture.run('t("version")'), productLabel, `${language} product label`);
+  }
+
+  const index = read('index.html');
+  assert.match(index, /<p class="version" data-i18n="version">v2\.5 — Back to Balance<\/p>/);
+  assert.doesNotMatch(index, /v2\.3/);
+
+  const { CACHE_NAME } = getWorkerConstants();
+  assert.equal(CACHE_NAME, 'mhb-app-shell-v0.1.5');
+  assert.notEqual(CACHE_NAME, productLabel);
+
+  for (const guide of ['USER_GUIDE_EN.md', 'USER_GUIDE_TH.md', 'USER_GUIDE_ZH.md']) {
+    const guideText = read(guide);
+    assert.ok(guideText.includes(productLabel), `${guide} current product label`);
+    assert.doesNotMatch(guideText, /MHB 2\.3/);
+  }
+  assert.match(read('README.md'), /\*\*v2\.5 — Back to Balance\*\*/);
+  assert.match(read('docs/MINDFUL_HEALTH_BALANCE_CONTEXT_BUNDLE.md'), /v2\.5 — Back to Balance/);
+  assert.match(read('docs/design_notes/MHB_BACK_TO_THE_CORE_V0_1.md'), /P1\.4 remains the engineering milestone/);
+  assert.deepEqual([...fixture.values.entries()], persistedBefore, 'synthetic records and profile are unchanged');
+  assert.deepEqual(fixture.writes, [], 'the version label does not write to personal storage');
 });
 
 test('the existing app information card discloses the rule-based reflection mechanism in each language', () => {
