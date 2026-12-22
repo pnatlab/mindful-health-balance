@@ -764,6 +764,7 @@
         <p class="section-kicker" data-i18n="tabLog">Log</p>
         <h2 id="logViewTitle" data-i18n="logViewTitle">Log & Export</h2>
         <p class="section-helper" data-i18n="logViewHelper">ดูบันทึกย้อนหลังและแลกเปลี่ยนข้อมูล Excel (ยังนำเข้ามื้ออาหารจาก Meal_Log ไม่ได้)</p>
+        <button type="button" class="subtle-link-button data-guide-link" id="openDataContinuityGuide" data-i18n="dataGuideLink">Record &amp; Keep Your Data</button>
       </div>
 
       <section class="control-panel log-actions">
@@ -855,11 +856,41 @@
         <p data-i18n="aboutFree"></p>
         <p class="about-signature">— pnat2026</p>
         <p class="version" data-i18n="version">v2.5 — Back to Balance</p>
+        <section class="about-responsibility-section" aria-labelledby="developerMessageTitle">
+          <h3 id="developerMessageTitle" data-i18n="developerMessageTitle">A note from the developer</h3>
+          <p class="about-copy-block" data-i18n="developerMessageBody"></p>
+          <p class="about-copy-block"><span data-i18n="developerMessageContact"></span> <a class="about-email-link" href="mailto:peeranat.earth@gmail.com">peeranat.earth@gmail.com</a></p>
+          <p class="about-copy-block about-sensitive-reminder" data-i18n="developerMessageSensitiveReminder"></p>
+          <p class="about-copy-block" data-i18n="developerMessageThanks"></p>
+          <p class="about-signature">— pnat2026</p>
+        </section>
+        <section class="about-responsibility-section" aria-labelledby="privacyDataTitle">
+          <h3 id="privacyDataTitle" data-i18n="privacyDataTitle">Privacy &amp; Data Ownership</h3>
+          <p class="about-copy-block" data-i18n="aboutData"></p>
+          <p class="about-copy-block" data-i18n="privacyDataStorageLimit"></p>
+          <details class="about-technical-details">
+            <summary data-i18n="privacyTechnicalSummary">Storage and network details</summary>
+            <p class="about-copy-block" data-i18n="privacyDataOrigin"></p>
+            <p class="about-copy-block" data-i18n="privacyDataNetwork"></p>
+            <p class="about-copy-block" data-i18n="privacyHostingNote"></p>
+            <p class="about-links"><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer" data-i18n="privacyHostingLink">GitHub General Privacy Statement</a></p>
+          </details>
+          <p class="about-data-motto" data-i18n="privacyDataMotto">Your data. Your ownership.</p>
+        </section>
+        <section class="about-responsibility-section data-continuity-guide" id="dataContinuityGuide" aria-labelledby="dataGuideTitle">
+          <h3 id="dataGuideTitle" data-i18n="dataGuideTitle" tabindex="-1">Record &amp; Keep Your Data</h3>
+          <ol class="data-guide-steps">
+            <li><span class="data-guide-number" aria-hidden="true">1</span><div><h4 data-i18n="dataGuideRecordTitle">Record</h4><p data-i18n="dataGuideRecordText"></p></div></li>
+            <li><span class="data-guide-number" aria-hidden="true">2</span><div><h4 data-i18n="dataGuideSaveTitle">Save</h4><p data-i18n="dataGuideSaveText"></p></div></li>
+            <li><span class="data-guide-number" aria-hidden="true">3</span><div><h4 data-i18n="dataGuideExportTitle">Export</h4><p data-i18n="dataGuideExportText"></p></div></li>
+            <li><span class="data-guide-number" aria-hidden="true">4</span><div><h4 data-i18n="dataGuideImportTitle">Import</h4><p data-i18n="dataGuideImportText"></p></div></li>
+          </ol>
+          <p class="about-copy-block data-guide-warning" data-i18n="dataGuideWarning"></p>
+        </section>
         <p class="app-info-note">
           <strong data-i18n="noticeTitle">เกี่ยวกับการสะท้อนของ NuTuenSai</strong>
           <span data-i18n="noticeText">Mindful Health Balance ถ่ายทอดส่วนหนึ่งของรูปแบบการสื่อสารของ NuTuenSai และแนวคิดจาก MindfulSystem × AI (MSxAI) ข้อความสะท้อนรวมถึงถ้อยคำเฉพาะบุคคลในเวอร์ชันนี้สร้างจากข้อมูลที่คุณบันทึก ผ่านกฎและรูปแบบภาษาที่ออกแบบไว้ล่วงหน้า โดยไม่มีโมเดลภาษาขนาดใหญ่ (LLM) ทำงานอยู่เบื้องหลัง เราเลือกให้ประสบการณ์นี้เรียบง่าย เพื่อสนับสนุนการรับรู้และดูแลตัวเอง โดยให้คุณเป็นผู้ตัดสินใจ แอปนี้ไม่ใช่เครื่องมือทางการแพทย์</span>
         </p>
-        <p class="app-info-note" data-i18n="aboutData"></p>
         <p class="about-links"><a href="https://github.com/pnatlab/mindful-health-balance" data-i18n="aboutSource">Source code</a></p>
       </div>
       <div class="app-settings-controls">

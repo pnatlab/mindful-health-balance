@@ -18,6 +18,14 @@ Mindful Health Balance by MSxAI 是一款轻量、本地优先的日常自我照
 
 应用的价值不在于成为生产级 SaaS，而在于提供一个由用户拥有、可以导出、可以检查，并能由用户主动交给 AI 协助反思的个人数据层。数据的最终意义仍由用户决定。
 
+### 隐私、存储与数据延续
+
+当前表单草稿、Daily Log、个人资料、语言和主题保存在此设备的浏览器存储中。MHB 无需账户，没有集中式健康记录数据库，也不会自动跨设备同步。MHB 不会加密浏览器存储，它也不是永久备份。当前 GitHub Pages 地址与同一 origin 下的其他页面共享 `pnatlab.github.io`；项目路径和 MHB 前缀 key 不是安全边界。GitHub 表示，GitHub Pages 会记录并保存访问者 IP 地址以维护服务安全。
+
+在线打开页面时，浏览器会从 `cdn.sheetjs.com` 请求用于 Excel 的 SheetJS。该脚本在同一页面环境中运行，应用代码不会把工作簿附加到脚本请求中。应用 shell 缓存完成后，日常记录和本地规则 Reflection 可离线使用；请不要依赖离线 Excel。详情请查看 关于 → **隐私与数据归属**。
+
+导出的 Excel 可能包含 Daily Log 行、Reflection 文字、摘要与说明工作表、历史 `Meal_Log` 和已保存的 `User_Intention_Profile`，其中可能有 Mind Note 等个人内容。导入会先显示预览，并在确认后替换目标设备的整份 Daily Log，不会合并或同步；个人资料另行确认。Meal history、草稿、语言和主题不会恢复。导入前请先导出目标设备已有记录。
+
 ## 2. 什么时候使用
 
 可以在一天中的三个自然时点轻量使用：
@@ -40,7 +48,7 @@ TH | EN | 中文
 
 默认语言为泰语。选择语言后，应用会把设置保存在当前浏览器的 localStorage key `mindfulHealthLanguage` 中。
 
-切换语言只会改变界面文字，以及之后新生成的 Reflection。它不会删除已有 Daily Log，也不会把数据上传到云端。
+切换语言会改变界面文字和之后生成的 Reflection 语言，并把语言偏好保存在当前浏览器。语言控件不会传输健康记录。页面另行请求 SheetJS 的情况请查看“隐私与数据归属”。
 
 ## 2.2 欢迎镜面
 
@@ -400,7 +408,7 @@ Meal_Log 仅供导出。确认预览会说明是否含此表及其不导入的�
 
 Daily Log 与可选 profile 分别报告结果，不是同一个原子事务。profile 写入失败会单独说明，不会回滚已导入的 Daily Log。请保留可信的 Daily Log 工作簿用于恢复；Meal_Log 不是完整餐食备份，跨标签页写入也没有原子锁。
 
-Import 不是 auto-sync。主要数据仍在当前浏览器/localStorage，不会自动上传到任何地方。
+MHB 的主动记录路径读取和写入浏览器/localStorage；应用没有记录上传接口或自动同步。在线时页面仍会通过网络请求应用资源和 SheetJS。外部脚本与托管服务边界请查看 关于 → 隐私与数据归属。
 
 ## 6. 如何打开应用
 

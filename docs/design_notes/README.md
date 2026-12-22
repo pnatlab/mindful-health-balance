@@ -9,6 +9,7 @@ Future folder migration may happen later as a dedicated docs patch.
 ## Current capability boundary and historical Meal contract
 
 - [MHB_LIVING_BALANCE_VISUAL_EXPERIENCE_V0_1.md](MHB_LIVING_BALANCE_VISUAL_EXPERIENCE_V0_1.md) — P1.5 Living Balance, mobile-first presentation, compact Reflection focus, Overview, About, and P1.5.1 Welcome preference access and Daily Signal feedback.
+- [MHB_RESPONSIBLE_SHARING_AND_DATA_TRANSPARENCY_V0_1.md](MHB_RESPONSIBLE_SHARING_AND_DATA_TRANSPARENCY_V0_1.md) — P1.6 evidence audit of local storage, origin, network, persistence, Excel continuity and public-facing guidance.
 
 - [MHB_BACK_TO_THE_CORE_V0_1.md](MHB_BACK_TO_THE_CORE_V0_1.md) — P1.4 current core experience, dormant Meal implementation, historical data management and unchanged Meal_Log export.
 - [MHB_CAPABILITY_AND_UX_ALIGNMENT_V0_1.md](MHB_CAPABILITY_AND_UX_ALIGNMENT_V0_1.md) — P1.2 capability matrix, compact profile, dormant context and lightweight meal inputs; P1.3 transparency and P1.4 follow-up.

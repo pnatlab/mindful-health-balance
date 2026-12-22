@@ -191,7 +191,7 @@ test('the shared manual-only release configuration is cached in both entry point
     assert.deepEqual(calls, [meal && enabled ? 'initialize' : './index.html']);
   }
   const { CACHE_NAME, SHELL_ASSETS } = getWorkerConstants();
-  assert.equal(CACHE_NAME, 'mhb-app-shell-v0.1.7');
+  assert.equal(CACHE_NAME, 'mhb-app-shell-v0.1.8');
   assert.ok(SHELL_ASSETS.includes('./js/config/appCapabilities.js'));
 });
 
@@ -218,7 +218,7 @@ test('the current product identity is aligned across locales and distinct from t
   assert.doesNotMatch(index, /v2\.3/);
 
   const { CACHE_NAME } = getWorkerConstants();
-  assert.equal(CACHE_NAME, 'mhb-app-shell-v0.1.7');
+  assert.equal(CACHE_NAME, 'mhb-app-shell-v0.1.8');
   assert.notEqual(CACHE_NAME, productLabel);
 
   for (const guide of ['USER_GUIDE_EN.md', 'USER_GUIDE_TH.md', 'USER_GUIDE_ZH.md']) {
@@ -236,7 +236,7 @@ test('the current product identity is aligned across locales and distinct from t
 test('the existing app information card discloses the rule-based reflection mechanism in each language', () => {
   const f = syntheticApp({ values: { mhb_user_intention_profile_v1: JSON.stringify({ displayName: 'Synthetic', addressStyle: 'polite_name', preferredTone: 'concise' }) } });
   const html = read('index.html');
-  const info = html.match(/<section class="app-info-settings"[\s\S]*?<\/section>/)[0];
+  const info = html.slice(html.indexOf('<section class="app-info-settings"'), html.indexOf('<div class="app-settings-controls">'));
   assert.match(info, /data-i18n="noticeTitle"/);
   assert.match(info, /data-i18n="noticeText"/);
   assert.equal((html.match(/data-i18n="noticeText"/g) || []).length, 1);

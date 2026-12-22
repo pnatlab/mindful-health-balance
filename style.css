@@ -8701,8 +8701,31 @@ td:nth-child(10) {
 .about-signature { color: var(--text-soft); font-style: italic; margin: 12px 0; }
 .about-view .app-info-note { text-align: left; margin: 16px 0 0; line-height: 1.6; }
 .about-links a { color: var(--text-main); display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+.about-responsibility-section { border-top: 1px solid var(--border-soft); margin-top: 22px; padding-top: 20px; text-align: left; }
+.about-responsibility-section > h3 { margin: 0 0 10px; color: var(--text-main); font-size: 1.08rem; line-height: 1.35; }
+.about-copy-block { margin: 8px 0; color: var(--text-soft); font-size: .93rem; line-height: 1.65; text-align: left; white-space: pre-line; }
+.about-sensitive-reminder { font-weight: 700; color: var(--text-main); }
+.about-email-link { color: var(--text-main); display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; overflow-wrap: anywhere; }
+.about-technical-details { margin-top: 12px; padding: 0 12px; border: 1px solid var(--border-soft); border-radius: 14px; text-align: left; }
+.about-technical-details > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--text-main); font-weight: 700; }
+.about-technical-details > p:first-of-type { margin-top: 4px; }
+.about-technical-details .about-links { margin: 0 0 8px; }
+.about-data-motto { margin: 14px 0 0; color: var(--text-main); font-weight: 750; }
+.data-guide-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 0; margin: 12px 0; padding: 0; list-style: none; text-align: left; }
+.data-guide-steps > li { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: start; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border-soft); }
+.data-guide-number { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--button-soft-bg); color: var(--text-main); font-weight: 800; }
+.data-guide-steps h4 { margin: 2px 0 5px; color: var(--text-main); font-size: .93rem; line-height: 1.35; }
+.data-guide-steps p { margin: 0; color: var(--text-soft); font-size: .84rem; line-height: 1.55; white-space: pre-line; }
+.data-guide-warning { padding: 10px 12px; border-left: 3px solid var(--accent); border-radius: 8px; background: var(--button-soft-bg); }
+.data-guide-link { margin-top: 6px; padding: 6px 0; border: 0; background: transparent; color: var(--accent-strong, var(--text-main)); text-decoration: underline; }
+.about-responsibility-section h3:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .about-view .app-settings-controls { width: 100%; min-width: 0; justify-items: center; border-top: 1px solid var(--border-soft); padding-top: 16px; }
 .about-view .app-settings-controls button { min-height: 44px; }
+
+@media (max-width: 560px) {
+  .data-guide-steps { grid-template-columns: minmax(0, 1fr); }
+  .data-guide-steps > li { padding: 10px 0; }
+}
 
 @media (max-width: 820px) {
   .app-shell { width: min(100% - 24px, 1160px); padding-top: max(12px, env(safe-area-inset-top)); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }

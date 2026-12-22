@@ -34,6 +34,16 @@ The app is designed around honest data, human agency, and non-coercive UX. It do
 
 Its portable data layer lets users review their own records and choose if and when to share them for assisted reflection.
 
+## Privacy, Storage, and Data Continuity
+
+MHB requires no account and has no central health-record database or automatic cross-device sync. The current form, saved Daily Log, profile, language, theme, and historical Meal data use browser storage. Reflection uses local rules and language patterns. The app code has no telemetry or record-upload endpoint.
+
+The GitHub Pages address uses origin `https://pnatlab.github.io`; browser storage is scoped to that origin, not just the `/mindful-health-balance/` project path. MHB's storage-key names do not create a browser security boundary. Local browser storage is not encrypted by MHB and is not a guaranteed backup. Clearing site data, losing access to storage, or changing browsers or devices can make records unavailable.
+
+The page requests SheetJS from `cdn.sheetjs.com` for Excel support. The script runs in the page context; the application's Excel code reads or writes workbook data locally and does not attach a workbook to the script request. This third-party runtime request is not an isolated data boundary. After the application shell has cached successfully, ordinary recording and local Reflection can work offline; Excel import/export requires SheetJS to load.
+
+Use `Overview → Log & Excel → Export Master Excel` periodically. A workbook can include saved Daily Log and Reflection information, summaries, guidance sheets, historical `Meal_Log`, and a saved `User_Intention_Profile`. It can contain personal notes. Import previews and replaces the destination's entire Daily Log only after confirmation; it does not merge or sync. A profile sheet is handled with separate confirmation. `Meal_Log`, drafts, language, and theme are not restored, so Excel is not a complete application backup. For more detail, open About → **Privacy & Data Ownership** and **Record & Keep Your Data**. GitHub's [General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) describes the hosting provider's handling of technical information; GitHub states that GitHub Pages visitor IP addresses are logged and stored for service security.
+
 ## Current Version
 
 **v2.5 — Back to Balance** (P1.5 Living Balance)
@@ -326,6 +336,7 @@ Thai documentation, field notes, and original design context remain available in
 
 ## Version History / Design Trace
 
+- **P1.6 — Responsible Sharing & Data Transparency**: aligns About and user guidance with inspected storage, origin, network, persistence, and Excel behavior. It adds a compact Record → Save → Export → Import guide and developer contact route. Product v2.5 is unchanged; the PWA shell is `v0.1.8`.
 - **P1.5.1 — Welcome Accessibility & Signal Feedback**: exposes the existing Thai/English/Chinese and Auto/Light/Dark preferences on Welcome and restores the original Daily Signal card dots and value summaries. Product v2.5 and signal/data logic are unchanged; the PWA shell is `v0.1.7`.
 - **P1.5 — Living Balance**: visual summary, Mind Note preview, compact Reflection focus selection, Overview and About. Product v2.5 is unchanged; the separately versioned PWA shell is `v0.1.6`.
 

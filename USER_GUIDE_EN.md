@@ -18,6 +18,14 @@ This guide describes **v2.5 — Back to Balance** (P1.5 Living Balance). Meal re
 
 You can review your records yourself or intentionally share an exported workbook with AI. You retain authority over the meaning of your data.
 
+### Privacy, storage, and continuity
+
+MHB stores drafts, Daily Log, profile, language, and theme in browser storage. It has no account, central health-record database, or automatic cross-device sync. Browser storage is not encrypted by MHB and is not a permanent backup. On the current GitHub Pages address, the repository path shares the `pnatlab.github.io` origin with other pages; the path and MHB-prefixed keys are not a security boundary. GitHub states that GitHub Pages visitor IP addresses are logged and stored for service security.
+
+The online page requests SheetJS from `cdn.sheetjs.com` for Excel. That third-party script runs in the page context; the application does not attach a workbook to the script request. Daily recording and rule-based Reflection can work offline after the app shell has been cached, but do not rely on Excel while offline. See About → **Privacy & Data Ownership** for the network and storage details.
+
+Exported Excel can contain Daily Log rows, Reflection text, summaries and guide sheets, historical `Meal_Log`, and an optional saved `User_Intention_Profile`. It may contain personal notes. Import previews and replaces the destination's entire Daily Log after confirmation; it does not merge or synchronize. A profile is imported only with separate confirmation. Meal history, drafts, language, and theme are not restored. Export the destination's existing records before importing.
+
 ## 2. When To Use It
 
 You can use the app lightly at three natural moments:
@@ -44,7 +52,7 @@ The selected language is saved in the browser through localStorage:
 mindfulHealthLanguage
 ```
 
-Changing language only changes the interface text and future generated reflections. It does not delete saved Daily Logs, and it does not upload data anywhere.
+Changing language changes interface text and the language used for future generated Reflection, and stores the preference in this browser. The language control does not transmit health records. The page's separate SheetJS network request is described under Privacy & Data Ownership.
 
 ## 4. Welcome Glass
 
@@ -426,7 +434,7 @@ The file includes these main sheets:
 - User_Intention_Profile (optional)
 - Meal_Log
 
-Use this file to back up Daily Log data or review a longer period in Excel. Meal_Log provides meal-level context only and cannot restore full Meals.
+Use this file as a portable copy of supported Daily Log and optional profile data, or to review a longer period in Excel. It is not a complete application backup. Meal_Log provides meal-level context only and cannot restore full Meals; drafts and language/theme preferences are not included.
 
 `Summary` is a JavaScript-calculated static export sheet, not Excel formulas and not AI analysis. It includes `Total_Logs` for row count, `Unique_Days` for unique logged dates, average water, high-load days, low-sleep days, sweet-drink days, most common mind state, and `Summary_Note`.
 
@@ -472,7 +480,7 @@ If the workbook contains a valid `User_Intention_Profile` sheet, the app shows a
 
 Daily Log and the optional profile have separate outcomes, not an atomic transaction. A profile failure is reported separately and does not roll back an already imported Daily Log. Keep a known-good Daily Log workbook for recovery; Meal_Log is not a complete Meal backup. Concurrent-tab writes are not atomically locked.
 
-The core data is local-only in the browser/localStorage. There is no auto-upload.
+MHB's active record paths read and write browser/localStorage; the app has no record-upload endpoint or automatic sync. The page still requests app assets and the SheetJS library from the network when online. See About → Privacy & Data Ownership for the external-script and hosting boundaries.
 
 ## 21. How To Open The App
 
