@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#f7f6ff">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -33,12 +33,8 @@
 </head>
 <body>
   <section class="welcome-overlay" id="welcomeOverlay" aria-labelledby="welcomeTitle" aria-modal="true" role="dialog">
-    <div class="welcome-glow" aria-hidden="true"></div>
     <div class="welcome-card">
-      <div class="loop-mark" aria-hidden="true">
-        <span></span>
-      </div>
-      <p class="section-kicker" data-i18n="welcomeKicker">PNAT2026 HEALTH BALANCE</p>
+      <img class="welcome-brand" src="assets/brand/mhb-header-mark.png" alt="Mindful Health Balance">
       <h2 id="welcomeTitle" data-i18n="welcomeTitle">ยินดีต้อนรับกลับมา</h2>
       <p class="welcome-subtitle" data-i18n="welcomeSubtitle">ดูแลคนอื่นมาเยอะแล้ว<br>อย่าลืมดูแลตัวเองด้วยน๊าา</p>
       <blockquote data-i18n="welcomeQuote">สมดุลเริ่มจากการเห็น ไม่ใช่การฝืน</blockquote>
@@ -65,88 +61,113 @@
     </header>
 
     <nav class="view-tabs" data-i18n-aria-label="viewTabsAria" aria-label="Mindful Health Balance views">
-      <button type="button" data-view="today" data-i18n="tabToday">วันนี้</button>
-      <button type="button" data-view="reflection" data-i18n="tabReflection">Reflection/NuTuenSai</button>
-      <button type="button" data-view="field-review" data-i18n="tabFieldReview">ประมวลข้อมูล</button>
-      <button type="button" data-view="log" data-i18n="tabLog">Log</button>
-      <button type="button" data-view="intention-profile" data-i18n="tabProfile">โปรไฟล์</button>
+      <button type="button" data-view="today"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C8 9 5 12 5 16a7 7 0 0014 0c0-4-3-7-7-13Z"/></svg><span data-i18n="tabToday">วันนี้</span></button>
+      <button type="button" data-view="reflection"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18 9 9 0 000-18ZM8 12h8M12 8v8"/></svg><span data-i18n="tabReflection">สะท้อน</span></button>
+      <button type="button" data-view="overview"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V12m8 7V5m8 14V9M3 21h18"/></svg><span data-i18n="tabOverview">ภาพรวม</span></button>
+      <button type="button" data-view="intention-profile"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4 4 0 100-8 4 4 0 000 8ZM4 21v-2a8 8 0 0116 0v2"/></svg><span data-i18n="tabProfile">โปรไฟล์</span></button>
+      <button type="button" data-view="about"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18 9 9 0 000-18ZM12 11v6m0-9v.1"/></svg><span data-i18n="tabAbout">เกี่ยวกับ</span></button>
     </nav>
-    <div class="daily-save-status is-empty" id="dailySaveStatus" aria-live="polite">
-      <span class="daily-save-status-dot" aria-hidden="true"></span>
-      <span id="dailySaveStatusText" data-i18n="dailySaveStatusEmpty">วันนี้ยังไม่มี Daily Log — เติมเท่าที่จริงแล้วบันทึกเมื่อพร้อม</span>
-    </div>
+    <nav class="overview-tabs" id="overviewTabs" data-i18n-aria-label="tabOverview" aria-label="Overview" hidden>
+      <button type="button" data-overview-view="field-review" data-i18n="overviewReview">Local Field Review</button>
+      <button type="button" data-overview-view="log" data-i18n="overviewLog">Log &amp; Excel</button>
+    </nav>
     <p class="save-status global-status" id="saveStatus" aria-live="polite"></p>
 
     <section class="view-panel is-active" data-view-panel="today" aria-labelledby="todayViewTitle">
-      <div class="view-heading">
-        <p class="section-kicker" data-i18n="tabToday">วันนี้</p>
-        <h2 id="todayViewTitle" data-i18n="todayViewTitle">สัญญาณวันนี้</h2>
-        <div class="today-step-status" aria-live="polite">
-          <span class="soft-badge" id="todayStepIndicator" data-i18n="todayStepOneLabel">สัญญาณวันนี้ 1/2</span>
-          <p class="section-helper" id="todayStepHelper" data-i18n="todayStepOneHelper">ค่อย ๆ เติมสัญญาณวันนี้: ภาวะใจ น้ำ เครื่องดื่ม และงาน/กิจกรรม</p>
-          <p class="section-helper honest-data-note" data-i18n="honestDataTodayNote">เติมเท่าที่จริงก็พอ ข้อมูลที่จริงสำคัญกว่าข้อมูลที่ครบ</p>
-          <div class="today-step-switcher" role="group" aria-label="Today flow steps" data-i18n-aria-label="todayStepSwitcherAria">
-            <button type="button" class="today-step-tab is-active" data-today-step-switch="1" aria-current="step" data-i18n="todayStepOneLabel">สัญญาณวันนี้ 1/2</button>
-            <button type="button" class="today-step-tab" data-today-step-switch="2" data-i18n="todayStepTwoLabel">ภาวะใจวันนี้ 2/2</button>
-          </div>
+      <section class="living-balance" aria-labelledby="todayViewTitle">
+        <header class="living-heading">
+          <h2 id="todayViewTitle">Living Balance</h2>
+          <p data-i18n="livingCurrentForm">สัญญาณในฟอร์มปัจจุบัน</p>
+        </header>
+        <div class="living-projection">
+          <svg class="living-orb" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="livingBase"><stop offset="0" stop-color="#edf9ff"/><stop offset="1" stop-color="#9faddb" stop-opacity=".21"/></radialGradient>
+              <radialGradient id="livingWater"><stop stop-color="#60b8e5"/><stop offset="1" stop-color="#8fd8f0" stop-opacity=".14"/></radialGradient>
+              <radialGradient id="livingDrinks"><stop stop-color="#dfa875"/><stop offset="1" stop-color="#f6d6a6" stop-opacity=".12"/></radialGradient>
+              <radialGradient id="livingRest"><stop stop-color="#a69ae6"/><stop offset="1" stop-color="#d2c9f3" stop-opacity=".12"/></radialGradient>
+              <radialGradient id="livingActivity"><stop stop-color="#7ac7b2"/><stop offset="1" stop-color="#b8e7cb" stop-opacity=".12"/></radialGradient>
+              <radialGradient id="livingEnergy"><stop stop-color="#e7bd70"/><stop offset="1" stop-color="#f6dfa9" stop-opacity=".1"/></radialGradient>
+              <radialGradient id="livingMind"><stop stop-color="#be9bdb"/><stop offset="1" stop-color="#e2c4f3" stop-opacity=".13"/></radialGradient>
+              <radialGradient id="livingPractice"><stop stop-color="#91c9bf"/><stop offset="1" stop-color="#d1f2e8" stop-opacity=".1"/></radialGradient>
+            </defs>
+            <circle cx="120" cy="120" r="112" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="1"/>
+            <circle cx="120" cy="120" r="99" fill="url(#livingBase)" stroke="#9db1da" stroke-opacity=".45"/>
+            <g class="living-lobes">
+              <ellipse data-living-layer="hydration" cx="82" cy="82" rx="50" ry="42" transform="rotate(-32 82 82)" fill="url(#livingWater)"/>
+              <ellipse data-living-layer="drinks" cx="158" cy="71" rx="38" ry="44" transform="rotate(25 158 71)" fill="url(#livingDrinks)"/>
+              <ellipse data-living-layer="rest" cx="173" cy="126" rx="44" ry="49" transform="rotate(12 173 126)" fill="url(#livingRest)"/>
+              <ellipse data-living-layer="activity" cx="151" cy="180" rx="49" ry="35" transform="rotate(20 151 180)" fill="url(#livingActivity)"/>
+              <ellipse data-living-layer="energy" cx="83" cy="178" rx="43" ry="39" transform="rotate(-25 83 178)" fill="url(#livingEnergy)"/>
+              <ellipse data-living-layer="mind" cx="64" cy="128" rx="33" ry="45" transform="rotate(-12 64 128)" fill="url(#livingMind)"/>
+              <ellipse data-living-layer="practice" cx="121" cy="119" rx="43" ry="43" transform="rotate(0 121 119)" fill="url(#livingPractice)"/>
+            </g>
+            <circle cx="120" cy="120" r="100" fill="none" stroke="#eef8ff" stroke-opacity=".5"/>
+            <path d="M54 88Q82 25 137 34" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <dl class="living-legend" aria-label="Living Balance">
+            <div data-living-signal="hydration"><dt><span aria-hidden="true">💧</span><span data-i18n="livingHydration"></span></dt><dd data-living-value="hydration"></dd></div>
+            <div data-living-signal="drinks"><dt><span aria-hidden="true">☕</span><span data-i18n="livingDrinks"></span></dt><dd data-living-value="drinks"></dd></div>
+            <div data-living-signal="rest"><dt><span aria-hidden="true">☾</span><span data-i18n="livingRest"></span></dt><dd data-living-value="rest"></dd></div>
+            <div data-living-signal="activity"><dt><span aria-hidden="true">↗</span><span data-i18n="livingActivity"></span></dt><dd data-living-value="activity"></dd></div>
+            <div data-living-signal="energy"><dt><span aria-hidden="true">✦</span><span data-i18n="livingEnergy"></span></dt><dd data-living-value="energy"></dd></div>
+            <div data-living-signal="mind"><dt><span aria-hidden="true">♡</span><span data-i18n="livingMind"></span></dt><dd data-living-value="mind"></dd></div>
+            <div data-living-signal="practice"><dt><span aria-hidden="true">◉</span><span data-i18n="livingPractice"></span></dt><dd data-living-value="practice"></dd></div>
+          </dl>
+        </div>
+        <div class="daily-save-status is-empty" id="dailySaveStatus" aria-live="polite">
+          <span class="daily-save-status-dot" aria-hidden="true"></span>
+          <span id="dailySaveStatusText" data-i18n="dailySaveStatusEmpty"></span>
+        </div>
+        <div class="living-note">
+          <div class="living-note-heading"><h3 data-i18n="mindNoteTitle">Mind Note</h3><span id="livingNoteStatus"></span></div>
+          <details id="livingNoteDetails"><summary><span id="livingNoteExcerpt"></span> <span class="living-read-note" data-i18n="livingReadNote">อ่านทั้งหมด</span></summary><p id="livingNoteFull"></p></details>
+          <p id="livingNoteEmpty" data-i18n="livingNoteEmpty">หากอยากเขียน ค่อยกลับมาเติมได้</p>
+          <button type="button" class="ghost-button" id="editLivingNote" data-i18n="livingEditNote">เปิด Mind Note</button>
+        </div>
+      </section>
+      <div class="today-step-status" aria-live="polite">
+        <div class="today-step-switcher" role="group" data-i18n-aria-label="todayStepSwitcherAria" aria-label="Today flow steps">
+          <button type="button" class="today-step-tab is-active" data-today-step-switch="1" aria-current="step" data-i18n="todayStepOneLabel">สัญญาณวันนี้</button>
+          <button type="button" class="today-step-tab" data-today-step-switch="2" data-i18n="todayStepTwoLabel">Mind Note</button>
         </div>
       </div>
 
       <section class="dashboard-grid today-grid today-cockpit-layout" aria-label="Mindful Health Balance dashboard">
       <article class="glass-card daily-signal-cockpit" data-today-step="1" aria-labelledby="dailySignalCockpitTitle">
-        <div class="card-heading">
-          <div>
-            <p class="section-kicker" data-i18n="dailySignalCockpitKicker">Daily Signal Cockpit</p>
-            <h2 id="dailySignalCockpitTitle" data-i18n="dailySignalCockpitTitle">แผงสัญญาณวันนี้</h2>
-            <p class="section-helper" data-i18n="dailySignalCockpitHelper">เลือกหมวดเพื่อเติมรายละเอียดทีละสัญญาณ</p>
-          </div>
-        </div>
-        <div class="signal-cockpit-list signal-constellation" role="tablist" aria-label="Daily Signal Cockpit">
-          <button type="button" class="signal-cockpit-item" data-today-signal="state" role="tab" aria-controls="todaySignalStateDetail">
+        <div class="signal-cockpit-list signal-constellation" role="group" aria-label="Daily Signal Cockpit">
+          <button type="button" class="signal-cockpit-item" data-today-signal="state" aria-pressed="false" aria-controls="todaySignalStateDetail">
             <span class="signal-cockpit-icon" aria-hidden="true">🩵</span>
             <span class="signal-cockpit-copy">
               <span class="signal-cockpit-label" data-i18n="cockpitStateLabel">ภาวะใจวันนี้</span>
               <span class="signal-cockpit-summary" id="cockpitStateSummary">ยังว่าง</span>
             </span>
-            <span class="signal-cockpit-dots" id="cockpitStateDots" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span class="signal-cockpit-status" id="cockpitStateStatus">ยังว่าง</span>
           </button>
-          <div class="daily-balance-orb" id="dailyBalanceOrb" aria-live="polite">
-            <span class="balance-orb-light" aria-hidden="true"></span>
-            <span class="balance-orb-count" id="dailyBalanceCount">0/4</span>
-            <span class="balance-orb-text" id="dailyBalanceText">ยังฟังสัญญาณไม่ครบ</span>
-          </div>
-          <button type="button" class="signal-cockpit-item" data-today-signal="hydration" role="tab" aria-controls="todaySignalHydrationDetail">
+          <button type="button" class="signal-cockpit-item" data-today-signal="hydration" aria-pressed="false" aria-controls="todaySignalHydrationDetail">
             <span class="signal-cockpit-icon" aria-hidden="true">💧</span>
             <span class="signal-cockpit-copy">
               <span class="signal-cockpit-label" data-i18n="cockpitWaterLabel">น้ำ</span>
               <span class="signal-cockpit-summary" id="cockpitHydrationSummary">0 ml</span>
             </span>
-            <span class="signal-cockpit-dots" id="cockpitHydrationDots" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span class="signal-cockpit-status" id="cockpitHydrationStatus">ยังว่าง</span>
           </button>
-          <button type="button" class="signal-cockpit-item" data-today-signal="drinks" role="tab" aria-controls="todaySignalDrinksDetail">
+          <button type="button" class="signal-cockpit-item" data-today-signal="drinks" aria-pressed="false" aria-controls="todaySignalDrinksDetail">
             <span class="signal-cockpit-icon" aria-hidden="true">☕</span>
             <span class="signal-cockpit-copy">
               <span class="signal-cockpit-label" data-i18n="cockpitDrinksLabel">เครื่องดื่ม</span>
               <span class="signal-cockpit-summary" id="cockpitDrinksSummary">ยังไม่มีเครื่องดื่ม</span>
             </span>
-            <span class="signal-cockpit-dots" id="cockpitDrinksDots" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span class="signal-cockpit-status" id="cockpitDrinksStatus">ยังว่าง</span>
           </button>
-          <button type="button" class="signal-cockpit-item" data-today-signal="load" role="tab" aria-controls="todaySignalLoadDetail">
+          <button type="button" class="signal-cockpit-item" data-today-signal="load" aria-pressed="false" aria-controls="todaySignalLoadDetail">
             <span class="signal-cockpit-icon" aria-hidden="true">🏃</span>
             <span class="signal-cockpit-copy">
               <span class="signal-cockpit-label" data-i18n="cockpitWorkActivityLabel">งาน / กิจกรรม</span>
               <span class="signal-cockpit-summary" id="cockpitLoadSummary">ยังไม่เลือกกิจกรรม</span>
             </span>
-            <span class="signal-cockpit-dots" id="cockpitLoadDots" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span class="signal-cockpit-status" id="cockpitLoadStatus">ยังว่าง</span>
           </button>
         </div>
       </article>
 
-      <article class="glass-card hydration-card today-hydration-hero today-signal-detail-card" id="todaySignalHydrationDetail" data-today-step="1" data-today-signal-detail="hydration" role="tabpanel">
+      <article class="glass-card hydration-card today-hydration-hero today-signal-detail-card" id="todaySignalHydrationDetail" data-today-step="1" data-today-signal-detail="hydration" role="region">
         <div class="card-heading">
           <div>
             <p class="section-kicker" data-i18n="hydration">Hydration</p>
@@ -186,7 +207,7 @@
         </div>
       </article>
 
-      <article class="glass-card today-state-card today-signal-detail-card" id="todaySignalStateDetail" data-today-step="1" data-today-signal-detail="state" role="tabpanel">
+      <article class="glass-card today-state-card today-signal-detail-card" id="todaySignalStateDetail" data-today-step="1" data-today-signal-detail="state" role="region">
         <div class="state-orb state-orb--sun" aria-hidden="true">
           <span class="state-orb-core"></span>
           <span class="state-orb-ring"></span>
@@ -252,7 +273,7 @@
         </div>
       </article>
 
-      <article class="glass-card drink-profile-card today-signal-detail-card" id="todaySignalDrinksDetail" data-today-step="1" data-today-signal-detail="drinks" role="tabpanel">
+      <article class="glass-card drink-profile-card today-signal-detail-card" id="todaySignalDrinksDetail" data-today-step="1" data-today-signal-detail="drinks" role="region">
         <div class="card-heading">
           <div>
             <p class="section-kicker" data-i18n="drinks">Drinks</p>
@@ -307,7 +328,7 @@
         <ul class="drink-list" id="drinkProfileList" aria-label="Drink list"></ul>
       </article>
 
-      <article class="glass-card load-recovery-card today-signal-detail-card" id="todaySignalLoadDetail" data-today-step="1" data-today-signal-detail="load" role="tabpanel">
+      <article class="glass-card load-recovery-card today-signal-detail-card" id="todaySignalLoadDetail" data-today-step="1" data-today-signal-detail="load" role="region">
         <div class="card-heading">
           <div>
             <p class="section-kicker" data-i18n="loadRecovery">Load & Recovery</p>
@@ -423,12 +444,10 @@
       <article class="glass-card mind-note-card" data-today-step="2" hidden>
         <div class="card-heading">
           <div>
-            <p class="section-kicker" data-i18n="mindNoteKicker">Mind Note — สิ่งเล็ก ๆ ของวันนี้</p>
             <h2 data-i18n="mindNoteTitle">Mind Note</h2>
           </div>
         </div>
         <p class="mind-note-subtitle" data-i18n="mindNoteSubtitle">วางสิ่งที่อยากเก็บไว้กับวันนี้</p>
-        <p class="micro-cue micro-cue--note" data-i18n="mindNoteCue">จะเป็นเรื่องดี ความรู้สึก สิ่งที่กำลังเรียนรู้ หรือสิ่งที่อยากวางไว้เบา ๆ ก็ได้</p>
 
         <label class="mind-note-field" for="mindNoteText">
           <span class="choice-label" data-i18n="mindNoteTextLabel">วันนี้มีอะไรที่อยากเก็บไว้กับวันนี้บ้าง</span>
@@ -437,7 +456,6 @@
 
         <div class="choice-group mind-note-choice-section">
           <span class="choice-label" data-i18n="mindNoteFeelingLabel">Mind Note Feeling</span>
-          <p class="field-helper mind-note-choice-helper" data-i18n="mindNoteFeelingHelper">เลือกคำที่ใกล้กับบันทึกนี้ได้เท่าที่พอดี ทุกแบบของวันมีที่อยู่ตรงนี้</p>
           <div class="mind-note-feeling-groups" id="mindNoteFeelingGroup">
             <div class="mind-note-feeling-cluster mind-note-feeling-cluster--gentle" role="group" aria-labelledby="mindNoteFeelingGentleLabel">
               <span class="mind-note-group-label" id="mindNoteFeelingGentleLabel" data-i18n="mindNoteFeelingGentleLabel">อ่อนโยน / เกื้อกูลใจ</span>
@@ -471,16 +489,15 @@
 
         <div class="choice-group mind-note-choice-section mind-note-support-section">
           <span class="choice-label" data-i18n="mindNoteSupportLabel">วันนี้ใจอยากได้อะไร</span>
-          <p class="field-helper mind-note-choice-helper" data-i18n="mindNoteSupportHelper">เลือกได้ถ้ามีสิ่งเล็ก ๆ ที่น่าจะช่วยวันนี้ หรือเว้นไว้ก็ได้</p>
           <div class="segmented wrap mind-note-support-options" role="group" aria-label="สิ่งที่น่าจะช่วยวันนี้" data-i18n-aria-label="mindNoteSupportAria" id="mindNoteSupportGroup">
-            <button type="button" data-mind-note-field="mindNoteSupport" data-value="rest_first" data-mind-note-option="support.rest_first">พักก่อน</button>
-            <button type="button" data-mind-note-field="mindNoteSupport" data-value="see_pattern" data-mind-note-option="support.see_pattern">เห็น pattern</button>
-            <button type="button" data-mind-note-field="mindNoteSupport" data-value="reduce_pressure" data-mind-note-option="support.reduce_pressure">ลดความกดดัน</button>
-            <button type="button" data-mind-note-field="mindNoteSupport" data-value="hydrate_gently" data-mind-note-option="support.hydrate_gently">จิบน้ำเบา ๆ</button>
-            <button type="button" data-mind-note-field="mindNoteSupport" data-value="set_down" data-mind-note-option="support.set_down">วางไว้ก่อน</button>
-            <button type="button" data-mind-note-field="mindNoteSupport" data-value="walk_gently" data-mind-note-option="support.walk_gently">เดินต่อเบา ๆ</button>
-            <button type="button" data-mind-note-field="mindNoteSupport" data-value="thank_self" data-mind-note-option="support.thank_self">ขอบคุณตัวเอง</button>
-            <button type="button" data-mind-note-field="mindNoteSupport" data-value="stay_present" data-mind-note-option="support.stay_present">อยู่กับปัจจุบัน</button>
+            <button type="button" data-mind-note-field="mindNoteSupport" data-value="rest_first" data-mind-note-option="support.rest_first"><span class="need-icon" aria-hidden="true">☾</span><span class="choice-copy">พักก่อน</span></button>
+            <button type="button" data-mind-note-field="mindNoteSupport" data-value="see_pattern" data-mind-note-option="support.see_pattern"><span class="need-icon" aria-hidden="true">⌁</span><span class="choice-copy">เห็น pattern</span></button>
+            <button type="button" data-mind-note-field="mindNoteSupport" data-value="reduce_pressure" data-mind-note-option="support.reduce_pressure"><span class="need-icon" aria-hidden="true">≈</span><span class="choice-copy">ลดความกดดัน</span></button>
+            <button type="button" data-mind-note-field="mindNoteSupport" data-value="hydrate_gently" data-mind-note-option="support.hydrate_gently"><span class="need-icon" aria-hidden="true">💧</span><span class="choice-copy">จิบน้ำเบา ๆ</span></button>
+            <button type="button" data-mind-note-field="mindNoteSupport" data-value="set_down" data-mind-note-option="support.set_down"><span class="need-icon" aria-hidden="true">⊙</span><span class="choice-copy">วางไว้ก่อน</span></button>
+            <button type="button" data-mind-note-field="mindNoteSupport" data-value="walk_gently" data-mind-note-option="support.walk_gently"><span class="need-icon" aria-hidden="true">↗</span><span class="choice-copy">เดินต่อเบา ๆ</span></button>
+            <button type="button" data-mind-note-field="mindNoteSupport" data-value="thank_self" data-mind-note-option="support.thank_self"><span class="need-icon" aria-hidden="true">♡</span><span class="choice-copy">ขอบคุณตัวเอง</span></button>
+            <button type="button" data-mind-note-field="mindNoteSupport" data-value="stay_present" data-mind-note-option="support.stay_present"><span class="need-icon" aria-hidden="true">◉</span><span class="choice-copy">อยู่กับปัจจุบัน</span></button>
           </div>
         </div>
       </article>
@@ -511,12 +528,9 @@
       </template>
 
       <section class="control-panel today-actions" data-today-step="1">
-        <div>
-          <p class="section-kicker" data-i18n="tabToday">วันนี้</p>
-          <h2 data-i18n="todayResetTitle">Current Form</h2>
-          <p data-i18n="resetCurrentFormConfirm">เคลียร์เฉพาะข้อมูลที่กำลังกรอกอยู่ ไม่ลบ Daily Log เดิม</p>
-          <p class="section-helper honest-data-note" data-i18n="honestDataBlankNote">ช่องที่เว้นไว้จะถูกอ่านว่าไม่ได้บันทึก ไม่ใช่ความผิดหรือคะแนนที่หายไป</p>
-        </div>
+        <details class="form-boundary"><summary data-i18n="todayResetTitle">Current Form</summary>
+          <p data-i18n="resetCurrentFormConfirm"></p><p data-i18n="honestDataBlankNote"></p>
+        </details>
         <div class="control-buttons">
           <button type="button" class="ghost-button" id="resetCurrentForm" data-i18n="resetCurrentForm">เคลียร์หน้าปัจจุบัน</button>
           <button type="button" class="ghost-button" id="restoreCurrentForm" data-i18n="restoreCurrentForm">เรียกข้อมูลวันนี้กลับมา</button>
@@ -526,12 +540,6 @@
       </section>
 
       <section class="control-panel today-actions today-step-two-summary" data-today-step="2" hidden>
-        <div>
-          <p class="section-kicker" data-i18n="todayStepTwoLabel">ภาวะใจวันนี้ 2/2</p>
-          <h2 data-i18n="todayCurrentFormSummaryTitle">Current Form</h2>
-          <p data-i18n="todayCurrentFormSummaryText">ข้อมูลที่กรอกไว้ยังอยู่ในฟอร์มปัจจุบัน ไป Reflection/NuTuenSai เพื่อทบทวนและบันทึกเมื่อพร้อม</p>
-          <p class="section-helper honest-data-note" data-i18n="honestDataBlankNote">ช่องที่เว้นไว้จะถูกอ่านว่าไม่ได้บันทึก ไม่ใช่ความผิดหรือคะแนนที่หายไป</p>
-        </div>
         <div class="control-buttons">
           <button type="button" class="ghost-button" id="goTodayStepOne" data-i18n="todayStepBack">กลับไปหน้า 1/2</button>
           <button type="button" class="action-button save-today-log-button btn-save-log" id="saveTodayFromStepTwo" data-i18n="saveTodayLog">บันทึกเข้า Daily Log</button>
@@ -633,54 +641,16 @@
       </div>
 
       <section class="reflection-grid" aria-label="Reflection and save">
-        <article class="glass-card reminder-card reminder-strip">
-          <div class="reminder-layout">
-            <div class="reminder-copy">
-              <p class="section-kicker" data-i18n="mindfulReminder">Mindful Reminder</p>
-              <h2 data-i18n="nuTuenSaiNote">NuTuenSai note</h2>
-              <p class="section-helper" data-i18n="nuTuenSaiRole">NuTuenSai ช่วยทบทวนสิ่งที่คุณบันทึกผ่านกฎในแอปอย่างอ่อนโยน ข้อความนี้ไม่ใช่คำแนะนำทางการแพทย์</p>
-            </div>
-            <div class="nutuensai-soundwave" aria-hidden="true">
-              <div class="soundwave-track">
-                <span class="soundwave-line"></span>
-                <span class="soundwave-bar"></span>
-                <span class="soundwave-bar"></span>
-                <span class="soundwave-bar"></span>
-                <span class="soundwave-bar"></span>
-                <span class="soundwave-bar"></span>
-                <span class="soundwave-bar"></span>
-                <span class="soundwave-bar"></span>
-                <span class="soundwave-bar"></span>
-                <span class="soundwave-bar"></span>
-                <span class="soundwave-bar"></span>
-                <span class="soundwave-bar"></span>
-                <span class="soundwave-bar"></span>
-              </div>
-            </div>
-            <p id="mindfulReminder">พี่ไม่ต้องแก้ทุกอย่างในวันเดียว แค่เห็น pattern ชัดขึ้นก็ถือว่าระบบเริ่มทำงานแล้ว</p>
-          </div>
-        </article>
-
         <article class="glass-card reflection-card">
-        <div class="card-heading">
-          <div>
-            <p class="section-kicker" data-i18n="reflectionGenerator">Reflection Generator</p>
-          </div>
-        </div>
-        <div class="reflection-root-picker" aria-labelledby="reflectionRootPickerTitle">
-          <div class="reflection-root-picker-header">
-            <div>
-              <p class="section-kicker" data-i18n="reflectionRootPickerKicker">Reflection Root</p>
-              <h3 id="reflectionRootPickerTitle" data-i18n="reflectionRootPickerTitle">วันนี้อยากให้หนูอ่านผ่านแกนไหนเป็นหลักนะคะ</h3>
-              <p class="section-helper" data-i18n="reflectionRootPickerHelper">เลือกแกนสังเกตเบา ๆ ให้ NuTuenSai ใช้เป็นจุดตั้งต้นของ Reflection รอบนี้ ข้อมูลอื่นจะยังเป็นเพียงบริบทประกอบค่ะ</p>
-            </div>
-          </div>
-          <div class="reflection-root-options" id="reflectionRootOptions" role="group" aria-labelledby="reflectionRootPickerTitle"></div>
-          <div class="reflection-root-preview" id="reflectionRootPreview" aria-live="polite">
-            <p class="reflection-root-preview-title" id="reflectionRootPreviewTitle"></p>
-            <p class="reflection-root-preview-copy" id="reflectionRootPreviewCopy"></p>
-            <p class="reflection-root-boundary" id="reflectionRootBoundary"></p>
-          </div>
+        <div class="reflection-root-picker">
+          <label for="reflectionRootOptions" data-i18n="livingFocus">แกนสะท้อน</label>
+          <select id="reflectionRootOptions" data-i18n-aria-label="livingFocus"></select>
+          <details class="reflection-focus-help" id="reflectionRootPreview">
+            <summary data-i18n="livingFocusDetails">เกี่ยวกับแกนนี้</summary>
+            <p id="reflectionRootPreviewTitle" class="reflection-root-preview-title"></p>
+            <p id="reflectionRootPreviewCopy"></p>
+            <p id="reflectionRootBoundary"></p>
+          </details>
         </div>
         <div class="reflection-preview" id="reflectionPreview" aria-live="polite">
           <div class="reflection-generation-state is-hidden" id="reflectionGenerationState" aria-hidden="true">
@@ -710,15 +680,15 @@
           <button type="button" class="subtle-link-button" id="toggleReflectionEdit" data-i18n="editReflection">แก้ไขเล็กน้อย</button>
         </div>
         <textarea class="reflection-output is-hidden" id="reflectionOutput" rows="12" aria-label="Generated reflection" data-i18n-placeholder="reflectionPlaceholder" placeholder="กด Generate เพื่อสร้าง reflection จากข้อมูลวันนี้"></textarea>
+        <details class="reflection-focus-help reflection-reminder">
+          <summary data-i18n="nuTuenSaiNote">NuTuenSai note</summary>
+          <p id="mindfulReminder"></p>
+          <p data-i18n="nuTuenSaiRole"></p>
+        </details>
         </article>
       </section>
 
     <section class="control-panel reflection-actions">
-      <div>
-        <p class="section-kicker" data-i18n="reflectionActionsKicker">Ready to save</p>
-        <h2 data-i18n="dailyLogControls">Daily Log Controls</h2>
-        <p data-i18n="reflectionViewHelper">ตรวจดู reflection จากข้อมูลวันนี้ แล้วค่อยบันทึกเป็น Daily Log เมื่อพร้อม</p>
-      </div>
       <div class="control-buttons reflection-save-controls">
         <div class="reflection-shortcuts" aria-label="Today input shortcuts" data-i18n-aria-label="todayInputShortcutsAria">
           <button type="button" class="ghost-button compact-button" id="backToTodayStepOne" data-i18n="backToTodayStepOne">กลับ Today 1/2</button>
@@ -852,16 +822,29 @@
       <section id="visionVocabularyAudit" hidden></section>
     </section>
 
+    <section class="view-panel about-view" data-view-panel="about" aria-labelledby="appInfoTitle">
     <section class="app-info-settings" aria-labelledby="appInfoTitle">
       <div class="app-info-copy">
-        <p class="eyebrow" data-i18n="eyebrow">Personal mindful dashboard</p>
-        <h2 id="appInfoTitle" data-i18n="title">Mindful Health Balance by MSxAI</h2>
+        <img class="about-brand" src="assets/brand/mhb-header-mark.png" alt="Mindful Health Balance">
+        <h2 id="appInfoTitle" data-i18n="appShortTitle">Mindful Health Balance</h2>
+        <p class="about-intro" data-i18n="aboutIntro"></p>
+        <div class="about-experiences">
+          <div><span aria-hidden="true">💧</span><div><h3 data-i18n="aboutRecord"></h3><p data-i18n="aboutRecordText"></p></div></div>
+          <div><span aria-hidden="true">🩵</span><div><h3 data-i18n="aboutReflect"></h3><p data-i18n="aboutReflectText"></p></div></div>
+          <div><span aria-hidden="true">🌱</span><div><h3 data-i18n="aboutUnderstand"></h3><p data-i18n="aboutUnderstandText"></p></div></div>
+        </div>
+        <p class="about-choice" data-i18n="aboutChoice"></p>
+        <p class="about-motto">Your life. Your reflection. Your data.</p>
+        <p data-i18n="title">Mindful Health Balance by MSxAI</p>
+        <p data-i18n="aboutFree"></p>
+        <p class="about-signature">— pnat2026</p>
         <p class="version" data-i18n="version">v2.5 — Back to Balance</p>
-        <p class="subtitle" data-i18n="subtitle">แอปบันทึกจังหวะชีวิตแบบ local-first พร้อม Field Review และ Signal Engine</p>
         <p class="app-info-note">
           <strong data-i18n="noticeTitle">เกี่ยวกับการสะท้อนของ NuTuenSai</strong>
           <span data-i18n="noticeText">Mindful Health Balance ถ่ายทอดส่วนหนึ่งของรูปแบบการสื่อสารของ NuTuenSai และแนวคิดจาก MindfulSystem × AI (MSxAI) ข้อความสะท้อนรวมถึงถ้อยคำเฉพาะบุคคลในเวอร์ชันนี้สร้างจากข้อมูลที่คุณบันทึก ผ่านกฎและรูปแบบภาษาที่ออกแบบไว้ล่วงหน้า โดยไม่มีโมเดลภาษาขนาดใหญ่ (LLM) ทำงานอยู่เบื้องหลัง เราเลือกให้ประสบการณ์นี้เรียบง่าย เพื่อสนับสนุนการรับรู้และดูแลตัวเอง โดยให้คุณเป็นผู้ตัดสินใจ แอปนี้ไม่ใช่เครื่องมือทางการแพทย์</span>
         </p>
+        <p class="app-info-note" data-i18n="aboutData"></p>
+        <p class="about-links"><a href="https://github.com/pnatlab/mindful-health-balance" data-i18n="aboutSource">Source code</a></p>
       </div>
       <div class="app-settings-controls">
         <div class="language-toggle" aria-label="Language">
@@ -877,6 +860,7 @@
         <p class="theme-status" id="themeStatus" aria-live="polite"></p>
         <button type="button" class="open-welcome-button" id="openWelcome" data-i18n="openWelcome">Open Welcome</button>
       </div>
+    </section>
     </section>
   </main>
   <section class="drink-reflection-modal" id="drinkReflectionModal" hidden aria-hidden="true">

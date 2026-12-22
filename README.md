@@ -2,7 +2,7 @@
 
 **A lightweight, local-first application for everyday self-care and reflection.**
 
-MHB shares selected experiences and principles developed within the MindfulSystem × AI (MSxAI) ecosystem in a simple, accessible form. It focuses on daily awareness, human-controlled recording and personal data ownership. The core experience requires no AI runtime, account or centralized health-data backend. Reflections express part of NuTuenSai’s communication style through recorded information, predefined local rules and language patterns, including the supported personalized wording, without a live large language model (LLM). The app explains this in **About NuTuenSai’s Reflections**, in the information and settings card below the main views. Users can review their local records and optionally share an exported workbook with AI. MHB supports mindful daily awareness and reflection; it is not a medical tool.
+MHB shares selected experiences and principles developed within the MindfulSystem × AI (MSxAI) ecosystem in a simple, accessible form. It focuses on daily awareness, human-controlled recording and personal data ownership. The core experience requires no AI runtime, account or centralized health-data backend. Reflections express part of NuTuenSai’s communication style through recorded information, predefined local rules and language patterns, including the supported personalized wording, without a live large language model (LLM). The app explains this in **About NuTuenSai’s Reflections**, in the About view. Users can review their local records and optionally share an exported workbook with AI. MHB supports mindful daily awareness and reflection; it is not a medical tool.
 
 > Self-care begins from seeing, not forcing.
 
@@ -36,7 +36,7 @@ Its portable data layer lets users review their own records and choose if and wh
 
 ## Current Version
 
-**v2.5 — Back to Balance** (P1.4 follow-up)
+**v2.5 — Back to Balance** (P1.5 Living Balance)
 
 Latest refinements include:
 
@@ -45,8 +45,10 @@ Latest refinements include:
 - runtime-only awareness of the time since the latest earlier `Daily_Log` date, used once in the Reflection opening without schema changes, saved counters, streaks, rewards, or penalties
 - Gentle Mind Note with an Observe → Keep → Release writing invitation, balanced feeling groups, and softer support/practice wording without changing stored columns or historical compatibility
 - Mindful Practice Context before Mind Note using four simple bases: Body, Feeling tone, Mind / Thought, and Dhamma
-- five main views: Today, Reflection/NuTuenSai, Field Review / ประมวลข้อมูล, Log, and Profile
-- Field Review / ประมวลข้อมูล tab for deterministic multi-day review from saved `Daily_Log`
+- five main views: Today, Reflection, Overview, Profile, and About
+- Living Balance shows independent current-form signals and the user’s Mind Note, with saved Daily Log layers identified separately
+- Overview contains Local Field Review and Log & Excel, with saved-data review and data ownership independently accessible
+- Reflection has an orb action and a compact focus selector for the existing rule-based composer
 - timeframe selector for 7 days, 14 days, 30 days, or all available saved rows
 - Guided Field Rooms for hydration, recovery, load, drinks, Mind Note, and missing data, using one-card-at-a-time Guided Reading rather than chat simulation
 - current-reading indicator, light read progress, left/right navigation grammar, and related-room transition cards for Guided Field Rooms
@@ -57,7 +59,7 @@ Latest refinements include:
 - optional `User_Intention_Profile` workbook sheet, exported only when a saved profile exists and imported only after preview + human confirmation
 - `Practice_Note` for a short practice note, good action, or wholesome context, stored in `Daily_Log` and duplicated in `Practice_Context_JSON.note`
 - Source-aware same-day save merge, so saving Today’s Signals does not erase saved Mind Note, Practice Context, or Reflection
-- Daily Save Status Bar showing the three saved layers: Today’s Signals, Mind Note, and Reflection
+- Daily Log status inside Living Balance showing its three saved layers: Today’s Signals, Mind Note, and Reflection
 - Honest data microcopy: honest data matters more than complete data
 - Ordered Overall Mind scale from very heavy to relaxed, with Neutral as the middle point
 - Reflection anti-repetition layer that reduces repeated recovery/load/sleep/support statements
@@ -74,9 +76,11 @@ The app currently has five main views:
 
 - `Today`: signals for the displayed recording date, hydration, drinks, load/recovery, sleep, energy, mind state, Practice Context and Mind Note
 - `Reflection/NuTuenSai`: deterministic Reflection generation, review, editing, and save
-- `Field Review / ประมวลข้อมูล`: Guided Field Rooms and Signal Engine over saved `Daily_Log`
-- `Log`: Daily Log Table, Export Master Excel, Import Master Excel, and Clear Daily Log
+- `Overview`: Local Field Review (Guided Field Rooms and Signal Engine over saved `Daily_Log`) and Log & Excel (Daily Log Table, Excel exchange, and explicit data management)
 - `Profile`: optional local name, address and Thai Reflection closing style
+- `About`: Record, Reflect and Understand, system disclosure, local data ownership, language, theme and Open Welcome
+
+The three experiences Record, Reflect and Understand can each be used independently. Today’s Living Balance uses the currently displayed form, while the status line reports existing saved Daily Log layers. Each of seven visual layers appears only when its own input exists. There is no combined score. Mind Note shows your own text, and the existing edit and explicit Save actions remain authoritative.
 
 ## Core Principle
 
@@ -155,7 +159,7 @@ This is a UX, copy, and presentation change only. `Daily_Log`, workbook export/i
 
 P1.4 suspends Meal recording, editing and meal-context cues in the default application. Existing Meal records and the original name-first, composition, classification and Vision implementation are preserved internally. The app performs no migration and does not change previously saved Reflection text.
 
-If this browser has historical Meal records (or cannot read their store safely), **Log → Manage previously saved meals** opens a historical-data view. You may review supported existing records and explicitly confirm deletion of an individual record. This does not remove Daily Log records, prior Reflection text or files already exported. Unsupported or ambiguous records are retained and reported rather than silently skipped for export or deleted. New meal recording and editing are suspended.
+If this browser has historical Meal records (or cannot read their store safely), **Overview → Log & Excel → Manage previously saved meals** opens a historical-data view. You may review supported existing records and explicitly confirm deletion of an individual record. This does not remove Daily Log records, prior Reflection text or files already exported. Unsupported or ambiguous records are retained and reported rather than silently skipped for export or deleted. New meal recording and editing are suspended.
 
 The unchanged `Meal_Log` sheet remains export-only, including when only historical meals are present. It cannot restore full Meal records. See [Back to the Core](docs/design_notes/MHB_BACK_TO_THE_CORE_V0_1.md) for the current boundary and [the earlier Meal contract](docs/design_notes/MEAL_MOMENT_V2_CONTRACT.md) for retained engineering details.
 
@@ -227,7 +231,7 @@ Browser records belong to the origin. Switching between `file://`, `localhost`, 
 
 MHB includes a project-relative manifest and Service Worker for Home Screen use and an offline application shell. Open the deployed HTTPS site online once and allow its app shell to finish caching before trying offline use. The shell caches public application files only. Excel Import/Export still requires the SheetJS browser library to load online. Manual recording and rule-based Reflection are the same on Desktop and mobile and do not require AI.
 
-On iPhone, open the stable MHB HTTPS address in Safari, choose **Share**, then **Add to Home Screen**. Use the Home Screen app for ongoing recording because Safari and an installed Home Screen app may keep separate browser storage. Browser records remain tied to that app's origin and device. Export the workbook periodically for a human-owned copy. The owner has confirmed GitHub Pages at [the MHB web app](https://pnatlab.github.io/mindful-health-balance/). P1.4 physical-device verification and P2 Excel continuity are required before migrating real records.
+On iPhone, open the stable MHB HTTPS address in Safari, choose **Share**, then **Add to Home Screen**. Use the Home Screen app for ongoing recording because Safari and an installed Home Screen app may keep separate browser storage. Browser records remain tied to that app's origin and device. Export the workbook periodically for a human-owned copy. The owner has confirmed GitHub Pages at [the MHB web app](https://pnatlab.github.io/mindful-health-balance/). P1.5 physical-device verification and P2 Excel continuity are required before migrating real records.
 
 The header's **Recording date** selects the Daily form. Clean forms follow the local day at focus/visibility/control/save boundaries; overnight unsaved Daily forms retain their selected date and contents. A deliberately kept historical date is respected.
 
@@ -243,7 +247,7 @@ Each Daily Log save clears prior success and verifies the current write before r
 4. Optionally add Practice Context, Practice Note, and Mind Note.
 5. Optionally open Reflection/NuTuenSai, review or edit the generated Reflection, and click `Save Today’s Reflection`.
 6. If the current form is cleared by mistake, use `Restore Today’s Log` to load today’s saved row back into the form. If there is no row for today, the app asks before loading the latest saved row.
-7. Open Field Review to review saved `Daily_Log` patterns across 7, 14, 30, or all available days.
+7. Open Overview → Local Field Review to review saved `Daily_Log` patterns across 7, 14, 30, or all available days.
 8. Optionally open Profile to save local addressing and Thai Reflection closing preferences.
 9. Export or import the Excel workbook when needed.
 
@@ -287,7 +291,7 @@ Workbook import keeps existing Daily Log behavior and adds a human-reviewed prof
 
 ## Field Review
 
-The Field Review tab is part of the locked MHB 2.0 release. It reads saved `Daily_Log` rows from localStorage and shows deterministic Guided Field Rooms for hydration, recovery, load, drinks, Mind Note, and missing/blank data. The default timeframe is 30 days so Field Review and Signal Engine have a better chance of enough paired data; users can still switch to 7 days, 14 days, or all available data. The selected timeframe changes the reading tone lightly: 7 days is an early signal, 14 days is an emerging rhythm, 30 days is a month-level rhythm, and all available data is a long-view reflection.
+Local Field Review under Overview is part of the locked MHB 2.0 release. It reads saved `Daily_Log` rows from localStorage and shows deterministic Guided Field Rooms for hydration, recovery, load, drinks, Mind Note, and missing/blank data. The default timeframe is 30 days so Field Review and Signal Engine have a better chance of enough paired data; users can still switch to 7 days, 14 days, or all available data. The selected timeframe changes the reading tone lightly: 7 days is an early signal, 14 days is an emerging rhythm, 30 days is a month-level rhythm, and all available data is a long-view reflection.
 
 Field Review does not call an LLM, does not provide a free-form question box, and does not change export/import/save/restore behavior.
 
@@ -321,6 +325,8 @@ The cards are descriptive pattern summaries. Missing data means not recorded, no
 Thai documentation, field notes, and original design context remain available in `USER_GUIDE_TH.md`, the app UI, and the design notes.
 
 ## Version History / Design Trace
+
+- **P1.5 — Living Balance**: visual summary, Mind Note preview, compact Reflection focus selection, Overview and About. Product v2.5 is unchanged; the separately versioned PWA shell is `v0.1.6`.
 
 - **MHB 2.3 — Gentle Meal Composition, design trace**: introduced the Today Meal Composer and its earlier composition and uncertainty-aware sodium research. P1.2 retained name-first entry and optional occasion/time. P1.4 suspends the complete Meal experience while retaining records, export and explicit historical management.
 - **MHB 2.2 — Daily Log Gap Awareness**: derives the latest earlier log date and the time between saved dates at runtime, then uses a five-state rhythm only to shape one gentle Reflection opening. It does not add schema fields, persistence, streaks, rewards, penalties, or new interpretation.

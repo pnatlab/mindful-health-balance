@@ -2,7 +2,7 @@
 
 ## 1. 这款应用是什么
 
-Mindful Health Balance by MSxAI 是一款轻量、本地优先的日常自我照顾与反思应用，以简单易用的方式分享 MindfulSystem × AI 的部分经验与理念。应用重视日常觉察、由用户主动记录和掌握个人数据，核心功能无需 AI 服务、账号或集中式健康数据后端。MHB 分享了 NuTuenSai 的部分沟通风格，反思反馈及支持的个性化措辞基于记录的信息，通过预先设计的规则和语言模板生成，后台没有实时运行的大语言模型（LLM）。可在各主视图下方的应用信息及设置区查看**关于 NuTuenSai 的反思反馈**。
+Mindful Health Balance by MSxAI 是一款轻量、本地优先的日常自我照顾与反思应用，以简单易用的方式分享 MindfulSystem × AI 的部分经验与理念。应用重视日常觉察、由用户主动记录和掌握个人数据，核心功能无需 AI 服务、账号或集中式健康数据后端。MHB 分享了 NuTuenSai 的部分沟通风格，反思反馈及支持的个性化措辞基于记录的信息，通过预先设计的规则和语言模板生成，后台没有实时运行的大语言模型（LLM）。可在关于页面查看**关于 NuTuenSai 的反思反馈**。
 
 应用会把一天中真实记录的信号保存为结构化的本地数据，例如：
 
@@ -14,7 +14,7 @@ Mindful Health Balance by MSxAI 是一款轻量、本地优先的日常自我照
 
 它不是医疗诊断工具，也不能代替医生、专业照护或既定的医疗随访。
 
-本指南说明 **v2.5 — Back to Balance**（P1.4 follow-up）。当前暂停餐食记录。此前保存的餐食仍独立于 `Daily_Log`，可按原有契约导出到 `Meal_Log`；应用不会自动迁移历史数据或修改受保护的 Master 工作簿。
+本指南说明 **v2.5 — Back to Balance**（P1.5 Living Balance）。当前暂停餐食记录。此前保存的餐食仍独立于 `Daily_Log`，可按原有契约导出到 `Meal_Log`；应用不会自动迁移历史数据或修改受保护的 Master 工作簿。
 
 应用的价值不在于成为生产级 SaaS，而在于提供一个由用户拥有、可以导出、可以检查，并能由用户主动交给 AI 协助反思的个人数据层。数据的最终意义仍由用户决定。
 
@@ -32,7 +32,7 @@ Mindful Health Balance by MSxAI 是一款轻量、本地优先的日常自我照
 
 ## 2.1 切换语言
 
-页面顶部有语言按钮：
+在关于页面可以切换语言：
 
 ```text
 TH | EN | 中文
@@ -44,17 +44,17 @@ TH | EN | 中文
 
 ## 2.2 欢迎镜面
 
-每天第一次打开应用的 session 中，会先看到 Lavender Glass 风格的欢迎页面，再进入 dashboard。
+每天第一次打开应用的 session 中，会先看到 带有 MHB 标志的欢迎页面，再进入 dashboard。
 
 这一页是开始记录前让注意轻轻安住的空间，不是测验，不是健康评估，也不判断今天“好”或“不好”。
 
 点击 `开始今天` 进入 dashboard。同一天、同一个 session 内刷新页面时，欢迎页不会每次重复出现。
 
-如想再次查看欢迎文字，可以在 dashboard 点击 `Open Welcome`。
+如想再次查看欢迎文字，可以在关于页面点击 `Open Welcome`。
 
 ## 2.3 浅色 / 深色模式
 
-页面顶部有 `自动`、`浅色` 和 `深色` 按钮。
+关于页面有 `自动`、`浅色` 和 `深色` 按钮。
 
 应用会把所选主题保存在当前浏览器的 localStorage key `mindfulHealthTheme` 中。主题只改变外观，不会删除 Daily Log，也不会影响 Import / Export。
 
@@ -72,10 +72,12 @@ TH | EN | 中文
 通过欢迎页后，应用分为 5 个主要 view：
 
 - `今天`：分两步填写当天信息。`今日信号 1/2` 包含 Energy、Mind、Sleep Hours/Sleep、饮水、Drink Profile、Load & Recovery；`Mind Note 2/2` 包含观照练习情境、Mind Note 与前往 Reflection/NuTuenSai 的入口
-- `Reflection`：查看简短 NuTuenSai note、生成/检查/轻微编辑 Reflection，并保存今日 Reflection
-- `处理数据`：从已保存的 `Daily_Log` 进行 rule-based Field Review，可选择 7、14、30 天或全部数据
-- `Log`：查看 Daily Log Table、Export Master Excel、Import Master Excel 与 Clear Daily Log
+- `反思`：通过圆形按钮生成 Reflection，使用紧凑的重点选择器，阅读、编辑并明确保存
+- `概览`：包含 `本地回顾`（Local Field Review）及 `记录与 Excel`，分别提供历史数据分析与 Daily Log / Excel 数据管理
 - `个人设置`：可选名字、称呼及泰语反思结束语风格
+- `关于`：Record、Reflect、Understand 的介绍、系统说明、语言、主题和欢迎页
+
+Living Balance 显示所选日期的当前表单：饮水、饮品、睡眠、活动、精力、心境与观照练习。每项已填写的信号有独立图层和文字值，空白代表未填写。Daily Log 状态单独显示该日期已保存的各部分。Mind Note 保留您的原文、显示保存状态，并可打开原有编辑器；准备好后再明确保存。记录、反思与了解全貌可以独立使用。
 
 切换 view 不会清除当前表单，也不会删除已有 Daily Log。
 
@@ -198,7 +200,7 @@ Hydration card 会根据当天情境显示弹性范围，以基础饮水 + load/
 
 ### 以前保存的餐食记录
 
-P1.4 暂停新餐食记录、编辑及 Reflection 的餐食提示。过去保存的餐食仍保留在浏览器中。若存在历史餐食，可在 **Log → 管理以前保存的餐食记录** 查看并确认删除单条记录。每日记录、已保存的反思文本及已导出的文件不受影响。无法安全读取或身份不明确的记录不会被删除。`Meal_Log` 仍可导出，但无法导入恢复完整餐食记录。
+P1.4 暂停新餐食记录、编辑及 Reflection 的餐食提示。过去保存的餐食仍保留在浏览器中。若存在历史餐食，可在 **概览 → 记录与 Excel → 管理以前保存的餐食记录** 查看并确认删除单条记录。每日记录、已保存的反思文本及已导出的文件不受影响。无法安全读取或身份不明确的记录不会被删除。`Meal_Log` 仍可导出，但无法导入恢复完整餐食记录。
 
 ### Drinks / Drink Profile
 
@@ -420,7 +422,7 @@ Start Mindful Health Balance.command
 
 Excel 功能仍依赖浏览器在线加载 SheetJS CDN。
 
-在 iPhone 上联网打开 [MHB 网页应用](https://pnatlab.github.io/mindful-health-balance/)，从 Safari 的分享菜单选择添加到主屏幕，并等待应用缓存完成再离线使用。桌面与移动端使用相同的手动记录体验。Safari 与主屏幕应用的本地存储可能不同，请保持使用同一应用和地址。P1.4 请使用模拟数据测试，真实数据迁移须等待 P2 Excel 连续性验证。
+在 iPhone 上联网打开 [MHB 网页应用](https://pnatlab.github.io/mindful-health-balance/)，从 Safari 的分享菜单选择添加到主屏幕，并等待应用缓存完成再离线使用。桌面与移动端使用相同的手动记录体验。Safari 与主屏幕应用的本地存储可能不同，请保持使用同一应用和地址。P1.5 请使用模拟数据测试，真实数据迁移须等待 P2 Excel 连续性验证。
 
 ### 记录日期与保存反馈
 

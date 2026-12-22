@@ -1,12 +1,14 @@
 # Mindful Health Balance Design Notes
 
-This folder contains design notes for Mindful Health Balance history, the current v2.5 — Back to Balance release direction, and bounded future work. P1.4 is the engineering milestone; the PWA application-shell cache version is maintained separately.
+This folder contains design notes for Mindful Health Balance history, the current v2.5 — Back to Balance release direction, and bounded future work. P1.5 is the engineering milestone; the PWA application-shell cache version is maintained separately.
 
 Source files are currently kept flat in this folder for path stability. This README groups them by topic for easier reading, but it is organizational only. Do not treat this grouping as a physical folder migration yet.
 
 Future folder migration may happen later as a dedicated docs patch.
 
 ## Current capability boundary and historical Meal contract
+
+- [MHB_LIVING_BALANCE_VISUAL_EXPERIENCE_V0_1.md](MHB_LIVING_BALANCE_VISUAL_EXPERIENCE_V0_1.md) — P1.5 Living Balance, mobile-first presentation, compact Reflection focus, Overview, and About.
 
 - [MHB_BACK_TO_THE_CORE_V0_1.md](MHB_BACK_TO_THE_CORE_V0_1.md) — P1.4 current core experience, dormant Meal implementation, historical data management and unchanged Meal_Log export.
 - [MHB_CAPABILITY_AND_UX_ALIGNMENT_V0_1.md](MHB_CAPABILITY_AND_UX_ALIGNMENT_V0_1.md) — P1.2 capability matrix, compact profile, dormant context and lightweight meal inputs; P1.3 transparency and P1.4 follow-up.

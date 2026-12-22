@@ -90,33 +90,69 @@ const translations = {
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
     version: "v2.5 — Back to Balance",
+    tabOverview: "ภาพรวม",
+    tabAbout: "เกี่ยวกับ",
+    overviewReview: "ประมวลข้อมูล",
+    overviewLog: "Log & Excel",
+    livingCurrentForm: "สัญญาณในฟอร์มปัจจุบัน",
+    livingHydration: "น้ำ",
+    livingDrinks: "เครื่องดื่ม",
+    livingRest: "การนอน",
+    livingActivity: "กิจกรรม / พัก",
+    livingEnergy: "พลังงาน",
+    livingMind: "ใจ",
+    livingPractice: "การฝึกใจ",
+    livingNotRecorded: "ยังไม่ได้บันทึก",
+    livingCount: "{count} รายการ",
+    livingReadNote: "อ่านทั้งหมด",
+    livingNoteEmpty: "ยังไม่มีข้อความ เขียนเมื่ออยากเขียนก็พอค่ะ",
+    livingEditNote: "เปิด Mind Note",
+    livingNoteSaved: "ตรงกับข้อความที่บันทึกแล้ว",
+    livingNoteDraft: "ข้อความในฟอร์ม ยังไม่ได้บันทึก",
+    livingNoteCleared: "ฟอร์มว่าง · ยังมีข้อความที่บันทึกไว้",
+    livingLogUnavailable: "ยังอ่าน Daily Log ไม่ได้ · เปิดภาพรวม / Log & Excel เพื่อกู้ข้อมูล",
+    livingNoteUnverified: "ข้อความในฟอร์ม · ยังตรวจสอบข้อมูลที่บันทึกไม่ได้",
+    livingPracticeNote: "มีบันทึกการฝึกใจ",
+    livingFocus: "แกนสะท้อน",
+    livingFocusDetails: "เกี่ยวกับแกนนี้",
+    aboutIntro: "แอปเล็ก ๆ สำหรับดูแลตัวเองในชีวิตประจำวัน ผ่าน 3 ประสบการณ์",
+    aboutRecord: "Record — บันทึก",
+    aboutRecordText: "บันทึกการดื่มน้ำ เครื่องดื่ม การพักผ่อน กิจกรรม และภาวะใจในแต่ละวัน",
+    aboutReflect: "Reflect — สะท้อน",
+    aboutReflectText: "กลับมาอ่านสิ่งที่บันทึกผ่านรูปแบบการสื่อสารของ NuTuenSai ที่ออกแบบให้อ่อนโยนและไม่ตัดสินแทนเรา",
+    aboutUnderstand: "Understand — มองเห็นภาพรวม",
+    aboutUnderstandText: "สำรวจแนวโน้มและความสัมพันธ์ของข้อมูลย้อนหลัง พร้อมส่งออกข้อมูลเป็น Excel เพื่อเก็บรักษาหรือนำไปใช้ต่อด้วยตัวเอง",
+    aboutChoice: "ไม่จำเป็นต้องใช้ทุกส่วน\nเลือกใช้เท่าที่มีความหมายกับชีวิตของคุณก็พอครับ ^_^",
+    aboutFree: "ฟรี ไม่ต้องสมัครบัญชี และไม่ใช่เครื่องมือทางการแพทย์",
+    aboutData: "ข้อมูลอยู่ในพื้นที่จัดเก็บของเบราว์เซอร์หรือแอปบนอุปกรณ์นี้ การส่งออก Excel เป็นการเลือกของคุณ ข้อมูลไม่ซิงค์ข้ามอุปกรณ์โดยอัตโนมัติ",
+    aboutSource: "ซอร์สโค้ด",
     manageHistoricalMeals: "จัดการข้อมูลมื้ออาหารเดิม",
     closeHistoricalMeals: "ปิดข้อมูลมื้ออาหารเดิม",
     recordingDateDailyRollover: "ร่างนี้เป็นของวันที่ {date} ตอนนี้เป็นวันที่ {today}\nตกลง: ใช้วันที่วันนี้กับร่าง Daily Log\nยกเลิก: คงวันที่เดิมสำหรับการบันทึกครั้งนี้\nข้อมูลในร่างยังอยู่ การเลือกนี้ใช้กับการบันทึกที่เพิ่งกด",
     subtitle: "บันทึกและทบทวนชีวิตประจำวัน โดยเก็บข้อมูลภายในอุปกรณ์ของคุณ",
     viewTabsAria: "เลือกมุมมองของแอป",
     tabToday: "วันนี้",
-    tabReflection: "Reflection/NuTuenSai",
+    tabReflection: "สะท้อน",
     tabFieldReview: "ประมวลข้อมูล",
     tabLog: "Log",
     todayViewTitle: "สัญญาณวันนี้",
-    todayStepOneLabel: "สัญญาณวันนี้ 1/2",
-    todayStepTwoLabel: "ภาวะใจวันนี้ 2/2",
+    todayStepOneLabel: "สัญญาณวันนี้",
+    todayStepTwoLabel: "Mind Note",
     todayStepSwitcherAria: "สลับระหว่างหน้าสัญญาณวันนี้และภาวะใจวันนี้",
     todayStepOneHelper: "ค่อย ๆ เติมสัญญาณวันนี้: ภาวะใจ น้ำ เครื่องดื่ม และงาน/กิจกรรม",
     honestDataTodayNote: "เติมเท่าที่จริงก็พอ ข้อมูลที่จริงสำคัญกว่าข้อมูลที่ครบ",
     honestDataBlankNote: "ช่องที่เว้นไว้จะถูกอ่านว่าไม่ได้บันทึก ไม่ใช่ความผิดหรือคะแนนที่หายไป",
     todayStepTwoHelper: "วางภาวะใจสั้น ๆ ก่อนพาไป Reflection/NuTuenSai",
-    dailySaveStatusEmpty: "วันนี้ยังไม่มี Daily Log — เติมเท่าที่จริงแล้วบันทึกเมื่อพร้อม",
-    dailySaveStatusPartial: "วันนี้บันทึกแล้ว: {savedSections} · ยังเว้นไว้ได้: {unsavedSections}",
-    dailySaveStatusSaved: "บันทึกแล้ววันนี้: {savedSections} — ยังแก้เพิ่มได้โดยไม่ลบข้อมูลเดิม",
-    dailySaveStatusSavedNone: "วันนี้มี Daily Log แล้ว — ช่องที่เว้นไว้ยังแปลว่าไม่ได้บันทึก",
+    dailySaveStatusEmpty: "ยังไม่มี Daily Log ของวันที่เลือก",
+    dailySaveStatusPartial: "ใน Daily Log: {savedSections} · ยังไม่มี: {unsavedSections}",
+    dailySaveStatusSaved: "ใน Daily Log: {savedSections}",
+    dailySaveStatusSavedNone: "วันที่เลือกมี Daily Log แล้ว · ยังไม่มีสัญญาณหรือข้อความที่บันทึกไว้",
     dailySaveSectionSignals: "สัญญาณวันนี้",
     dailySaveSectionMindNote: "ภาวะใจ / Mind Note",
     dailySaveSectionReflection: "Reflection",
-    todayStepNext: "ถัดไป: ภาวะใจวันนี้ 2/2",
-    todayStepBack: "กลับไปหน้า 1/2",
-    todayStepReflection: "ไป Reflection/NuTuenSai",
+    todayStepNext: "ถัดไป: Mind Note",
+    todayStepBack: "กลับสัญญาณ",
+    todayStepReflection: "ไปสะท้อน",
     todayCurrentFormSummaryTitle: "Current Form",
     todayCurrentFormSummaryText: "ข้อมูลที่กรอกไว้ยังอยู่ในฟอร์มปัจจุบัน ไป Reflection/NuTuenSai เพื่อทบทวนและบันทึกเมื่อพร้อม",
     dailySignalCockpitKicker: "Daily Signal Cockpit",
@@ -1172,33 +1208,69 @@ const translations = {
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
     version: "v2.5 — Back to Balance",
+    tabOverview: "Overview",
+    tabAbout: "About",
+    overviewReview: "Local Field Review",
+    overviewLog: "Log & Excel",
+    livingCurrentForm: "Current form · entered signals",
+    livingHydration: "Water",
+    livingDrinks: "Drinks",
+    livingRest: "Sleep",
+    livingActivity: "Activity / rest",
+    livingEnergy: "Energy",
+    livingMind: "Mind",
+    livingPractice: "Practice",
+    livingNotRecorded: "Not entered",
+    livingCount: "{count} entries",
+    livingReadNote: "Read full note",
+    livingNoteEmpty: "No note yet. Write whenever you feel ready.",
+    livingEditNote: "Open Mind Note",
+    livingNoteSaved: "Matches saved note",
+    livingNoteDraft: "Current text · unsaved",
+    livingNoteCleared: "Form is blank · a saved note exists",
+    livingLogUnavailable: "Daily Log unavailable · open Overview / Log & Excel for recovery",
+    livingNoteUnverified: "Current text · saved state unavailable",
+    livingPracticeNote: "Practice note entered",
+    livingFocus: "Reflection focus",
+    livingFocusDetails: "About this focus",
+    aboutIntro: "A small app for everyday self-care, through three experiences.",
+    aboutRecord: "Record",
+    aboutRecordText: "Record water, drinks, rest, activity and your state of mind each day.",
+    aboutReflect: "Reflect",
+    aboutReflectText: "Revisit what you recorded through NuTuenSai’s gentle communication style, designed to leave the judgment with you.",
+    aboutUnderstand: "Understand",
+    aboutUnderstandText: "Explore patterns and relationships in past records, and export your data to Excel to keep or use yourself.",
+    aboutChoice: "You don’t have to use every part.\nChoose what feels meaningful in your life. ^_^",
+    aboutFree: "Free, no account required, and not a medical tool.",
+    aboutData: "Records stay in this browser or installed app’s local storage. You choose when to export Excel. Records do not automatically sync across devices.",
+    aboutSource: "Source code",
     manageHistoricalMeals: "Manage previously saved meals",
     closeHistoricalMeals: "Close previous meal records",
     recordingDateDailyRollover: "This draft belongs to {date}. Today is {today}.\nOK: use Today for this Daily Log draft.\nCancel: keep the original date for this save.\nDraft contents are retained. This choice applies to the Save action you just selected.",
     subtitle: "Local-first daily self-care recording and reflection.",
     viewTabsAria: "Choose app view",
     tabToday: "Today",
-    tabReflection: "Reflection/NuTuenSai",
+    tabReflection: "Reflection",
     tabFieldReview: "Field Review",
     tabLog: "Log",
     todayViewTitle: "Today’s Signals",
-    todayStepOneLabel: "Today’s Signals 1/2",
-    todayStepTwoLabel: "Mind Note 2/2",
+    todayStepOneLabel: "Signals",
+    todayStepTwoLabel: "Mind Note",
     todayStepSwitcherAria: "Switch between Today’s Signals and Mind Note",
     todayStepOneHelper: "Gently fill today's signals: Inner State, Water, Drinks, and Work / Activity.",
     honestDataTodayNote: "Fill only what is true enough. Honest data matters more than complete data.",
     honestDataBlankNote: "Blank fields mean not recorded, not a mistake or a missing score.",
     todayStepTwoHelper: "Place a short mind note before moving to Reflection/NuTuenSai.",
-    dailySaveStatusEmpty: "No Daily Log saved for today yet — fill what is true enough and save when ready.",
-    dailySaveStatusPartial: "Saved today: {savedSections} · Still optional: {unsavedSections}",
-    dailySaveStatusSaved: "Saved today: {savedSections} — you can still update sections without erasing saved data.",
-    dailySaveStatusSavedNone: "Today’s Daily Log exists — blank sections still mean not recorded.",
+    dailySaveStatusEmpty: "No Daily Log for this date yet",
+    dailySaveStatusPartial: "In Daily Log: {savedSections} · Still optional: {unsavedSections}",
+    dailySaveStatusSaved: "In Daily Log: {savedSections}",
+    dailySaveStatusSavedNone: "Daily Log exists for this date · sections are blank.",
     dailySaveSectionSignals: "Today’s Signals",
     dailySaveSectionMindNote: "Mind Note",
     dailySaveSectionReflection: "Reflection",
-    todayStepNext: "Next: Mind Note 2/2",
-    todayStepBack: "Back to 1/2",
-    todayStepReflection: "Go to Reflection/NuTuenSai",
+    todayStepNext: "Next: Mind Note",
+    todayStepBack: "Back to signals",
+    todayStepReflection: "Open Reflection",
     todayCurrentFormSummaryTitle: "Current Form",
     todayCurrentFormSummaryText: "Your current input is still preserved. Go to Reflection/NuTuenSai to review and save when ready.",
     dailySignalCockpitKicker: "Daily Signal Cockpit",
@@ -1244,12 +1316,12 @@ const translations = {
     reflectionRootBoundaryPractice: "Practice is part of caring for yourself, not a score or measure of success.",
     reflectionRootBoundaryDrinks: "Drinks are read as part of the day, not as judgment about diet, choices, or health.",
     reflectionRootOptionAuto: "Auto",
-    reflectionRootOptionHydration: "Water",
+    reflectionRootOptionHydration: "Hydration",
     reflectionRootOptionSleep: "Rest",
     reflectionRootOptionLoad: "Activity",
     reflectionRootOptionDrinks: "Drinks",
     reflectionRootOptionMind: "Mind",
-    reflectionRootOptionPractice: "Practice",
+    reflectionRootOptionPractice: "Meditation / practice",
     reflectionRootPreviewAuto: "Let NuTuenSai begin with what stands out in today’s saved data, without deciding its meaning for you.",
     reflectionRootPreviewHydration: "This round begins with water, then gently notices the activity and drinks beside it.",
     reflectionRootPreviewSleep: "This round begins with sleep and rest, with caffeine, the day’s demands, and energy held alongside them.",
@@ -2254,33 +2326,69 @@ const translations = {
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
     version: "v2.5 — Back to Balance",
+    tabOverview: "概览",
+    tabAbout: "关于",
+    overviewReview: "本地回顾",
+    overviewLog: "记录与 Excel",
+    livingCurrentForm: "当前表单 · 已输入的信号",
+    livingHydration: "饮水",
+    livingDrinks: "饮品",
+    livingRest: "睡眠",
+    livingActivity: "活动／休息",
+    livingEnergy: "精力",
+    livingMind: "心境",
+    livingPractice: "观照练习",
+    livingNotRecorded: "未填写",
+    livingCount: "{count} 项",
+    livingReadNote: "阅读全文",
+    livingNoteEmpty: "暂时没有文字，想写时再写就好。",
+    livingEditNote: "打开 Mind Note",
+    livingNoteSaved: "与已保存的文字一致",
+    livingNoteDraft: "当前文字 · 未保存",
+    livingNoteCleared: "当前表单为空 · 有已保存的文字",
+    livingLogUnavailable: "无法读取 Daily Log · 请在概览／记录与 Excel 中恢复",
+    livingNoteUnverified: "当前文字 · 无法确认保存状态",
+    livingPracticeNote: "已填写练习备注",
+    livingFocus: "反思重点",
+    livingFocusDetails: "关于此重点",
+    aboutIntro: "一款日常自我照顾的小应用，提供三种体验。",
+    aboutRecord: "Record — 记录",
+    aboutRecordText: "记录每天的饮水、饮品、休息、活动和心境。",
+    aboutReflect: "Reflect — 反思",
+    aboutReflectText: "以 NuTuenSai 温柔的沟通风格回顾所记录的内容，把判断留给自己。",
+    aboutUnderstand: "Understand — 了解全貌",
+    aboutUnderstandText: "探索历史记录的趋势与关系，并导出 Excel，自行保存或继续使用。",
+    aboutChoice: "不必使用所有部分。\n选择对你的生活有意义的部分就好。 ^_^",
+    aboutFree: "免费，无需账户，并非医疗工具。",
+    aboutData: "记录保存在此浏览器或已安装应用的本地存储中。您自行选择何时导出 Excel，记录不会自动跨设备同步。",
+    aboutSource: "源代码",
     manageHistoricalMeals: "管理以前保存的餐食记录",
     closeHistoricalMeals: "关闭历史餐食记录",
     recordingDateDailyRollover: "此草稿属于 {date}，今天是 {today}。\n确定：Daily Log 草稿使用今天。\n取消：本次保存保留原日期。\n草稿内容会保留，此选择用于刚才点击的保存操作。",
     subtitle: "本地优先的日常自我照顾记录与反思。",
     viewTabsAria: "选择应用视图",
     tabToday: "今天",
-    tabReflection: "反思/NuTuenSai",
+    tabReflection: "反思",
     tabFieldReview: "场域回顾",
     tabLog: "记录",
     todayViewTitle: "今日信号",
-    todayStepOneLabel: "今日信号 1/2",
-    todayStepTwoLabel: "心念记录 2/2",
+    todayStepOneLabel: "今日信号",
+    todayStepTwoLabel: "心念记录",
     todayStepSwitcherAria: "在今日信号和心念记录之间切换",
     todayStepOneHelper: "慢慢补充今日信号：内在状态、饮水、饮品和工作/活动。",
     honestDataTodayNote: "只填写真实把握的部分。真实的数据比完整的数据更重要。",
     honestDataBlankNote: "空白字段表示未记录，不代表错误或少了分数。",
     todayStepTwoHelper: "轻轻写下心里的状态，再前往 Reflection/NuTuenSai。",
-    dailySaveStatusEmpty: "今天还没有保存 Daily Log —— 填写真实把握的部分，准备好时再保存。",
-    dailySaveStatusPartial: "今日已保存：{savedSections} · 仍可留空：{unsavedSections}",
-    dailySaveStatusSaved: "今日已保存：{savedSections} —— 仍可继续更新，不会删除已保存数据。",
-    dailySaveStatusSavedNone: "今天已有 Daily Log —— 空白部分仍表示未记录。",
+    dailySaveStatusEmpty: "此日期暂无已保存记录",
+    dailySaveStatusPartial: "已存入 Daily Log：{savedSections} · 仍可留空：{unsavedSections}",
+    dailySaveStatusSaved: "已存入 Daily Log：{savedSections}",
+    dailySaveStatusSavedNone: "此日期已有 Daily Log · 各部分为空。",
     dailySaveSectionSignals: "今日信号",
     dailySaveSectionMindNote: "心念记录",
     dailySaveSectionReflection: "Reflection",
-    todayStepNext: "下一步：心念记录 2/2",
-    todayStepBack: "返回 1/2",
-    todayStepReflection: "前往 Reflection/NuTuenSai",
+    todayStepNext: "下一步：心念记录",
+    todayStepBack: "返回信号",
+    todayStepReflection: "打开反思",
     todayCurrentFormSummaryTitle: "当前表单",
     todayCurrentFormSummaryText: "当前输入仍会保留。前往 Reflection/NuTuenSai 后，可以回顾并在准备好时保存。",
     dailySignalCockpitKicker: "Daily Signal Cockpit",
@@ -2331,7 +2439,7 @@ const translations = {
     reflectionRootOptionLoad: "活动",
     reflectionRootOptionDrinks: "饮品",
     reflectionRootOptionMind: "心",
-    reflectionRootOptionPractice: "练习",
+    reflectionRootOptionPractice: "观照练习",
     reflectionRootPreviewAuto: "让 NuTuenSai 从今天记录里较清楚的部分开始，但不替你决定意义。",
     reflectionRootPreviewHydration: "这一轮先从饮水开始，再轻轻看看旁边的活动和饮品。",
     reflectionRootPreviewSleep: "这一轮先从睡眠和休息开始，再把咖啡因、当天的消耗和能量放在一起看。",
@@ -3596,6 +3704,7 @@ let stateOrbIntervalId;
 let drinkReflectionAcknowledgementState = DRINK_REFLECTION_ACKNOWLEDGEMENT?.createState?.() || { isOpen: false, message: "", triggerCount: 0 };
 let drinkReflectionModalTrigger = null;
 let currentView = "today";
+let overviewView = "field-review";
 let todayInputStep = 1;
 let todayInputStepResetAfterSave = false;
 let activeTodaySignal = "hydration";
@@ -3793,7 +3902,8 @@ function applyTranslations() {
     button.textContent = t(`options.${button.dataset.optionGroup}.${button.dataset.optionKey}`);
   });
   document.querySelectorAll("[data-mind-note-option]").forEach((button) => {
-    button.textContent = t(`options.mindNote.${button.dataset.mindNoteOption}`);
+    const label = button.querySelector(".choice-copy") || button;
+    label.textContent = t(`options.mindNote.${button.dataset.mindNoteOption}`);
   });
   document.querySelectorAll("[data-lang]").forEach((button) => {
     button.classList.toggle("is-active", button.dataset.lang === currentLanguage);
@@ -4697,6 +4807,7 @@ function clearIntentionProfileScaffold() {
 function openIntentionProfileScaffold() {
   hideWelcome();
   setActiveView("intention-profile");
+  document.querySelector("#intentionDisplayName")?.focus({ preventScroll: true });
 }
 
 function getReflectionRootOptionLabel(root) {
@@ -5316,19 +5427,10 @@ function renderReflectionRootPicker() {
   const activeRoot = isSupportedReflectionRoot(selectedReflectionRoot) ? selectedReflectionRoot : "auto";
   selectedReflectionRoot = activeRoot;
 
-  options.innerHTML = REFLECTION_ROOT_OPTIONS.map((root) => {
-    const isActive = root === activeRoot;
-    return `
-      <button
-        type="button"
-        class="reflection-root-option${isActive ? " active" : ""}"
-        data-reflection-root="${escapeHtml(root)}"
-        aria-pressed="${isActive ? "true" : "false"}"
-      >
-        ${escapeHtml(getReflectionRootOptionLabel(root))}
-      </button>
-    `;
-  }).join("");
+  options.innerHTML = REFLECTION_ROOT_OPTIONS.map((root) =>
+    `<option value="${escapeHtml(root)}">${escapeHtml(getReflectionRootOptionLabel(root))}</option>`
+  ).join("");
+  options.value = activeRoot;
 
   const rootLabel = getReflectionRootLabel(activeRoot, currentLanguage);
   preview.dataset.reflectionRoot = activeRoot;
@@ -5719,6 +5821,17 @@ function bindEvents() {
     setActiveView(button.dataset.view);
   });
 
+  document.querySelector("#overviewTabs")?.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-overview-view]");
+    if (button) setActiveView(button.dataset.overviewView);
+  });
+  document.querySelector("#editLivingNote")?.addEventListener("click", () => {
+    goToTodayStep(2);
+    const note = document.querySelector("#mindNoteText");
+    note?.scrollIntoView({ behavior: getTodayScrollBehavior(), block: "center" });
+    note?.focus({ preventScroll: true });
+  });
+
   document.querySelector(".signal-cockpit-list")?.addEventListener("click", (event) => {
     const button = event.target.closest("[data-today-signal]");
     if (!button) return;
@@ -5834,10 +5947,8 @@ function bindEvents() {
   document.querySelector("#clearReflection").addEventListener("click", clearGeneratedReflection);
   if (MEAL_ENABLED) document.querySelector("#returnToMealDraft")?.addEventListener("click", returnToMealDraft);
   else document.querySelector("#manageHistoricalMeals")?.addEventListener("click", toggleHistoricalMealManagement);
-  document.querySelector("#reflectionRootOptions")?.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-reflection-root]");
-    if (!button) return;
-    setSelectedReflectionRoot(button.dataset.reflectionRoot);
+  document.querySelector("#reflectionRootOptions")?.addEventListener("change", (event) => {
+    setSelectedReflectionRoot(event.target.value);
   });
 
   document.querySelector("#reflectionOutput").addEventListener("input", (event) => {
@@ -5854,6 +5965,7 @@ function bindEvents() {
 
   document.querySelector("#mindNoteText").addEventListener("input", (event) => {
     appState.mindNoteText = event.target.value;
+    renderLivingNote();
     markTodayMindNoteFlowActive();
     persistCurrentFormDraft();
   });
@@ -6041,6 +6153,9 @@ function showWelcome() {
   overlay.classList.remove("is-hidden");
   overlay.setAttribute("aria-hidden", "false");
   document.body.classList.add("welcome-open");
+  const shell = document.querySelector(".app-shell");
+  if (shell) shell.inert = true;
+  document.querySelector("#beginWelcome")?.focus({ preventScroll: true });
 }
 
 function hideWelcome({ remember = true, instant = false } = {}) {
@@ -6049,6 +6164,8 @@ function hideWelcome({ remember = true, instant = false } = {}) {
   if (remember) {
     sessionStorage.setItem(welcomeStorageKey(), "true");
   }
+  const shell = document.querySelector(".app-shell");
+  if (shell) shell.inert = false;
   if (instant) {
     overlay.style.transition = "none";
     overlay.classList.add("is-hidden");
@@ -6063,10 +6180,13 @@ function hideWelcome({ remember = true, instant = false } = {}) {
   overlay.setAttribute("aria-hidden", "true");
   document.body.classList.remove("welcome-open");
   setActiveView("today");
+  document.querySelector('[data-view="today"]')?.focus({ preventScroll: true });
 }
 
 	function setActiveView(view) {
-	  if (!["today", "intention-profile", "reflection", "field-review", "log"].includes(view)) return;
+	  if (view === "overview") view = overviewView;
+    if (!["today", "intention-profile", "reflection", "field-review", "log", "about"].includes(view)) return;
+    if (view === "field-review" || view === "log") overviewView = view;
 	  if (view !== "log") closeHistoricalMealManagement();
 	  if (view === "today") {
 	    clearMealDraftReflectionBridge();
@@ -6093,8 +6213,16 @@ function updateViewPanels() {
     panel.setAttribute("aria-hidden", String(!isActive));
   });
 
+  const isOverviewView = currentView === "field-review" || currentView === "log";
+  const overviewTabs = document.querySelector("#overviewTabs");
+  if (overviewTabs) overviewTabs.hidden = !isOverviewView;
+  document.querySelectorAll("[data-overview-view]").forEach((button) => {
+    const isActive = button.dataset.overviewView === currentView;
+    button.classList.toggle("is-active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+  });
   document.querySelectorAll("[data-view]").forEach((button) => {
-    const isActive = button.dataset.view === currentView;
+    const isActive = button.dataset.view === currentView || (button.dataset.view === "overview" && isOverviewView);
     button.classList.toggle("is-active", isActive);
     button.setAttribute("aria-pressed", String(isActive));
   });
@@ -6289,13 +6417,10 @@ function updateTodaySignalCockpitUI() {
   document.querySelectorAll("[data-today-signal]").forEach((button) => {
     const isSelected = button.dataset.todaySignal === activeTodaySignal;
     button.classList.toggle("is-active", isSelected);
-    button.setAttribute("aria-selected", String(isSelected));
-    button.setAttribute("tabindex", isSelected ? "0" : "-1");
+    button.setAttribute("aria-pressed", String(isSelected));
   });
 
   const cockpitState = getTodaySignalCockpitState();
-  const readableSignalCount = Object.values(cockpitState).filter((entry) => entry.status !== "empty").length;
-  const completeSignalCount = Object.values(cockpitState).filter((entry) => entry.status === "complete").length;
   Object.entries(cockpitState).forEach(([signalKey, entry]) => {
     const summary = document.querySelector(`#cockpit${entry.domKey}Summary`);
     const status = document.querySelector(`#cockpit${entry.domKey}Status`);
@@ -6309,8 +6434,8 @@ function updateTodaySignalCockpitUI() {
       item.dataset.signalProgress = String(entry.progress);
     }
   });
-  updateDailyBalanceOrb(readableSignalCount, completeSignalCount);
-  updateTodayStepNextPriority(readableSignalCount >= 4);
+  renderLivingBalance();
+  updateTodayStepNextPriority(false);
 }
 
 function updateTodayStepNextPriority(isCockpitComplete) {
@@ -6383,24 +6508,67 @@ function getTodaySignalProgress(signalKey, state = appState) {
   return 0;
 }
 
-function updateDailyBalanceOrb(readableCount = 0, completeCount = 0) {
-  const orb = document.querySelector("#dailyBalanceOrb");
-  const count = document.querySelector("#dailyBalanceCount");
-  const text = document.querySelector("#dailyBalanceText");
-  if (!orb || !count || !text) return;
-  const safeCount = Math.max(0, Math.min(4, Number(readableCount) || 0));
-  orb.dataset.balanceCount = String(safeCount);
-  orb.dataset.completeCount = String(Math.max(0, Math.min(4, Number(completeCount) || 0)));
-  count.textContent = `${safeCount}/4`;
-  if (safeCount >= 4) {
-    text.textContent = t("cockpitBalanceReady");
-  } else if (safeCount >= 2) {
-    text.textContent = t("cockpitBalanceReadable");
-  } else if (safeCount === 1) {
-    text.textContent = t("cockpitBalanceOne");
-  } else {
-    text.textContent = t("cockpitBalanceEmpty");
+// Presentation-only projection of the currently displayed form. A layer is
+// present when its own source is present; no score, threshold or weighting.
+function getLivingBalanceSignals(state = appState) {
+  const selected = state.selectedState || {};
+  const water = Number(state.waterMl || 0);
+  const drinks = (state.drinkProfiles || []).length || (state.drinks || []).length;
+  const activities = (state.activities || []).map((value) => {
+    const option = getActivityOptionByValue(value);
+    return option ? t(`options.activities.${option.key}`) : value;
+  });
+  if (hasMeaningfulRunDetail(state.runDetail) && !activities.length) activities.push(t("runDetailTitle"));
+  const practiceRoot = normalizePracticeRoot(state.practiceRoot);
+  const practiceType = normalizePracticeType(state.practiceType, practiceRoot);
+  const practiceMinutes = normalizePracticeMinutes(state.practiceMinutes);
+  const practice = [practiceRoot && t(`options.practiceRoots.${practiceRoot}`),
+    practiceType && t(`options.practiceTypes.${practiceType}`),
+    practiceMinutes !== "" && `${formatNumberForLocale(practiceMinutes)} ${t("practiceMinutesLabel")}`,
+    String(state.practiceNote || "").trim() && t("livingPracticeNote")].filter(Boolean).join(" · ");
+  return {
+    hydration: water > 0 ? `${formatNumberForLocale(water)} ml` : "",
+    drinks: drinks ? t("livingCount", { count: drinks }) : "",
+    rest: hasValidSleepHours(state.sleepHours) ? `${formatNumberForLocale(state.sleepHours)} ${t("sleepHoursUnit")}` : localizeStateValue("Sleep", selected.sleep || ""),
+    activity: activities.join(" · "),
+    energy: localizeStateValue("Energy", selected.energy || ""),
+    mind: localizeStateValue("Mind", selected.mind || ""),
+    practice: hasPracticeContextInput(state) ? (practice || t("livingPractice")) : ""
+  };
+}
+
+function renderLivingBalance() {
+  Object.entries(getLivingBalanceSignals()).forEach(([key, value]) => {
+    const layer = document.querySelector(`[data-living-layer="${key}"]`);
+    const item = document.querySelector(`[data-living-signal="${key}"]`);
+    const label = document.querySelector(`[data-living-value="${key}"]`);
+    if (layer) layer.dataset.present = String(Boolean(value));
+    if (item) item.dataset.present = String(Boolean(value));
+    if (label) label.textContent = value || t("livingNotRecorded");
+  });
+  renderLivingNote();
+}
+
+function renderLivingNote() {
+  const text = String(appState.mindNoteText || "");
+  const hasText = Boolean(text.trim());
+  const logReadable = !hasMalformedDailyLogStorage();
+  const saved = logReadable ? String(getTodaySavedLogRow()?.Mind_Note_Text || "") : "";
+  const details = document.querySelector("#livingNoteDetails");
+  const full = document.querySelector("#livingNoteFull");
+  const excerpt = document.querySelector("#livingNoteExcerpt");
+  const empty = document.querySelector("#livingNoteEmpty");
+  const status = document.querySelector("#livingNoteStatus");
+  if (details) details.hidden = !hasText;
+  if (empty) empty.hidden = hasText;
+  if (full) full.textContent = text;
+  if (excerpt) {
+    const characters = Array.from(text);
+    excerpt.textContent = characters.length > 100 ? `${characters.slice(0, 100).join("")}…` : text;
   }
+  if (status) status.textContent = hasText
+    ? t(!logReadable ? "livingNoteUnverified" : text === saved ? "livingNoteSaved" : "livingNoteDraft")
+    : (saved.trim() ? t("livingNoteCleared") : "");
 }
 
 function getTodayStateInputCount(state = appState) {
@@ -6712,6 +6880,7 @@ function updateStateButtons() {
     const selectedValue = appState.selectedState[group.dataset.field];
     group.querySelectorAll("button").forEach((button) => {
       button.classList.toggle("is-active", button.dataset.value === selectedValue);
+      if (group.dataset.field) button.setAttribute("aria-pressed", String(button.dataset.value === selectedValue));
     });
   });
 }
@@ -6807,6 +6976,7 @@ function updateMindNoteButtons() {
   document.querySelectorAll("[data-mind-note-field]").forEach((button) => {
     const field = button.dataset.mindNoteField;
     button.classList.toggle("is-active", appState[field] === button.dataset.value);
+    button.setAttribute("aria-pressed", String(appState[field] === button.dataset.value));
   });
 }
 
@@ -9974,6 +10144,9 @@ function hasSavedReflectionLayer(row) {
 }
 
 function getDailySaveStatusState() {
+  if (hasMalformedDailyLogStorage()) {
+    return { state: "empty", text: t("livingLogUnavailable") };
+  }
   const row = getTodaySavedLogRow();
   if (!row) {
     return {
@@ -10034,6 +10207,7 @@ function updateDailySaveStatus() {
   status.classList.toggle("is-partial", statusState.state === "partial");
   status.classList.toggle("is-saved", statusState.state === "saved");
   text.textContent = statusState.text;
+  renderLivingNote();
 }
 
 function markCurrentFormClearedToday() {

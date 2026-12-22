@@ -191,7 +191,7 @@ test('the shared manual-only release configuration is cached in both entry point
     assert.deepEqual(calls, [meal && enabled ? 'initialize' : './index.html']);
   }
   const { CACHE_NAME, SHELL_ASSETS } = getWorkerConstants();
-  assert.equal(CACHE_NAME, 'mhb-app-shell-v0.1.5');
+  assert.equal(CACHE_NAME, 'mhb-app-shell-v0.1.6');
   assert.ok(SHELL_ASSETS.includes('./js/config/appCapabilities.js'));
 });
 
@@ -218,7 +218,7 @@ test('the current product identity is aligned across locales and distinct from t
   assert.doesNotMatch(index, /v2\.3/);
 
   const { CACHE_NAME } = getWorkerConstants();
-  assert.equal(CACHE_NAME, 'mhb-app-shell-v0.1.5');
+  assert.equal(CACHE_NAME, 'mhb-app-shell-v0.1.6');
   assert.notEqual(CACHE_NAME, productLabel);
 
   for (const guide of ['USER_GUIDE_EN.md', 'USER_GUIDE_TH.md', 'USER_GUIDE_ZH.md']) {
