@@ -113,6 +113,8 @@ Starting in v1.9.2 — Today Input Step Flow, `Clear Current Form` appears only 
 
 The button labeled `Restore Today’s Log` appears beside `Clear Current Form`. It loads the row for the selected recording date (normally Today). If that date has no saved row, the app asks before loading the latest row into the selected date's form. It does not write a canonical Daily Log row or generate Reflection. It attempts to retain the restored draft; if this fails, the form stays visible with a draft-save failure message. Keep the page open and retry after storage recovers.
 
+After importing an Excel file that includes today’s Daily Log, return to `Today` and choose `Restore Today’s Log` to continue recording in the current form. If the form already contains information, MHB asks before replacing it.
+
 During the day, the current form autosaves as a local browser draft when you enter or select data, so a reload can bring the form back. If the draft is missing but today already has a saved Daily_Log row, the app loads today’s row back into the form on startup, except after an intentional `Clear Current Form`. This draft is not a saved Daily_Log row until you click `Save to Daily Log` or `Save Today’s Reflection`.
 
 The header's **Recording date** selects the Daily form. Clean forms follow Today when you return to the page or use a control after midnight. Unsaved Daily forms keep their selected date and deliberately retained historical dates are respected.

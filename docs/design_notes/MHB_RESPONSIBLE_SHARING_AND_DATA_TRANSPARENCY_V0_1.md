@@ -106,3 +106,15 @@ Expanded guide details retain the browser-draft versus saved-history distinction
 **Verified behavior:** same-day updates require confirmation and use source-aware merging; other saved sections remain, previous dates are unaffected, incomplete data can be saved, and date rollover behavior is covered by existing tests. Import replacement and confirmation are unchanged. PWA cache advances from `v0.1.8` to `v0.1.9`; product version remains `v2.5 — Back to Balance`.
 
 **Not verified:** Physical iPhone acceptance and live deployment. No persistence, data-contract, Excel, or Reflection logic changed.
+
+## P1.8-lite follow-up — Cross-device same-day Restore guidance
+
+The Human Owner observed that after exporting on iPhone and importing on Mac, today’s Daily Log row was present but the Today Current Form did not load it automatically. The existing `Restore Today’s Log` action made the imported row available for continuing the day. The improvement therefore belongs in user guidance, not in import or synchronization logic.
+
+**Verified implementation:** `importMasterExcel()` replaces the destination Daily Log after its existing preview and confirmation; it does not automatically restore Current Form. `restoreCurrentFormFromDailyLog()` reads the selected date’s saved row (normally today), and asks before loading the latest row if that date has none. If Current Form already has information, it asks before replacing it. Restore loads the saved row into application state and attempts to save a draft; it does not write a Daily Log row or generate Reflection. Existing confirmation and integrity protections remain in place.
+
+**Communication changes:** About step 4 now directs users to Today → `Restore Today’s Log` after importing when they want to continue the same day. Log & Excel repeats a compact, visible prompt below the import/export controls. Today places a nearby note explaining that Restore can load a row just imported from Excel and asks before replacing a non-empty form. Thai, English and Chinese use each locale’s actual Today and Restore button labels. Accent styling uses existing theme tokens and retains readable text in light and dark themes.
+
+**Verification:** Full Node suite passed **112/112** (110 baseline plus two focused P1.8-lite tests); both local launcher checks passed. Synthetic tests confirm that an imported same-day row is not auto-restored, the existing Restore action loads it, and Daily Log remains unchanged. Localization, actual button-label matches and visible placements are checked for all three languages. PWA cache advances from `v0.1.10` to `v0.1.11`; Service Worker lifecycle tests pass, and no storage clearing or forced activation was added.
+
+**Not verified:** Browser-emulated mobile/tablet layout, visual contrast in an actual browser, physical-device behavior, and live deployment. No real records or Master Excel file were accessed. No persistence, import/export, schema, or synchronization logic changed.

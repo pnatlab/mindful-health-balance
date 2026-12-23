@@ -8716,6 +8716,9 @@ td:nth-child(10) {
 .data-guide-number { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--button-soft-bg); color: var(--text-main); font-weight: 800; }
 .data-guide-steps h4 { margin: 2px 0 5px; color: var(--text-main); font-size: .93rem; line-height: 1.35; }
 .data-guide-steps p { margin: 0; color: var(--text-soft); font-size: .84rem; line-height: 1.55; white-space: pre-line; }
+.restore-guidance { margin: 8px 0 0; padding: 8px 12px; border-left: 3px solid var(--accent); border-radius: 8px; background: var(--button-soft-bg); color: var(--text-main); font-size: .88rem; line-height: 1.55; overflow-wrap: anywhere; }
+.data-guide-steps .restore-guidance { margin-top: 8px; color: var(--text-main); }
+.log-restore-guidance { grid-column: 1 / -1; }
 .data-guide-warning { padding: 10px 12px; border-left: 3px solid var(--accent); border-radius: 8px; background: var(--button-soft-bg); }
 .data-guide-link { margin-top: 6px; padding: 6px 0; border: 0; background: transparent; color: var(--accent-strong, var(--text-main)); text-decoration: underline; }
 .about-responsibility-section h3:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }

@@ -46,6 +46,48 @@ test('About offers a user-initiated email link and Log links to the guide withou
   assert.match(read('script.js'), /#openDataContinuityGuide[\s\S]*?setActiveView\("about"\)[\s\S]*?#dataGuideTitle/);
 });
 
+test('same-day Restore guidance is visible, localized, and uses each actual button label', () => {
+  const fixture = syntheticApp();
+  const html = read('index.html');
+  const css = read('style.css');
+  assert.match(html, /id="restoreCurrentForm"[\s\S]*?data-i18n="restoreCurrentFormHint"/);
+  assert.match(html, /id="importMasterExcel"[\s\S]*?data-i18n="logRestoreSameDayHint"/);
+  assert.match(html, /data-i18n="dataGuideImportText"[\s\S]*?data-i18n="dataGuideRestoreSameDay"/);
+  assert.match(css, /\.restore-guidance[\s\S]*?var\(--accent\)[\s\S]*?var\(--button-soft-bg\)/);
+  assert.match(css, /\.log-restore-guidance\s*\{\s*grid-column:\s*1\s*\/\s*-1;/);
+
+  for (const [language, buttonLabel, nextStep, replaceTerm] of [
+    ['th', 'เรียกข้อมูลวันนี้กลับมา', 'วันนี้', 'แทนที่'],
+    ['en', 'Restore Today’s Log', 'Today', 'replacing'],
+    ['zh', '恢复今日记录', '今天', '替换']
+  ]) {
+    fixture.run(`currentLanguage = '${language}'`);
+    for (const key of ['dataGuideRestoreSameDay', 'logRestoreSameDayHint']) {
+      assert.ok(fixture.run(`t('${key}')`).includes(buttonLabel), `${language} ${key} uses the real button label`);
+    }
+    assert.ok(fixture.run("t('dataGuideRestoreSameDay')").includes(nextStep));
+    assert.ok(fixture.run("t('restoreCurrentFormHint')").includes('Excel'));
+    assert.ok(fixture.run("t('restoreCurrentFormHint')").includes(replaceTerm), `${language} Current Form hint explains replacement`);
+  }
+  assert.deepEqual(fixture.writes, [], 'looking up the guidance does not write storage');
+});
+
+test('after synthetic Excel import, existing Restore Today loads the imported row without changing Daily Log', () => {
+  const fixture = syntheticApp({ now: '2026-11-01T12:00:00', book: { Sheets: {
+    Daily_Log: { rows: [{ Date: '2026-11-01', Water_ml: 900, Activities: 'Easy run' }] },
+    Meal_Log: { rows: [] }
+  } } });
+  fixture.import();
+  assert.equal(fixture.run('appState.waterMl'), 0, 'import changes Daily Log but does not implicitly restore the current form');
+  const importedRaw = fixture.values.get('mindfulHealthDailyLog');
+  const dailyWriteCount = fixture.writes.filter(key => key === 'mindfulHealthDailyLog').length;
+
+  fixture.run('restoreCurrentFormFromDailyLog()');
+  assert.equal(fixture.run('appState.waterMl'), 900);
+  assert.equal(fixture.values.get('mindfulHealthDailyLog'), importedRaw, 'Restore leaves the imported Daily Log unchanged');
+  assert.equal(fixture.writes.filter(key => key === 'mindfulHealthDailyLog').length, dailyWriteCount);
+});
+
 test('storage and network wording reflects the actual active boundaries', () => {
   const fixture = syntheticApp({ values: {
     mindfulHealthDailyLog: JSON.stringify([{ Date: '2026-12-22', Water_ml: 250, Mind_Note_Text: 'Synthetic note' }]),
@@ -86,7 +128,7 @@ test('Excel guide matches export sheets, import replacement, and excluded data',
 test('PWA shell version advances without adding external or personal file cache entries', () => {
   const worker = read('sw.js');
   assert.match(worker, /CACHE_PREFIX = "mhb-app-shell-"/);
-  assert.match(worker, /v0\.1\.10/);
+  assert.match(worker, /v0\.1\.11/);
   assert.doesNotMatch(worker, /sheetjs\.com|\.xlsx|Mindful_Health_Balance_Master/);
   assert.match(worker, /startsWith\(CACHE_PREFIX\)/);
   assert.match(worker, /await cache\.addAll\(requests\)/);

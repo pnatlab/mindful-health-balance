@@ -553,6 +553,7 @@
           <button type="button" class="action-button save-today-log-button btn-save-log" id="saveTodayFromStepOne" data-i18n="saveTodayLog">บันทึกเข้า Daily Log</button>
           <button type="button" class="primary-button next-mind-note-btn" id="goTodayStepTwo" data-i18n="todayStepNext" data-cockpit-complete="false">ถัดไป: ภาวะใจวันนี้ 2/2</button>
         </div>
+        <p class="restore-guidance" data-i18n="restoreCurrentFormHint">นำข้อมูลวันนี้ที่เคยบันทึกไว้กลับมาใช้ต่อได้ รวมถึงข้อมูลจาก Excel ที่เพิ่งนำเข้า หากฟอร์มปัจจุบันมีข้อมูล ระบบจะขอยืนยันก่อนแทนที่</p>
       </section>
 
       <section class="control-panel today-actions today-step-two-summary" data-today-step="2" hidden>
@@ -779,6 +780,7 @@
           <button type="button" class="ghost-button" id="manageHistoricalMeals" aria-expanded="false" aria-controls="savedMealHistory" hidden data-i18n="manageHistoricalMeals">จัดการข้อมูลมื้ออาหารเดิม</button>
           <input type="file" id="importExcelFile" accept=".xlsx,.xls" hidden>
         </div>
+        <p class="restore-guidance log-restore-guidance" data-i18n="logRestoreSameDayHint">ย้ายมาจากเครื่องอื่นและอยากบันทึกต่อวันนี้? ไปที่หน้า “วันนี้” แล้วกด “เรียกข้อมูลวันนี้กลับมา”</p>
       </section>
 
       <section class="daily-log-section glass-card" aria-labelledby="dailyLogTitle">
@@ -883,7 +885,7 @@
             <li><span class="data-guide-number" aria-hidden="true">1</span><div><h4 data-i18n="dataGuideRecordTitle">Record</h4><p data-i18n="dataGuideRecordText"></p></div></li>
             <li><span class="data-guide-number" aria-hidden="true">2</span><div><h4 data-i18n="dataGuideSaveTitle">Save</h4><p data-i18n="dataGuideSaveText"></p></div></li>
             <li><span class="data-guide-number" aria-hidden="true">3</span><div><h4 data-i18n="dataGuideExportTitle">Export</h4><p data-i18n="dataGuideExportText"></p></div></li>
-            <li><span class="data-guide-number" aria-hidden="true">4</span><div><h4 data-i18n="dataGuideImportTitle">Import</h4><p data-i18n="dataGuideImportText"></p></div></li>
+            <li><span class="data-guide-number" aria-hidden="true">4</span><div><h4 data-i18n="dataGuideImportTitle">Import</h4><p data-i18n="dataGuideImportText"></p><p class="restore-guidance" data-i18n="dataGuideRestoreSameDay">หากต้องการบันทึกต่อในวันเดียวกัน ให้กลับไปหน้า “วันนี้” แล้วกด “เรียกข้อมูลวันนี้กลับมา”</p></div></li>
           </ol>
           <p class="about-copy-block data-guide-warning" data-i18n="dataGuideWarning"></p>
           <details class="about-technical-details data-guide-details">
