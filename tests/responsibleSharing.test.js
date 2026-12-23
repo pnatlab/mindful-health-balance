@@ -9,10 +9,10 @@ const read = relativePath => fs.readFileSync(path.join(root, relativePath), 'utf
 
 test('About has localized developer, privacy, and data continuity guidance', () => {
   const fixture = syntheticApp();
-  for (const [language, checks, networkPhrase, deletePhrase] of [
-    ['th', ['ข้อความเล็ก ๆ จากผู้พัฒนา', 'ความเป็นส่วนตัวและข้อมูลของคุณ', 'บันทึกและเก็บรักษาข้อมูลของคุณ', 'localStorage', 'cdn.sheetjs.com'], 'ไม่มี endpoint อัปโหลดบันทึก', 'เคลียร์หน้าปัจจุบัน'],
-    ['en', ['A note from the developer', 'Privacy & Data Ownership', 'Record & Keep Your Data', 'localStorage', 'cdn.sheetjs.com'], 'no record-upload endpoint', 'Reset Current Form'],
-    ['zh', ['开发者的一段话', '隐私与数据归属', '记录并保存您的数据', 'localStorage', 'cdn.sheetjs.com'], '没有记录上传接口', '重置当前表单']
+  for (const [language, checks, networkPhrase] of [
+    ['th', ['ข้อความเล็ก ๆ จากผู้พัฒนา', 'ความเป็นส่วนตัวและข้อมูลของคุณ', 'บันทึกและเก็บรักษาข้อมูลของคุณ', 'localStorage', 'cdn.sheetjs.com'], 'ไม่มี endpoint อัปโหลดบันทึก'],
+    ['en', ['A note from the developer', 'Privacy & Data Ownership', 'Record & Keep Your Data', 'localStorage', 'cdn.sheetjs.com'], 'no record-upload endpoint'],
+    ['zh', ['开发者的一段话', '隐私与数据归属', '记录并保存您的数据', 'localStorage', 'cdn.sheetjs.com'], '没有记录上传接口']
   ]) {
     fixture.run(`currentLanguage = '${language}'`);
     for (const key of [
@@ -28,7 +28,7 @@ test('About has localized developer, privacy, and data continuity guidance', () 
       .map(key => fixture.run(`t('${key}')`)).join('\n');
     for (const phrase of checks) assert.ok(combined.includes(phrase), `${language} disclosure contains ${phrase}`);
     assert.ok(fixture.run("t('privacyDataNetwork')").includes(networkPhrase), `${language} network disclosure describes the inspected active path`);
-    assert.ok(fixture.run("t('privacyDataStorageLimit')").includes(deletePhrase), `${language} storage disclosure names the draft deletion control`);
+    assert.doesNotMatch(fixture.run("t('privacyDataStorageLimit')"), /Meal|餐食|มื้อ/);
   }
   assert.deepEqual(fixture.writes, [], 'copy and language lookup do not write personal storage');
 });
@@ -86,7 +86,7 @@ test('Excel guide matches export sheets, import replacement, and excluded data',
 test('PWA shell version advances without adding external or personal file cache entries', () => {
   const worker = read('sw.js');
   assert.match(worker, /CACHE_PREFIX = "mhb-app-shell-"/);
-  assert.match(worker, /v0\.1\.8/);
+  assert.match(worker, /v0\.1\.9/);
   assert.doesNotMatch(worker, /sheetjs\.com|\.xlsx|Mindful_Health_Balance_Master/);
   assert.match(worker, /startsWith\(CACHE_PREFIX\)/);
   assert.match(worker, /await cache\.addAll\(requests\)/);

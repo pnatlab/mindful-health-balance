@@ -92,3 +92,17 @@ Synthetic browser captures are stored outside the repository: [Record & Keep You
 P1.6 changes About/Log guidance and its translations, current README/user guides/context bundle, the design-notes index, five focused tests, and the PWA cache version (`v0.1.8`). The product remains `v2.5 — Back to Balance`; PWA cache version is an engineering delivery detail.
 
 **Assessment:** Implementation verification passes. **Public-sharing readiness: READY WITH CONDITIONS** for a bounded public/synthetic-data trial after Human Owner review of the shared-origin and third-party SheetJS disclosures. The current evidence does not support calling browser storage isolated, encrypted, permanent, or a complete backup. No application or deployment redesign is required to communicate those boundaries in this milestone; the Human Owner should decide whether these disclosed conditions are acceptable before encouraging users to store sensitive records.
+
+## P1.6.1 follow-up — Human-readable Data Guidance (23 December 2026)
+
+The Human Owner’s physical iPhone review found that the primary privacy paragraph and four-step guide were too technical, and that the default privacy message surfaced dormant historical Meal functionality. This follow-up keeps the technical evidence from P1.6 but places it behind expanded details. It describes the current experience first and leaves historical Meal restoration information in the expanded guide for people who may have older records.
+
+The Thai privacy copy now explains no account or central personal-record database, on-device browser storage without automatic device sync, local rule-based Reflection without a live LLM, storage loss limits, and periodic Excel export in the Human Owner’s personal voice. English and Chinese carry the same boundaries. The primary privacy copy no longer mentions profile or Meal deletion controls.
+
+The four-step guide now uses everyday language: record when convenient; save once or multiple times; confirm same-day updates; preserve other saved sections and previous dates; and use Excel for manual transfer. It says the app uses the new local date when the user returns on a new day. This is deliberately qualified: a clean form follows the device’s local date on reopening or refresh, while a dirty overnight draft keeps its date until the user chooses at save time. The guide warns that import replaces the destination Daily Log and recommends exporting destination records first.
+
+Expanded guide details retain the browser-draft versus saved-history distinction, separate profile-import confirmation, non-restored drafts/preferences, and the historical Meal import limitation. The visible Excel note retains the external dependency, personal-data caution, and incomplete-backup warning. The privacy details for shared origin, SheetJS, hosting, storage limits and hosting-provider information remain available. Existing data deletion controls were not changed.
+
+**Verified behavior:** same-day updates require confirmation and use source-aware merging; other saved sections remain, previous dates are unaffected, incomplete data can be saved, and date rollover behavior is covered by existing tests. Import replacement and confirmation are unchanged. PWA cache advances from `v0.1.8` to `v0.1.9`; product version remains `v2.5 — Back to Balance`.
+
+**Not verified:** Physical iPhone acceptance and live deployment. No persistence, data-contract, Excel, or Reflection logic changed.

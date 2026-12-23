@@ -336,7 +336,8 @@ Thai documentation, field notes, and original design context remain available in
 
 ## Version History / Design Trace
 
-- **P1.6 — Responsible Sharing & Data Transparency**: aligns About and user guidance with inspected storage, origin, network, persistence, and Excel behavior. It adds a compact Record → Save → Export → Import guide and developer contact route. Product v2.5 is unchanged; the PWA shell is `v0.1.8`.
+- **P1.6.1 — Human-readable Data Guidance**: simplifies the privacy explanation and daily data guide while preserving expanded technical and Excel limitations. Product v2.5 is unchanged; the PWA shell is `v0.1.9`.
+- **P1.6 — Responsible Sharing & Data Transparency**: aligns About and user guidance with inspected storage, origin, network, persistence, and Excel behavior. It adds a compact Record → Save → Export → Import guide and developer contact route. Product v2.5 is unchanged; the PWA shell was `v0.1.8`.
 - **P1.5.1 — Welcome Accessibility & Signal Feedback**: exposes the existing Thai/English/Chinese and Auto/Light/Dark preferences on Welcome and restores the original Daily Signal card dots and value summaries. Product v2.5 and signal/data logic are unchanged; the PWA shell is `v0.1.7`.
 - **P1.5 — Living Balance**: visual summary, Mind Note preview, compact Reflection focus selection, Overview and About. Product v2.5 is unchanged; the separately versioned PWA shell is `v0.1.6`.
 
