@@ -1,5 +1,7 @@
 # Mindful Health Balance Design Notes
 
+- [MHB_INCLUSIVE_ACTIVITY_AND_LOAD_COVERAGE_V0_1.md](MHB_INCLUSIVE_ACTIVITY_AND_LOAD_COVERAGE_V0_1.md) — P1.7 localized catch-all work and exercise choices with category-average load weights and neutral reflection wording.
+
 This folder contains design notes for Mindful Health Balance history, the current v2.5 — Back to Balance release direction, and bounded future work. P1.5 and its follow-ups are engineering milestones; the PWA application-shell cache version is maintained separately.
 
 Source files are currently kept flat in this folder for path stability. This README groups them by topic for easier reading, but it is organizational only. Do not treat this grouping as a physical folder migration yet.

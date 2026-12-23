@@ -86,7 +86,7 @@ test('Excel guide matches export sheets, import replacement, and excluded data',
 test('PWA shell version advances without adding external or personal file cache entries', () => {
   const worker = read('sw.js');
   assert.match(worker, /CACHE_PREFIX = "mhb-app-shell-"/);
-  assert.match(worker, /v0\.1\.9/);
+  assert.match(worker, /v0\.1\.10/);
   assert.doesNotMatch(worker, /sheetjs\.com|\.xlsx|Mindful_Health_Balance_Master/);
   assert.match(worker, /startsWith\(CACHE_PREFIX\)/);
   assert.match(worker, /await cache\.addAll\(requests\)/);

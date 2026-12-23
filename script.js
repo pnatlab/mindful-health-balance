@@ -886,7 +886,8 @@ const translations = {
       cognitive_load: "วันนี้ใช้สมองและสายตาต่อเนื่อง ให้พักตาและลดการวนคิดเป็นส่วนหนึ่งของ recovery",
       sleep_debt_load: "วันนี้อย่าตัดสินพลังงานจากวันที่นอนน้อย ให้ recovery มาก่อนการเพิ่มรอบใหม่",
       physical_load: "วันนี้ร่างกายได้ใช้พลังพอสมควร ให้ recovery มีพื้นที่แบบไม่ต้องเร่งเพิ่ม",
-      recovery: "วันนี้มีพื้นที่ให้ระบบค่อย ๆ ฟื้นตัวและรักษาจังหวะที่อยู่ได้จริง"
+      recovery: "วันนี้มีพื้นที่ให้ระบบค่อย ๆ ฟื้นตัวและรักษาจังหวะที่อยู่ได้จริง",
+      general_activity_load: "วันนี้มีการบันทึกกิจกรรมอีกประเภทหนึ่ง ค่านี้เป็นเพียงค่าประมาณตามกฎ ไม่ได้บอกความรู้สึกหรือความหนักที่แท้จริง"
     },
     activityRootReflection: {
       clinical_focus: "วันนี้ใช้ความละเอียด มือ ตา และสมาธิต่อเนื่อง ให้พักระบบประสาทแบบเงียบ ๆ มีพื้นที่พอ",
@@ -897,7 +898,8 @@ const translations = {
       sport_sweat: "วันนี้ร่างกายใช้แรงจริง ให้ recovery เป็นส่วนหนึ่งของการซ้อม ไม่ใช่การถอยหลัง",
       walking_physical: "วันนี้ร่างกายถูกใช้ผ่านการเดินหรือเคลื่อนไหว คืนพื้นที่ให้หลัง ขา เท้า และดื่มน้ำให้กระจาย",
       recovery_low_sleep: "วันนี้เป็นสัญญาณ recovery ไม่ใช่ activity load สูง ให้พักมาก่อนการเพิ่มรอบใหม่",
-      rest_base: "วันนี้เหมาะกับการรักษาจังหวะเบา ๆ ไม่ต้องเพิ่มอะไรเพราะรู้สึกว่าว่าง"
+      rest_base: "วันนี้เหมาะกับการรักษาจังหวะเบา ๆ ไม่ต้องเพิ่มอะไรเพราะรู้สึกว่าว่าง",
+      general_activity: "วันนี้มีการบันทึกกิจกรรมอีกประเภทหนึ่ง โดยไม่สรุปลักษณะงานหรือความหนักของกิจกรรมเพิ่ม"
     },
     activityRootSummary: {
       clinical_focus: "วันนี้ใช้ความละเอียดต่อเนื่อง",
@@ -908,7 +910,8 @@ const translations = {
       sport_sweat: "วันนี้ร่างกายใช้แรงจริง",
       walking_physical: "วันนี้ใช้ร่างกายผ่านการเดินและเคลื่อนไหว",
       recovery_low_sleep: "วันนี้เป็นสัญญาณ recovery จากการนอนน้อย",
-      rest_base: "วันนี้เป็นจังหวะเบา ๆ"
+      rest_base: "วันนี้เป็นจังหวะเบา ๆ",
+      general_activity: "บันทึกกิจกรรมอีกประเภทหนึ่ง โดยไม่ระบุลักษณะหรือความหนักเพิ่มเติม"
     },
     activitySpecificReflection: {
       lightCodingAiAssist: "วันนี้เป็นโค้ดดิ้งเบา ๆ หรือใช้ AI ช่วยงานมากกว่า deep work เต็มแรง พลังหลักอยู่ที่การคุมบริบท ตรวจงาน และตัดสินใจเบา ๆ ต่อเนื่อง ให้พักตาและลด loop ความคิดแบบพอดี",
@@ -1045,7 +1048,9 @@ const translations = {
         heavyPingPong: "ปิงปองหนัก",
         longWalk: "เดินเยอะ",
         deepWork: "Deep work / coding นาน",
-        lowSleep: "นอนน้อย"
+        lowSleep: "นอนน้อย",
+        otherMeaningfulWork: "งานอื่น ๆ ที่คุณให้ความสำคัญ",
+        otherPhysicalActivity: "การออกกำลังกายอื่น ๆ"
       },
       activityGroups: {
         work: "งาน",
@@ -2032,7 +2037,8 @@ const translations = {
       cognitive_load: "Today used sustained focus and visual attention. Resting the eyes and reducing mental loops are part of recovery.",
       sleep_debt_load: "Do not judge your energy from a low-sleep day. Recovery comes before adding more load.",
       physical_load: "Today used some body energy. Let recovery have space without adding more too quickly.",
-      recovery: "Today has room for recovery and a rhythm that can last."
+      recovery: "Today has room for recovery and a rhythm that can last.",
+      general_activity_load: "Another kind of activity was recorded today. This is only a rule-based estimate; it does not describe how the activity felt or how hard it was."
     },
     activityRootReflection: {
       clinical_focus: "Today used sustained precision, hands, eyes, and nervous-system focus. Quiet recovery deserves space too.",
@@ -2043,7 +2049,8 @@ const translations = {
       sport_sweat: "Today used real physical effort. Recovery is part of training, not a step backward.",
       walking_physical: "Today used the body through walking or movement. Give space back to the back, legs, feet, and spread water across the day.",
       recovery_low_sleep: "This is a recovery signal, not a high activity-load signal. Let rest come before adding another round.",
-      rest_base: "Today can keep a light rhythm. There is no need to add productivity just because space is available."
+      rest_base: "Today can keep a light rhythm. There is no need to add productivity just because space is available.",
+      general_activity: "Another kind of activity was recorded, without inferring the kind of work or how demanding it was."
     },
     activityRootSummary: {
       clinical_focus: "Today used sustained precision.",
@@ -2054,7 +2061,8 @@ const translations = {
       sport_sweat: "Today used real physical effort.",
       walking_physical: "Today used the body through walking or movement.",
       recovery_low_sleep: "Today is a low-sleep recovery signal.",
-      rest_base: "Today is a lighter rhythm."
+      rest_base: "Today is a lighter rhythm.",
+      general_activity: "Another kind of activity was recorded, without adding a type or intensity."
     },
     activitySpecificReflection: {
       lightCodingAiAssist: "Today reads as light coding or AI-assisted work rather than full deep work. The main load is guiding context, reviewing output, and making small decisions over time, so eye rest and closing mental loops still matter.",
@@ -2191,7 +2199,9 @@ const translations = {
         heavyPingPong: "Heavy pingpong",
         longWalk: "Lots of walking",
         deepWork: "Deep work / coding",
-        lowSleep: "Low sleep"
+        lowSleep: "Low sleep",
+        otherMeaningfulWork: "Other meaningful work",
+        otherPhysicalActivity: "Other physical activities"
       },
       activityGroups: {
         work: "Work",
@@ -3178,7 +3188,8 @@ const translations = {
       cognitive_load: "今天用了持续的专注力和视觉注意力。让眼睛休息、减少反复思考也是 recovery。",
       sleep_debt_load: "不要用睡少的一天来判断能量。先 recovery，再增加新的 load。",
       physical_load: "今天身体用了不少能量，给 recovery 一点空间，不需要太快再增加。",
-      recovery: "今天有空间让系统慢慢恢复，并维持可持续的节奏。"
+      recovery: "今天有空间让系统慢慢恢复，并维持可持续的节奏。",
+      general_activity_load: "今天记录了另一类活动。此数值只是按规则估算，不代表实际感受或活动强度。"
     },
     activityRootReflection: {
       clinical_focus: "今天用了持续的精细度、手、眼睛和神经系统专注力。安静恢复也需要空间。",
@@ -3189,7 +3200,8 @@ const translations = {
       sport_sweat: "今天身体确实用了力。Recovery 是训练的一部分，不是退后。",
       walking_physical: "今天身体通过走路或活动用了力。把空间还给后背、腿和脚，也把喝水分散到一天里。",
       recovery_low_sleep: "这是 recovery 信号，不是高 activity load。先休息，再增加新的回合。",
-      rest_base: "今天可以维持轻一点的节奏，不需要因为有空就增加 productivity。"
+      rest_base: "今天可以维持轻一点的节奏，不需要因为有空就增加 productivity。",
+      general_activity: "今天记录了另一类活动，不进一步推断工作性质或活动强度。"
     },
     activityRootSummary: {
       clinical_focus: "今天用了持续的精细度。",
@@ -3200,7 +3212,8 @@ const translations = {
       sport_sweat: "今天身体确实用了力。",
       walking_physical: "今天通过走路或活动使用了身体。",
       recovery_low_sleep: "今天是睡眠不足带来的 recovery 信号。",
-      rest_base: "今天是比较轻的节奏。"
+      rest_base: "今天是比较轻的节奏。",
+      general_activity: "记录了另一类活动，不额外推断类型或强度。"
     },
     activitySpecificReflection: {
       lightCodingAiAssist: "今天更像轻量编码或 AI 协助工作，不是完整 deep work。主要负荷在于管理 context、检查输出和持续做小决定，所以眼睛休息和关闭 mental loop 仍然重要。",
@@ -3337,7 +3350,9 @@ const translations = {
         heavyPingPong: "高强度乒乓球",
         longWalk: "走很多路",
         deepWork: "深度工作 / 编程",
-        lowSleep: "睡眠不足"
+        lowSleep: "睡眠不足",
+        otherMeaningfulWork: "其他对你重要的工作",
+        otherPhysicalActivity: "其他运动活动"
       },
       activityGroups: {
         work: "工作",
@@ -3539,12 +3554,14 @@ const activityOptions = [
   { key: "clinicalShift", label: "แพทย์", score: 3, type: "clinical_focus", group: "work" },
   { key: "photoshoot", label: "ช่างภาพ", score: 3, type: "service_standing_load", group: "work" },
   { key: "marketWatch", label: "นักลงทุน", score: 2, type: "market_decision_load", group: "work" },
+  { key: "otherMeaningfulWork", label: "งานอื่น ๆ ที่คุณให้ความสำคัญ", score: 2.25, type: "general_activity_load", group: "work" },
   { key: "badminton", label: "แบดมินตัน", score: 3, type: "sport_intensity_load", group: "sports" },
   { key: "heavyPingPong", label: "ปิงปองหนัก", score: 3, type: "sport_intensity_load", group: "sports", legacyLabels: ["Heavy ping-pong"] },
   { key: "easyRun", label: "Easy run", score: 2, type: "physical_load", group: "sports" },
   { key: "shortQualityRun", label: "วิ่งคุณภาพระยะสั้น", score: 3, type: "sport_intensity_load", group: "sports", legacyLabels: ["Short quality run", "短距离质量跑"] },
   { key: "longRun", label: "Long run", score: 4, type: "sport_intensity_load", group: "sports" },
   { key: "longWalk", label: "เดินเยอะ", score: 2, type: "physical_load", group: "sports" },
+  { key: "otherPhysicalActivity", label: "การออกกำลังกายอื่น ๆ", score: 17 / 6, type: "general_activity_load", group: "sports" },
   { key: "lowSleep", label: "นอนน้อย", score: 2, type: "sleep_debt_load", group: "recovery", legacyLabels: ["Low sleep", "睡得少"], hiddenInUi: true },
   { key: "rest", label: "วันพัก", score: 0, type: "recovery", group: "recovery", legacyLabels: ["Rest day"] },
   { key: "lightRecoveryDay", label: "วันเบา / ฟื้นตัว", score: 1, type: "recovery", group: "recovery", legacyLabels: ["Light recovery day", "轻恢复日"] }
@@ -3560,6 +3577,7 @@ const loadTypePriority = [
   "market_decision_load",
   "cognitive_load",
   "physical_load",
+  "general_activity_load",
   "recovery"
 ];
 const activityLoadRootByActivityKey = {
@@ -3577,6 +3595,8 @@ const activityLoadRootByActivityKey = {
   shortQualityRun: "sport_sweat",
   longRun: "sport_sweat",
   longWalk: "walking_physical",
+  otherMeaningfulWork: "general_activity",
+  otherPhysicalActivity: "general_activity",
   lowSleep: "recovery_low_sleep",
   rest: "rest_base",
   lightRecoveryDay: "rest_base"
@@ -3589,6 +3609,7 @@ const activityLoadRootPriority = [
   "service_standing",
   "cognitive_deepwork",
   "walking_physical",
+  "general_activity",
   "recovery_low_sleep",
   "rest_base"
 ];

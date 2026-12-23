@@ -244,16 +244,20 @@ P1.4 暂停新餐食记录、编辑及 Reflection 的餐食提示。过去保存
 - 医生 / 值班或照护患者
 - 摄影 / 长时间拍摄
 - 投资 / 看盘与分析
+- 其他对你重要的工作
 - 羽毛球
 - 高强度乒乓球
 - Easy run
 - Short quality run
 - Long run
 - 大量步行
+- 其他运动活动
 - 休息日
 - 轻量 / 恢复日
 
 选择跑步活动后，会出现可选的 `今天的跑步细节` mini panel，可记录距离、小时+分钟与出汗程度。系统把总时间保存为 `Run_Detail_JSON.durationMin`，并可由距离与时间推导 pace。
+
+“其他对你重要的工作”和“其他运动活动”分别使用各自类别中已有分值的算术平均值。这只是按规则估算的数值，不代表您实际感受到的活动强度。
 
 Run Detail 只用于 load / hydration / recovery 情境，不是训练建议、pace 评价或 performance coaching。
 

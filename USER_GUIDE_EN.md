@@ -274,16 +274,20 @@ Activity / profession-aware presets include:
 - Doctor / clinical shift or patient care
 - Photographer / long shoot
 - Investor / market watch & analysis
+- Other meaningful work
 - Badminton
 - Heavy pingpong
 - Easy run
 - Short quality run
 - Long run
 - Lots of walking
+- Other physical activities
 - Rest day
 - Light recovery day
 
 When a running activity is selected, such as Easy run, Short quality run, or Long run, the app shows an optional mini panel inside Load & Recovery. You can add distance, duration as hours + minutes, and sweat level. The export still stores total minutes as `durationMin` inside `Run_Detail_JSON`, and avg pace may be derived from distance and duration.
+
+The general work and physical activity choices use the arithmetic mean of the existing scores in their own category. This is a rule-based estimate, not a measure of how demanding the activity felt.
 
 Run Detail is only load / hydration / recovery context. It is not training advice, pace judgment, or performance coaching.
 
