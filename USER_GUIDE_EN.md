@@ -162,6 +162,8 @@ Main Today cards also show a soft blue active layer when that card has current i
 
 Open **Overview → Explore your data** to use Local Field Review. It reads saved rows in this browser, with its own selection of the latest 7, 14, 30 (default) or all rows. The results can differ from the period reflection because dates and missing values are handled separately.
 
+The period reflection uses eligible dates. Field Review uses individual records, including repeated dates. Its selector is independent. Return to Overview to continue reading the same reflection if its context still matches. For water, check the number of positive entries under the average. Signal Engine counts paired records and may include zeros from blanks.
+
 Review cards cover hydration, sleep/recovery, load/recovery, drinks/caffeine/sweetness, Mind Note/support need, and missing/blank data. Each card has three layers: evidence from `Daily_Log`, `NuTuenSai reads`, and `Next gentle attention`. If there are fewer than 3 rows, the page says the data is still thin and only shows early signals.
 
 Read the actual dates alongside the summaries, especially when you record intermittently.
@@ -183,7 +185,7 @@ The navigation grammar is: left = go back or choose angle, right = end or contin
 
 The sidebar separates the six Guided Field Rooms from the English-only `Signal Engine` entry so the engine reads as a special module, not a seventh reflection room.
 
-The `Signal Engine` room adds a conservative relationship review. It calculates deterministic Pearson relationships for numeric-to-numeric `Daily_Log` fields only, such as `Water_ml`, `Sleep_Hours`, `Load_Score`, `Caffeine_Score`, `Sugar_Score`, and `Practice_Minutes`. It shows up to five valid rows ranked by absolute `r`; row titles use readable labels such as Water intake, Sleep hours, and Daily activity/load, with semantic pair icons/accents, a plain signal sentence, visible evidence chips for `r` and paired days, and a compact same/opposite/unclear legend. The raw column pair remains visible as technical evidence, and the detail panel includes an `r` helper for non-technical readers. Clicking a row opens a Meaning Voice Matrix detail signed `MHB · NuTuenSai`; the voice is selected by pair, direction, strength, and paired-row count. It also shows a Gentle Next Observation prompt that suggests what to observe next without turning correlation into advice or causation. It does not map category fields yet, and correlation is always shown as not causation.
+The `Signal Engine` room adds a conservative relationship review. It calculates deterministic Pearson relationships for numeric-to-numeric `Daily_Log` fields only, such as `Water_ml`, `Sleep_Hours`, `Load_Score`, `Caffeine_Score`, `Sugar_Score`, and `Practice_Minutes`. It shows up to five valid rows ranked by absolute `r`; row titles use readable labels such as Water intake, Sleep hours, and Daily activity/load, with semantic pair icons/accents, a plain signal sentence, visible evidence chips for `r` and paired records, and a compact same/opposite/unclear legend. The raw column pair remains visible as technical evidence, and the detail panel includes an `r` helper for non-technical readers. Clicking a row opens a Meaning Voice Matrix detail signed `MHB · NuTuenSai`; the voice is selected by pair, direction, strength, and paired-row count. It also shows a Gentle Next Observation prompt that suggests what to observe next without turning correlation into advice or causation. It does not map category fields yet, and correlation is always shown as not causation.
 
 This page is not a chatbot, does not call an LLM, does not include free-form ask, and does not diagnose or give medical advice. Blank fields mean not recorded, not failure or a missing score.
 
@@ -443,7 +445,7 @@ The file includes these main sheets:
 
 Use this file as a portable copy of supported Daily Log and optional profile data, or to review a longer period in Excel. It is not a complete application backup. Meal_Log provides meal-level context only and cannot restore full Meals; drafts and language/theme preferences are not included.
 
-`Summary` is a JavaScript-calculated static export sheet, not Excel formulas and not AI analysis. It includes `Total_Logs` for row count, `Unique_Days` for unique logged dates, average water, high-load days, low-sleep days, sweet-drink days, most common mind state, and `Summary_Note`.
+`Summary` is a JavaScript-calculated static export sheet, not Excel formulas and not AI analysis. It includes `Total_Logs` for row count, `Unique_Days` for unique logged dates, average water, high-load records, low-sleep records, sweet-drink records, most common mind state, and `Summary_Note`.
 
 `Summary_Note` is a static guardrail message. It reminds readers that the workbook supports pattern review and recovery balance, not judgment of health from any single day.
 
@@ -457,7 +459,9 @@ Starting in v1.9, `Field_Context` explains that the workbook is a local-first se
 
 LLM outputs from this workbook should still be audited by the user. The context sheets reduce misreading, but they do not make an AI interpretation authoritative.
 
-`Field_Review` is a lightweight descriptive summary of available entries, such as review period, average water, high-load days, common mind/support patterns, drink-load summary, and days with Mind Note or Reflection. It is for gentle pattern reflection, not disease diagnosis or health-risk prediction.
+`Field_Review` is a lightweight descriptive summary of available entries, such as review period, average water, high-load records, common mind/support patterns, drink-load summary, and records with Mind Note or Reflection. It is for gentle pattern reflection, not disease diagnosis or health-risk prediction.
+
+The workbook averages use all exported rows in Summary and all dated rows in Field_Review. Blanks contribute zero. Counts such as High_Load_Days count rows. Unique_Days counts distinct recorded date labels.
 
 `User_Intention_Profile` is exported only when a saved profile exists in this browser. If there is no saved profile, the app does not create an empty sheet. The existing profile sheet carries the saved name, address style, tone and any earlier birth/context/boundary values. It is user-owned data, not an account, identity verification, medical profile, or hidden AI instruction engine.
 

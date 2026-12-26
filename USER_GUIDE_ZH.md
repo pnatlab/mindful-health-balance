@@ -142,6 +142,8 @@ Today 中已填写的主要 card 会出现很轻的蓝色层。这只表示当�
 
 从**概览 → 进一步查看数据**进入本地回顾。这里单独选择本浏览器最近的 7、14、30 条记录（默认 30 条）或全部记录。日期与空白值的处理方式不同，结果可能与阶段回顾有差异。
 
+阶段回顾按可用日期统计，本地回顾逐条统计，包含重复日期。返回概览时，如果回顾条件和数据未变，可继续阅读原来的内容。本地回顾的平均饮水量只用大于零的记录。Signal Engine 按同一条记录中的配对数据统计，部分空白值可能转为零。
+
 Review card 涵盖 hydration、sleep/recovery、load/recovery、drinks/caffeine/sweetness、Mind Note/support need 与缺失/留空数据。每张 card 分为三层：`Daily_Log` 证据、NuTuenSai 的有边界读取，以及下一次可轻轻观察的方向。少于 3 行时，系统会说明数据仍薄，只能看到初步信号。
 
 如果记录日期不连续，请结合实际日期阅读摘要。
@@ -163,7 +165,7 @@ Field Review 使用统一术语 **引导式数据房间（Guided Field Rooms）*
 
 Sidebar 将六个引导式数据房间与英文 `Signal Engine` 分开，明确它是特殊 engine，而不是第七个反思房间。
 
-`关系` / `Signal Engine` 进行保守的关系读取，只计算 `Daily_Log` 中 numeric-to-numeric 的 Pearson relationship，例如 `Water_ml`、`Sleep_Hours`、`Load_Score`、`Caffeine_Score`、`Sugar_Score` 与 `Practice_Minutes`。最多显示 5 个满足数据规则的关系，并按 `|r|` 排序。每行使用易懂的信号名称、pair-specific icon/accent、自然语言说明、`r` 与 paired days 的 evidence chips，以及同向/反向/不清晰的简短图例。原始 column pair 仍作为可检查证据；detail panel 也为不熟悉统计的人解释 `r`。
+`关系` / `Signal Engine` 进行保守的关系读取，只计算 `Daily_Log` 中 numeric-to-numeric 的 Pearson relationship，例如 `Water_ml`、`Sleep_Hours`、`Load_Score`、`Caffeine_Score`、`Sugar_Score` 与 `Practice_Minutes`。最多显示 5 个满足数据规则的关系，并按 `|r|` 排序。每行使用易懂的信号名称、pair-specific icon/accent、自然语言说明、`r` 与 配对记录数 的 evidence chips，以及同向/反向/不清晰的简短图例。原始 column pair 仍作为可检查证据；detail panel 也为不熟悉统计的人解释 `r`。
 
 点击关系行会打开由 Meaning Voice Matrix 确定的 `MHB · NuTuenSai` 意义层，并显示“下一次可观察什么”。它把 correlation 转为自我观察 prompt，不是建议，也不宣称因果。系统尚不 map category fields，并始终说明 correlation 不等于 causation。
 
@@ -386,6 +388,8 @@ Workbook 的主要 sheets 为：
 `Field_Context` 说明数据由用户拥有。若用户主动交给 AI/LLM，只应用于 pattern reflection，不用于 diagnosis 或 medical advice。AI 输出仍须由用户检查。
 
 `Field_Review` 是基于已有数据的轻量摘要，不是疾病诊断或健康风险预测。
+
+Summary 的平均饮水量以全部导出行计算，Field_Review 使用所有有日期的行，空白按零计入。High_Load_Days 等字段统计行数，Unique_Days 统计不重复的日期。
 
 只有当前浏览器中存在已保存 profile 时，才会导出 `User_Intention_Profile`。没有 profile 时，不建立空 sheet。该 sheet 保留名字、称呼、语气及此前保存的出生日期/年份、情境和边界备注；它不是 account、身份验证、medical profile 或隐藏 AI 指令。
 

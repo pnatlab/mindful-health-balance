@@ -138,14 +138,14 @@ const translations = {
       why: "ทำไมหนูจึงสะท้อนแบบนี้",
       explore: "สำรวจข้อมูลเพิ่มเติม",
       back: "กลับไปภาพรวม",
-      coverage: "{count} บันทึก · {days} วัน",
+      coverage: "{count} บันทึก · {days} วันที่มีบันทึก",
       empty: "ยังไม่มีบันทึกที่ใช้ได้",
       unavailable: "อ่าน Daily Log ไม่ได้ กรุณาตรวจสอบที่ Log & Excel",
       changed: "ข้อมูลหรือการเลือกเปลี่ยนไป กดอ่านภาพรวมอีกครั้งได้ค่ะ",
-      excluded: "เว้นวันที่ไม่ถูกต้อง {invalid} บันทึก · วันที่ในอนาคต {future} บันทึก",
-      autoHint: "อัตโนมัติเลือกเรื่องที่มีข้อมูลใช้ได้หลายวันก่อน",
-      basis: "{topic} · ใช้ข้อมูล {count} วัน จาก {days} วันที่เลือก",
-      water: "ปริมาณน้ำมากกว่าศูนย์",
+      excluded: "วันที่ไม่ถูกต้อง {invalid} บันทึก · วันที่ในอนาคต {future} บันทึก",
+      autoHint: "โหมดอัตโนมัติเริ่มจากเรื่องที่มีข้อมูลใช้ได้หลายวันก่อน",
+      basis: "ใช้ข้อมูล {count} จาก {days} วันที่มีบันทึก",
+      water: "ปริมาณน้ำที่บันทึกไว้มากกว่าศูนย์",
       reference: "เทียบช่วงอ้างอิงตามกิจกรรม",
       hours: "เวลานอน",
       category: "ระดับการนอน",
@@ -158,24 +158,46 @@ const translations = {
       feeling: "ความรู้สึกที่เลือก",
       mind: "ภาวะใจที่เลือก",
       joint: "พบร่วมกันในบันทึกเดียวกัน {count} จาก {total} วันที่ภาระสูงและมีข้อมูลให้เทียบ",
-      association: "ความสัมพันธ์จาก {count} คู่ข้อมูล · {strength} · {phase} · ยังสรุปเหตุและผลไม่ได้",
-      strong: "สูง",
-      moderate: "ปานกลาง",
-      tentative: "เบื้องต้น",
-      observed: "พบในชุดนี้",
-      omitted: "เว้นคู่ {pair} เพราะบางค่าอาจมาจากช่องว่าง",
+      association: "{count} คู่ข้อมูล · {direction} · ความสัมพันธ์{strength}",
+      strong: "ระดับสูง",
+      moderate: "ระดับปานกลาง",
+      tentative: "ข้อสังเกตเบื้องต้นจากจำนวนคู่ที่มี",
+      observed: "พบในชุดข้อมูลนี้",
+      omitted: "{pair} · บางค่าอาจมาจากช่องว่างหรือมีความหมายไม่ชัด",
       pair: "{first} กับ {second}",
       minutes: "เวลาฝึก",
       caffeineScore: "ค่าคาเฟอีนที่แอปประเมิน",
       sugarScore: "ค่าความหวานที่แอปประเมิน",
       lowRecovery: "สัญญาณเรื่องการพักผ่อนน้อย",
       lowEnergy: "พลังงานต่ำ",
-      legacyScope: "ส่วนนี้ใช้จำนวนบันทึกล่าสุดของตัวเอง ผลอาจต่างจากภาพรวม",
-      details: "บันทึกที่เว้นไว้ · ว่าง {missing} · กำกวม {ambiguous} · ใช้ไม่ได้ {invalid}",
-      ranges: "ต่ำกว่าช่วง {below} · อยู่ในช่วง {within} · สูงกว่าช่วง {above} วัน",
+      legacyScope: "เลือกจำนวนบันทึกสำหรับการสำรวจได้แยกจากภาพรวม",
+      details: "{topic} · ว่าง {missing} · ไม่ชัดเจน {ambiguous} · ใช้ไม่ได้ {invalid} บันทึก",
+      ranges: "ต่ำกว่าช่วง {below} วัน · อยู่ในช่วง {within} วัน · สูงกว่าช่วง {above} วัน",
       noClaim: "ยังไม่มีข้อมูลที่ใช้สะท้อนเรื่องนี้ได้",
       mean: "เฉลี่ย {average} มล. ต่อวัน · ช่วง {min}–{max} มล.",
       highDays: "ภาระสูง {count} จาก {total} วัน",
+      oneRecord: "1 บันทึก · 1 วันที่มีบันทึก",
+      oneDate: "{count} บันทึก · 1 วันที่มีบันทึก",
+      directionPositive: "ทิศทางเดียวกัน",
+      directionNegative: "ทิศทางตรงข้าม",
+      phaseNote: "{phase} · ยังบอกเหตุและผลไม่ได้",
+      legacyNote: "นับทีละบันทึก รวมวันที่ซ้ำ บางช่องว่างอาจถูกนับเป็นศูนย์",
+      legacyRange: "ช่วงที่สำรวจ · {range}",
+      legacySignal: "คำนวณจากบันทึกที่เลือกที่นี่ แสดงได้สูงสุด 5 จาก 6 คู่",
+      legacyWater: "เฉลี่ยจาก {count} บันทึกที่มีน้ำมากกว่าศูนย์",
+      context: "ข้อมูลประกอบ",
+      jointTitle: "พบร่วมกัน · {pair}",
+      pairTitle: "ความสัมพันธ์ · {pair}",
+      limits: "ข้อมูลที่เว้นไว้",
+      more: "รายละเอียดเพิ่มเติม",
+      unused: "คู่ข้อมูลที่ใช้ได้ แต่ไม่ได้ใช้ในข้อความนี้",
+      disputed: "{pair} · ข้อมูลวันเดียวกันขัดกันหรือเลือกมาเพียงบางส่วน",
+      pairCount: "{pair} · {count} คู่ข้อมูล",
+      amount: "{ml} มล.",
+      duration: "{hours} ชั่วโมง",
+      durationRange: "{min}–{max} ชั่วโมง",
+      lowDays: "พบสัญญาณ {count} จาก {total} วัน",
+      dateExclusion: "เว้นวันที่ {date} ในการอ่านรายวัน",
     },
     overviewLog: "Log & Excel",
     livingCurrentForm: "สัญญาณในฟอร์มปัจจุบัน",
@@ -360,49 +382,49 @@ const translations = {
     fieldReviewEmptyState: "ยังไม่มี Daily Log ให้ประมวล",
     fieldReviewThinState: "ข้อมูลยังบางมาก จึงอ่านได้แค่สัญญาณเบื้องต้น",
     fieldReviewNoDataStatus: "ยังไม่มีข้อมูลให้ประมวล",
-    fieldReviewDataStatus: "ใช้ข้อมูล {used} วันจากทั้งหมด {total} วัน",
-    fieldReviewAllDataStatus: "ใช้ข้อมูลทั้งหมด {used} วัน",
-    fieldReviewRowsEvidence: "{count} วันในช่วงที่เลือก",
+    fieldReviewDataStatus: "ใช้ {used} จาก {total} บันทึก",
+    fieldReviewAllDataStatus: "ใช้ทั้งหมด {used} บันทึก",
+    fieldReviewRowsEvidence: "เลือกไว้ {count} บันทึก",
     fieldReviewHydrationTitle: "Hydration pattern",
-    fieldReviewHydrationEmpty: "ยังไม่มีข้อมูลน้ำดื่มในช่วงที่เลือก จึงอ่าน hydration ได้อย่างจำกัด",
-    fieldReviewHydrationEvidence: "เฉลี่ย {average} ml · ต่ำสุด {min} ml · สูงสุด {max} ml · อยู่ในช่วงอ้างอิง {inRange}/{recorded} วัน · ต่ำกว่าช่วง {below} · สูงกว่าช่วง {above}",
+    fieldReviewHydrationEmpty: "ยังไม่มีบันทึกน้ำที่มากกว่าศูนย์ในชุดนี้",
+    fieldReviewHydrationEvidence: "เฉลี่ย {average} มล. · ต่ำสุด {min} · สูงสุด {max} มล. · อยู่ในช่วงอ้างอิง {inRange} จาก {recorded} บันทึก · ต่ำกว่า {below} · สูงกว่า {above}",
     fieldReviewHydrationNote: "ควรอ่านร่วมกับ load, sleep และกิจกรรม ไม่ใช่ดูตัวเลขวันเดียว และ Water_ml คือมิลลิลิตรของน้ำเปล่า ไม่ใช่เงินหรือค่าใช้จ่าย",
     fieldReviewSleepTitle: "Sleep / recovery pattern",
     fieldReviewSleepSummary: "มีสัญญาณ sleep/recovery ที่ควรอ่านอย่างอ่อนโยนในช่วงที่เลือก",
     fieldReviewSleepLight: "ข้อมูล sleep/recovery ยังไม่ชี้ pattern หนักในช่วงนี้",
-    fieldReviewSleepEvidence: "วัน sleep/recovery บางหรือต่ำ {lowSleep} · วันพลังงานต่ำ {lowEnergy}",
+    fieldReviewSleepEvidence: "บันทึกที่มีสัญญาณพักผ่อนน้อย {lowSleep} · พลังงานต่ำ {lowEnergy}",
     fieldReviewSleepNote: "อ่านเป็น recovery signal ไม่ใช่การวินิจฉัยหรือการทำนายความเสี่ยง",
     fieldReviewLoadTitle: "Load / recovery pattern",
     fieldReviewLoadSummary: "มีวันที่ load สูงในช่วงที่เลือก จึงเหมาะอ่านคู่กับ sleep และ energy",
     fieldReviewLoadLight: "load ในช่วงที่เลือกดูยังไม่หนักมากจากข้อมูลที่มี",
-    fieldReviewLoadEvidence: "วัน load สูง {highLoad} · load สูงร่วมกับ sleep/recovery ต่ำ {highLoadLowSleep} · load สูงร่วมกับพลังงานต่ำ {highLoadLowEnergy}",
+    fieldReviewLoadEvidence: "บันทึกที่ภาระสูง {highLoad} · ร่วมกับพักผ่อนน้อย {highLoadLowSleep} · ร่วมกับพลังงานต่ำ {highLoadLowEnergy}",
     fieldReviewLoadNote: "นี่เป็นสัญญาณให้เว้นพื้นที่ recovery ไม่ใช่คะแนน performance หรือสุขภาพ",
     fieldReviewDrinksTitle: "Drinks / caffeine / sweetness pattern",
     fieldReviewDrinksSummary: "เครื่องดื่ม คาเฟอีน หรือความหวานปรากฏในช่วงที่เลือก",
     fieldReviewDrinksLight: "drink-load จากคาเฟอีนหรือความหวานดูยังเบาในช่วงที่เลือก",
-    fieldReviewDrinksEvidence: "วันมีคาเฟอีน {caffeineDays} · วันมีความหวาน {sweetDays} · วันน้ำตาลสูง {highSugarDays}",
+    fieldReviewDrinksEvidence: "บันทึกที่มีสัญญาณคาเฟอีน {caffeineDays} · ความหวาน {sweetDays} · ความหวานสูง {highSugarDays}",
     fieldReviewDrinksNote: "อ่านเป็น drink-load context เท่านั้น ไม่ประเมินแคลอรี ไม่เดา mg คาเฟอีน และไม่ตีความเป็นค่าใช้จ่ายหรือการซื้อ",
     fieldReviewMindTitle: "Mind Note / support need pattern",
     fieldReviewMindSummary: "มี Mind Note หรือ support need เป็นบริบทให้ทบทวนแบบ user-owned",
     fieldReviewMindEmpty: "ยังมี Mind Note หรือ support need ไม่มากในช่วงที่เลือก",
-    fieldReviewMindEvidence: "วันที่มี Mind Note {mindNoteDays} · วันที่เลือก support need {supportDays} · วันที่มี Practice Note {practiceNoteDays}",
+    fieldReviewMindEvidence: "บันทึกที่มีข้อความในบันทึกใจ {mindNoteDays} · ระบุสิ่งที่ต้องการ {supportDays} · มีบันทึกการฝึก {practiceNoteDays}",
     fieldReviewMindNote: "บันทึกเหล่านี้เป็นบริบท ไม่ใช่การวินิจฉัยบุคลิกภาพ คะแนนใจ คะแนนบุญ หรือการประเมินคุณค่าตัวเอง",
     fieldReviewMissingTitle: "Missing / blank data pattern",
     fieldReviewMissingSummary: "มีบางช่องที่เว้นว่างในช่วงที่เลือก ซึ่งช่วยบอกว่าข้อมูลส่วนไหนยังไม่ได้บันทึก",
     fieldReviewMissingLight: "ข้อมูลสำคัญส่วนใหญ่มีให้ review ในช่วงที่เลือก",
-    fieldReviewMissingEvidence: "ช่องที่เว้นว่างหรือไม่ได้บันทึก: {items}",
+    fieldReviewMissingEvidence: "จำนวนบันทึกตามช่องข้อมูล · {items}",
     fieldReviewMissingNone: "ไม่พบช่องสำคัญที่เว้นว่างบ่อยในช่วงที่เลือก",
     fieldReviewMissingNote: "ช่องว่างหมายถึงยังไม่ได้บันทึก ไม่ใช่ความผิด ไม่ใช่คะแนนที่หายไป และไม่ควรถูกเติมด้วยการเดา",
     fieldReviewMissingItemSleep: "Sleep {count}",
-    fieldReviewMissingItemWater: "Water_ml {count}",
+    fieldReviewMissingItemWater: "น้ำว่างหรือไม่เกินศูนย์ {count}",
     fieldReviewMissingItemActivities: "Activities {count}",
     fieldReviewMissingItemMindNote: "Mind Note {count}",
-    fieldReviewOverviewReviewedDays: "วันที่อ่าน",
+    fieldReviewOverviewReviewedDays: "บันทึกที่อ่าน",
     fieldReviewOverviewAverageWater: "น้ำเฉลี่ย",
-    fieldReviewOverviewHighLoad: "วัน load สูง",
-    fieldReviewOverviewLowRecovery: "วัน sleep/recovery บาง",
-    fieldReviewOverviewDrinkLoad: "วันมีเครื่องดื่มเด่น",
-    fieldReviewOverviewMindNote: "วันมี Mind Note",
+    fieldReviewOverviewHighLoad: "บันทึกที่ภาระสูง",
+    fieldReviewOverviewLowRecovery: "บันทึกที่พักผ่อนน้อย",
+    fieldReviewOverviewDrinkLoad: "บันทึกที่มีสัญญาณเครื่องดื่ม",
+    fieldReviewOverviewMindNote: "บันทึกที่มีข้อความในบันทึกใจ",
     fieldReviewOverviewNoValue: "ยังว่าง",
     fieldReviewEvidenceLabel: "หลักฐานจาก Daily_Log",
     fieldReviewReadingLabel: "หนูตื่นสายอ่านว่า",
@@ -465,7 +487,7 @@ const translations = {
     signalEngineBoundary: "ความสัมพันธ์ไม่ใช่เหตุและผล และไม่ใช่คำแนะนำทางการแพทย์",
     signalEngineThinState: "ข้อมูลที่มีคู่ตัวเลขครบยังน้อยเกินไปสำหรับอ่านความสัมพันธ์อย่างปลอดภัย",
     signalEngineCategoryNote: "Category mapping เช่น Energy, Mind, Sleep, Load_Level และ Mind_Note_Support เป็นงานอนาคต และต้องมี mapping ที่ชัดเจนก่อนเท่านั้น",
-    signalEnginePairedDays: "{count} วันที่มีข้อมูลครบ",
+    signalEnginePairedDays: "{count} คู่ข้อมูล",
     signalEngineCoefficient: "r = {value}",
     signalEngineTentative: "tentative signal",
     signalEngineObserved: "observed pattern",
@@ -483,8 +505,8 @@ const translations = {
     signalEngineListLabel: "สัญญาณความสัมพันธ์ที่เห็นชัดสุด",
     signalEngineMeaningLabel: "ความหมายที่อ่านได้",
     signalEngineSignature: "MHB · NuTuenSai",
-    signalEngineNoValidRows: "ยังไม่มีคู่สัญญาณที่มีข้อมูลครบอย่างน้อย 10 วันในช่วงนี้",
-    signalEngineHiddenPairs: "คู่ที่ยังไม่แสดงเพราะข้อมูลยังไม่พอหรือความแปรผันของตัวเลขยังไม่พอ: {pairs}",
+    signalEngineNoValidRows: "ยังไม่มีคู่ที่มีข้อมูลครบอย่างน้อย 10 บันทึกและมีค่าที่แตกต่างกันทั้งสองด้าน",
+    signalEngineHiddenPairs: "คู่ที่มีข้อมูลไม่พอหรือค่าไม่เปลี่ยนแปลง · {pairs}",
     signalEngineEvidenceLabel: "หลักฐานคำนวณ",
     signalEngineAuditLabel: "audit line",
     signalEngineNextObservationLabel: "ลองสังเกตต่อ",
@@ -503,16 +525,16 @@ const translations = {
     signalEngineMeaningPositive: "หนูอ่านว่าสองสัญญาณนี้มีแนวโน้มเคลื่อนไหวไปทางเดียวกันในข้อมูลที่พี่บันทึกไว้ ช่วงที่ {xLabel} สูงขึ้น มักมาพร้อม {yLabel} ที่สูงขึ้นระดับหนึ่ง ความแรงของสัญญาณอยู่ที่ {strength} และควรอ่านตามจำนวนข้อมูล {pairedDays} เท่านั้นค่ะ",
     signalEngineMeaningNegative: "หนูอ่านว่าสองสัญญาณนี้มีแนวโน้มเคลื่อนไหวสวนทางกันในข้อมูลที่พี่บันทึกไว้ เมื่อ {xLabel} สูงขึ้น {yLabel} มักลดลงระดับหนึ่ง ความแรงของสัญญาณอยู่ที่ {strength} และควรอ่านตามจำนวนข้อมูล {pairedDays} เท่านั้นค่ะ",
     signalEngineMeaningNeutral: "หนูอ่านว่าสองสัญญาณนี้ยังไม่เคลื่อนไหวร่วมกันชัดในข้อมูลที่พี่เลือก จึงควรถือเป็นสัญญาณเบามาก ไม่ใช่ข้อสรุปค่ะ",
-    fieldReviewWindowVoice7: "ในช่วง 7 วันนี้ หนูอ่านเป็นสัญญาณสั้น ๆ มากกว่าข้อสรุปค่ะ",
-    fieldReviewWindowVoice14: "ในช่วง 14 วันนี้ pattern เริ่มพอให้เห็นจังหวะซ้ำบางอย่างค่ะ",
-    fieldReviewWindowVoice30: "ในช่วง 30 วันนี้ ภาพรวมเริ่มพอใช้ดูจังหวะของเดือนนี้ได้ค่ะ",
+    fieldReviewWindowVoice7: "จากบันทึกล่าสุดที่เลือกไว้ หนูขออ่านเป็นข้อสังเกตเบื้องต้นนะคะ",
+    fieldReviewWindowVoice14: "ลองดูสิ่งที่ปรากฏซ้ำในบันทึกที่เลือกไว้นะคะ",
+    fieldReviewWindowVoice30: "หนูชวนมองภาพรวมจากบันทึกที่เลือกไว้ค่ะ",
     fieldReviewWindowVoiceAll: "เมื่อดูข้อมูลทั้งหมด หนูอ่านเป็นภาพรวมระยะยาว แต่ยังควรจำไว้ว่าบริบทของแต่ละวันไม่เหมือนกันค่ะ",
     fieldReviewHydrationReadingEmpty: "หนูยังอ่าน hydration ได้เบามาก เพราะช่วงนี้ไม่มี Water_ml ที่บันทึกไว้ชัดค่ะ",
     fieldReviewHydrationReadingBelow: "ค่าเฉลี่ยการดื่มน้ำอยู่ต่ำกว่าช่วงอ้างอิงตามบริบทค่ะ",
     fieldReviewHydrationReadingNearLower: "ค่าเฉลี่ยการดื่มน้ำอยู่ใกล้ขอบล่างของช่วงอ้างอิงตามบริบทค่ะ",
     fieldReviewHydrationReadingInRange: "ค่าเฉลี่ยการดื่มน้ำอยู่ในช่วงอ้างอิงตามบริบทค่ะ",
     fieldReviewHydrationReadingAbove: "ค่าเฉลี่ยการดื่มน้ำอยู่สูงกว่าช่วงอ้างอิงตามบริบทค่ะ",
-    fieldReviewHydrationReadingCount: "มี {inRange} จาก {recorded} วันที่อยู่ในช่วงนั้น",
+    fieldReviewHydrationReadingCount: "อยู่ในช่วงนี้ {inRange} จาก {recorded} บันทึกที่มีน้ำมากกว่าศูนย์",
     fieldReviewHydrationNextLowLoad: "รอบถัดไปลองดูวันที่น้ำต่ำกว่าช่วงอ้างอิงร่วมกับ load, sleep และกิจกรรมของวันนั้นค่ะ",
     fieldReviewHydrationNextDefault: "รอบถัดไปลองดูวันที่น้ำต่ำหรือสูงกว่าช่วงอ้างอิงร่วมกับ load, sleep และกิจกรรม โดยไม่ต้องให้ทุกวันเท่ากันค่ะ",
     fieldReviewSleepReadingSignal: "หนูอ่านว่าสัญญาณ sleep/recovery ยังควรได้รับพื้นที่อ่อนโยน โดยเฉพาะวันที่พลังงานต่ำหรือภาระเยอะค่ะ",
@@ -1353,13 +1375,13 @@ const translations = {
       why: "What shaped this reflection?",
       explore: "Explore your data",
       back: "Back to reflection",
-      coverage: "{count} records · {days} dates",
+      coverage: "{count} records · {days} distinct dates",
       empty: "No eligible records yet",
       unavailable: "Daily Log is unavailable. Check Log & Excel.",
       changed: "The selection or data changed. You can reflect again.",
-      excluded: "Excluded {invalid} invalid dates and {future} future records.",
-      autoHint: "Auto starts with topics recorded on more eligible dates.",
-      basis: "{topic} · {count} of {days} selected dates with usable data",
+      excluded: "Records excluded · invalid date {invalid} · future date {future}",
+      autoHint: "Auto starts with topics supported on more dates.",
+      basis: "Usable dates · {count} of {days} recorded dates",
       water: "Positive water amounts",
       reference: "Activity-based reference range",
       hours: "Sleep duration",
@@ -1373,24 +1395,46 @@ const translations = {
       feeling: "Selected feelings",
       mind: "Selected mind states",
       joint: "Together in one entry on {count} of {total} comparable high-load dates",
-      association: "Association across {count} paired records · {strength} · {phase} · no causal conclusion",
+      association: "{count} paired records · {direction} · {strength} association",
       strong: "strong",
       moderate: "moderate",
-      tentative: "tentative",
-      observed: "observed here",
-      omitted: "Left out {pair} because some values may come from blanks recorded as zeros.",
+      tentative: "Tentative given the sample size",
+      observed: "Observed in this sample",
+      omitted: "{pair} · some values may come from blanks recorded as zeros or have unclear origins",
       pair: "{first} and {second}",
       minutes: "Practice time",
       caffeineScore: "Estimated caffeine",
       sugarScore: "Estimated sweetness",
       lowRecovery: "Low-rest cues",
       lowEnergy: "Low energy",
-      legacyScope: "This review uses its own selection of recent records. Results may differ from the reflection.",
-      details: "Excluded entries · missing {missing} · ambiguous {ambiguous} · invalid {invalid}",
+      legacyScope: "Choose a separate record range for exploration.",
+      details: "{topic} · missing {missing} · ambiguous {ambiguous} · invalid {invalid} records",
       ranges: "Dates below {below} · within {within} · above {above}",
       noClaim: "No usable observations for this focus.",
       mean: "Mean {average} ml per date · range {min}–{max} ml",
       highDays: "High load on {count} of {total} dates",
+      oneRecord: "1 record · 1 distinct date",
+      oneDate: "{count} records · 1 distinct date",
+      directionPositive: "same direction",
+      directionNegative: "opposite directions",
+      phaseNote: "{phase} · no causal conclusion",
+      legacyNote: "Counts each record, including repeated dates. Some blanks can count as zero.",
+      legacyRange: "Exploration range · {range}",
+      legacySignal: "Uses the records selected here. Up to 5 of 6 pairs are shown.",
+      legacyWater: "Mean of {count} positive water entries",
+      context: "Context",
+      jointTitle: "Recorded together · {pair}",
+      pairTitle: "Association · {pair}",
+      limits: "Excluded information",
+      more: "More detail",
+      unused: "Eligible pairs left out of this reflection",
+      disputed: "{pair} · a date has conflicting or partial entries",
+      pairCount: "{pair} · {count} paired records",
+      amount: "{ml} ml",
+      duration: "{hours} h",
+      durationRange: "{min}–{max} h",
+      lowDays: "Cue present on {count} of {total} dates",
+      dateExclusion: "Date omitted from daily evidence · {date}",
     },
     overviewLog: "Log & Excel",
     livingCurrentForm: "Current form · entered signals",
@@ -1575,49 +1619,49 @@ const translations = {
     fieldReviewEmptyState: "No Daily Log data available for review yet.",
     fieldReviewThinState: "The data is still thin, so this review only shows early signals.",
     fieldReviewNoDataStatus: "No data available for review yet",
-    fieldReviewDataStatus: "Using {used} days from {total} saved days",
-    fieldReviewAllDataStatus: "Using all {used} saved days",
-    fieldReviewRowsEvidence: "{count} selected days",
+    fieldReviewDataStatus: "Using {used} of {total} saved records",
+    fieldReviewAllDataStatus: "Using all {used} saved records",
+    fieldReviewRowsEvidence: "Selected records · {count}",
     fieldReviewHydrationTitle: "Hydration pattern",
-    fieldReviewHydrationEmpty: "There is no water amount recorded in the selected range, so hydration can only be read lightly.",
-    fieldReviewHydrationEvidence: "Average {average} ml · min {min} ml · max {max} ml · within the reference range {inRange}/{recorded} days · below {below} · above {above}",
+    fieldReviewHydrationEmpty: "No positive water amounts in these records.",
+    fieldReviewHydrationEvidence: "Mean {average} ml · min {min} ml · max {max} ml · within range {inRange} of {recorded} positive entries · below {below} · above {above}",
     fieldReviewHydrationNote: "Read this together with load, sleep, and activity, not as a single-day judgment. Water_ml means milliliters of plain water, not money or expense.",
     fieldReviewSleepTitle: "Sleep / recovery pattern",
     fieldReviewSleepSummary: "Sleep/recovery signals appear in the selected range and can be read gently.",
     fieldReviewSleepLight: "Sleep/recovery does not show a heavy pattern in the selected saved data.",
-    fieldReviewSleepEvidence: "Thin or low sleep/recovery days {lowSleep} · low-energy days {lowEnergy}",
+    fieldReviewSleepEvidence: "Records with low sleep or recovery cues {lowSleep} · low energy {lowEnergy}",
     fieldReviewSleepNote: "Read this as a recovery signal, not diagnosis or risk prediction.",
     fieldReviewLoadTitle: "Load / recovery pattern",
     fieldReviewLoadSummary: "High-load days appear in the selected range, so they can be read alongside sleep and energy.",
     fieldReviewLoadLight: "Load does not appear especially heavy in the selected saved data.",
-    fieldReviewLoadEvidence: "High-load days {highLoad} · high load with low sleep/recovery {highLoadLowSleep} · high load with low energy {highLoadLowEnergy}",
+    fieldReviewLoadEvidence: "High-load records {highLoad} · with low recovery {highLoadLowSleep} · with low energy {highLoadLowEnergy}",
     fieldReviewLoadNote: "This is a signal to leave room for recovery, not a performance or health score.",
     fieldReviewDrinksTitle: "Drinks / caffeine / sweetness pattern",
     fieldReviewDrinksSummary: "Drinks, caffeine, or sweetness appear in the selected range.",
     fieldReviewDrinksLight: "Caffeine and sweetness drink-load appear light in the selected range.",
-    fieldReviewDrinksEvidence: "Caffeine days {caffeineDays} · sweet-drink days {sweetDays} · high-sugar days {highSugarDays}",
+    fieldReviewDrinksEvidence: "Records with caffeine cues {caffeineDays} · sweetness cues {sweetDays} · high sweetness {highSugarDays}",
     fieldReviewDrinksNote: "Read this as drink-load context only. It does not estimate calories, exact caffeine mg, expenses, purchases, or prices.",
     fieldReviewMindTitle: "Mind Note / support need pattern",
     fieldReviewMindSummary: "Mind Notes or support needs are present as user-owned review context.",
     fieldReviewMindEmpty: "There are not many Mind Notes or support needs in the selected range yet.",
-    fieldReviewMindEvidence: "Days with Mind Note {mindNoteDays} · days with support need {supportDays} · days with Practice Note {practiceNoteDays}",
+    fieldReviewMindEvidence: "Records with a Mind Note {mindNoteDays} · a stated need {supportDays} · a practice note {practiceNoteDays}",
     fieldReviewMindNote: "These notes are context, not personality diagnosis, mind score, spiritual score, merit score, or self-worth judgment.",
     fieldReviewMissingTitle: "Missing / blank data pattern",
     fieldReviewMissingSummary: "Some fields are blank in the selected range, which shows where data was not recorded.",
     fieldReviewMissingLight: "Most key fields have enough saved data for this light review.",
-    fieldReviewMissingEvidence: "Blank or not-recorded fields: {items}",
+    fieldReviewMissingEvidence: "Record counts by field · {items}",
     fieldReviewMissingNone: "No key fields are frequently blank in the selected range.",
     fieldReviewMissingNote: "Blank means not recorded, not failure, not a missing score, and not something to fill by guessing.",
     fieldReviewMissingItemSleep: "Sleep {count}",
-    fieldReviewMissingItemWater: "Water_ml {count}",
+    fieldReviewMissingItemWater: "Water blank or nonpositive {count}",
     fieldReviewMissingItemActivities: "Activities {count}",
     fieldReviewMissingItemMindNote: "Mind Note {count}",
-    fieldReviewOverviewReviewedDays: "Reviewed days",
-    fieldReviewOverviewAverageWater: "Average water",
-    fieldReviewOverviewHighLoad: "High-load days",
-    fieldReviewOverviewLowRecovery: "Low sleep/recovery days",
-    fieldReviewOverviewDrinkLoad: "Drink-context days",
-    fieldReviewOverviewMindNote: "Mind Note days",
+    fieldReviewOverviewReviewedDays: "Records reviewed",
+    fieldReviewOverviewAverageWater: "Mean water",
+    fieldReviewOverviewHighLoad: "High-load records",
+    fieldReviewOverviewLowRecovery: "Low-recovery records",
+    fieldReviewOverviewDrinkLoad: "Drink-context records",
+    fieldReviewOverviewMindNote: "Records with Mind Note",
     fieldReviewOverviewNoValue: "Not yet",
     fieldReviewEvidenceLabel: "Evidence from Daily_Log",
     fieldReviewReadingLabel: "NuTuenSai reads",
@@ -1680,7 +1724,7 @@ const translations = {
     signalEngineBoundary: "Correlation is not causation, diagnosis, or medical advice.",
     signalEngineThinState: "There are not enough paired numeric records to read relationships safely yet.",
     signalEngineCategoryNote: "Category mapping such as Energy, Mind, Sleep, Load_Level, and Mind_Note_Support is future work and must be explicit before use.",
-    signalEnginePairedDays: "{count} paired days",
+    signalEnginePairedDays: "{count} paired records",
     signalEngineCoefficient: "r = {value}",
     signalEngineTentative: "tentative signal",
     signalEngineObserved: "observed pattern",
@@ -1698,8 +1742,8 @@ const translations = {
     signalEngineListLabel: "Clearest relationship signals",
     signalEngineMeaningLabel: "Meaning layer",
     signalEngineSignature: "MHB · NuTuenSai",
-    signalEngineNoValidRows: "No signal pair has at least 10 complete paired days in this window yet.",
-    signalEngineHiddenPairs: "Pairs not shown because they do not yet have enough paired days or usable numeric variation: {pairs}",
+    signalEngineNoValidRows: "A coefficient needs at least 10 paired records and variation in both values.",
+    signalEngineHiddenPairs: "Too few pairs or no variation · {pairs}",
     signalEngineEvidenceLabel: "Evidence",
     signalEngineAuditLabel: "audit line",
     signalEngineNextObservationLabel: "Gentle next observation",
@@ -1718,16 +1762,16 @@ const translations = {
     signalEngineMeaningPositive: "NuTuenSai reads these two signals as moving in the same direction in the saved data. When {xLabel} is higher, {yLabel} tends to appear higher to some degree. The signal strength is {strength}, and it should be read only within the {pairedDays} available here.",
     signalEngineMeaningNegative: "NuTuenSai reads these two signals as moving in opposite directions in the saved data. When {xLabel} is higher, {yLabel} tends to appear lower to some degree. The signal strength is {strength}, and it should be read only within the {pairedDays} available here.",
     signalEngineMeaningNeutral: "NuTuenSai reads these two signals as not clearly moving together in the selected data, so this should be held as a very light signal rather than a conclusion.",
-    fieldReviewWindowVoice7: "In this 7-day window, this is an early signal rather than a conclusion.",
-    fieldReviewWindowVoice14: "Across 14 days, some repeated rhythm starts to become visible.",
-    fieldReviewWindowVoice30: "Across 30 days, the data starts to show a month-level rhythm.",
+    fieldReviewWindowVoice7: "The selected entries give a first impression.",
+    fieldReviewWindowVoice14: "You can look for repeated observations in these records.",
+    fieldReviewWindowVoice30: "Here is a broader view of the selected records.",
     fieldReviewWindowVoiceAll: "Across all available data, this becomes a long-view reflection, while each day still has its own context.",
     fieldReviewHydrationReadingEmpty: "NuTuenSai can only read hydration lightly here because no clear Water_ml values are recorded in this window.",
     fieldReviewHydrationReadingBelow: "Average hydration is below the context-aware reference range.",
     fieldReviewHydrationReadingNearLower: "Average hydration is near the lower edge of the context-aware reference range.",
     fieldReviewHydrationReadingInRange: "Average hydration is within the context-aware reference range.",
     fieldReviewHydrationReadingAbove: "Average hydration is above the context-aware reference range.",
-    fieldReviewHydrationReadingCount: "{inRange} of {recorded} recorded days are within that range.",
+    fieldReviewHydrationReadingCount: "Within range on {inRange} of {recorded} positive water entries.",
     fieldReviewHydrationNextLowLoad: "Next time, review days below their reference range together with load, sleep, and activity.",
     fieldReviewHydrationNextDefault: "Next time, review days below or above their reference range with load, sleep, and activity, without expecting identical intake every day.",
     fieldReviewSleepReadingSignal: "NuTuenSai reads these as sleep/recovery signals that deserve gentle space, especially near low-energy or high-load days.",
@@ -2568,13 +2612,13 @@ const translations = {
       why: "这段回顾依据了什么？",
       explore: "进一步查看数据",
       back: "返回阶段回顾",
-      coverage: "{count} 条记录 · {days} 天",
+      coverage: "{count} 条记录 · 涉及 {days} 个日期",
       empty: "暂无可用记录",
       unavailable: "无法读取每日记录，请查看记录与 Excel。",
       changed: "选择或数据已更新，可以重新回顾。",
-      excluded: "已略过 {invalid} 条日期无效的记录和 {future} 条未来记录。",
-      autoHint: "自动模式优先查看可用记录天数较多的主题。",
-      basis: "{topic} · 选中的 {days} 天中有 {count} 天数据可用",
+      excluded: "日期无效 {invalid} 条 · 未来日期 {future} 条",
+      autoHint: "自动模式优先查看有较多可用日期的主题。",
+      basis: "可用日期 · 记录涉及的 {days} 天中有 {count} 天",
       water: "大于零的饮水量",
       reference: "按活动对照参考范围",
       hours: "睡眠时长",
@@ -2588,24 +2632,46 @@ const translations = {
       feeling: "所选感受",
       mind: "所选心境",
       joint: "在 {total} 个可对照的高负荷日中，有 {count} 天两项出现在同一条记录里",
-      association: "{count} 对记录的相关性 · {strength} · {phase} · 无法推断因果",
+      association: "{count} 对记录 · {direction} · {strength}相关",
       strong: "强",
       moderate: "中等",
-      tentative: "初步",
+      tentative: "样本量有限，属于初步观察",
       observed: "在本组记录中观察到",
-      omitted: "略过了{pair}，因为部分零值可能来自空白项。",
+      omitted: "{pair} · 部分数值可能来自空白项或含义不明",
       pair: "{first}与{second}",
       minutes: "练习时长",
       caffeineScore: "估算的咖啡因水平",
       sugarScore: "估算的甜度",
       lowRecovery: "休息偏少的线索",
       lowEnergy: "精力偏低",
-      legacyScope: "这里单独选择最近的记录，结果可能与阶段回顾不同。",
-      details: "略过的记录 · 空白 {missing} · 含义不明 {ambiguous} · 无效 {invalid}",
+      legacyScope: "探索时可单独选择记录范围。",
+      details: "{topic} · 空白 {missing} · 含义不明 {ambiguous} · 无效 {invalid} 条",
       ranges: "低于范围 {below} 天 · 范围内 {within} 天 · 高于范围 {above} 天",
       noClaim: "这个主题暂无可用记录。",
       mean: "日均 {average} 毫升 · 范围 {min}–{max} 毫升",
       highDays: "{total} 天中有 {count} 天负荷较高",
+      oneRecord: "1 条记录 · 涉及 1 个日期",
+      oneDate: "{count} 条记录 · 涉及 1 个日期",
+      directionPositive: "同向",
+      directionNegative: "反向",
+      phaseNote: "{phase} · 无法推断因果",
+      legacyNote: "逐条统计，包含重复日期。部分空白项可能按零计算。",
+      legacyRange: "探索范围 · {range}",
+      legacySignal: "使用此处选择的记录，6 组中最多显示 5 组。",
+      legacyWater: "按 {count} 条大于零的饮水记录取平均",
+      context: "补充信息",
+      jointTitle: "同条记录 · {pair}",
+      pairTitle: "相关性 · {pair}",
+      limits: "略过的信息",
+      more: "更多详情",
+      unused: "可用但未纳入本次回顾的配对",
+      disputed: "{pair} · 同一日期的记录有冲突或只选入了部分记录",
+      pairCount: "{pair} · {count} 对记录",
+      amount: "{ml} 毫升",
+      duration: "{hours} 小时",
+      durationRange: "{min}–{max} 小时",
+      lowDays: "{total} 天中有 {count} 天出现线索",
+      dateExclusion: "按天查看时略过 · {date}",
     },
     overviewLog: "记录与 Excel",
     livingCurrentForm: "当前表单 · 已输入的信号",
@@ -2790,49 +2856,49 @@ const translations = {
     fieldReviewEmptyState: "目前还没有 Daily Log 可以回顾。",
     fieldReviewThinState: "数据仍然很薄，所以这里只显示早期信号。",
     fieldReviewNoDataStatus: "目前没有可回顾的数据",
-    fieldReviewDataStatus: "使用 {used} 天，共 {total} 天已保存数据",
-    fieldReviewAllDataStatus: "使用全部 {used} 天已保存数据",
-    fieldReviewRowsEvidence: "已选择 {count} 天",
+    fieldReviewDataStatus: "使用 {total} 条已保存记录中的 {used} 条",
+    fieldReviewAllDataStatus: "使用全部 {used} 条记录",
+    fieldReviewRowsEvidence: "已选 {count} 条记录",
     fieldReviewHydrationTitle: "补水 pattern",
-    fieldReviewHydrationEmpty: "所选范围内还没有饮水量记录，所以只能轻轻阅读补水信号。",
-    fieldReviewHydrationEvidence: "平均 {average} ml · 最低 {min} ml · 最高 {max} ml · 在参考区间内 {inRange}/{recorded} 天 · 低于区间 {below} 天 · 高于区间 {above} 天",
+    fieldReviewHydrationEmpty: "这些记录中没有大于零的饮水量。",
+    fieldReviewHydrationEvidence: "平均 {average} 毫升 · 最低 {min} · 最高 {max} 毫升 · {recorded} 条正值记录中，范围内 {inRange} 条 · 低于 {below} 条 · 高于 {above} 条",
     fieldReviewHydrationNote: "请和 load、sleep、activity 一起阅读，不用用单日数字判断。Water_ml 是白水毫升数，不是金钱或支出。",
     fieldReviewSleepTitle: "睡眠 / 恢复 pattern",
     fieldReviewSleepSummary: "所选范围中出现 sleep/recovery 信号，可以温和阅读。",
     fieldReviewSleepLight: "所选数据里 sleep/recovery 没有显示很重的 pattern。",
-    fieldReviewSleepEvidence: "睡眠/恢复较薄或较低的日子 {lowSleep} · 低能量日 {lowEnergy}",
+    fieldReviewSleepEvidence: "睡眠或恢复偏低的记录 {lowSleep} 条 · 精力偏低 {lowEnergy} 条",
     fieldReviewSleepNote: "把它读作恢复信号，而不是诊断或风险预测。",
     fieldReviewLoadTitle: "Load / recovery pattern",
     fieldReviewLoadSummary: "所选范围中有较高 load 的日子，可以和 sleep、energy 一起阅读。",
     fieldReviewLoadLight: "所选数据里的 load 看起来不特别重。",
-    fieldReviewLoadEvidence: "高 load 日 {highLoad} · 高 load 且 sleep/recovery 低 {highLoadLowSleep} · 高 load 且 energy 低 {highLoadLowEnergy}",
+    fieldReviewLoadEvidence: "负荷较高 {highLoad} 条 · 同时恢复偏低 {highLoadLowSleep} 条 · 同时精力偏低 {highLoadLowEnergy} 条",
     fieldReviewLoadNote: "这是给 recovery 留空间的信号，不是表现分数或健康分数。",
     fieldReviewDrinksTitle: "饮品 / 咖啡因 / 甜度 pattern",
     fieldReviewDrinksSummary: "所选范围中出现饮品、咖啡因或甜度信号。",
     fieldReviewDrinksLight: "所选范围内咖啡因与甜度的 drink-load 看起来较轻。",
-    fieldReviewDrinksEvidence: "咖啡因日 {caffeineDays} · 甜饮日 {sweetDays} · 高糖信号日 {highSugarDays}",
+    fieldReviewDrinksEvidence: "咖啡因线索 {caffeineDays} 条 · 甜度线索 {sweetDays} 条 · 高甜度线索 {highSugarDays} 条",
     fieldReviewDrinksNote: "这只作为 drink-load context，不估算热量、准确咖啡因 mg、支出、购买或价格。",
     fieldReviewMindTitle: "Mind Note / support need pattern",
     fieldReviewMindSummary: "Mind Note 或 support need 已作为用户自己的回顾背景出现。",
     fieldReviewMindEmpty: "所选范围内 Mind Note 或 support need 还不多。",
-    fieldReviewMindEvidence: "有 Mind Note 的日子 {mindNoteDays} · 有 support need 的日子 {supportDays} · 有 Practice Note 的日子 {practiceNoteDays}",
+    fieldReviewMindEvidence: "有心情笔记 {mindNoteDays} 条 · 有需要记录 {supportDays} 条 · 有练习笔记 {practiceNoteDays} 条",
     fieldReviewMindNote: "这些记录是背景，不是人格诊断、心境分数、修行分数、功德分数或自我价值判断。",
     fieldReviewMissingTitle: "缺失 / 空白数据 pattern",
     fieldReviewMissingSummary: "所选范围中有一些字段为空，说明这些部分尚未记录。",
     fieldReviewMissingLight: "大多数关键字段已有足够数据支持这次轻量回顾。",
-    fieldReviewMissingEvidence: "空白或未记录字段：{items}",
+    fieldReviewMissingEvidence: "各项记录数 · {items}",
     fieldReviewMissingNone: "所选范围内没有关键字段频繁空白。",
     fieldReviewMissingNote: "空白表示未记录，不是失败，不是少了分数，也不需要用猜测补上。",
     fieldReviewMissingItemSleep: "Sleep {count}",
-    fieldReviewMissingItemWater: "Water_ml {count}",
+    fieldReviewMissingItemWater: "饮水量空白或不大于零 {count}",
     fieldReviewMissingItemActivities: "Activities {count}",
     fieldReviewMissingItemMindNote: "Mind Note {count}",
-    fieldReviewOverviewReviewedDays: "读取天数",
-    fieldReviewOverviewAverageWater: "平均饮水",
-    fieldReviewOverviewHighLoad: "高 load 日",
-    fieldReviewOverviewLowRecovery: "Sleep/recovery 较薄日",
-    fieldReviewOverviewDrinkLoad: "饮品背景日",
-    fieldReviewOverviewMindNote: "Mind Note 日",
+    fieldReviewOverviewReviewedDays: "回顾记录数",
+    fieldReviewOverviewAverageWater: "平均饮水量",
+    fieldReviewOverviewHighLoad: "高负荷记录",
+    fieldReviewOverviewLowRecovery: "恢复偏低记录",
+    fieldReviewOverviewDrinkLoad: "饮品线索记录",
+    fieldReviewOverviewMindNote: "有心情笔记的记录",
     fieldReviewOverviewNoValue: "尚未记录",
     fieldReviewEvidenceLabel: "来自 Daily_Log 的依据",
     fieldReviewReadingLabel: "NuTuenSai 读取为",
@@ -2895,7 +2961,7 @@ const translations = {
     signalEngineBoundary: "相关性不是因果、诊断或医疗建议。",
     signalEngineThinState: "可配对的数字记录还不够，暂时不适合安全读取关系。",
     signalEngineCategoryNote: "Energy、Mind、Sleep、Load_Level、Mind_Note_Support 等类别 mapping 是未来工作，必须先明确定义，不能猜。",
-    signalEnginePairedDays: "{count} 个配对日期",
+    signalEnginePairedDays: "{count} 条配对记录",
     signalEngineCoefficient: "r = {value}",
     signalEngineTentative: "暂时信号",
     signalEngineObserved: "已观察到的 pattern",
@@ -2913,8 +2979,8 @@ const translations = {
     signalEngineListLabel: "较清楚的关系信号",
     signalEngineMeaningLabel: "含义层",
     signalEngineSignature: "MHB · NuTuenSai",
-    signalEngineNoValidRows: "这段时间还没有任何一组信号达到至少 10 个完整配对日期。",
-    signalEngineHiddenPairs: "因为配对天数或数字变化还不够而暂不显示的组合：{pairs}",
+    signalEngineNoValidRows: "计算相关系数需要至少 10 条配对记录，且两项数值都要有变化。",
+    signalEngineHiddenPairs: "配对不足或数值无变化 · {pairs}",
     signalEngineEvidenceLabel: "计算依据",
     signalEngineAuditLabel: "audit line",
     signalEngineNextObservationLabel: "下次温柔观察",
@@ -2933,16 +2999,16 @@ const translations = {
     signalEngineMeaningPositive: "NuTuenSai 读取到这两个信号在保存数据中倾向于同向移动。当 {xLabel} 较高时，{yLabel} 也常在某种程度上较高。这个信号强度为 {strength}，只能放在这里的 {pairedDays} 里轻轻阅读。",
     signalEngineMeaningNegative: "NuTuenSai 读取到这两个信号在保存数据中倾向于反向移动。当 {xLabel} 较高时，{yLabel} 常在某种程度上较低。这个信号强度为 {strength}，只能放在这里的 {pairedDays} 里轻轻阅读。",
     signalEngineMeaningNeutral: "NuTuenSai 读取到这两个信号在所选数据中还没有清楚地一起移动，所以这里只能当作很轻的信号，而不是结论。",
-    fieldReviewWindowVoice7: "在这 7 天里，这更像早期信号，不是结论。",
-    fieldReviewWindowVoice14: "在 14 天里，一些重复节奏开始可以被看见。",
-    fieldReviewWindowVoice30: "在 30 天里，数据开始呈现这个月的节奏。",
+    fieldReviewWindowVoice7: "这些记录提供了初步线索。",
+    fieldReviewWindowVoice14: "可以留意这些记录中重复出现的情况。",
+    fieldReviewWindowVoice30: "可以从所选记录中进一步了解整体情况。",
     fieldReviewWindowVoiceAll: "看全部可用数据时，这是长期视角的回顾，但每一天仍有自己的背景。",
     fieldReviewHydrationReadingEmpty: "这里还没有清楚记录 Water_ml，所以 NuTuenSai 只能很轻地阅读补水信号。",
     fieldReviewHydrationReadingBelow: "平均饮水量低于按当天背景计算的参考区间。",
     fieldReviewHydrationReadingNearLower: "平均饮水量接近按当天背景计算的参考区间下缘。",
     fieldReviewHydrationReadingInRange: "平均饮水量位于按当天背景计算的参考区间内。",
     fieldReviewHydrationReadingAbove: "平均饮水量高于按当天背景计算的参考区间。",
-    fieldReviewHydrationReadingCount: "{inRange}/{recorded} 个记录日在这个区间内。",
+    fieldReviewHydrationReadingCount: "{recorded} 条饮水量大于零的记录中有 {inRange} 条位于此范围内。",
     fieldReviewHydrationNextLowLoad: "下次可以把低于参考区间的日子和 load、sleep、activity 一起看。",
     fieldReviewHydrationNextDefault: "下次可以把低于或高于参考区间的日子和 load、sleep、activity 一起看，不需要期待每天喝到相同数字。",
     fieldReviewSleepReadingSignal: "NuTuenSai 把这些读作 sleep/recovery 信号，尤其在低能量或高 load 附近，需要温柔地留出空间。",
@@ -6629,12 +6695,25 @@ function openPeriodView(view) {
   heading.scrollIntoView({ block: "start", behavior: "instant" });
 }
 
+// Format saved calendar labels in the same locale as Today, without shifting dates by timezone.
+function formatPeriodDate(date) {
+  if (!isValidRecordingDate(date)) return date;
+  return new Date(date + "T12:00:00Z").toLocaleDateString(translations[currentLanguage].locale, {
+    year: "numeric", month: "short", day: "numeric", timeZone: "UTC"
+  });
+}
+
+function periodDateRange(first, last) {
+  const start = formatPeriodDate(first);
+  return first === last ? start : start + " – " + formatPeriodDate(last);
+}
+
 function periodCoverageLabel(coverage) {
   const { selectedCount, earliestDate, latestDate, uniqueDateCount } = coverage;
   if (!selectedCount) return t("period.empty");
-  const range = earliestDate === latestDate ? earliestDate : earliestDate + " – " + latestDate;
-  const counts = t("period.coverage", { count: selectedCount, days: uniqueDateCount });
-  return range + " · " + counts;
+  const key = selectedCount === 1 ? "oneRecord" : uniqueDateCount === 1 ? "oneDate" : "coverage";
+  const counts = t("period." + key, { count: selectedCount, days: uniqueDateCount });
+  return periodDateRange(earliestDate, latestDate) + "\n" + counts;
 }
 
 function refreshPeriod(event) {
@@ -6658,7 +6737,7 @@ function refreshPeriod(event) {
   document.querySelector("#periodText").textContent = "";
   document.querySelector("#periodInvitation").textContent = "";
   document.querySelector("#periodEvidence").open = false;
-  document.querySelector("#periodFacts").textContent = "";
+  document.querySelector("#periodFacts").innerHTML = "";
   if (unavailable) {
     status.textContent = t("period.unavailable");
     return;
@@ -6678,11 +6757,11 @@ function readPeriod() {
       focus: snapshot.focus, language: currentLanguage, personalization: snapshot.personalization
     });
     periodReading = { identity: snapshot.identity, rawValue: snapshot.rawValue, result };
-    document.querySelector("#periodCoverage").textContent = result.heading;
+    document.querySelector("#periodCoverage").textContent = periodCoverageLabel(result.coverage);
     document.querySelector("#periodText").textContent = result.text;
     document.querySelector("#periodInvitation").textContent = result.nextObservation?.text || "";
     document.querySelector("#periodEvidence").open = false;
-    document.querySelector("#periodFacts").textContent = periodEvidenceLines(result).join("\n");
+    document.querySelector("#periodFacts").innerHTML = periodEvidenceLines(result);
     document.querySelector("#periodReading").hidden = false;
   }
   if (periodReading) document.querySelector("#periodText").focus({ preventScroll: true });
@@ -6690,57 +6769,94 @@ function readPeriod() {
 
 function periodEvidenceLines(result) {
   const { coverage, claims, trace, relationships, limitations, focus } = result;
-  const lines = [result.heading];
-  if (focus === "auto") lines.push(t("period.autoHint"));
-  if (coverage.invalidDateCount || coverage.futureDateCount) {
-    lines.push(t("period.excluded", { invalid: coverage.invalidDateCount, future: coverage.futureDateCount }));
+  const sections = [];
+  if (focus === "auto") sections.push(`<p>${escapeHtml(t("period.autoHint"))}</p>`);
+  const omitted = [];
+  const details = [];
+  const extra = [];
+  const topics = { sleep: "category", highLoad: "load", lowRecovery: "recovery" };
+  const selectedKeys = new Set();
+  if (!claims.length) {
+    const lines = focus !== "auto" && coverage.selectedCount
+      ? [t("period.basis", { count: 0, days: coverage.uniqueDateCount })] : [];
+    sections.push(periodEvidenceSection(t("period.noClaim"), lines));
   }
-  const topics = {
-    water: "water", reference: "reference", hours: "hours", sleep: "category", lowRecovery: "recovery",
-    highLoad: "load", activity: "activity", drinks: "drinks", caffeine: "caffeine", sweetness: "sweetness",
-    caffeineScore: "caffeine", sugarScore: "sweetness", note: "note", feeling: "feeling", need: "need", mind: "mind"
-  };
-  if (!claims.length) lines.push(t("period.noClaim"));
-  for (const id of result.selectedEvidenceIds) {
+  for (const id of new Set(result.selectedEvidenceIds)) {
     const claim = claims.find(c => c.evidenceId === id);
     const source = trace[id];
-    const facts = claim.facts;
-    if (claim.rule === "exploratoryAssociation") {
+    const { facts, rule } = claim;
+    if (rule === "exploratoryAssociation") {
       const pair = relationships.find(r => r.id === id && r.selected);
-      lines.push(periodPairLabel(pair.sources));
-      lines.push(t("period.association", {
-        count: pair.denominator, strength: t("period." + pair.strength), phase: t("period." + pair.phase)
-      }));
-    } else if (claim.rule === "sameRecord") {
-      lines.push(t("period." + source.sources[1].split(".")[1]));
-      lines.push(t("period.joint", { count: facts.count, total: source.denominator }));
-    } else {
-      const key = id.split(".")[1];
-      lines.push(t("period.basis", {
-        topic: t("period." + topics[key]), count: source.eligibleCount, days: coverage.uniqueDateCount
-      }));
-      if (claim.rule === "contextualRange") lines.push(t("period.ranges", facts));
-      if (claim.rule === "positiveWaterMean") lines.push(t("period.mean", {
-        count: source.denominator, average: facts.average, min: facts.min, max: facts.max
-      }));
-      if (claim.rule === "highLoad") lines.push(t("period.highDays", { count: facts.count, total: source.denominator }));
-      if (source.dates.length <= 3) lines.push(source.dates.join(" · "));
-      const counts = source.recordExclusions;
-      if (counts.missing || counts.ambiguous || counts.invalid) lines.push(t("period.details", counts));
+      if (!pair || pair.status !== "eligible" || pair.withheld) continue;
+      const direction = pair.direction === "positive" ? "directionPositive" : "directionNegative";
+      sections.push(periodEvidenceSection(t("period.pairTitle", { pair: periodPairLabel(pair.sources) }), [
+        t("period.association", { count: pair.denominator, direction: t("period." + direction), strength: t("period." + pair.strength) }),
+        t("period.phaseNote", { phase: t("period." + pair.phase) })
+      ]));
+      continue;
     }
+    if (rule === "sameRecord") {
+      const pair = periodPairLabel(["load", source.sources[1].split(".")[1]]);
+      sections.push(periodEvidenceSection(t("period.jointTitle", { pair }), [
+        t("period.joint", { count: facts.count, total: source.denominator }),
+        source.dates.slice(0, 3).map(formatPeriodDate).join(" · ") + (source.dates.length > 3 ? " …" : "")
+      ]));
+      continue;
+    }
+    const key = id.split(".")[1];
+    selectedKeys.add(key === "highLoad" ? "load" : key);
+    const topic = t("period." + (topics[key] || key));
+    const lines = [t("period.basis", { count: source.eligibleCount, days: coverage.uniqueDateCount })];
+    const summaries = {
+      contextualRange: "ranges", positiveWaterMean: "mean", highLoad: "highDays", recoveryCue: "lowDays",
+      waterSnapshot: "amount", sameWaterAmount: "amount", sleepDuration: "duration", sleepVariation: "durationRange"
+    };
+    if (summaries[rule]) lines.push(t("period." + summaries[rule], { ...facts, total: source.denominator }));
+    if (source.dates.length <= 3) lines.push(source.dates.map(formatPeriodDate).join(" · "));
+    const counts = source.recordExclusions;
+    if (counts.missing || counts.ambiguous || counts.invalid) details.push(t("period.details", { topic, ...counts }));
+    for (const exclusion of source.exclusions) {
+      if (exclusion.reason !== "partial_date") {
+        details.push(topic + " · " + t("period.dateExclusion", { date: formatPeriodDate(exclusion.date) }));
+      }
+    }
+    sections.push(periodEvidenceSection(topic, lines));
   }
-  for (const limitation of limitations) lines.push(limitation.text);
+  for (const limitation of limitations) {
+    if (limitation.code !== "empty" && limitation.code !== "insufficient") omitted.push(limitation.text);
+  }
+  if (coverage.invalidDateCount || coverage.futureDateCount) {
+    omitted.push(t("period.excluded", { invalid: coverage.invalidDateCount, future: coverage.futureDateCount }));
+  }
+  if (coverage.partialDate) details.push(t("period.dateExclusion", { date: formatPeriodDate(coverage.partialDate) }));
   for (const pair of relationships) {
-    if (focus !== "auto" && pair.reasons.includes("ambiguous_normalization") &&
-      pair.sources.some(key => result.selectedEvidenceIds.some(id => id.endsWith("." + key)))) {
-      lines.push(t("period.omitted", { pair: periodPairLabel(pair.sources) }));
+    if (pair.selected || !pair.sources.some(key => selectedKeys.has(key))) continue;
+    const label = periodPairLabel(pair.sources);
+    if (pair.status === "eligible" && pair.withheld === "other_context_selected") {
+      extra.push(t("period.pairCount", { pair: label, count: pair.denominator }));
+    } else if (pair.withheld === "disputed_source_date" || pair.reasons.includes("duplicate_paired_date") || pair.reasons.includes("partial_date")) {
+      omitted.push(t("period.disputed", { pair: label }));
+    } else if (pair.reasons.includes("ambiguous_normalization") && pair.denominator > 0 && focus !== "auto") {
+      omitted.push(t("period.omitted", { pair: label }));
     }
   }
-  return lines;
+  if (omitted.length) sections.push(periodEvidenceSection(t("period.limits"), omitted));
+  if (details.length || extra.length) {
+    const more = details.map(line => `<p>${escapeHtml(line)}</p>`);
+    if (extra.length) more.push(periodEvidenceSection(t("period.unused"), extra));
+    sections.push(`<details class="period-extra"><summary>${escapeHtml(t("period.more"))}</summary>${more.join("")}</details>`);
+  }
+  return sections.join("");
+}
+
+function periodEvidenceSection(title, lines) {
+  const body = lines.map(line => `<p>${escapeHtml(line)}</p>`).join("");
+  return `<section><h3>${escapeHtml(title)}</h3>${body}</section>`;
 }
 
 function periodPairLabel([first, second]) {
-  return t("period.pair", { first: t("period." + first), second: t("period." + second) });
+  const label = key => t("period." + (key === "water" ? "hydration" : key));
+  return t("period.pair", { first: label(first), second: label(second) });
 }
 
 function updateViewPanels() {
@@ -13373,7 +13489,7 @@ const SIGNAL_RELATIONSHIP_VOICE_FRAMES = {
     nearZero: "NuTuenSai reads this as unclear, not as weak evidence."
   },
   zh: {
-    tentative: "在这段所选数据里，NuTuenSai 先把它当作暂时信号，因为完整配对天数还不算多。",
+    tentative: "在这段所选数据里，NuTuenSai 先把它当作暂时信号，因为完整配对记录还不算多。",
     observed: "在较多配对数据下，NuTuenSai 把它读作已观察到的 pattern，但每一天仍有自己的背景。",
     sameWeak: "这两个信号轻微地同向移动。",
     sameModerate: "这两个信号同向移动，并开始看见一定程度的共同节奏。",
@@ -13890,6 +14006,7 @@ function renderSignalRelationshipEngine(rows = [], timeframe = "7") {
       </div>
       <div class="signal-engine-boundary">
         <strong>${escapeHtml(t("fieldRoomSourceLabel"))}</strong>
+        <span>${escapeHtml(t("period.legacySignal"))}</span>
         <span>${escapeHtml(t("fieldRoomSourceBubble", { timeframe: timeframeLabel }))}</span>
         <span>${escapeHtml(t("signalEngineBoundary"))}</span>
       </div>
@@ -14234,7 +14351,8 @@ function renderFieldReviewOverview(rows = [], allRows = []) {
       value: rows.length ? formatReviewNumber(rows.length) : emptyValue
     },
     {
-      label: t("fieldReviewOverviewAverageWater"),
+      label: stats.waterValues.length ? t("period.legacyWater", { count: formatReviewNumber(stats.waterValues.length) })
+        : t("fieldReviewOverviewAverageWater"),
       value: stats.waterValues.length ? `${formatReviewNumber(stats.averageWater)} ml` : emptyValue
     },
     {
@@ -14266,6 +14384,8 @@ function renderFieldReviewOverview(rows = [], allRows = []) {
 function renderFieldReview() {
   const container = document.querySelector("#fieldReviewCards");
   const status = document.querySelector("#fieldReviewDataStatus");
+  const range = document.querySelector("#fieldReviewRange");
+  range.textContent = "";
   const emptyState = document.querySelector("#fieldReviewEmptyState");
   const thinState = document.querySelector("#fieldReviewThinState");
   const timeframeSelect = document.querySelector("#fieldReviewTimeframe");
@@ -14289,6 +14409,9 @@ function renderFieldReview() {
   const allRows = getAllFieldReviewRows();
   const rows = getFieldReviewRows(timeframe);
   const hasRows = rows.length > 0;
+  if (hasRows) {
+    range.textContent = t("period.legacyRange", { range: periodDateRange(rows[0].Date, rows[rows.length - 1].Date) });
+  }
   const isThin = hasRows && rows.length < 3;
 
   emptyState.textContent = t("fieldReviewEmptyState");

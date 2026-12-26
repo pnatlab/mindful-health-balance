@@ -35,7 +35,7 @@ test('entry, period and focus changes preview the saved range without composing 
     const n = limit === 'all' ? rows.length : Number(limit);
     node('#periodLimit').value = limit;
     run('refreshPeriod()');
-    assert.equal(node('#periodCoverage').textContent, rows.at(-n).Date + ' – ' + rows.at(-1).Date + ' · ' + n + ' records · ' + n + ' dates');
+    assert.equal(node('#periodCoverage').textContent, run('periodDateRange("' + rows.at(-n).Date + '", "' + rows.at(-1).Date + '")') + '\n' + n + ' records · ' + n + ' distinct dates');
     assert.equal(node('#periodReading').hidden, true);
     assert.equal(app.readings.length, 0);
   }
@@ -48,10 +48,10 @@ test('entry, period and focus changes preview the saved range without composing 
     assert.equal(result.focus, focus);
     assert.equal(node('#periodText').textContent, result.text);
     assert.equal(node('#periodInvitation').textContent, result.nextObservation?.text || '');
-    assert.equal(node('#periodCoverage').textContent, result.heading);
+    assert.equal(node('#periodCoverage').textContent, run('periodCoverageLabel(periodReading.result.coverage)'));
     assert.equal(node('#periodEvidence').open, false);
     assert.doesNotMatch(node('#periodText').textContent, /9999|unsaved|synthetic private text/);
-    assert.doesNotMatch(node('#periodFacts').textContent, /synthetic private text|hydration\.water|correlation\.water|\{/);
+    assert.doesNotMatch(node('#periodFacts').innerHTML, /synthetic private text|hydration\.water|correlation\.water|\{/);
   }
   assert.equal(app.readings.length, 6);
   assert.deepEqual(app.writes, []);
@@ -68,7 +68,8 @@ test('re-entry preserves a matching result and clears stale text, evidence and i
     run('refreshPeriod()');
     assert.equal(node('#periodReading').hidden, true);
     assert.equal(node('#periodEvidence').open, false);
-    for (const id of ['#periodText', '#periodInvitation', '#periodFacts']) assert.equal(node(id).textContent, '');
+    for (const id of ['#periodText', '#periodInvitation']) assert.equal(node(id).textContent, '');
+    assert.equal(node('#periodFacts').innerHTML, '');
   };
   run('readPeriod(); setActiveView("about"); setActiveView("overview")');
   assert.equal(app.readings.length, 1);
@@ -92,7 +93,7 @@ test('empty and insufficient results differ from malformed and inaccessible hist
   node('#periodFocus').value = 'hydration';
   run('readPeriod()');
   assert.equal(app.readings[1].limitations[0].code, 'insufficient');
-  assert.match(node('#periodFacts').textContent, /zero/);
+  assert.match(node('#periodFacts').innerHTML, /zero/);
   values.set('mindfulHealthDailyLog', '{');
   run('readPeriod()');
   assert.equal(node('#readPeriod').disabled, true);
@@ -109,18 +110,18 @@ test('disclosure distinguishes duplicate rows, exclusions, eligible pairs and wi
   const { node, run, values } = app;
   node('#periodFocus').value = 'hydration';
   run('readPeriod()');
-  assert.match(node('#periodFacts').textContent, /1 invalid dates and 1 future records/);
-  assert.match(node('#periodFacts').textContent, /blanks recorded as zeros/);
-  assert.doesNotMatch(node('#periodFacts').textContent, /Association across/);
+  assert.match(node('#periodFacts').innerHTML, /Records excluded · invalid date 1 · future date 1/);
+  assert.match(node('#periodFacts').innerHTML, /blanks recorded as zeros/);
+  assert.doesNotMatch(node('#periodFacts').innerHTML, /Association ·/);
   values.set('mindfulHealthDailyLog', JSON.stringify(rows.slice(0, 10)));
   run('readPeriod()');
-  assert.match(node('#periodFacts').textContent, /10 paired records · strong · tentative/);
+  assert.match(node('#periodFacts').innerHTML, /10 paired records · same direction · strong association.*Tentative given the sample size/);
   values.set('mindfulHealthDailyLog', JSON.stringify([rows[0], { ...rows[0], Water_ml: 7200 }, rows[1]]));
   run('readPeriod()');
-  assert.match(node('#periodCoverage').textContent, /3 records · 2 dates/);
-  assert.match(node('#periodFacts').textContent, /1 of 2 selected dates/);
+  assert.match(node('#periodCoverage').textContent, /3 records · 2 distinct dates/);
+  assert.match(node('#periodFacts').innerHTML, /1 of 2 recorded dates/);
   assert.match(node('#periodText').textContent, /disagree/);
-  assert.doesNotMatch(node('#periodFacts').textContent, /7200/);
+  assert.doesNotMatch(node('#periodFacts').innerHTML, /7200/);
 });
 
 test('all locales use the same selected data with distinct localized evidence and safe text rendering', () => {
@@ -131,8 +132,106 @@ test('all locales use the same selected data with distinct localized evidence an
     const result = app.readings[0];
     assert.equal(result.language, lang);
     assert.equal(result.coverage.selectedCount, 30);
-    assert.equal(app.node('#periodFacts').textContent.includes(app.run('t("period.strong")')), true);
-    assert.doesNotMatch(app.node('#periodFacts').textContent, /period\.|undefined|\{/);
+    assert.equal(app.node('#periodFacts').innerHTML.includes(app.run('t("period.strong")')), true);
+    assert.doesNotMatch(app.node('#periodFacts').innerHTML, /period\.|undefined|\{/);
     assert.deepEqual(app.writes, []);
   }
+});
+
+test('saved date labels preserve the calendar date and use the locale of Today', () => {
+  for (const [language, expected] of [['th', '29 ก.พ. 2567'], ['en', 'Feb 29, 2024'], ['zh', '2024年2月29日']]) {
+    const app = setup([{ Date: '2024-02-29', Sleep_Hours: 0 }], language);
+    app.node('#periodFocus').value = 'sleep';
+    app.run('readPeriod()');
+    assert.equal(app.run('formatPeriodDate("2024-02-29")'), expected);
+    assert.ok(app.node('#periodCoverage').textContent.startsWith(expected + '\n'));
+    assert.ok(app.node('#periodFacts').innerHTML.includes(expected));
+    assert.equal(app.readings[0].coverage.earliestDate, '2024-02-29');
+    assert.equal(app.readings[0].claims[0].facts.hours, 0);
+    assert.equal(app.readings[0].trace['sleep.hours'].eligibleCount, 1);
+  }
+});
+
+test('same four saved records retain three distinct hydration denominators and disclose the relevant one', () => {
+  const data = [
+    { Date: '2025-01-01', Water_ml: 2000 },
+    { Date: '2025-01-01', Water_ml: 2000 },
+    { Date: '2025-01-05', Water_ml: 0 },
+    { Date: '2025-01-09', Water_ml: 3000 }
+  ];
+  const app = setup(data);
+  const { run, node } = app;
+  const stored = [...app.values];
+  node('#periodFocus').value = 'hydration';
+  run('readPeriod()');
+  const result = app.readings[0];
+  assert.equal(result.trace['hydration.water'].denominator, 2);
+  assert.equal(result.claims[0].facts.average, 2500);
+  assert.match(node('#periodFacts').innerHTML, /2 of 3 recorded dates.*Mean 2500 ml per date/);
+  assert.match(node('#periodFacts').innerHTML, /ambiguous 1/);
+  run('setActiveView("field-review")');
+  assert.equal(run('getFieldReviewStats(getDailyLog()).waterValues.length'), 3);
+  assert.equal(run('getFieldReviewStats(getDailyLog()).averageWater'), 2333);
+  assert.match(node('#fieldReviewOverviewStrip').innerHTML, /Mean of 3 positive water entries[\s\S]*2,333/);
+  assert.equal(run('buildMasterSummary(getDailyLog()).Average_Water_ml'), 1750);
+  assert.equal(run('buildFieldReview(getDailyLog()).Average_Water_ml'), 1750);
+  assert.equal(run('buildMasterSummary(getDailyLog()).Unique_Days'), 3);
+  assert.equal(run('buildFieldReview(getDailyLog()).Total_Days'), 4);
+  assert.deepEqual([...app.values], stored);
+  assert.deepEqual(app.writes, []);
+});
+
+test('independent exploration changes only its own scope and preserves the open evidence on return', () => {
+  const app = setup();
+  const { node, run } = app;
+  node('#periodLimit').value = '14';
+  node('#periodFocus').value = 'hydration';
+  run('readPeriod()');
+  node('#periodEvidence').open = true;
+  const facts = node('#periodFacts').innerHTML;
+  node('#fieldReviewTimeframe').value = '7';
+  run('setActiveView("field-review")');
+  assert.match(node('#fieldReviewDataStatus').textContent, /7 of 32 saved records/);
+  assert.ok(node('#fieldReviewRange').textContent.includes(run('formatPeriodDate(getDailyLog()[25].Date)')));
+  node('#fieldReviewTimeframe').value = '30';
+  run('renderFieldReview()');
+  assert.match(node('#fieldReviewDataStatus').textContent, /30 of 32 saved records/);
+  run('setActiveView("overview")');
+  assert.equal(app.readings.length, 1);
+  assert.equal(node('#periodLimit').value, '14');
+  assert.equal(node('#periodFocus').value, 'hydration');
+  assert.equal(node('#periodEvidence').open, true);
+  assert.equal(node('#periodFacts').innerHTML, facts);
+  assert.deepEqual(app.writes, []);
+});
+
+test('a same-record observation, a withheld disputed pair and eligible unused pairs have separate roles', () => {
+  const joint = setup([{ Date: '2025-01-01', Load_Score: 6, Sleep_Hours: 5.5 },
+    { Date: '2025-01-02', Load_Score: 7, Sleep_Hours: 8 }]);
+  joint.node('#periodFocus').value = 'activity';
+  joint.run('readPeriod()');
+  assert.match(joint.node('#periodFacts').innerHTML, /Recorded together.*1 of 2 comparable high-load dates/);
+  assert.doesNotMatch(joint.node('#periodFacts').innerHTML, /Association ·/);
+  const disputed = setup([...rows.slice(0, 10), { Date: rows[0].Date, Load_Score: 5 }]);
+  disputed.node('#periodFocus').value = 'hydration';
+  disputed.run('readPeriod()');
+  assert.equal(disputed.readings[0].relationships[0].withheld, 'disputed_source_date');
+  assert.match(disputed.node('#periodFacts').innerHTML, /Excluded information.*conflicting or partial entries/);
+  assert.doesNotMatch(disputed.node('#periodFacts').innerHTML, /Association ·/);
+  const context = setup(rows.slice(0, 10).map(r => ({ ...r, Activities: 'officeWork' })));
+  context.node('#periodFocus').value = 'hydration';
+  context.run('readPeriod()');
+  assert.match(context.node('#periodFacts').innerHTML, /Eligible pairs left out of this reflection.*10 paired records/);
+  assert.doesNotMatch(context.node('#periodFacts').innerHTML, /Association ·/);
+});
+
+test('legacy Signal Engine still evaluates six pairs and ranks only five, with record units', () => {
+  const app = setup(rows.map((r, i) => ({ ...r, Caffeine_Score: i + 1, Sugar_Score: i + 1, Practice_Minutes: i })));
+  const { run } = app;
+  assert.equal(run('SIGNAL_RELATIONSHIP_PAIRS.length'), 6);
+  assert.equal(run('getRankedSignalRelationships(buildSignalRelationshipCards(getDailyLog())).length'), 5);
+  const html = run('renderSignalRelationshipEngine(getDailyLog(), "all")');
+  assert.match(html, /32 paired records/);
+  assert.match(html, /Up to 5 of 6 pairs/);
+  assert.doesNotMatch(html, /paired days/);
 });

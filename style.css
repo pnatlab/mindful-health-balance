@@ -8657,7 +8657,14 @@ td:nth-child(10) {
   padding: 12px 0;
   font-weight: 600;
 }
-#periodFacts { white-space: pre-line; color: var(--text-soft); line-height: 1.75; font-size: .92rem; }
+#periodFacts { color: var(--text-soft); line-height: 1.65; font-size: .94rem; }
+#periodFacts section { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--border-soft); }
+#periodFacts section:first-child { padding-top: 0; }
+#periodFacts h3 { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--text-main); }
+#periodFacts p { margin: 4px 0 0; }
+#periodFacts .period-extra summary { font-size: .94rem; color: var(--text-main); }
+#periodFacts .period-extra p { margin: 6px 0; }
+#fieldReviewRange { color: var(--text-main); overflow-wrap: anywhere; }
 #explorePeriod, #backToPeriod { display: block; margin: 0 auto; min-height: 44px; }
 .living-overview :focus-visible, #backToPeriod:focus-visible {
   outline: 2px solid var(--text-main);
