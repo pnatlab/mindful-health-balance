@@ -6529,9 +6529,17 @@ function getTodayScrollBehavior() {
 
 function scrollToActiveSignalDetail({ userInitiated = false } = {}) {
   if (!userInitiated || !isMobileTodayLayout()) return;
+  const activePanel = document.querySelector(`[data-today-signal-detail="${activeTodaySignal}"]`);
+  if (!activePanel || activePanel.hidden) return;
+
+  // Keep the water buttons stationary for a tap immediately after selection.
+  if (activeTodaySignal === "hydration") {
+    activePanel.scrollIntoView({ behavior: "instant", block: "start" });
+    return;
+  }
+
   window.requestAnimationFrame(() => {
-    const activePanel = document.querySelector(`[data-today-signal-detail="${activeTodaySignal}"]`);
-    if (!activePanel || activePanel.hidden) return;
+    if (activePanel.hidden) return;
     activePanel.scrollIntoView({ behavior: getTodayScrollBehavior(), block: "start" });
   });
 }
