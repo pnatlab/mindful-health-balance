@@ -81,6 +81,7 @@ Field Review Slice A, future Field Review Companion, timeframe-aware review, v2 
 
 - [MHB_LIVING_OVERVIEW_EVIDENCE_TIMEFRAME_CONTRACT_V0_1.md](MHB_LIVING_OVERVIEW_EVIDENCE_TIMEFRAME_CONTRACT_V0_1.md) — O1 historical calendar proposal, evidence semantics and 26 December 2026 record-count amendment.
 - [MHB_LIVING_OVERVIEW_EVIDENCE_FOUNDATION_V0_1.md](MHB_LIVING_OVERVIEW_EVIDENCE_FOUNDATION_V0_1.md) — O2-A isolated saved-record selection, evidence eligibility, duplicate handling and O2-B handoff.
+- [MHB_LIVING_OVERVIEW_PERIOD_REFLECTION_COMPOSER_V0_1.md](MHB_LIVING_OVERVIEW_PERIOD_REFLECTION_COMPOSER_V0_1.md) — O2-B period attention policy, evidence trace, generated Thai readings and O3 review points.
 - [MHB_LIVING_OVERVIEW_PERIOD_REFLECTION_DISCOVERY_V0_1.md](MHB_LIVING_OVERVIEW_PERIOD_REFLECTION_DISCOVERY_V0_1.md) — Current row selection, evidence semantics, mobile measurements and proposed period composer for owner review.
 - [FIELD_REVIEW_SLICE_A_RULE_BASED.md](FIELD_REVIEW_SLICE_A_RULE_BASED.md) - Locks MHB 2.0 Slice A as rule-based Daily_Log review and documents the current bounded Signal Engine relationship layer.
 - [SIGNAL_ENGINE_CORRELATION_REFERENCE.md](SIGNAL_ENGINE_CORRELATION_REFERENCE.md) - Locks conservative Pearson correlation interpretation bands for Signal Engine before the future Meaning Voice Matrix.
