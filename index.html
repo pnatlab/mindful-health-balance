@@ -35,7 +35,7 @@
   <section class="welcome-overlay" id="welcomeOverlay" aria-labelledby="welcomeTitle" aria-modal="true" role="dialog">
     <div class="welcome-card">
       <img class="welcome-brand" src="assets/brand/mhb-header-mark.png" alt="Mindful Health Balance">
-      <h2 id="welcomeTitle" data-i18n="welcomeTitle">ยินดีต้อนรับกลับมา</h2>
+      <h2 id="welcomeTitle" data-i18n="welcomeTitle">ยินดีต้อนรับ</h2>
       <p class="welcome-subtitle" data-i18n="welcomeSubtitle">ดูแลคนอื่นมาเยอะแล้ว<br>อย่าลืมดูแลตัวเองด้วยน๊าา</p>
       <blockquote data-i18n="welcomeQuote">สมดุลเริ่มจากการเห็น ไม่ใช่การฝืน</blockquote>
       <div class="welcome-preferences">
@@ -54,6 +54,14 @@
         <button type="button" class="primary-button" id="beginWelcome" data-i18n="welcomeBegin">เริ่มวันนี้</button>
         <button type="button" class="ghost-button welcome-intention-button" id="openIntentionProfile" data-i18n="profileTitle">ชื่อและคำเรียกของคุณ</button>
       </div>
+      <section id="welcomeRelease" class="release-notice" aria-labelledby="releaseTitle" hidden>
+        <h3 id="releaseTitle"><span aria-hidden="true">↻</span> <span data-i18n="releaseTitle">มีอะไรใหม่ใน MHB</span></h3>
+        <div data-release-note><p></p><ul></ul></div>
+        <div class="release-actions">
+          <button type="button" class="action-button" id="acknowledgeRelease" data-i18n="releaseAcknowledge">รับทราบ</button>
+          <button type="button" class="ghost-button" id="dismissRelease" data-i18n="releaseDismiss">ปิดประกาศ</button>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -858,6 +866,10 @@
         <p data-i18n="aboutFree"></p>
         <p class="about-signature">— pnat2026</p>
         <p class="version" data-i18n="version">v2.5 — Back to Balance</p>
+        <details class="about-technical-details release-notice" id="aboutRelease">
+          <summary data-i18n="releaseTitle">มีอะไรใหม่ใน MHB</summary>
+          <div data-release-note><p></p><ul></ul></div>
+        </details>
         <section class="about-responsibility-section" aria-labelledby="developerMessageTitle">
           <h3 id="developerMessageTitle" data-i18n="developerMessageTitle">A note from the developer</h3>
           <p class="about-copy-block" data-i18n="developerMessageBody"></p>

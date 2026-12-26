@@ -2,6 +2,7 @@ const STORAGE_PREFIX = "mindfulHealthBalance";
 const DAILY_LOG_KEY = "mindfulHealthDailyLog";
 const LANGUAGE_KEY = "mindfulHealthLanguage";
 const WELCOME_KEY_PREFIX = "mindfulHealthWelcomeSeen";
+const RELEASE_NOTICE_KEY = "mindfulHealthReleaseNotice";
 const THEME_KEY = "mindfulHealthTheme";
 const CURRENT_FORM_CLEARED_PREFIX = "mindfulHealthCurrentFormCleared";
 const USER_INTENTION_PROFILE_KEY = "mhb_user_intention_profile_v1";
@@ -50,6 +51,32 @@ const getReflectionRootSignalWeights = window.getReflectionRootSignalWeights;
 const getReflectionRootBoundaryTags = window.getReflectionRootBoundaryTags;
 let dailyLogRecoveryBackupKey = "";
 let excelImportGeneration = 0;
+
+// Change the ID only when publishing a meaningful announcement.
+const releaseNotice = {
+  id: "same-day-restore-guide",
+  th: {
+    description: "บันทึกต่อในวันเดียวกันบนอีกเครื่องได้ง่ายขึ้น",
+    highlights: [
+      "หลังนำเข้า Excel ให้ไปที่ “วันนี้” แล้วกด “เรียกข้อมูลวันนี้กลับมา”",
+      "คำแนะนำข้างปุ่มช่วยให้รู้ว่าฟอร์มปัจจุบันจะถูกแทนที่"
+    ]
+  },
+  en: {
+    description: "New guidance for continuing the same day on another device.",
+    highlights: [
+      "After importing Excel, go to Today and choose Restore Today’s Log.",
+      "A reminder explains that restoring replaces the current form."
+    ]
+  },
+  zh: {
+    description: "新增跨设备继续当天记录的指引。",
+    highlights: [
+      "导入 Excel 后，前往“今天”，点击“恢复今日记录”。",
+      "按钮旁的提示说明恢复会替换当前表单。"
+    ]
+  }
+};
 
 const translations = {
   th: {
@@ -453,6 +480,10 @@ const translations = {
     fieldReviewMissingNextDefault: "รอบถัดไปยังเก็บเท่าที่จริงก็พอค่ะ ความจริงของข้อมูลสำคัญกว่าความครบ",
     welcomeKicker: "PNAT2026 HEALTH BALANCE",
     welcomeTitle: "ยินดีต้อนรับกลับมา",
+    firstWelcomeTitle: "ยินดีต้อนรับ",
+    releaseTitle: "มีอะไรใหม่ใน MHB",
+    releaseAcknowledge: "รับทราบ",
+    releaseDismiss: "ปิดประกาศ",
     welcomeSubtitle: "ดูแลคนอื่นมาเยอะแล้ว\nอย่าลืมดูแลตัวเองด้วยน๊าา",
     welcomeQuote: "สมดุลเริ่มจากการเห็น ไม่ใช่การฝืน",
     welcomeBegin: "เริ่มวันนี้",
@@ -1607,6 +1638,10 @@ const translations = {
     fieldReviewMissingNextDefault: "Next time, keep recording what is true enough. Truthful data matters more than completeness.",
     welcomeKicker: "PNAT2026 HEALTH BALANCE",
     welcomeTitle: "Welcome back,",
+    firstWelcomeTitle: "Welcome",
+    releaseTitle: "What’s new in MHB",
+    releaseAcknowledge: "Got it",
+    releaseDismiss: "Dismiss",
     welcomeSubtitle: "You have cared for many things today.\nDon't forget to care for yourself too.",
     welcomeQuote: "Balance begins with noticing, not forcing.",
     welcomeBegin: "Begin Today",
@@ -2761,6 +2796,10 @@ const translations = {
     fieldReviewMissingNextDefault: "下次继续记录真实把握的部分即可。真实比完整更重要。",
     welcomeKicker: "PNAT2026 HEALTH BALANCE",
     welcomeTitle: "欢迎回来",
+    firstWelcomeTitle: "欢迎",
+    releaseTitle: "MHB 有什么新变化",
+    releaseAcknowledge: "知道了",
+    releaseDismiss: "关闭通知",
     welcomeSubtitle: "今天你已经照顾了很多事情。\n也别忘了温柔地照顾自己。",
     welcomeQuote: "平衡始于看见，而不是强迫。",
     welcomeBegin: "开始今天",
@@ -3931,6 +3970,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const template = document.querySelector("#extendedPersonalContextTemplate");
     if (template) template.replaceWith(template.content.cloneNode(true));
   }
+  initializeReleaseNotice();
   applyThemePreference(currentThemePreference);
   applyTranslations();
   renderDate();
@@ -4003,6 +4043,7 @@ function t(key, replacements = {}) {
 
 function applyTranslations() {
   document.documentElement.lang = translations[currentLanguage].htmlLang;
+  renderReleaseNotice();
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     element.textContent = t(element.dataset.i18n);
   });
@@ -6277,6 +6318,49 @@ function bindEvents() {
   });
 	}
 
+let releaseDismissedThisPage = false;
+
+function initializeReleaseNotice() {
+  // Startup writes the theme preference, so check for prior use before that write.
+  try {
+    if (localStorage.getItem(RELEASE_NOTICE_KEY) === null &&
+        localStorage.getItem(THEME_KEY) === null && localStorage.getItem(LANGUAGE_KEY) === null) {
+      releaseDismissedThisPage = true;
+      document.querySelector("#welcomeTitle").dataset.i18n = "firstWelcomeTitle";
+      localStorage.setItem(RELEASE_NOTICE_KEY, releaseNotice.id);
+    }
+  } catch {
+    // About remains available when browser storage is restricted.
+  }
+  document.querySelector("#acknowledgeRelease").addEventListener("click", dismissReleaseNotice);
+  document.querySelector("#dismissRelease").addEventListener("click", dismissReleaseNotice);
+}
+
+function renderReleaseNotice() {
+  const note = releaseNotice[currentLanguage];
+  document.querySelectorAll("[data-release-note]").forEach((container) => {
+    container.querySelector("p").textContent = note.description;
+    const list = container.querySelector("ul");
+    list.replaceChildren();
+    for (const highlight of note.highlights.slice(0, 3)) {
+      const item = document.createElement("li");
+      item.textContent = highlight;
+      list.append(item);
+    }
+  });
+}
+
+function dismissReleaseNotice() {
+  releaseDismissedThisPage = true;
+  try {
+    localStorage.setItem(RELEASE_NOTICE_KEY, releaseNotice.id);
+  } catch {
+    // Still honor dismissal for the open document.
+  }
+  document.querySelector("#welcomeRelease").hidden = true;
+  document.querySelector("#beginWelcome").focus();
+}
+
 function initWelcome() {
   const hasSeenWelcome = sessionStorage.getItem(welcomeStorageKey()) === "true";
   if (hasSeenWelcome) {
@@ -6289,6 +6373,12 @@ function initWelcome() {
 function showWelcome() {
   const overlay = document.querySelector("#welcomeOverlay");
   if (!overlay) return;
+  const notice = document.querySelector("#welcomeRelease");
+  try {
+    notice.hidden = releaseDismissedThisPage || localStorage.getItem(RELEASE_NOTICE_KEY) === releaseNotice.id;
+  } catch {
+    notice.hidden = true;
+  }
   overlay.classList.remove("is-hidden");
   overlay.setAttribute("aria-hidden", "false");
   document.body.classList.add("welcome-open");

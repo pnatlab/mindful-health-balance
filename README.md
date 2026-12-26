@@ -336,6 +336,7 @@ Thai documentation, field notes, and original design context remain available in
 
 ## Version History / Design Trace
 
+- **Gentle Update Notice v0.1** gives returning users a brief update on Welcome. Choose Got it or Dismiss to hide it on this browser, or start recording immediately. About → What’s new in MHB keeps the current note available. PWA shell `v0.1.12`.
 - **P1.8-lite — Cross-device Continuity Guidance**: clarifies that after importing a workbook, users can use Restore Today’s Log to continue the selected day in Current Form. Restore and import behavior are unchanged; PWA shell advances to `v0.1.11`.
 - **P1.6.1 — Human-readable Data Guidance**: simplifies the privacy explanation and daily data guide while preserving expanded technical and Excel limitations. Product v2.5 is unchanged; the PWA shell is `v0.1.9`.
 - **P1.7 — Inclusive Activity & Load Coverage**: adds general work and exercise choices using each category’s existing mean score. Existing load rules and data contracts remain unchanged; shell is `v0.1.10`.
