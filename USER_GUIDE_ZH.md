@@ -81,7 +81,8 @@ TH | EN | 中文
 
 - `今天`：分两步填写当天信息。`今日信号 1/2` 包含 Energy、Mind、Sleep Hours/Sleep、饮水、Drink Profile、Load & Recovery；`Mind Note 2/2` 包含观照练习情境、Mind Note 与前往 Reflection/NuTuenSai 的入口
 - `反思`：通过圆形按钮生成 Reflection，使用紧凑的重点选择器，阅读、编辑并明确保存
-- `概览`：包含 `本地回顾`（Local Field Review）及 `记录与 Excel`，分别提供历史数据分析与 Daily Log / Excel 数据管理
+- 打开**概览**，选择最近 7、14、30 条已保存记录或全部可用记录。页面会显示实际日期范围和记录天数。选择主题后，点击**回顾一下**。自动模式优先查看可用记录天数较多的主题。展开**这段回顾依据了什么？**即可查看依据和限制。选择或已保存数据变化后，可再次生成回顾。
+- 点击**进一步查看数据**进入本地回顾、引导式数据房间和 Signal Engine。**记录与 Excel**仍在概览中。
 - `个人设置`：可选名字、称呼及泰语反思结束语风格
 - `关于`：Record、Reflect、Understand 的介绍、系统说明、语言、主题和欢迎页
 
@@ -139,11 +140,11 @@ Today 中已填写的主要 card 会出现很轻的蓝色层。这只表示当�
 
 ### 处理数据 / Field Review
 
-`处理数据` 属于 MHB 2.0 奠定的 rule-based 基础，只读取当前浏览器已保存的 `Daily_Log`。默认范围为 30 天，让 Signal Engine 更可能取得足够 paired rows；也可选择 7、14 天或全部数据。
+从**概览 → 进一步查看数据**进入本地回顾。这里单独选择本浏览器最近的 7、14、30 条记录（默认 30 条）或全部记录。日期与空白值的处理方式不同，结果可能与阶段回顾有差异。
 
 Review card 涵盖 hydration、sleep/recovery、load/recovery、drinks/caffeine/sweetness、Mind Note/support need 与缺失/留空数据。每张 card 分为三层：`Daily_Log` 证据、NuTuenSai 的有边界读取，以及下一次可轻轻观察的方向。少于 3 行时，系统会说明数据仍薄，只能看到初步信号。
 
-语气会随 timeframe 轻微变化：7 天是短期信号，14 天是开始重复的节律，30 天是月度视角，全部数据是仍需结合每一天情境的长视角。
+如果记录日期不连续，请结合实际日期阅读摘要。
 
 页面使用 compact Daily_Log context header，把 `LOCAL FIELD REVIEW`、timeframe、真实数据 overview chips 与边界说明放在一起，不增加图表库，也不离开 `Daily_Log` 证据。
 

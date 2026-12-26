@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "mhb-app-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v0.1.13`;
+const CACHE_NAME = `${CACHE_PREFIX}v0.1.14`;
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -38,6 +38,8 @@ const SHELL_ASSETS = [
   "./js/vendor/heic-converter/index.mjs",
   "./js/vendor/heic-converter/heic-decoder.wasm",
   "./js/pwa.js",
+  "./js/livingOverviewEvidence.js",
+  "./js/livingOverviewReflection.js",
   "./script.js"
 ];
 

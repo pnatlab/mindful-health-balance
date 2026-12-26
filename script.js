@@ -119,7 +119,64 @@ const translations = {
     version: "v2.5 — Back to Balance",
     tabOverview: "ภาพรวม",
     tabAbout: "เกี่ยวกับ",
-    overviewReview: "ประมวลข้อมูล",
+    period: {
+      tab: "ทบทวนช่วงที่ผ่านมา",
+      intro: "กลับมามองสิ่งที่บันทึกไว้ใน Daily Log",
+      limit: "ช่วงที่อยากทบทวน",
+      focus: "อยากมองเรื่องไหน",
+      seven: "7 บันทึกล่าสุด",
+      fourteen: "14 บันทึกล่าสุด",
+      thirty: "30 บันทึกล่าสุด",
+      all: "ทั้งหมดที่ใช้ได้",
+      auto: "อัตโนมัติ",
+      hydration: "การดื่มน้ำ",
+      sleep: "การนอนและการพักผ่อน",
+      activity: "กิจกรรมและภาระ",
+      drinks: "เครื่องดื่ม",
+      mindNote: "บันทึกใจ",
+      read: "อ่านภาพรวม",
+      why: "ทำไมหนูจึงสะท้อนแบบนี้",
+      explore: "สำรวจข้อมูลเพิ่มเติม",
+      back: "กลับไปภาพรวม",
+      coverage: "{count} บันทึก · {days} วัน",
+      empty: "ยังไม่มีบันทึกที่ใช้ได้",
+      unavailable: "อ่าน Daily Log ไม่ได้ กรุณาตรวจสอบที่ Log & Excel",
+      changed: "ข้อมูลหรือการเลือกเปลี่ยนไป กดอ่านภาพรวมอีกครั้งได้ค่ะ",
+      excluded: "เว้นวันที่ไม่ถูกต้อง {invalid} บันทึก · วันที่ในอนาคต {future} บันทึก",
+      autoHint: "อัตโนมัติเลือกเรื่องที่มีข้อมูลใช้ได้หลายวันก่อน",
+      basis: "{topic} · ใช้ข้อมูล {count} วัน จาก {days} วันที่เลือก",
+      water: "ปริมาณน้ำมากกว่าศูนย์",
+      reference: "เทียบช่วงอ้างอิงตามกิจกรรม",
+      hours: "เวลานอน",
+      category: "ระดับการนอน",
+      recovery: "ข้อมูลการพักผ่อน",
+      load: "ภาระกิจกรรมที่แอปประเมิน",
+      caffeine: "ระดับคาเฟอีน",
+      sweetness: "ระดับความหวาน",
+      note: "วันที่มีข้อความบันทึกใจ",
+      need: "สิ่งที่อยากได้รับ",
+      feeling: "ความรู้สึกที่เลือก",
+      mind: "ภาวะใจที่เลือก",
+      joint: "พบร่วมกันในบันทึกเดียวกัน {count} จาก {total} วันที่ภาระสูงและมีข้อมูลให้เทียบ",
+      association: "ความสัมพันธ์จาก {count} คู่ข้อมูล · {strength} · {phase} · ยังสรุปเหตุและผลไม่ได้",
+      strong: "สูง",
+      moderate: "ปานกลาง",
+      tentative: "เบื้องต้น",
+      observed: "พบในชุดนี้",
+      omitted: "เว้นคู่ {pair} เพราะบางค่าอาจมาจากช่องว่าง",
+      pair: "{first} กับ {second}",
+      minutes: "เวลาฝึก",
+      caffeineScore: "ค่าคาเฟอีนที่แอปประเมิน",
+      sugarScore: "ค่าความหวานที่แอปประเมิน",
+      lowRecovery: "สัญญาณเรื่องการพักผ่อนน้อย",
+      lowEnergy: "พลังงานต่ำ",
+      legacyScope: "ส่วนนี้ใช้จำนวนบันทึกล่าสุดของตัวเอง ผลอาจต่างจากภาพรวม",
+      details: "บันทึกที่เว้นไว้ · ว่าง {missing} · กำกวม {ambiguous} · ใช้ไม่ได้ {invalid}",
+      ranges: "ต่ำกว่าช่วง {below} · อยู่ในช่วง {within} · สูงกว่าช่วง {above} วัน",
+      noClaim: "ยังไม่มีข้อมูลที่ใช้สะท้อนเรื่องนี้ได้",
+      mean: "เฉลี่ย {average} มล. ต่อวัน · ช่วง {min}–{max} มล.",
+      highDays: "ภาระสูง {count} จาก {total} วัน",
+    },
     overviewLog: "Log & Excel",
     livingCurrentForm: "สัญญาณในฟอร์มปัจจุบัน",
     livingHydration: "น้ำ",
@@ -293,9 +350,9 @@ const translations = {
     fieldReviewControlsTitle: "เลือกจังหวะที่จะอ่าน",
     fieldReviewSafetyCopy: "ไม่ใช่การวินิจฉัย ไม่ใช่คำแนะนำทางการแพทย์ และไม่สรุปว่าอะไรเป็นเหตุของอะไร",
     fieldReviewTimeframeLabel: "ช่วงข้อมูล",
-    fieldReviewTimeframe7: "7 วัน",
-    fieldReviewTimeframe14: "14 วัน",
-    fieldReviewTimeframe30: "30 วัน",
+    fieldReviewTimeframe7: "7 บันทึก",
+    fieldReviewTimeframe14: "14 บันทึก",
+    fieldReviewTimeframe30: "30 บันทึก",
     fieldReviewTimeframeAll: "ทั้งหมดที่มี",
     fieldReviewStatusKicker: "Daily_Log summary",
     fieldReviewStatusTitle: "สรุป Daily_Log ที่เลือก",
@@ -1277,7 +1334,64 @@ const translations = {
     version: "v2.5 — Back to Balance",
     tabOverview: "Overview",
     tabAbout: "About",
-    overviewReview: "Local Field Review",
+    period: {
+      tab: "Period reflection",
+      intro: "Look back at what you saved in your Daily Log.",
+      limit: "Saved records",
+      focus: "Reflection focus",
+      seven: "Latest 7 records",
+      fourteen: "Latest 14 records",
+      thirty: "Latest 30 records",
+      all: "All eligible records",
+      auto: "Auto",
+      hydration: "Hydration",
+      sleep: "Sleep and recovery",
+      activity: "Activity and load",
+      drinks: "Drinks",
+      mindNote: "Mind Note",
+      read: "Reflect",
+      why: "What shaped this reflection?",
+      explore: "Explore your data",
+      back: "Back to reflection",
+      coverage: "{count} records · {days} dates",
+      empty: "No eligible records yet",
+      unavailable: "Daily Log is unavailable. Check Log & Excel.",
+      changed: "The selection or data changed. You can reflect again.",
+      excluded: "Excluded {invalid} invalid dates and {future} future records.",
+      autoHint: "Auto starts with topics recorded on more eligible dates.",
+      basis: "{topic} · {count} of {days} selected dates with usable data",
+      water: "Positive water amounts",
+      reference: "Activity-based reference range",
+      hours: "Sleep duration",
+      category: "Sleep category",
+      recovery: "Recovery cues",
+      load: "Estimated activity load",
+      caffeine: "Caffeine levels",
+      sweetness: "Sweetness levels",
+      note: "Mind Note presence",
+      need: "Recorded needs",
+      feeling: "Selected feelings",
+      mind: "Selected mind states",
+      joint: "Together in one entry on {count} of {total} comparable high-load dates",
+      association: "Association across {count} paired records · {strength} · {phase} · no causal conclusion",
+      strong: "strong",
+      moderate: "moderate",
+      tentative: "tentative",
+      observed: "observed here",
+      omitted: "Left out {pair} because some values may come from blanks recorded as zeros.",
+      pair: "{first} and {second}",
+      minutes: "Practice time",
+      caffeineScore: "Estimated caffeine",
+      sugarScore: "Estimated sweetness",
+      lowRecovery: "Low-rest cues",
+      lowEnergy: "Low energy",
+      legacyScope: "This review uses its own selection of recent records. Results may differ from the reflection.",
+      details: "Excluded entries · missing {missing} · ambiguous {ambiguous} · invalid {invalid}",
+      ranges: "Dates below {below} · within {within} · above {above}",
+      noClaim: "No usable observations for this focus.",
+      mean: "Mean {average} ml per date · range {min}–{max} ml",
+      highDays: "High load on {count} of {total} dates",
+    },
     overviewLog: "Log & Excel",
     livingCurrentForm: "Current form · entered signals",
     livingHydration: "Water",
@@ -1451,9 +1565,9 @@ const translations = {
     fieldReviewControlsTitle: "Choose the rhythm to read",
     fieldReviewSafetyCopy: "Not diagnosis, not medical advice, and not cause-and-effect.",
     fieldReviewTimeframeLabel: "Timeframe",
-    fieldReviewTimeframe7: "7 days",
-    fieldReviewTimeframe14: "14 days",
-    fieldReviewTimeframe30: "30 days",
+    fieldReviewTimeframe7: "7 records",
+    fieldReviewTimeframe14: "14 records",
+    fieldReviewTimeframe30: "30 records",
     fieldReviewTimeframeAll: "All",
     fieldReviewStatusKicker: "Daily_Log summary",
     fieldReviewStatusTitle: "Selected Daily_Log summary",
@@ -2435,7 +2549,64 @@ const translations = {
     version: "v2.5 — Back to Balance",
     tabOverview: "概览",
     tabAbout: "关于",
-    overviewReview: "本地回顾",
+    period: {
+      tab: "阶段回顾",
+      intro: "回看保存在每日记录里的内容。",
+      limit: "回顾范围",
+      focus: "回顾主题",
+      seven: "最近 7 条记录",
+      fourteen: "最近 14 条记录",
+      thirty: "最近 30 条记录",
+      all: "全部可用记录",
+      auto: "自动",
+      hydration: "饮水",
+      sleep: "睡眠与恢复",
+      activity: "活动与负荷",
+      drinks: "饮品",
+      mindNote: "心情记录",
+      read: "回顾一下",
+      why: "这段回顾依据了什么？",
+      explore: "进一步查看数据",
+      back: "返回阶段回顾",
+      coverage: "{count} 条记录 · {days} 天",
+      empty: "暂无可用记录",
+      unavailable: "无法读取每日记录，请查看记录与 Excel。",
+      changed: "选择或数据已更新，可以重新回顾。",
+      excluded: "已略过 {invalid} 条日期无效的记录和 {future} 条未来记录。",
+      autoHint: "自动模式优先查看可用记录天数较多的主题。",
+      basis: "{topic} · 选中的 {days} 天中有 {count} 天数据可用",
+      water: "大于零的饮水量",
+      reference: "按活动对照参考范围",
+      hours: "睡眠时长",
+      category: "睡眠等级",
+      recovery: "恢复线索",
+      load: "估算的活动负荷",
+      caffeine: "咖啡因水平",
+      sweetness: "甜度",
+      note: "有心情笔记的日期",
+      need: "记录的需要",
+      feeling: "所选感受",
+      mind: "所选心境",
+      joint: "在 {total} 个可对照的高负荷日中，有 {count} 天两项出现在同一条记录里",
+      association: "{count} 对记录的相关性 · {strength} · {phase} · 无法推断因果",
+      strong: "强",
+      moderate: "中等",
+      tentative: "初步",
+      observed: "在本组记录中观察到",
+      omitted: "略过了{pair}，因为部分零值可能来自空白项。",
+      pair: "{first}与{second}",
+      minutes: "练习时长",
+      caffeineScore: "估算的咖啡因水平",
+      sugarScore: "估算的甜度",
+      lowRecovery: "休息偏少的线索",
+      lowEnergy: "精力偏低",
+      legacyScope: "这里单独选择最近的记录，结果可能与阶段回顾不同。",
+      details: "略过的记录 · 空白 {missing} · 含义不明 {ambiguous} · 无效 {invalid}",
+      ranges: "低于范围 {below} 天 · 范围内 {within} 天 · 高于范围 {above} 天",
+      noClaim: "这个主题暂无可用记录。",
+      mean: "日均 {average} 毫升 · 范围 {min}–{max} 毫升",
+      highDays: "{total} 天中有 {count} 天负荷较高",
+    },
     overviewLog: "记录与 Excel",
     livingCurrentForm: "当前表单 · 已输入的信号",
     livingHydration: "饮水",
@@ -2609,9 +2780,9 @@ const translations = {
     fieldReviewControlsTitle: "选择要读取的节奏",
     fieldReviewSafetyCopy: "不是诊断，不是医疗建议，也不把关系说成因果。",
     fieldReviewTimeframeLabel: "时间范围",
-    fieldReviewTimeframe7: "7 天",
-    fieldReviewTimeframe14: "14 天",
-    fieldReviewTimeframe30: "30 天",
+    fieldReviewTimeframe7: "7 条记录",
+    fieldReviewTimeframe14: "14 条记录",
+    fieldReviewTimeframe30: "30 条记录",
     fieldReviewTimeframeAll: "全部",
     fieldReviewStatusKicker: "Daily_Log summary",
     fieldReviewStatusTitle: "所选 Daily_Log 摘要",
@@ -3857,7 +4028,7 @@ let stateOrbIntervalId;
 let drinkReflectionAcknowledgementState = DRINK_REFLECTION_ACKNOWLEDGEMENT?.createState?.() || { isOpen: false, message: "", triggerCount: 0 };
 let drinkReflectionModalTrigger = null;
 let currentView = "today";
-let overviewView = "field-review";
+let periodReading = null;
 let todayInputStep = 1;
 let todayInputStepResetAfterSave = false;
 let activeTodaySignal = "hydration";
@@ -3992,7 +4163,15 @@ document.addEventListener("DOMContentLoaded", () => {
   syncUI();
   renderDailyLogTable();
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) refreshRecordingDate();
+    if (!document.hidden) {
+      refreshRecordingDate();
+      refreshPeriod();
+    }
+  });
+  window.addEventListener("pageshow", refreshPeriod);
+  window.addEventListener("focus", refreshPeriod);
+  window.addEventListener("storage", event => {
+    if (!event.key || [DAILY_LOG_KEY, USER_INTENTION_PROFILE_KEY].includes(event.key)) refreshPeriod();
   });
   window.addEventListener("focus", () => refreshRecordingDate());
   document.addEventListener("focusin", () => refreshRecordingDate());
@@ -5669,6 +5848,7 @@ function startTodayStateOrbRefresh() {
   if (stateOrbIntervalId) clearInterval(stateOrbIntervalId);
   stateOrbIntervalId = setInterval(() => {
     updateTodayStateOrb();
+    if (currentView === "overview" && localCalendarDate() !== periodDate) refreshPeriod();
   }, 60 * 1000);
 }
 
@@ -6003,6 +6183,11 @@ function bindEvents() {
     const button = event.target.closest("[data-overview-view]");
     if (button) setActiveView(button.dataset.overviewView);
   });
+  document.querySelector("#periodLimit").addEventListener("change", refreshPeriod);
+  document.querySelector("#periodFocus").addEventListener("change", refreshPeriod);
+  document.querySelector("#readPeriod").addEventListener("click", readPeriod);
+  document.querySelector("#explorePeriod").addEventListener("click", () => openPeriodView("field-review"));
+  document.querySelector("#backToPeriod").addEventListener("click", () => openPeriodView("overview"));
   document.querySelector("#editLivingNote")?.addEventListener("click", () => {
     goToTodayStep(2);
     const note = document.querySelector("#mindNoteText");
@@ -6413,9 +6598,7 @@ function hideWelcome({ remember = true, instant = false } = {}) {
 }
 
 	function setActiveView(view) {
-	  if (view === "overview") view = overviewView;
-    if (!["today", "intention-profile", "reflection", "field-review", "log", "about"].includes(view)) return;
-    if (view === "field-review" || view === "log") overviewView = view;
+    if (!["today", "intention-profile", "reflection", "overview", "field-review", "log", "about"].includes(view)) return;
 	  if (view !== "log") closeHistoricalMealManagement();
 	  if (view === "today") {
 	    clearMealDraftReflectionBridge();
@@ -6423,6 +6606,7 @@ function hideWelcome({ remember = true, instant = false } = {}) {
 	  }
 	  currentView = view;
 	  updateViewPanels();
+    if (view === "overview") refreshPeriod();
 	  if (view === "intention-profile") {
 	    loadUserIntentionProfileIntoForm({ showMalformedNotice: true });
 	  }
@@ -6435,6 +6619,130 @@ function hideWelcome({ remember = true, instant = false } = {}) {
 	  }
 	}
 
+// A period reading belongs to one saved snapshot. Never use the draft or normalize saved rows here.
+let periodDate = null;
+
+function openPeriodView(view) {
+  setActiveView(view);
+  const heading = document.querySelector(view === "overview" ? "#periodTitle" : "#fieldReviewViewTitle");
+  heading.focus({ preventScroll: true });
+  heading.scrollIntoView({ block: "start", behavior: "instant" });
+}
+
+function periodCoverageLabel(coverage) {
+  const { selectedCount, earliestDate, latestDate, uniqueDateCount } = coverage;
+  if (!selectedCount) return t("period.empty");
+  const range = earliestDate === latestDate ? earliestDate : earliestDate + " – " + latestDate;
+  const counts = t("period.coverage", { count: selectedCount, days: uniqueDateCount });
+  return range + " · " + counts;
+}
+
+function refreshPeriod(event) {
+  if (currentView !== "overview") return;
+  const log = getDailyLogStorageState();
+  const limit = document.querySelector("#periodLimit").value;
+  const focus = document.querySelector("#periodFocus").value;
+  const referenceDate = localCalendarDate();
+  periodDate = referenceDate;
+  const { displayName, addressStyle, preferredTone } = getUserIntentionProfileForReflection();
+  const personalization = { displayName, addressStyle, preferredTone };
+  const identity = JSON.stringify([limit, focus, currentLanguage, referenceDate, personalization]);
+  const unavailable = log.status === "malformed" || log.status === "unavailable";
+  const status = document.querySelector("#periodCoverage");
+  const action = document.querySelector("#readPeriod");
+  action.disabled = unavailable;
+  if (!unavailable && periodReading?.identity === identity && periodReading.rawValue === log.rawValue && event !== "read") return;
+  const changed = Boolean(periodReading);
+  periodReading = null;
+  document.querySelector("#periodReading").hidden = true;
+  document.querySelector("#periodText").textContent = "";
+  document.querySelector("#periodInvitation").textContent = "";
+  document.querySelector("#periodEvidence").open = false;
+  document.querySelector("#periodFacts").textContent = "";
+  if (unavailable) {
+    status.textContent = t("period.unavailable");
+    return;
+  }
+  const options = { limit, referenceDate };
+  if (event === "read") return { identity, rawValue: log.rawValue, records: log.records, options, focus, personalization };
+  const { coverage } = window.MHBLivingOverviewEvidence.selectSavedRecords(log.records, options);
+  const message = periodCoverageLabel(coverage);
+  status.textContent = changed ? message + "\n" + t("period.changed") : message;
+}
+
+function readPeriod() {
+  const snapshot = refreshPeriod("read");
+  if (snapshot) {
+    const evidence = window.MHBLivingOverviewEvidence.buildLivingOverviewEvidence(snapshot.records, snapshot.options);
+    const result = window.MHBLivingOverviewReflection.composePeriodReflection(evidence, {
+      focus: snapshot.focus, language: currentLanguage, personalization: snapshot.personalization
+    });
+    periodReading = { identity: snapshot.identity, rawValue: snapshot.rawValue, result };
+    document.querySelector("#periodCoverage").textContent = result.heading;
+    document.querySelector("#periodText").textContent = result.text;
+    document.querySelector("#periodInvitation").textContent = result.nextObservation?.text || "";
+    document.querySelector("#periodEvidence").open = false;
+    document.querySelector("#periodFacts").textContent = periodEvidenceLines(result).join("\n");
+    document.querySelector("#periodReading").hidden = false;
+  }
+  if (periodReading) document.querySelector("#periodText").focus({ preventScroll: true });
+}
+
+function periodEvidenceLines(result) {
+  const { coverage, claims, trace, relationships, limitations, focus } = result;
+  const lines = [result.heading];
+  if (focus === "auto") lines.push(t("period.autoHint"));
+  if (coverage.invalidDateCount || coverage.futureDateCount) {
+    lines.push(t("period.excluded", { invalid: coverage.invalidDateCount, future: coverage.futureDateCount }));
+  }
+  const topics = {
+    water: "water", reference: "reference", hours: "hours", sleep: "category", lowRecovery: "recovery",
+    highLoad: "load", activity: "activity", drinks: "drinks", caffeine: "caffeine", sweetness: "sweetness",
+    caffeineScore: "caffeine", sugarScore: "sweetness", note: "note", feeling: "feeling", need: "need", mind: "mind"
+  };
+  if (!claims.length) lines.push(t("period.noClaim"));
+  for (const id of result.selectedEvidenceIds) {
+    const claim = claims.find(c => c.evidenceId === id);
+    const source = trace[id];
+    const facts = claim.facts;
+    if (claim.rule === "exploratoryAssociation") {
+      const pair = relationships.find(r => r.id === id && r.selected);
+      lines.push(periodPairLabel(pair.sources));
+      lines.push(t("period.association", {
+        count: pair.denominator, strength: t("period." + pair.strength), phase: t("period." + pair.phase)
+      }));
+    } else if (claim.rule === "sameRecord") {
+      lines.push(t("period." + source.sources[1].split(".")[1]));
+      lines.push(t("period.joint", { count: facts.count, total: source.denominator }));
+    } else {
+      const key = id.split(".")[1];
+      lines.push(t("period.basis", {
+        topic: t("period." + topics[key]), count: source.eligibleCount, days: coverage.uniqueDateCount
+      }));
+      if (claim.rule === "contextualRange") lines.push(t("period.ranges", facts));
+      if (claim.rule === "positiveWaterMean") lines.push(t("period.mean", {
+        count: source.denominator, average: facts.average, min: facts.min, max: facts.max
+      }));
+      if (claim.rule === "highLoad") lines.push(t("period.highDays", { count: facts.count, total: source.denominator }));
+      if (source.dates.length <= 3) lines.push(source.dates.join(" · "));
+      const counts = source.recordExclusions;
+      if (counts.missing || counts.ambiguous || counts.invalid) lines.push(t("period.details", counts));
+    }
+  }
+  for (const limitation of limitations) lines.push(limitation.text);
+  for (const pair of relationships) {
+    if (focus !== "auto" && pair.reasons.includes("ambiguous_normalization") &&
+      pair.sources.some(key => result.selectedEvidenceIds.some(id => id.endsWith("." + key)))) {
+      lines.push(t("period.omitted", { pair: periodPairLabel(pair.sources) }));
+    }
+  }
+  return lines;
+}
+
+function periodPairLabel([first, second]) {
+  return t("period.pair", { first: t("period." + first), second: t("period." + second) });
+}
+
 function updateViewPanels() {
   document.querySelectorAll("[data-view-panel]").forEach((panel) => {
     const isActive = panel.dataset.viewPanel === currentView;
@@ -6442,11 +6750,12 @@ function updateViewPanels() {
     panel.setAttribute("aria-hidden", String(!isActive));
   });
 
-  const isOverviewView = currentView === "field-review" || currentView === "log";
+  const isOverviewView = ["overview", "field-review", "log"].includes(currentView);
   const overviewTabs = document.querySelector("#overviewTabs");
   if (overviewTabs) overviewTabs.hidden = !isOverviewView;
   document.querySelectorAll("[data-overview-view]").forEach((button) => {
-    const isActive = button.dataset.overviewView === currentView;
+    const isActive = button.dataset.overviewView === currentView ||
+      (currentView === "field-review" && button.dataset.overviewView === "overview");
     button.classList.toggle("is-active", isActive);
     button.setAttribute("aria-pressed", String(isActive));
   });
@@ -11075,6 +11384,7 @@ function renderDailyLogTable() {
   emptyState.classList.toggle("is-hidden", isMalformed || isUnavailable || rows.length > 0);
   updateDailySaveStatus();
   renderFieldReview();
+  refreshPeriod();
 }
 
 async function exportMasterExcel() {

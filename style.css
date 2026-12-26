@@ -8600,6 +8600,75 @@ td:nth-child(10) {
 .overview-tabs button { min-height: 48px; background: none; border: 0; border-radius: 0; color: var(--text-soft); font-weight: 700; padding: 8px; }
 .overview-tabs button.is-active { color: var(--text-main); border-bottom: 3px solid var(--accent); background: var(--active-bg); border-radius: 12px 12px 0 0; }
 
+.living-overview {
+  max-width: 640px;
+  margin: 0 auto;
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+}
+.living-overview h2 { margin: 0; font-size: 1.35rem; }
+.period-intro, #periodCoverage { margin: 4px 0 14px; color: var(--text-soft); line-height: 1.55; }
+.period-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: 8px;
+}
+.period-controls label { font-weight: 600; font-size: .91rem; }
+.period-controls select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 6px 8px;
+  border-radius: 14px;
+  border: 1px solid var(--border-soft);
+  background: var(--button-bg);
+  color: var(--text-main);
+  font: inherit;
+}
+#periodCoverage { text-align: center; white-space: pre-line; margin: 14px 0; font-size: .93rem; }
+#readPeriod {
+  display: grid;
+  border-radius: 50%;
+  margin: 18px auto;
+  width: clamp(120px, 33vw, 150px);
+  color: #152a50;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.living-overview:has(#periodReading:not([hidden])) #readPeriod {
+  width: auto;
+  min-height: 44px;
+  aspect-ratio: auto;
+  padding: 8px 22px;
+  margin: 10px auto;
+  border-radius: 24px;
+  box-shadow: none;
+}
+#readPeriod:disabled { opacity: .6; cursor: default; }
+#periodReading { margin: 16px 0; }
+#periodText, #periodInvitation { font-size: 1.04rem; line-height: 1.8; }
+#periodInvitation { margin: 14px 0; color: var(--text-soft); }
+#periodInvitation:empty { display: none; }
+#periodEvidence { margin-top: 16px; border-top: 1px solid var(--border-soft); }
+#periodEvidence summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding: 12px 0;
+  font-weight: 600;
+}
+#periodFacts { white-space: pre-line; color: var(--text-soft); line-height: 1.75; font-size: .92rem; }
+#explorePeriod, #backToPeriod { display: block; margin: 0 auto; min-height: 44px; }
+.living-overview :focus-visible, #backToPeriod:focus-visible {
+  outline: 2px solid var(--text-main);
+  outline-offset: 4px;
+}
+#periodTitle, #fieldReviewViewTitle { scroll-margin-top: 18px; }
+@media (max-width: 360px) {
+  .period-controls { grid-template-columns: 1fr; gap: 5px; }
+  .period-controls select { margin-bottom: 4px; }
+}
+
 .living-balance {
   display: grid;
   gap: 10px;

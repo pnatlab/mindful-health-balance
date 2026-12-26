@@ -54,15 +54,20 @@ test('Mind Note preview preserves the full human-authored text and distinguishes
 
 test('Overview keeps the existing review and log destinations and About owns information/settings', () => {
   const fixture = syntheticApp();
+  fixture.node('#periodLimit').value = '30';
+  fixture.node('#periodFocus').value = 'auto';
   fixture.run('renderFieldReview=()=>{}; updateHistoricalMealManagementButton=()=>{};');
   assert.deepEqual([...html.matchAll(/data-view="([^"]+)"/g)].map(m => m[1]), ['today', 'reflection', 'overview', 'intention-profile', 'about']);
   fixture.run('setActiveView("overview")');
+  assert.equal(fixture.run('currentView'), 'overview');
+  fixture.run('setActiveView("field-review")');
   assert.equal(fixture.run('currentView'), 'field-review');
   fixture.run('setActiveView("log"); setActiveView("about");');
   assert.equal(fixture.node('#overviewTabs').hidden, true);
   fixture.run('setActiveView("overview")');
-  assert.equal(fixture.run('currentView'), 'log');
+  assert.equal(fixture.run('currentView'), 'overview');
   assert.equal(fixture.node('#overviewTabs').hidden, false);
+  fixture.run('setActiveView("log")');
   fixture.run('setActiveView("meal")');
   assert.equal(fixture.run('currentView'), 'log');
   assert.match(html, /data-view-panel="about"[\s\S]*?data-i18n="noticeText"[\s\S]*?id="openWelcome"/);

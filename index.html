@@ -29,6 +29,8 @@
   <script defer src="js/mealCompositionUI.js"></script>
   <script defer src="js/drinkReflectionAcknowledgement.js"></script>
   <script defer src="js/pwa.js"></script>
+  <script defer src="js/livingOverviewEvidence.js"></script>
+  <script defer src="js/livingOverviewReflection.js"></script>
   <script defer src="script.js"></script>
 </head>
 <body>
@@ -88,7 +90,7 @@
       <button type="button" data-view="about"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18 9 9 0 000-18ZM12 11v6m0-9v.1"/></svg><span data-i18n="tabAbout">เกี่ยวกับ</span></button>
     </nav>
     <nav class="overview-tabs" id="overviewTabs" data-i18n-aria-label="tabOverview" aria-label="Overview" hidden>
-      <button type="button" data-overview-view="field-review" data-i18n="overviewReview">Local Field Review</button>
+      <button type="button" data-overview-view="overview" data-i18n="period.tab">ทบทวนช่วงที่ผ่านมา</button>
       <button type="button" data-overview-view="log" data-i18n="overviewLog">Log &amp; Excel</button>
     </nav>
     <p class="save-status global-status" id="saveStatus" aria-live="polite"></p>
@@ -724,12 +726,47 @@
     </section>
     </section>
 
+    <section class="view-panel living-overview" data-view-panel="overview" aria-labelledby="periodTitle">
+      <h2 id="periodTitle" tabindex="-1" data-i18n="tabOverview">ภาพรวม</h2>
+      <p class="period-intro" data-i18n="period.intro">กลับมามองสิ่งที่บันทึกไว้ใน Daily Log</p>
+      <div class="period-controls">
+        <label for="periodLimit" data-i18n="period.limit">ช่วงที่อยากทบทวน</label>
+        <select id="periodLimit">
+          <option value="7" data-i18n="period.seven">7 บันทึกล่าสุด</option>
+          <option value="14" data-i18n="period.fourteen">14 บันทึกล่าสุด</option>
+          <option value="30" data-i18n="period.thirty" selected>30 บันทึกล่าสุด</option>
+          <option value="all" data-i18n="period.all">ทั้งหมดที่ใช้ได้</option>
+        </select>
+        <label for="periodFocus" data-i18n="period.focus">อยากมองเรื่องไหน</label>
+        <select id="periodFocus">
+          <option value="auto" data-i18n="period.auto">อัตโนมัติ</option>
+          <option value="hydration" data-i18n="period.hydration">การดื่มน้ำ</option>
+          <option value="sleep" data-i18n="period.sleep">การนอนและการพักผ่อน</option>
+          <option value="activity" data-i18n="period.activity">กิจกรรมและภาระ</option>
+          <option value="drinks" data-i18n="period.drinks">เครื่องดื่ม</option>
+          <option value="mindNote" data-i18n="period.mindNote">บันทึกใจ</option>
+        </select>
+      </div>
+      <p id="periodCoverage" role="status"></p>
+      <button id="readPeriod" type="button" class="primary-button reflection-zen-button" data-i18n="period.read">อ่านภาพรวม</button>
+      <article id="periodReading" hidden>
+        <div id="periodText" class="reflection-preview-text" tabindex="-1" role="region" aria-labelledby="periodTitle"></div>
+        <p id="periodInvitation"></p>
+        <details id="periodEvidence">
+          <summary data-i18n="period.why">ทำไมหนูจึงสะท้อนแบบนี้</summary>
+          <div id="periodFacts"></div>
+        </details>
+      </article>
+      <button class="subtle-link-button" type="button" id="explorePeriod" data-i18n="period.explore">สำรวจข้อมูลเพิ่มเติม</button>
+    </section>
+
     <section class="view-panel field-review-studio" data-view-panel="field-review" aria-labelledby="fieldReviewViewTitle">
+      <button type="button" class="subtle-link-button" id="backToPeriod" data-i18n="period.back">กลับไปภาพรวม</button>
       <section class="field-review-context-block glass-card" aria-labelledby="fieldReviewViewTitle" aria-live="polite">
         <div class="field-review-context-top">
           <div class="field-review-context-copy">
             <p class="section-kicker" data-i18n="fieldReviewBoundaryKicker">LOCAL FIELD REVIEW</p>
-            <h2 id="fieldReviewViewTitle" data-i18n="fieldReviewViewTitle">ประมวลจังหวะจาก Daily_Log</h2>
+            <h2 id="fieldReviewViewTitle" tabindex="-1" data-i18n="fieldReviewViewTitle">ประมวลจังหวะจาก Daily_Log</h2>
             <p class="section-helper" data-i18n="fieldReviewViewHelper">หนูตื่นสายอ่านข้อมูลที่พี่บันทึกไว้ในช่วงที่เลือก เพื่อช่วยเห็น pattern อย่างมีขอบเขต</p>
             <p class="field-studio-boundary" data-i18n="fieldReviewSafetyCopy">ไม่ใช่การวินิจฉัย ไม่ใช่คำแนะนำทางการแพทย์ และไม่สรุปว่าอะไรเป็นเหตุของอะไร</p>
           </div>
@@ -740,6 +777,7 @@
           <div>
             <p class="section-kicker" data-i18n="fieldReviewTimeframeLabel">ช่วงข้อมูล</p>
             <h2 id="fieldReviewControlsTitle" data-i18n="fieldReviewControlsTitle">เลือกจังหวะที่จะอ่าน</h2>
+            <p class="table-helper" data-i18n="period.legacyScope">ส่วนนี้ใช้จำนวนบันทึกล่าสุดของตัวเอง ผลอาจต่างจากภาพรวม</p>
           </div>
           <div class="timeframe-segments" role="group" aria-label="Field Review timeframe" data-i18n-aria-label="fieldReviewTimeframeLabel">
             <button type="button" class="timeframe-segment" data-field-review-timeframe="7" data-i18n="fieldReviewTimeframe7">7 วัน</button>

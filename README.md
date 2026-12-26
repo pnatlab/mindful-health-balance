@@ -57,9 +57,9 @@ Latest refinements include:
 - Mindful Practice Context before Mind Note using four simple bases: Body, Feeling tone, Mind / Thought, and Dhamma
 - five main views: Today, Reflection, Overview, Profile, and About
 - Living Balance shows independent current-form signals and the user’s Mind Note, with saved Daily Log layers identified separately
-- Overview contains Local Field Review and Log & Excel, with saved-data review and data ownership independently accessible
+- Overview opens a period reflection on request. Explore your data opens Local Field Review. Log & Excel remains directly available.
 - Reflection has an orb action and a compact focus selector for the existing rule-based composer
-- timeframe selector for 7 days, 14 days, 30 days, or all available saved rows
+- Choose the latest 7, 14 or 30 saved records or all eligible records. Overview displays the actual dates and record count.
 - Guided Field Rooms for hydration, recovery, load, drinks, Mind Note, and missing data, using one-card-at-a-time Guided Reading rather than chat simulation
 - current-reading indicator, light read progress, left/right navigation grammar, and related-room transition cards for Guided Field Rooms
 - Field Review remains local-first, read-only, non-medical, non-chatbot, and non-LLM
@@ -86,7 +86,7 @@ The app currently has five main views:
 
 - `Today`: signals for the displayed recording date, hydration, drinks, load/recovery, sleep, energy, mind state, Practice Context and Mind Note
 - `Reflection/NuTuenSai`: deterministic Reflection generation, review, editing, and save
-- `Overview`: Local Field Review (Guided Field Rooms and Signal Engine over saved `Daily_Log`) and Log & Excel (Daily Log Table, Excel exchange, and explicit data management)
+- `Overview` offers a transient reading of saved Daily Log records, optional supporting evidence, Explore your data and Log & Excel.
 - `Profile`: optional local name, address and Thai Reflection closing style
 - `About`: Record, Reflect and Understand, system disclosure, local data ownership, language, theme and Open Welcome. Language and theme can also be changed directly from Welcome.
 
@@ -257,7 +257,7 @@ Each Daily Log save clears prior success and verifies the current write before r
 4. Optionally add Practice Context, Practice Note, and Mind Note.
 5. Optionally open Reflection/NuTuenSai, review or edit the generated Reflection, and click `Save Today’s Reflection`.
 6. If the current form is cleared by mistake, use `Restore Today’s Log` to load today’s saved row back into the form. If there is no row for today, the app asks before loading the latest saved row.
-7. Open Overview → Local Field Review to review saved `Daily_Log` patterns across 7, 14, 30, or all available days.
+7. Open Overview, choose a record count and focus, then press Reflect. Expand What shaped this reflection? for evidence or choose Explore your data for the original analytical tools.
 8. Optionally open Profile to save local addressing and Thai Reflection closing preferences.
 9. Export or import the Excel workbook when needed.
 
@@ -301,7 +301,7 @@ Workbook import keeps existing Daily Log behavior and adds a human-reviewed prof
 
 ## Field Review
 
-Local Field Review under Overview is part of the locked MHB 2.0 release. It reads saved `Daily_Log` rows from localStorage and shows deterministic Guided Field Rooms for hydration, recovery, load, drinks, Mind Note, and missing/blank data. The default timeframe is 30 days so Field Review and Signal Engine have a better chance of enough paired data; users can still switch to 7 days, 14 days, or all available data. The selected timeframe changes the reading tone lightly: 7 days is an early signal, 14 days is an emerging rhythm, 30 days is a month-level rhythm, and all available data is a long-view reflection.
+Overview → Explore your data opens Local Field Review. It reads saved `Daily_Log` rows from localStorage and shows deterministic Guided Field Rooms for hydration, recovery, load, drinks, Mind Note, and missing/blank data. Its independent selector defaults to the latest 30 rows. The period reflection applies separate eligibility checks for dates, ambiguous zeros and duplicate records, so results can differ.
 
 Field Review does not call an LLM, does not provide a free-form question box, and does not change export/import/save/restore behavior.
 

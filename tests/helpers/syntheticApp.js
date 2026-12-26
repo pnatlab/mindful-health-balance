@@ -58,6 +58,8 @@ function syntheticApp(options = {}) {
       } },
     FileReader: class { readAsArrayBuffer() { order.push('read'); this.onload({ target: { result: new ArrayBuffer(0) } }); } },
     XLSX: xlsx, window: { MHBMealRuntime: runtime, MHBMealExcelBridge: require('../../js/mealExcelBridge.js'), XLSX: xlsx,
+      MHBLivingOverviewEvidence: require('../../js/livingOverviewEvidence.js'),
+      MHBLivingOverviewReflection: require('../../js/livingOverviewReflection.js'),
       addEventListener(type, handler) { listeners[type] = handler; } }
   };
   vm.createContext(context);

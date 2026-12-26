@@ -262,9 +262,9 @@ test("frozen evidence and guarded runtime support deterministic composition with
   vm.runInNewContext(fs.readFileSync(require.resolve("../js/livingOverviewReflection"), "utf8"), sandbox);
   assert.equal(JSON.stringify(sandbox.window.MHBLivingOverviewReflection.composePeriodReflection(guarded, { focus: "mindNote" })),
     JSON.stringify(result));
-  for (const file of ["index.html", "script.js", "sw.js"]) {
-    assert.doesNotMatch(fs.readFileSync(path.resolve(__dirname, "..", file), "utf8"), /livingOverviewReflection|composePeriodReflection/i);
-  }
+  const app = fs.readFileSync(path.resolve(__dirname, "..", "script.js"), "utf8");
+  assert.equal(app.match(/\.composePeriodReflection\(/g).length, 1);
+  assert.match(app, /function readPeriod\(\)[^]*?\.composePeriodReflection\(/);
 });
 
 test("all six runtime pairs match O2-A column order and can only support a related direct observation", () => {

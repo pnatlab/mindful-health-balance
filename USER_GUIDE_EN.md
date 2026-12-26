@@ -95,7 +95,8 @@ After Welcome, the app is organized into five main views:
 
 - `Today` for current-day signals in two steps: `Today’s Signals 1/2` is Energy, Mind, Sleep Hours/Sleep, Hydration, Drink Profile, Load & Recovery; `Mind Note 2/2` is Practice Context, Mind Note, and the shortcut to Reflection/NuTuenSai
 - `Reflection` for the Reflection orb, compact focus selector, review/edit and `Save Today’s Reflection`
-- `Overview` includes `Local Field Review` for saved-data review and the existing timeframes and `Log & Excel` for Daily Log Table, Excel exchange and data management
+- Open **Overview** and choose the latest 7, 14 or 30 saved records, or all eligible records. The date range shows when you recorded them. Several entries can share a date. Choose a focus and press **Reflect**. Auto starts with topics supported on more dates. Open **What shaped this reflection?** for the counts and limits behind the reading. A change to the selection or saved data clears the reading. You can generate it again.
+- **Explore your data** opens Local Field Review, Guided Field Rooms and Signal Engine. **Log & Excel** remains available from Overview.
 - `Profile` for optional name, form of address and Thai Reflection closing style
 - `About` for the Record, Reflect and Understand introduction, system disclosures, language, theme and Open Welcome
 
@@ -159,11 +160,11 @@ Main Today cards also show a soft blue active layer when that card has current i
 
 ## 8. Field Review
 
-`Local Field Review` under Overview is part of the locked MHB 2.0 release. It is rule-based only and reviews patterns from saved `Daily_Log` rows in this browser. The default window is 30 days so Signal Engine has a better chance of enough paired rows. You can still choose 7 days, 14 days, 30 days, or all available saved rows.
+Open **Overview → Explore your data** to use Local Field Review. It reads saved rows in this browser, with its own selection of the latest 7, 14, 30 (default) or all rows. The results can differ from the period reflection because dates and missing values are handled separately.
 
 Review cards cover hydration, sleep/recovery, load/recovery, drinks/caffeine/sweetness, Mind Note/support need, and missing/blank data. Each card has three layers: evidence from `Daily_Log`, `NuTuenSai reads`, and `Next gentle attention`. If there are fewer than 3 rows, the page says the data is still thin and only shows early signals.
 
-The card voice changes lightly by timeframe: 7 days is an early signal, 14 days is an emerging rhythm, 30 days is a month-level rhythm, and all available data is a long-view reflection that still respects each day's context.
+Read the actual dates alongside the summaries, especially when you record intermittently.
 
 Field Review now uses a compact Daily_Log context header with the `LOCAL FIELD REVIEW` label, selected timeframe controls, overview chips from real data, and boundary copy in one tighter section. The separate selected-rhythm strip has been removed to reduce visual noise. It does not add a chart library, and evidence remains source-bound to `Daily_Log`.
 
