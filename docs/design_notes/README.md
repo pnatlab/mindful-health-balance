@@ -79,6 +79,7 @@ Signal interpretation rules, hydration/drink/energy/mind/activity mapping, and r
 
 Field Review Slice A, future Field Review Companion, timeframe-aware review, v2 navigation, and guided review direction.
 
+- [MHB_LIVING_OVERVIEW_PERIOD_REFLECTION_DISCOVERY_V0_1.md](MHB_LIVING_OVERVIEW_PERIOD_REFLECTION_DISCOVERY_V0_1.md) — Current row selection, evidence semantics, mobile measurements and proposed period composer for owner review.
 - [FIELD_REVIEW_SLICE_A_RULE_BASED.md](FIELD_REVIEW_SLICE_A_RULE_BASED.md) - Locks MHB 2.0 Slice A as rule-based Daily_Log review and documents the current bounded Signal Engine relationship layer.
 - [SIGNAL_ENGINE_CORRELATION_REFERENCE.md](SIGNAL_ENGINE_CORRELATION_REFERENCE.md) - Locks conservative Pearson correlation interpretation bands for Signal Engine before the future Meaning Voice Matrix.
 - [SIGNAL_ENGINE_MEANING_VOICE_MATRIX.md](SIGNAL_ENGINE_MEANING_VOICE_MATRIX.md) - Defines the deterministic pair/direction/strength/n voice matrix for Signal Engine meaning details.
