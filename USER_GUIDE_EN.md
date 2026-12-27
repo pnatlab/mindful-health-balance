@@ -96,7 +96,7 @@ After Welcome, the app is organized into five main views:
 - `Today` for current-day signals in two steps: `Today’s Signals 1/2` is Energy, Mind, Sleep Hours/Sleep, Hydration, Drink Profile, Load & Recovery; `Mind Note 2/2` is Practice Context, Mind Note, and the shortcut to Reflection/NuTuenSai
 - `Reflection` for the Reflection orb, compact focus selector, review/edit and `Save Today’s Reflection`
 - Open **Overview** and choose the latest 7, 14 or 30 saved records, or all eligible records. The date range shows when you recorded them. Several entries can share a date. Choose a focus and press **Reflect**. Auto starts with topics supported on more dates. Open **What shaped this reflection?** for the counts and limits behind the reading. A change to the selection or saved data clears the reading. You can generate it again.
-- **Explore your data** opens Local Field Review, Guided Field Rooms and Signal Engine. **Log & Excel** remains available from Overview.
+- Press **Close reflection** to fold the evidence and return to the orb. Press **Reflect** again to reopen the same reading if its context still matches. The color follows your chosen topic. At the end of **What shaped this reflection?**, choose **Explore your data** for Local Field Review, Guided Field Rooms and Signal Engine. **Log & Excel** remains available from Overview.
 - `Profile` for optional name, form of address and Thai Reflection closing style
 - `About` for the Record, Reflect and Understand introduction, system disclosures, language, theme and Open Welcome
 
@@ -160,7 +160,7 @@ Main Today cards also show a soft blue active layer when that card has current i
 
 ## 8. Field Review
 
-Open **Overview → Explore your data** to use Local Field Review. It reads saved rows in this browser, with its own selection of the latest 7, 14, 30 (default) or all rows. The results can differ from the period reflection because dates and missing values are handled separately.
+Open **Overview → Reflect → What shaped this reflection? → Explore your data** to use Local Field Review. It reads saved rows in this browser, with its own selection of the latest 7, 14, 30 (default) or all rows. The results can differ from the period reflection because dates and missing values are handled separately.
 
 The period reflection uses eligible dates. Field Review uses individual records, including repeated dates. Its selector is independent. Return to Overview to continue reading the same reflection if its context still matches. For water, check the number of positive entries under the average. Signal Engine counts paired records and may include zeros from blanks.
 

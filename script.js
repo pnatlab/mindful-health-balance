@@ -135,6 +135,8 @@ const translations = {
       drinks: "เครื่องดื่ม",
       mindNote: "บันทึกใจ",
       read: "อ่านภาพรวม",
+      close: "ปิดข้อความสะท้อน",
+      exploreScope: "เลือกช่วงข้อมูลแยกได้ ส่วนนี้นับทีละบันทึก ผลจึงอาจต่างจากภาพรวม",
       why: "ทำไมหนูจึงสะท้อนแบบนี้",
       explore: "สำรวจข้อมูลเพิ่มเติม",
       back: "กลับไปภาพรวม",
@@ -1372,6 +1374,8 @@ const translations = {
       drinks: "Drinks",
       mindNote: "Mind Note",
       read: "Reflect",
+      close: "Close reflection",
+      exploreScope: "Choose a separate range. This view counts individual entries, so results may differ.",
       why: "What shaped this reflection?",
       explore: "Explore your data",
       back: "Back to reflection",
@@ -2609,6 +2613,8 @@ const translations = {
       drinks: "饮品",
       mindNote: "心情记录",
       read: "回顾一下",
+      close: "收起回顾",
+      exploreScope: "可另选范围。这里逐条统计，结果可能与概览不同。",
       why: "这段回顾依据了什么？",
       explore: "进一步查看数据",
       back: "返回阶段回顾",
@@ -6690,6 +6696,10 @@ let periodDate = null;
 
 function openPeriodView(view) {
   setActiveView(view);
+  if (view === "overview" && !document.querySelector("#periodReading").hidden && document.querySelector("#periodEvidence").open) {
+    document.querySelector("#explorePeriod").focus();
+    return;
+  }
   const heading = document.querySelector(view === "overview" ? "#periodTitle" : "#fieldReviewViewTitle");
   heading.focus({ preventScroll: true });
   heading.scrollIntoView({ block: "start", behavior: "instant" });
@@ -6716,6 +6726,28 @@ function periodCoverageLabel(coverage) {
   return periodDateRange(earliestDate, latestDate) + "\n" + counts;
 }
 
+function setPeriodVisible(visible, animate = false) {
+  const article = document.querySelector("#periodReading");
+  const action = document.querySelector("#readPeriod");
+  const label = document.querySelector("#periodActionLabel");
+  const glass = document.querySelector("#periodGlass");
+  const motion = animate && glass.animate && !window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  const start = motion && glass.getBoundingClientRect();
+  glass.getAnimations?.().forEach(animation => animation.cancel());
+  article.hidden = !visible;
+  if (!visible) document.querySelector("#periodEvidence").open = false;
+  action.setAttribute("aria-expanded", String(visible));
+  label.dataset.i18n = visible ? "period.close" : "period.read";
+  label.textContent = t(label.dataset.i18n);
+  if (!start) return;
+
+  // Only the decorative surface moves. The button and its hit area take their final size immediately.
+  const end = glass.getBoundingClientRect();
+  if (!end.width || !end.height) return;
+  const scale = `scale(${start.width / end.width}, ${start.height / end.height})`;
+  glass.animate([{ transform: scale }, { transform: "none" }], { duration: 220, easing: "ease-out" });
+}
+
 function refreshPeriod(event) {
   if (currentView !== "overview") return;
   const log = getDailyLogStorageState();
@@ -6729,14 +6761,17 @@ function refreshPeriod(event) {
   const unavailable = log.status === "malformed" || log.status === "unavailable";
   const status = document.querySelector("#periodCoverage");
   const action = document.querySelector("#readPeriod");
+  action.dataset.focus = focus;
   action.disabled = unavailable;
-  if (!unavailable && periodReading?.identity === identity && periodReading.rawValue === log.rawValue && event !== "read") return;
+  if (!unavailable && periodReading?.identity === identity && periodReading.rawValue === log.rawValue) return periodReading;
   const changed = Boolean(periodReading);
+  const article = document.querySelector("#periodReading");
+  const restoreFocus = article.contains?.(document.activeElement) || (unavailable && document.activeElement === action);
   periodReading = null;
-  document.querySelector("#periodReading").hidden = true;
+  setPeriodVisible(false);
+  if (restoreFocus) (unavailable ? document.querySelector("#periodTitle") : action).focus({ preventScroll: true });
   document.querySelector("#periodText").textContent = "";
   document.querySelector("#periodInvitation").textContent = "";
-  document.querySelector("#periodEvidence").open = false;
   document.querySelector("#periodFacts").innerHTML = "";
   if (unavailable) {
     status.textContent = t("period.unavailable");
@@ -6750,8 +6785,13 @@ function refreshPeriod(event) {
 }
 
 function readPeriod() {
+  if (!document.querySelector("#periodReading").hidden) {
+    setPeriodVisible(false, true);
+    return;
+  }
   const snapshot = refreshPeriod("read");
-  if (snapshot) {
+  if (!snapshot) return;
+  if (!periodReading) {
     const evidence = window.MHBLivingOverviewEvidence.buildLivingOverviewEvidence(snapshot.records, snapshot.options);
     const result = window.MHBLivingOverviewReflection.composePeriodReflection(evidence, {
       focus: snapshot.focus, language: currentLanguage, personalization: snapshot.personalization
@@ -6760,11 +6800,9 @@ function readPeriod() {
     document.querySelector("#periodCoverage").textContent = periodCoverageLabel(result.coverage);
     document.querySelector("#periodText").textContent = result.text;
     document.querySelector("#periodInvitation").textContent = result.nextObservation?.text || "";
-    document.querySelector("#periodEvidence").open = false;
     document.querySelector("#periodFacts").innerHTML = periodEvidenceLines(result);
-    document.querySelector("#periodReading").hidden = false;
   }
-  if (periodReading) document.querySelector("#periodText").focus({ preventScroll: true });
+  setPeriodVisible(true, true);
 }
 
 function periodEvidenceLines(result) {

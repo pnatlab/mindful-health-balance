@@ -57,7 +57,7 @@ Latest refinements include:
 - Mindful Practice Context before Mind Note using four simple bases: Body, Feeling tone, Mind / Thought, and Dhamma
 - five main views: Today, Reflection, Overview, Profile, and About
 - Living Balance shows independent current-form signals and the user’s Mind Note, with saved Daily Log layers identified separately
-- Overview opens a period reflection on request. Explore your data opens Local Field Review. Log & Excel remains directly available.
+- Overview opens a period reflection on request. The same control closes it and reopens a matching reading. Log & Excel remains directly available.
 - Reflection has an orb action and a compact focus selector for the existing rule-based composer
 - Choose the latest 7, 14 or 30 saved records or all eligible records. Overview displays the actual dates and record count.
 - Guided Field Rooms for hydration, recovery, load, drinks, Mind Note, and missing data, using one-card-at-a-time Guided Reading rather than chat simulation
@@ -86,7 +86,7 @@ The app currently has five main views:
 
 - `Today`: signals for the displayed recording date, hydration, drinks, load/recovery, sleep, energy, mind state, Practice Context and Mind Note
 - `Reflection/NuTuenSai`: deterministic Reflection generation, review, editing, and save
-- `Overview` offers a transient reading of saved Daily Log records, optional supporting evidence, Explore your data and Log & Excel.
+- `Overview` offers a transient reading of saved Daily Log records. Explore your data appears at the end of the supporting evidence.
 - `Profile`: optional local name, address and Thai Reflection closing style
 - `About`: Record, Reflect and Understand, system disclosure, local data ownership, language, theme and Open Welcome. Language and theme can also be changed directly from Welcome.
 
@@ -257,7 +257,7 @@ Each Daily Log save clears prior success and verifies the current write before r
 4. Optionally add Practice Context, Practice Note, and Mind Note.
 5. Optionally open Reflection/NuTuenSai, review or edit the generated Reflection, and click `Save Today’s Reflection`.
 6. If the current form is cleared by mistake, use `Restore Today’s Log` to load today’s saved row back into the form. If there is no row for today, the app asks before loading the latest saved row.
-7. Open Overview, choose a record count and focus, then press Reflect. Expand What shaped this reflection? for evidence or choose Explore your data for the original analytical tools.
+7. Open Overview, choose a record count and focus, then press Reflect. Press Close reflection to return to the orb. Open What shaped this reflection? and choose Explore your data at the end for the analytical tools.
 8. Optionally open Profile to save local addressing and Thai Reflection closing preferences.
 9. Export or import the Excel workbook when needed.
 
@@ -301,7 +301,7 @@ Workbook import keeps existing Daily Log behavior and adds a human-reviewed prof
 
 ## Field Review
 
-Overview → Explore your data opens Local Field Review. It reads saved `Daily_Log` rows from localStorage and shows deterministic Guided Field Rooms for hydration, recovery, load, drinks, Mind Note, and missing/blank data. Its independent selector defaults to the latest 30 rows. Returning to Overview preserves the reflection when its context still matches. Its evidence counts eligible dates and shows the reasons for exclusions. Field Review counts records, including repeats. For water, Overview averages eligible positive dates, Field Review averages positive entries, and the Excel summaries include zero and blank entries in their respective row counts.
+Overview → Reflect → What shaped this reflection? → Explore your data opens Local Field Review. It reads saved `Daily_Log` rows from localStorage and shows deterministic Guided Field Rooms for hydration, recovery, load, drinks, Mind Note, and missing/blank data. Its independent selector defaults to the latest 30 rows. Returning to Overview preserves the reflection when its context still matches. Its evidence counts eligible dates and shows the reasons for exclusions. Field Review counts records, including repeats. For water, Overview averages eligible positive dates, Field Review averages positive entries, and the Excel summaries include zero and blank entries in their respective row counts.
 
 Field Review does not call an LLM, does not provide a free-form question box, and does not change export/import/save/restore behavior.
 

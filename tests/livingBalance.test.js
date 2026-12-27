@@ -4,9 +4,33 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { syntheticApp } = require('./helpers/syntheticApp');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const css = fs.readFileSync(path.join(__dirname, '..', 'style.css'), 'utf8');
 const plain = value => JSON.parse(JSON.stringify(value));
 
 const historicalMeal = JSON.stringify([{ meal_id: 'synthetic', date: '2026-11-01', meal_name: 'Synthetic history', record_schema_version: '2', items: [] }]);
+
+test('Overview uses the same semantic colors as Today and puts its only exploration action after the facts', () => {
+  for (const [focus, signal, gradient, core, edge] of [
+    ['hydration', 'hydration', 'Water', '#60b8e5', '#8fd8f0'],
+    ['sleep', 'rest', 'Rest', '#a69ae6', '#d2c9f3'],
+    ['activity', 'activity', 'Activity', '#7ac7b2', '#b8e7cb'],
+    ['drinks', 'drinks', 'Drinks', '#dfa875', '#f6d6a6'],
+    ['mindNote', 'mind', 'Mind', '#be9bdb', '#e2c4f3']
+  ]) {
+    const token = '--living-' + signal;
+    assert.ok(css.includes(token + ': ' + core));
+    assert.ok(css.includes(token + '-edge: ' + edge));
+    const stops = html.match(new RegExp('id="living' + gradient + '"(.*?)</radialGradient>'))[1];
+    assert.ok(stops.includes('var(' + token + ')'));
+    assert.ok(stops.includes('var(' + token + '-edge)'));
+    const palette = css.split('#readPeriod[data-focus="' + focus + '"]')[1].split('}')[0];
+    assert.ok(palette.includes('var(' + token + ')'));
+    assert.ok(palette.includes('var(' + token + '-edge)'));
+  }
+  assert.match(html, /id="readPeriod"[^>]*aria-controls="periodReading" aria-expanded="false"/);
+  assert.equal(html.match(/id="explorePeriod"/g).length, 1);
+  assert.match(html, /id="periodEvidence">\s*<summary[^>]*>.*<\/summary>\s*<div id="periodFacts"><\/div>\s*<p[^>]+period.exploreScope[^>]*>.*<\/p>\s*<button[^>]+id="explorePeriod"[^>]*>.*<\/button>\s*<\/details>/);
+});
 
 test('Living Balance uses independent current-form signals, including recorded zero sleep, with no canonical writes', () => {
   const fixture = syntheticApp({ language: 'en', values: { mhb_meal_records_v1: historicalMeal } });

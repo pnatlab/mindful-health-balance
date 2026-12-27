@@ -42,10 +42,12 @@ test('entry, period and focus changes preview the saved range without composing 
   for (const focus of ['auto', 'hydration', 'sleep', 'activity', 'drinks', 'mindNote']) {
     node('#periodFocus').value = focus;
     run('refreshPeriod()');
+    assert.equal(node('#readPeriod').dataset.focus, focus);
     assert.equal(node('#periodText').textContent, '');
     run('readPeriod()');
     const result = app.readings.at(-1);
     assert.equal(result.focus, focus);
+    assert.equal(node('#readPeriod').dataset.focus, focus);
     assert.equal(node('#periodText').textContent, result.text);
     assert.equal(node('#periodInvitation').textContent, result.nextObservation?.text || '');
     assert.equal(node('#periodCoverage').textContent, run('periodCoverageLabel(periodReading.result.coverage)'));
@@ -74,13 +76,17 @@ test('re-entry preserves a matching result and clears stale text, evidence and i
   run('readPeriod(); setActiveView("about"); setActiveView("overview")');
   assert.equal(app.readings.length, 1);
   assert.equal(node('#periodReading').hidden, false);
+  run('readPeriod(); readPeriod()');
+  assert.equal(app.readings.length, 1);
+  run('readPeriod()');
+  assert.equal(node('#periodReading').hidden, true);
   check(() => { node('#periodFocus').value = 'sleep'; });
   check(() => { node('#periodLimit').value = '7'; });
   check(() => { values.set('mindfulHealthDailyLog', JSON.stringify(rows.slice(1))); });
   check(() => { values.set('mhb_user_intention_profile_v1', JSON.stringify({ displayName: 'นที', addressStyle: 'polite_name' })); });
   check(() => run('currentLanguage = "th"'));
   check(() => app.setNow('2026-11-02T12:00:00Z'));
-  assert.equal(app.readings.length, 7);
+  assert.equal(app.readings.length, 6);
   assert.deepEqual(app.writes, []);
 });
 
@@ -91,11 +97,11 @@ test('empty and insufficient results differ from malformed and inaccessible hist
   assert.equal(app.readings[0].limitations[0].code, 'empty');
   values.set('mindfulHealthDailyLog', JSON.stringify([{ Date: '2025-02-01', Water_ml: 0 }]));
   node('#periodFocus').value = 'hydration';
-  run('readPeriod()');
+  run('refreshPeriod(); readPeriod()');
   assert.equal(app.readings[1].limitations[0].code, 'insufficient');
   assert.match(node('#periodFacts').innerHTML, /zero/);
   values.set('mindfulHealthDailyLog', '{');
-  run('readPeriod()');
+  run('refreshPeriod(); readPeriod()');
   assert.equal(node('#readPeriod').disabled, true);
   assert.equal(node('#periodReading').hidden, true);
   app.failures.read = 'mindfulHealthDailyLog';
@@ -114,14 +120,95 @@ test('disclosure distinguishes duplicate rows, exclusions, eligible pairs and wi
   assert.match(node('#periodFacts').innerHTML, /blanks recorded as zeros/);
   assert.doesNotMatch(node('#periodFacts').innerHTML, /Association ·/);
   values.set('mindfulHealthDailyLog', JSON.stringify(rows.slice(0, 10)));
-  run('readPeriod()');
+  run('refreshPeriod(); readPeriod()');
   assert.match(node('#periodFacts').innerHTML, /10 paired records · same direction · strong association.*Tentative given the sample size/);
   values.set('mindfulHealthDailyLog', JSON.stringify([rows[0], { ...rows[0], Water_ml: 7200 }, rows[1]]));
-  run('readPeriod()');
+  run('refreshPeriod(); readPeriod()');
   assert.match(node('#periodCoverage').textContent, /3 records · 2 distinct dates/);
   assert.match(node('#periodFacts').innerHTML, /1 of 2 recorded dates/);
   assert.match(node('#periodText').textContent, /disagree/);
   assert.doesNotMatch(node('#periodFacts').innerHTML, /7200/);
+});
+
+test('one control closes and reopens the same reading without composing, navigating or writing', () => {
+  for (const [lang, read, close] of [
+    ['th', 'อ่านภาพรวม', 'ปิดข้อความสะท้อน'], ['en', 'Reflect', 'Close reflection'], ['zh', '回顾一下', '收起回顾']
+  ]) {
+    const app = setup(rows, lang);
+    const { node, run } = app;
+    const stored = [...app.values];
+    node('#periodLimit').value = '14';
+    node('#periodFocus').value = 'hydration';
+    run('refreshPeriod()');
+    const coverage = node('#periodCoverage').textContent;
+    const check = visible => {
+      assert.equal(node('#periodReading').hidden, !visible);
+      assert.equal(node('#readPeriod').attributes['aria-expanded'], String(visible));
+      assert.equal(node('#periodActionLabel').textContent, visible ? close : read);
+      assert.equal(node('#periodActionLabel').dataset.i18n, visible ? 'period.close' : 'period.read');
+      assert.equal(node('#periodCoverage').textContent, coverage);
+      assert.equal(run('currentView'), 'overview');
+    };
+    check(false);
+    run('readPeriod()');
+    check(true);
+    const cached = run('periodReading');
+    const facts = node('#periodFacts').innerHTML;
+    node('#periodEvidence').open = true;
+    for (let i = 0; i < 10; i++) {
+      run('readPeriod()');
+      check(false);
+      assert.equal(node('#periodEvidence').open, false);
+      assert.equal(run('periodReading'), cached);
+      run('readPeriod()');
+      check(true);
+      assert.equal(node('#periodFacts').innerHTML, facts);
+      assert.equal(run('periodReading'), cached);
+    }
+    assert.equal(app.readings.length, 1);
+    assert.equal(node('#periodLimit').value, '14');
+    assert.equal(node('#periodFocus').value, 'hydration');
+    assert.deepEqual(app.writes, []);
+    assert.deepEqual([...app.values], stored);
+  }
+});
+
+test('closed readings revalidate every identity field and the entire saved snapshot on reopen', () => {
+  const app = setup();
+  const { node, run, values } = app;
+  const profile = 'mhb_user_intention_profile_v1';
+  const changes = [
+    () => { node('#periodLimit').value = '7'; },
+    () => { node('#periodFocus').value = 'sleep'; },
+    () => values.set('mindfulHealthDailyLog', JSON.stringify(rows.slice(1))),
+    () => values.set(profile, JSON.stringify({ displayName: 'นที' })),
+    () => values.set(profile, JSON.stringify({ displayName: 'นที', addressStyle: 'polite_name' })),
+    () => values.set(profile, JSON.stringify({ displayName: 'นที', addressStyle: 'polite_name', preferredTone: 'gentle' })),
+    () => run('currentLanguage = "th"'),
+    () => app.setNow('2026-11-02T12:00:00Z')
+  ];
+  run('readPeriod(); readPeriod()');
+  changes.forEach((change, i) => {
+    const previous = run('periodReading');
+    change();
+    if (i % 2 === 0) {
+      run('refreshPeriod()');
+      assert.equal(run('periodReading'), null);
+      assert.equal(node('#periodFacts').innerHTML, '');
+      assert.equal(node('#periodText').textContent, '');
+      assert.equal(app.readings.length, i + 1);
+    }
+    run('readPeriod()');
+    assert.notEqual(run('periodReading'), previous);
+    assert.equal(app.readings.length, i + 2);
+    run('readPeriod()');
+  });
+  values.set('mindfulHealthDailyLog', '{');
+  run('readPeriod()');
+  assert.equal(run('periodReading'), null);
+  assert.equal(node('#readPeriod').disabled, true);
+  assert.equal(node('#periodReading').hidden, true);
+  assert.deepEqual(app.writes, []);
 });
 
 test('all locales use the same selected data with distinct localized evidence and safe text rendering', () => {

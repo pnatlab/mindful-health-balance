@@ -105,12 +105,12 @@
           <svg class="living-orb" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
             <defs>
               <radialGradient id="livingBase"><stop offset="0" stop-color="#edf9ff"/><stop offset="1" stop-color="#9faddb" stop-opacity=".21"/></radialGradient>
-              <radialGradient id="livingWater"><stop stop-color="#60b8e5"/><stop offset="1" stop-color="#8fd8f0" stop-opacity=".14"/></radialGradient>
-              <radialGradient id="livingDrinks"><stop stop-color="#dfa875"/><stop offset="1" stop-color="#f6d6a6" stop-opacity=".12"/></radialGradient>
-              <radialGradient id="livingRest"><stop stop-color="#a69ae6"/><stop offset="1" stop-color="#d2c9f3" stop-opacity=".12"/></radialGradient>
-              <radialGradient id="livingActivity"><stop stop-color="#7ac7b2"/><stop offset="1" stop-color="#b8e7cb" stop-opacity=".12"/></radialGradient>
+              <radialGradient id="livingWater"><stop stop-color="var(--living-hydration)"/><stop offset="1" stop-color="var(--living-hydration-edge)" stop-opacity=".14"/></radialGradient>
+              <radialGradient id="livingDrinks"><stop stop-color="var(--living-drinks)"/><stop offset="1" stop-color="var(--living-drinks-edge)" stop-opacity=".12"/></radialGradient>
+              <radialGradient id="livingRest"><stop stop-color="var(--living-rest)"/><stop offset="1" stop-color="var(--living-rest-edge)" stop-opacity=".12"/></radialGradient>
+              <radialGradient id="livingActivity"><stop stop-color="var(--living-activity)"/><stop offset="1" stop-color="var(--living-activity-edge)" stop-opacity=".12"/></radialGradient>
               <radialGradient id="livingEnergy"><stop stop-color="#e7bd70"/><stop offset="1" stop-color="#f6dfa9" stop-opacity=".1"/></radialGradient>
-              <radialGradient id="livingMind"><stop stop-color="#be9bdb"/><stop offset="1" stop-color="#e2c4f3" stop-opacity=".13"/></radialGradient>
+              <radialGradient id="livingMind"><stop stop-color="var(--living-mind)"/><stop offset="1" stop-color="var(--living-mind-edge)" stop-opacity=".13"/></radialGradient>
               <radialGradient id="livingPractice"><stop stop-color="#91c9bf"/><stop offset="1" stop-color="#d1f2e8" stop-opacity=".1"/></radialGradient>
             </defs>
             <circle cx="120" cy="120" r="112" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="1"/>
@@ -748,16 +748,20 @@
         </select>
       </div>
       <p id="periodCoverage" role="status"></p>
-      <button id="readPeriod" type="button" class="primary-button reflection-zen-button" data-i18n="period.read">อ่านภาพรวม</button>
+      <button id="readPeriod" type="button" class="primary-button reflection-zen-button" aria-controls="periodReading" aria-expanded="false">
+        <span id="periodGlass" aria-hidden="true"></span>
+        <span id="periodActionLabel" data-i18n="period.read">อ่านภาพรวม</span>
+      </button>
       <article id="periodReading" hidden>
         <div id="periodText" class="reflection-preview-text" tabindex="-1" role="region" aria-labelledby="periodTitle"></div>
         <p id="periodInvitation"></p>
         <details id="periodEvidence">
           <summary data-i18n="period.why">ทำไมหนูจึงสะท้อนแบบนี้</summary>
           <div id="periodFacts"></div>
+          <p class="period-scope" data-i18n="period.exploreScope">เลือกช่วงข้อมูลแยกได้ ส่วนนี้นับทีละบันทึก ผลจึงอาจต่างจากภาพรวม</p>
+          <button class="subtle-link-button" type="button" id="explorePeriod" data-i18n="period.explore">สำรวจข้อมูลเพิ่มเติม</button>
         </details>
       </article>
-      <button class="subtle-link-button" type="button" id="explorePeriod" data-i18n="period.explore">สำรวจข้อมูลเพิ่มเติม</button>
     </section>
 
     <section class="view-panel field-review-studio" data-view-panel="field-review" aria-labelledby="fieldReviewViewTitle">
