@@ -49,13 +49,34 @@ for (const action of ['acknowledgeRelease', 'dismissRelease']) {
 
 test('all locales provide concise release content for Welcome and About', () => {
   const f = syntheticApp();
+  assert.equal(f.run('releaseNotice.id'), 'living-overview-introduction');
   for (const language of ['th', 'en', 'zh']) {
     f.run(`currentLanguage = '${language}'`);
     const note = f.run('releaseNotice[currentLanguage]');
-    assert.ok(note.description && note.highlights.length > 0 && note.highlights.length <= 3);
+    assert.ok(note.description && note.highlights.length === 3);
+    assert.match(note.highlights.join(' '), /7|14|30|7、14/);
+    assert.match(note.highlights.join(' '), /Auto/);
+    assert.match(note.highlights.join(' '), /Today|วันนี้|今天/);
+    assert.match(note.highlights.join(' '), /Mind Note/);
+    assert.match(note.highlights.join(' '), /Orb|วงกลม|圆球/);
+    assert.match(note.highlights.join(' '), /save|บันทึก|保存/);
+    assert.match(note.highlights.join(' '), /read-only|อ่านอย่างเดียว|只读/);
     for (const label of ['firstWelcomeTitle', 'releaseTitle', 'releaseAcknowledge', 'releaseDismiss']) {
       assert.ok(f.run(`translations[currentLanguage].${label}`));
     }
   }
   assert.deepEqual(f.writes, []);
+});
+
+test('the new notice replaces an earlier ID locally without changing personal records', () => {
+  const f = openWelcome({ ...returning, [key]: 'same-day-restore-guide' });
+  assert.equal(f.node('#welcomeRelease').hidden, false);
+  assert.equal(f.values.get(key), 'same-day-restore-guide');
+  f.writes.length = 0;
+  f.listeners['#acknowledgeRelease:click']();
+  assert.equal(f.values.get(key), 'living-overview-introduction');
+  for (const [name, value] of Object.entries(returning)) {
+    assert.equal(f.values.get(name), value);
+  }
+  assert.deepEqual(f.writes, [key]);
 });

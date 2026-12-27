@@ -54,26 +54,29 @@ let excelImportGeneration = 0;
 
 // Change the ID only when publishing a meaningful announcement.
 const releaseNotice = {
-  id: "same-day-restore-guide",
+  id: "living-overview-introduction",
   th: {
-    description: "บันทึกต่อในวันเดียวกันบนอีกเครื่องได้ง่ายขึ้น",
+    description: "กลับมาทบทวนบันทึกที่ผ่านมาได้ใน Living Overview และเลือกจังหวะสะท้อนวันนี้ด้วยตัวเอง",
     highlights: [
-      "หลังนำเข้า Excel ให้ไปที่ “วันนี้” แล้วกด “เรียกข้อมูลวันนี้กลับมา”",
-      "คำแนะนำข้างปุ่มช่วยให้รู้ว่าฟอร์มปัจจุบันจะถูกแทนที่"
+      "เลือกทบทวน 7, 14 หรือ 30 บันทึกล่าสุดที่เข้าเกณฑ์ หรือดูบันทึกที่เข้าเกณฑ์ทั้งหมด พร้อมเลือกหัวข้อหรือใช้ Auto",
+      "อ่านภาพสะท้อนอย่างอ่อนโยน ดูข้อมูลประกอบเมื่ออยากรู้เพิ่ม และเลือกสำรวจเครื่องมือวิเคราะห์ได้",
+      "Reflection ประจำวันจะสร้างเมื่อคุณกด Orb เท่านั้น ข้อความอ่านอย่างเดียว หากข้อมูลต้นทางที่เกี่ยวข้องเปลี่ยนหลังบันทึก ให้แก้ที่วันนี้หรือ Mind Note แล้วกด Orb เพื่อสร้างใหม่ คุณเลือกได้ว่าจะบันทึกหรือไม่"
     ]
   },
   en: {
-    description: "New guidance for continuing the same day on another device.",
+    description: "Living Overview offers a gentler way to look back, while Daily Reflection stays in your hands.",
     highlights: [
-      "After importing Excel, go to Today and choose Restore Today’s Log.",
-      "A reminder explains that restoring replaces the current form."
+      "Review your latest 7, 14, or 30 eligible saved records, or all available records. Choose a focus or use Auto.",
+      "Read a gentle reflection, open its supporting evidence if you wish, or explore the existing analysis tools.",
+      "Daily Reflection is created only when you press the Orb, and its text is read-only. After a relevant saved source change, update Today or Mind Note and press the Orb to generate again. Saving is your choice."
     ]
   },
   zh: {
-    description: "新增跨设备继续当天记录的指引。",
+    description: "Living Overview 让回顾过往记录更轻松；每日反思仍由你决定何时开始。",
     highlights: [
-      "导入 Excel 后，前往“今天”，点击“恢复今日记录”。",
-      "按钮旁的提示说明恢复会替换当前表单。"
+      "可回顾最近 7、14 或 30 条符合条件的记录，也可查看全部记录；选择主题或使用 Auto。",
+      "阅读温和、以记录为依据的反思；按需查看相关证据，或继续探索现有分析工具。",
+      "每日反思只会在你主动点击圆球后生成，生成的内容为只读。相关记录保存后有变更时，可在“今天”或 Mind Note 修改，再点击圆球重新生成。是否保存由你决定。"
     ]
   }
 };
@@ -561,7 +564,7 @@ const translations = {
     welcomeKicker: "PNAT2026 HEALTH BALANCE",
     welcomeTitle: "ยินดีต้อนรับกลับมา",
     firstWelcomeTitle: "ยินดีต้อนรับ",
-    releaseTitle: "มีอะไรใหม่ใน MHB",
+    releaseTitle: "Living Overview — มองเห็นสมดุลในระยะยาว",
     releaseAcknowledge: "รับทราบ",
     releaseDismiss: "ปิดประกาศ",
     welcomeSubtitle: "ดูแลคนอื่นมาเยอะแล้ว\nอย่าลืมดูแลตัวเองด้วยน๊าา",
@@ -1797,7 +1800,7 @@ const translations = {
     welcomeKicker: "PNAT2026 HEALTH BALANCE",
     welcomeTitle: "Welcome back,",
     firstWelcomeTitle: "Welcome",
-    releaseTitle: "What’s new in MHB",
+    releaseTitle: "Living Overview — A wider view of your days",
     releaseAcknowledge: "Got it",
     releaseDismiss: "Dismiss",
     welcomeSubtitle: "You have cared for many things today.\nDon't forget to care for yourself too.",
@@ -3033,7 +3036,7 @@ const translations = {
     welcomeKicker: "PNAT2026 HEALTH BALANCE",
     welcomeTitle: "欢迎回来",
     firstWelcomeTitle: "欢迎",
-    releaseTitle: "MHB 有什么新变化",
+    releaseTitle: "Living Overview — 温和看见更长远的日常",
     releaseAcknowledge: "知道了",
     releaseDismiss: "关闭通知",
     welcomeSubtitle: "今天你已经照顾了很多事情。\n也别忘了温柔地照顾自己。",
