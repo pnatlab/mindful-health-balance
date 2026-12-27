@@ -94,8 +94,8 @@ If you choose Light or Dark manually, that choice stays active until you switch 
 After Welcome, the app is organized into five main views:
 
 - `Today` for current-day signals in two steps: `Today’s Signals 1/2` is Energy, Mind, Sleep Hours/Sleep, Hydration, Drink Profile, Load & Recovery; `Mind Note 2/2` is Practice Context, Mind Note, and the shortcut to Reflection/NuTuenSai
-- `Reflection` for the Reflection orb, compact focus selector, review/edit and `Save Today’s Reflection`
-- After you save changed daily signals or Mind Note, the generated reading returns to the **Reflect** orb. Press it to read the updated information. Saving the same information keeps the reading. Source saves preserve your edits and the reflection already in Daily Log. This also works after reopening the app. Older drafts with an uncertain origin stay in place. To start again, choose **Clear Reflection**, then **Reflect**.
+- `Reflection` for the Reflection orb, compact focus selector, read-only review and optional `Save Today’s Reflection`
+- After you save changed daily signals or Mind Note, the generated reading returns to the **Reflect** orb. Press it to read the updated information. Saving the same information keeps the reading. Source saves preserve previously edited drafts and the reflection already in Daily Log. This also works after reopening the app. Older drafts with an uncertain origin stay in place. To start again, choose **Clear Reflection**, then **Reflect**.
 - Open **Overview** and choose the latest 7, 14 or 30 saved records, or all eligible records. The date range shows when you recorded them. Several entries can share a date. Choose a focus and press **Reflect**. Auto starts with topics supported on more dates. Open **What shaped this reflection?** for the counts and limits behind the reading. A change to the selection or saved data clears the reading. You can generate it again.
 - Press **Close reflection** to fold the evidence and return to the orb. Press **Reflect** again to reopen the same reading if its context still matches. The color follows your chosen topic. At the end of **What shaped this reflection?**, choose **Explore your data** for Local Field Review, Guided Field Rooms and Signal Engine. **Log & Excel** remains available from Overview.
 - `Profile` for optional name, form of address and Thai Reflection closing style
@@ -125,7 +125,7 @@ Use **Use Today for this draft** to change the selected Daily date. A different 
 
 Each Daily Log save replaces stale success with the current result. Storage space, permission or verification failures retain the in-memory draft and show failure rather than success. If draft autosave fails, keep the page open and avoid reloading until you can retry. Malformed Daily Log storage still requires the local raw backup and explicit known-good workbook recovery; the app does not clear or repair it automatically.
 
-Same-day saves use a source-aware safe merge. Saving Today’s Signals updates only that layer and preserves saved Practice Context, Practice Note, Mind Note, and Reflection. Saving Mind Note 2/2 updates Practice/Mind Note fields while preserving Reflection. Reflection uses `Save Today’s Reflection` when you want to save the generated or edited Reflection layer.
+Same-day saves use a source-aware safe merge. Saving Today’s Signals updates only that layer and preserves saved Practice Context, Practice Note, Mind Note, and Reflection. Saving Mind Note 2/2 updates Practice/Mind Note fields while preserving Reflection. Reflection uses `Save Today’s Reflection` when you want to save the current reflection.
 
 The Today page also has a small top step switcher for moving between `Today’s Signals 1/2` and `Mind Note 2/2`. The bottom buttons remain the main action controls after you finish each step.
 
@@ -380,7 +380,7 @@ The opening gently distinguishes a first record, a return from yesterday, or a r
 
 The preview intentionally shows a synthesis instead of every detected field. This keeps it distinct from the NuTuenSai note strip above it and avoids a raw data dump. Details such as Recovery Note, Hydration Note, NuTuenSai Reminder, Mind Note, and Tomorrow Focus still remain in Daily Log / Reflections / Excel.
 
-If you want to adjust the stored detail, use the small edit action to view and edit the stored reflection before saving.
+Daily Reflection is read-only. To change what you recorded, return to **Today** or **Mind Note**, update your observations and save them. Press **Reflect** when you want a new reading. Older edited drafts remain available in their original wording.
 
 During generation, a short zen listening moment appears. After a reflection exists, the preview shows the `Reflection` label and generated text. `Clear Reflection` is the only reset action; it clears only the current preview and does not delete Today’s Signals, Daily Log rows, or saved data.
 
@@ -400,7 +400,7 @@ Click `Save to Daily Log` from Today’s Signals 1/2 when you only want to recor
 
 Click `Save to Daily Log` from Mind Note 2/2 when you want to save the current day with Mind Note fields while leaving Reflection empty.
 
-Click `Save Today’s Reflection` from Reflection/NuTuenSai when you want to save today’s data with the generated or edited Reflection.
+Click `Save Today’s Reflection` from Reflection/NuTuenSai when you want to save today’s data with the full reflection text. The preview is a shorter reading. Saving preserves the system’s original result or the original wording of an older draft.
 
 The saved row comes from the current app state, including Energy, Mind, Sleep, Sleep Hours, water, drinks, activities, Run Detail, load, Tomorrow Focus, NuTuenSai Reminder, Practice Context, Mind Note, Reflection, and Reflection Root metadata when saved from the Reflection page.
 

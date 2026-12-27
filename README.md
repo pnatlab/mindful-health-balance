@@ -85,7 +85,7 @@ MHB P1.4 returns to the original daily self-care experience while retaining the 
 The app currently has five main views:
 
 - `Today`: signals for the displayed recording date, hydration, drinks, load/recovery, sleep, energy, mind state, Practice Context and Mind Note
-- `Reflection/NuTuenSai`: deterministic Reflection generation, review, editing, and save
+- `Reflection/NuTuenSai`: explicit generation, read-only review and optional save
 - `Overview` offers a transient reading of saved Daily Log records. Explore your data appears at the end of the supporting evidence.
 - `Profile`: optional local name, address and Thai Reflection closing style
 - `About`: Record, Reflect and Understand, system disclosure, local data ownership, language, theme and Open Welcome. Language and theme can also be changed directly from Welcome.
@@ -125,13 +125,13 @@ Daily logging is organized into three save layers:
 
 1. **Today’s Signals**: water, drinks, sleep, energy, ordered mind state, load/recovery, activity, and run detail
 2. **Mind Note**: Practice Context, `Practice_Note`, Mind Note text, feeling, and support need
-3. **Reflection**: generated or edited Reflection/NuTuenSai text, reminder, and tomorrow focus
+3. **Reflection**: system-generated Reflection/NuTuenSai text, reminder and tomorrow focus. Older edited drafts remain readable
 
 Each layer can be saved separately. Same-day save uses a source-aware safe merge:
 
 - Saving Today’s Signals updates only Today’s Signals and preserves Mind Note, Practice Context, Practice Note, and Reflection.
 - Saving Mind Note updates Practice Context, Practice Note, and Mind Note while preserving existing Reflection.
-- Saving from Reflection uses `Save Today’s Reflection` and stores the current day with the generated or edited Reflection layer.
+- Saving from Reflection uses `Save Today’s Reflection` and stores the current day with the full reflection text. Change observations in Today or Mind Note, then press the orb again to generate an updated reading.
 
 The Daily Save Status Bar shows which of the three layers have already been saved today. It is orientation only, not a completion score.
 
@@ -255,7 +255,7 @@ Each Daily Log save clears prior success and verifies the current write before r
 2. Fill what is true enough in Today’s Signals.
 3. Save Today’s Signals when ready.
 4. Optionally add Practice Context, Practice Note, and Mind Note.
-5. Optionally open Reflection/NuTuenSai, review or edit the generated Reflection, and click `Save Today’s Reflection`.
+5. Optionally open Reflection/NuTuenSai, press the orb, read the reflection and choose whether to click `Save Today’s Reflection`.
 6. If the current form is cleared by mistake, use `Restore Today’s Log` to load today’s saved row back into the form. If there is no row for today, the app asks before loading the latest saved row.
 7. Open Overview, choose a record count and focus, then press Reflect. Press Close reflection to return to the orb. Open What shaped this reflection? and choose Explore your data at the end for the analytical tools.
 8. Optionally open Profile to save local addressing and Thai Reflection closing preferences.

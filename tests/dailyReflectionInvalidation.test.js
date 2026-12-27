@@ -1,5 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const { syntheticApp } = require('./helpers/syntheticApp');
 
 const date = '2026-11-01';
@@ -25,7 +26,7 @@ function setup(options = {}) {
   app.press = id => listeners['#' + id + ':click']();
   app.text = () => run('appState.generatedReflection');
   app.draft = () => JSON.parse(app.values.get(draftKey));
-  app.preview = () => paragraphs.join('\n\n');
+  app.preview = () => paragraphs.join('\n\n') || node('#reflectionPreviewText').textContent;
   app.render = () => { paragraphs.length = 0; run('updateReflectionPreview()'); };
   app.generate = () => { app.press('generateReflection'); app.finish(); app.render(); };
   app.reload = () => setup({ values: Object.fromEntries(app.values), now: app.run('new Date().toISOString()') });
@@ -153,13 +154,10 @@ test('cancelled and failed writes preserve the in-memory and persisted preview',
   }
 });
 
-test('a human edit survives a source save, a reload and an explicit reflection save', () => {
-  const app = setup();
-  app.generate();
-  const text = 'My own wording.\n\nAnother thought.';
-  app.press('toggleReflectionEdit');
-  app.listeners['#reflectionOutput:input']({ target: { value: text } });
-  app.press('toggleReflectionEdit');
+test('a previously edited draft survives a source save, reload and explicit reflection save verbatim', () => {
+  const text = '  My own wording.\n\nAnother thought.\n';
+  const draft = { date, waterMl: 250, generatedReflection: text, reflectionProvenance: { version: 1, kind: 'human_edited' } };
+  const app = setup({ values: { [draftKey]: JSON.stringify(draft) } });
   app.run('appState.waterMl = 1000');
   app.press('saveTodayFromStepOne');
   app.render();
@@ -173,7 +171,8 @@ test('a human edit survives a source save, a reload and an explicit reflection s
   reloaded.press('saveTodayFromStepOne');
   assert.equal(reloaded.text(), text);
   reloaded.press('saveDailyLog');
-  assert.equal(reloaded.daily()[0].Reflection_Text, reloaded.run('ensureReflectionSignature(appState.generatedReflection)'));
+  assert.equal(reloaded.daily()[0].Reflection_Text, text);
+  assert.deepEqual(reloaded.draft().reflectionProvenance, draft.reflectionProvenance);
   assert.equal(reloaded.run('fullCalls + displayCalls'), 0);
 });
 
@@ -280,25 +279,24 @@ test('reload between draft entry and save compares with the source at generation
   assert.equal(restored.run('fullCalls + displayCalls'), 0);
 });
 
-test('changing the text replaces generated provenance, even if the user types the original words again', () => {
+test('previously edited words retain human provenance even when identical to generated text', () => {
   const app = setup();
   app.generate();
   const original = app.text();
-  const edit = value => app.listeners['#reflectionOutput:input']({ target: { value } });
-  edit(original);
   assert.equal(app.draft().reflectionProvenance.kind, 'generated');
-  edit('  My own wording.\n');
-  const restored = app.reload();
+  const legacyEdit = text => setup({ values: { [draftKey]: JSON.stringify({
+    ...app.draft(), generatedReflection: text, reflectionProvenance: { version: 1, kind: 'human_edited' }
+  }) } });
+  const restored = legacyEdit('  My own wording.\n').reload();
   assert.equal(restored.text(), '  My own wording.\n');
   restored.run('appState.waterMl = 600');
   restored.press('saveTodayFromStepOne');
   assert.equal(restored.text(), '  My own wording.\n');
-  edit(original);
-  assert.deepEqual(app.draft().reflectionProvenance, { version: 1, kind: 'human_edited' });
-  const sameWords = app.reload();
+  const sameWords = legacyEdit(original).reload();
   sameWords.run('appState.waterMl = 800');
   sameWords.press('saveTodayFromStepOne');
   assert.equal(sameWords.text(), original);
+  assert.deepEqual(sameWords.draft().reflectionProvenance, { version: 1, kind: 'human_edited' });
   assert.equal(sameWords.run('fullCalls + displayCalls'), 0);
 });
 
@@ -388,4 +386,75 @@ test('failed log writes restore the staged provenance without regenerating', () 
   restored.press('saveTodayFromStepOne');
   assert.equal(restored.text(), '');
   assert.equal(restored.draft().reflectionProvenance, undefined);
+});
+
+test('Daily Reflection has no editing surface or handler in any locale, and both source shortcuts still work', () => {
+  const html = fs.readFileSync(require.resolve('../index.html'), 'utf8');
+  const panel = html.split('data-view-panel="reflection"')[1].split('data-view-panel="overview"')[0];
+  assert.doesNotMatch(panel, /textarea|contenteditable|toggleReflectionEdit|reflectionOutput|editReflection/i);
+  assert.match(panel, /<pre class="reflection-preview-text" id="reflectionPreviewText">/);
+  for (const language of ['th', 'en', 'zh']) {
+    const app = setup({ language });
+    const { run, press, listeners } = app;
+    assert.equal(listeners['#toggleReflectionEdit:click'], undefined);
+    assert.equal(listeners['#reflectionOutput:input'], undefined);
+    assert.equal(run('translations[currentLanguage].editReflection'), undefined);
+    app.generate();
+    const original = app.text();
+    press('backToTodayStepOne');
+    assert.equal(run('currentView'), 'today');
+    assert.equal(run('todayInputStep'), 1);
+    listeners['#sleepHoursInput:input']({ target: { value: '6.5' } });
+    assert.equal(app.text(), original);
+    press('saveTodayFromStepOne');
+    assert.equal(app.text(), '');
+    app.generate();
+    press('backToTodayStepTwo');
+    assert.equal(run('todayInputStep'), 2);
+    listeners['#mindNoteText:input']({ target: { value: 'My note' } });
+    press('saveTodayFromStepTwo');
+    assert.equal(app.text(), '');
+    assert.equal(app.daily()[0].Mind_Note_Text, 'My note');
+    assert.equal(app.run('fullCalls + displayCalls'), 4);
+    app.generate();
+    const generated = app.run('ensureReflectionSignature(full())');
+    assert.equal(app.draft().reflectionProvenance.kind, 'generated');
+    assert.equal(app.draft().reflectionProvenance.text, generated);
+    assert.equal(app.daily()[0].Reflection_Text, saved.Reflection_Text);
+    const restored = app.reload();
+    restored.press('saveDailyLog');
+    assert.equal(restored.daily()[0].Reflection_Text, generated);
+    assert.equal(restored.run('fullCalls + displayCalls'), 0);
+  }
+});
+
+test('explicit save writes the full generated result exactly and leaves other dates intact', () => {
+  const earlier = { Date: '2026-10-29', Water_ml: 500, Reflection_Text: '  Earlier writing.\n' };
+  const app = setup({ daily: JSON.stringify([earlier, saved]) });
+  app.generate();
+  const expected = app.run('ensureReflectionSignature(full())');
+  const restored = app.reload();
+  restored.press('saveDailyLog');
+  assert.equal(restored.daily()[1].Reflection_Text, expected);
+  assert.deepEqual(restored.daily()[0], earlier);
+  assert.equal(restored.run('fullCalls + displayCalls'), 0);
+  assert.equal(restored.daily()[1].reflectionProvenance, undefined);
+  restored.press('clearReflection');
+  assert.equal(restored.daily()[1].Reflection_Text, expected);
+});
+
+test('unknown text remains literal and unclassified through reload, source save and explicit save', () => {
+  const text = '  <b>My words</b>\n\n  Keep this spacing.\n';
+  const draft = { date, waterMl: 250, generatedReflection: text };
+  const app = setup({ values: { [draftKey]: JSON.stringify(draft) } });
+  app.render();
+  assert.equal(app.preview(), text);
+  app.run('appState.waterMl = 400');
+  app.press('saveTodayFromStepOne');
+  assert.equal(app.daily()[0].Reflection_Text, saved.Reflection_Text);
+  const restored = app.reload();
+  restored.press('saveDailyLog');
+  assert.equal(restored.daily()[0].Reflection_Text, text);
+  assert.equal(restored.draft().reflectionProvenance, undefined);
+  assert.equal(restored.run('fullCalls + displayCalls'), 0);
 });

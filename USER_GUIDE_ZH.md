@@ -80,8 +80,8 @@ TH | EN | 中文
 通过欢迎页后，应用分为 5 个主要 view：
 
 - `今天`：分两步填写当天信息。`今日信号 1/2` 包含 Energy、Mind、Sleep Hours/Sleep、饮水、Drink Profile、Load & Recovery；`Mind Note 2/2` 包含观照练习情境、Mind Note 与前往 Reflection/NuTuenSai 的入口
-- `反思`：通过圆形按钮生成 Reflection，使用紧凑的重点选择器，阅读、编辑并明确保存
-- 保存有变化的今日信号或心情记录后，刚生成的回顾会收起，显示**今日回顾**圆形按钮。再次点击才会根据新信息生成回顾。重复保存相同内容会保留当前回顾。保存今日数据会保留你编辑的文字和 Daily Log 中已保存的回顾。重新打开应用后，仍会按这些规则处理。来源不明的旧草稿会保留。若想重新开始，请先点击**清除回顾**，再点击**今日回顾**。
+- `反思`：通过圆形按钮生成 Reflection，使用紧凑的重点选择器，只读查看并自行决定是否保存
+- 保存有变化的今日信号或心情记录后，刚生成的回顾会收起，显示**今日回顾**圆形按钮。再次点击才会根据新信息生成回顾。重复保存相同内容会保留当前回顾。保存今日数据会保留你在旧版本中编辑的文字和 Daily Log 中已保存的回顾。重新打开应用后，仍会按这些规则处理。来源不明的旧草稿会保留。若想重新开始，请先点击**清除回顾**，再点击**今日回顾**。
 - 打开**概览**，选择最近 7、14、30 条已保存记录或全部可用记录。页面会显示实际日期范围和记录天数。选择主题后，点击**回顾一下**。自动模式优先查看可用记录天数较多的主题。展开**这段回顾依据了什么？**即可查看依据和限制。选择或已保存数据变化后，可再次生成回顾。
 - 圆球的颜色随所选主题变化。点击**收起回顾**可折叠依据并返回圆球。若数据和选择未变，再点**回顾一下**即可继续阅读原来的内容。展开**这段回顾依据了什么？**，在末尾点击**进一步查看数据**，进入本地回顾、引导式数据房间和 Signal Engine。**记录与 Excel**仍在概览中。
 - `个人设置`：可选名字、称呼及泰语反思结束语风格
@@ -105,7 +105,7 @@ Living Balance 显示所选日期的当前表单：饮水、饮品、睡眠、�
 
 白天填写或选择信息时，当前表单会作为 draft 自动保存在本地浏览器。刷新后，表单内容仍可恢复。draft 不等于已保存的 Daily Log，直到用户点击保存按钮。
 
-同一天重复保存采用 source-aware safe merge：从 `今日信号 1/2` 保存时只更新今日信号，并保留 Practice Context、Practice Note、Mind Note 与 Reflection；从 `Mind Note 2/2` 保存时更新 Practice/Mind Note 字段，但保留已有 Reflection；Reflection 页面只在用户点击保存时写入生成或编辑后的 Reflection。
+同一天重复保存采用 source-aware safe merge：从 `今日信号 1/2` 保存时只更新今日信号，并保留 Practice Context、Practice Note、Mind Note 与 Reflection；从 `Mind Note 2/2` 保存时更新 Practice/Mind Note 字段，但保留已有 Reflection；Reflection 页面只在用户点击保存时写入当前回顾。
 
 Today 页面顶部有小型 step switcher，可在 `今日信号 1/2` 与 `Mind Note 2/2` 之间切换。页面底部按钮仍是每一步的主要操作。
 
@@ -324,7 +324,7 @@ MHB 2.1 只改变了 Mind Note 的措辞、分组与视觉呼吸空间。MHB 2.2
 
 Preview 是 synthesis，不会列出系统检查到的所有字段，以免与上方 NuTuenSai note 重复或变成 raw data dump。Recovery Note、Hydration Note、NuTuenSai Reminder、Mind Note 与 Tomorrow Focus 仍会保存在 Daily Log / Reflections / Excel。
 
-用户可以在保存前进行轻微编辑。`清除 Reflection` 只清除当前 preview，不删除今日信号、Daily Log 或已保存数据。
+每日回顾为只读。如需修改记录，请返回**今日**或**心情记录**，修改并保存后，再点击**今日回顾**生成新的内容。旧版本中编辑过的草稿仍保留原文。`清除回顾` 只清除当前预览，不删除今日信号、Daily Log 或已保存数据。
 
 新生成的 Reflection 结尾会有一个蓝心 `🩵`，作为轻量 NuTuenSai 标记，不是评分。
 
@@ -340,7 +340,7 @@ Reflection Root 由用户选择本次观察轴，例如饮水、休息、活动�
 
 在 `Mind Note 2/2` 保存时，可以写入 Practice Context 与 Mind Note，同时让 Reflection 保持空白。
 
-在 Reflection/NuTuenSai 页面点击 `保存今日 Reflection`，才会保存生成或编辑后的 Reflection。
+在 Reflection/NuTuenSai 页面点击 `保存今日 Reflection`，才会保存完整的回顾文字。预览显示的是简要内容，保存时会保留系统生成的完整原文或旧草稿的原文。
 
 同一天已有数据时，应用会先询问是否更新，并保留不属于当前保存层的既有内容。
 

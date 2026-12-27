@@ -5492,13 +5492,6 @@ textarea::placeholder {
   opacity: 0.78;
 }
 
-.reflection-output {
-  min-height: 300px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 70%),
-    var(--textarea-bg);
-}
-
 textarea:focus,
 button:focus-visible {
   outline: 3px solid var(--focus-ring);
@@ -5949,12 +5942,6 @@ body[data-theme="dark"] .reflection-zen-button {
     radial-gradient(circle at 50% 58%, rgba(142, 167, 255, 0.28), transparent 56%),
     linear-gradient(135deg, rgba(167, 139, 250, 0.84), rgba(111, 167, 232, 0.76));
   box-shadow: 0 16px 44px rgba(0, 0, 0, 0.3), 0 0 0 12px rgba(142, 167, 255, 0.08);
-}
-
-.reflection-edit-actions {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 10px;
 }
 
 .subtle-link-button {
@@ -8841,7 +8828,7 @@ body[data-theme="dark"] #periodGlass::after {
 .reflection-card .reflection-reminder { border-top: 1px solid var(--border-soft); margin-top: 10px; }
 .reflection-save-controls .reflection-shortcuts { flex: 1; }
 .reflection-actions .btn-save-log { flex: 1; }
-.reflection-edit-actions button, #clearReflection { min-height: 44px; }
+#clearReflection { min-height: 44px; }
 
 .about-view { max-width: 770px; margin: 0 auto; }
 .about-view .app-info-settings { display: flex; flex-direction: column; padding: clamp(18px, 4vw, 35px); border-radius: 26px; margin: 0; gap: 18px; }

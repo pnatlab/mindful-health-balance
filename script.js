@@ -323,8 +323,7 @@ const translations = {
     cockpitBalanceReadable: "วันนี้พออ่าน pattern ได้",
     cockpitBalanceReady: "พร้อมพาไป Reflection",
     reflectionViewTitle: "Reflection",
-    reflectionViewHelper: "ค่อย ๆ อ่านสิ่งที่บันทึกไว้วันนี้ แล้วบันทึกลง Daily Log เมื่อพร้อม",
-    reflectionGeneratorHelper: "กดสรุปวันนี้เพื่อเรียบเรียงสิ่งที่บันทึกไว้ และยังแก้ไขเล็กน้อยก่อนบันทึกได้",
+    reflectionViewHelper: "หากอยากปรับข้อมูล ให้กลับไปที่วันนี้หรือบันทึกใจ กดบันทึก Reflection เมื่อพร้อม",
     reflectionActionsKicker: "Ready to save",
     reflectionRootPickerKicker: "มุมอ่านวันนี้",
     reflectionRootPickerTitle: "วันนี้อยากให้หนูเริ่มอ่านจากเรื่องไหนคะ",
@@ -675,8 +674,6 @@ const translations = {
     savedMealReflectionCueCountOne: "บันทึกไว้ 1 มื้อ",
     savedMealReflectionCueCountMany: "บันทึกไว้ {count} มื้อ",
     savedMealReflectionCueMoreItems: "และอีก {count} รายการ",
-    editReflection: "แก้ไขเล็กน้อย",
-    doneEditingReflection: "เสร็จสิ้นการแก้ไข",
     mindNoteKicker: "Mind Note — สิ่งเล็ก ๆ ของวันนี้",
     mindNoteTitle: "Mind Note",
     mindNoteSubtitle: "วางสิ่งที่อยากเก็บไว้กับวันนี้",
@@ -1562,8 +1559,7 @@ const translations = {
     cockpitBalanceReadable: "Today is readable enough",
     cockpitBalanceReady: "Ready for Reflection",
     reflectionViewTitle: "Reflection",
-    reflectionViewHelper: "Read through what you recorded today, then save it to the Daily Log when ready.",
-    reflectionGeneratorHelper: "Reflect will gently arrange what you recorded. You can still edit it lightly before saving.",
+    reflectionViewHelper: "To change what you recorded, return to Today or Mind Note. Save the reflection when you’re ready.",
     reflectionActionsKicker: "Ready to save",
     reflectionRootPickerKicker: "Today’s reading focus",
     reflectionRootPickerTitle: "Where would you like NuTuenSai to begin today?",
@@ -1914,8 +1910,6 @@ const translations = {
     savedMealReflectionCueCountOne: "1 recorded meal",
     savedMealReflectionCueCountMany: "{count} recorded meals",
     savedMealReflectionCueMoreItems: "and {count} more item(s)",
-    editReflection: "Light edit",
-    doneEditingReflection: "Done Editing",
     mindNoteKicker: "Mind Note — a small part of today",
     mindNoteTitle: "Mind Note",
     mindNoteSubtitle: "Keep something you want to leave with today.",
@@ -2801,8 +2795,7 @@ const translations = {
     cockpitBalanceReadable: "今天已经可以阅读",
     cockpitBalanceReady: "可以前往 Reflection",
     reflectionViewTitle: "反思",
-    reflectionViewHelper: "慢慢读一读今天记录的内容，准备好后再保存到每日记录。",
-    reflectionGeneratorHelper: "点击回顾会温和整理今天记录的内容，保存前仍可轻微编辑。",
+    reflectionViewHelper: "如需修改记录，请返回今日或心情记录。准备好后再保存回顾。",
     reflectionActionsKicker: "准备保存",
     reflectionRootPickerKicker: "今天的阅读角度",
     reflectionRootPickerTitle: "今天想让 NuTuenSai 先从哪里开始读？",
@@ -3153,8 +3146,6 @@ const translations = {
     savedMealReflectionCueCountOne: "已记录 1 餐",
     savedMealReflectionCueCountMany: "已记录 {count} 餐",
     savedMealReflectionCueMoreItems: "以及另外 {count} 项",
-    editReflection: "轻微编辑",
-    doneEditingReflection: "完成编辑",
     mindNoteKicker: "Mind Note — 留下今天的一件小事",
     mindNoteTitle: "Mind Note",
     mindNoteSubtitle: "把今天想留下的事情放在这里。",
@@ -4160,7 +4151,6 @@ let mealDraftReflectionBridgeState = MEAL_ENABLED ? MEAL_DRAFT_REFLECTION_CONTEX
 let savedMealReflectionContext = null;
 let savedMealHistoryPanel;
 let historicalMealManagementOpen = false;
-let isEditingReflection = false;
 let isGeneratingReflection = false;
 let reflectionGenerationTimerId;
 const REFLECTION_GENERATION_DELAY_MS = 850;
@@ -6515,22 +6505,6 @@ function bindEvents() {
     setSelectedReflectionRoot(event.target.value);
   });
 
-  document.querySelector("#reflectionOutput").addEventListener("input", (event) => {
-    if (event.target.value === appState.generatedReflection) return;
-    if (isGeneratingReflection) stopReflectionGeneration();
-    appState.generatedReflection = event.target.value;
-    if (appState.generatedReflection.trim()) appState.reflectionProvenance = { version: 1, kind: "human_edited" };
-    else delete appState.reflectionProvenance;
-    updateReflectionPreview();
-    persistCurrentFormDraft();
-  });
-
-  document.querySelector("#toggleReflectionEdit").addEventListener("click", () => {
-    if (!appState.generatedReflection.trim()) return;
-    isEditingReflection = !isEditingReflection;
-    updateReflectionPreview();
-  });
-
   document.querySelector("#mindNoteText").addEventListener("input", (event) => {
     appState.mindNoteText = event.target.value;
     renderLivingNote();
@@ -7073,7 +7047,6 @@ function syncUI() {
   document.querySelector("#loadLevel").textContent = appState.loadLevel;
   document.querySelector("#loadFeedback").textContent = getLoadFeedback();
   document.querySelector("#mindfulReminder").textContent = getMindfulReminder();
-  document.querySelector("#reflectionOutput").value = appState.generatedReflection;
   document.querySelector("#mindNoteText").value = appState.mindNoteText || "";
   document.querySelector("#practiceNoteInput").value = appState.practiceNote || "";
 
@@ -7651,8 +7624,6 @@ function updateReflectionPreview() {
   const generationState = document.querySelector("#reflectionGenerationState");
   const previewText = document.querySelector("#reflectionPreviewText");
   const previewStatus = document.querySelector("#reflectionPreviewStatus");
-  const textarea = document.querySelector("#reflectionOutput");
-  const toggleButton = document.querySelector("#toggleReflectionEdit");
   const generateButton = document.querySelector("#generateReflection");
   const clearButton = document.querySelector("#clearReflection");
 
@@ -7670,17 +7641,11 @@ function updateReflectionPreview() {
   if (emptyState) emptyState.classList.toggle("is-hidden", hasReflection || isGeneratingReflection);
   if (previewStatus) previewStatus.classList.toggle("is-hidden", !hasReflection || isGeneratingReflection);
   if (previewText) {
-    renderReflectionPreviewText(previewText, getGeneratedPreview()?.display ?? reflectionText);
-    previewText.classList.toggle("is-hidden", !hasReflection || isEditingReflection || isGeneratingReflection);
-    previewText.classList.toggle("is-revealed", hasReflection && !isEditingReflection && !isGeneratingReflection);
-  }
-  if (textarea) {
-    textarea.value = reflectionText;
-    textarea.classList.toggle("is-hidden", !hasReflection || !isEditingReflection || isGeneratingReflection);
-  }
-  if (toggleButton) {
-    toggleButton.classList.toggle("is-hidden", !hasReflection || isGeneratingReflection);
-    toggleButton.textContent = t(isEditingReflection ? "doneEditingReflection" : "editReflection");
+    const generated = getGeneratedPreview();
+    if (generated) renderReflectionPreviewText(previewText, generated.display);
+    else previewText.textContent = reflectionText;
+    previewText.classList.toggle("is-hidden", !hasReflection || isGeneratingReflection);
+    previewText.classList.toggle("is-revealed", hasReflection && !isGeneratingReflection);
   }
   if (generateButton) {
     generateButton.disabled = isGeneratingReflection;
@@ -10180,7 +10145,6 @@ function generateReflectionWithPulse() {
     source: dailyReflectionSource(),
     display: ensureReflectionSignature(buildReflectionDisplay())
   };
-  isEditingReflection = false;
   isGeneratingReflection = true;
   updateReflectionPreview();
   persistCurrentFormDraft();
@@ -10204,7 +10168,6 @@ function stopReflectionGeneration() {
   }
 
   isGeneratingReflection = false;
-  isEditingReflection = false;
   delete appState.reflectionProvenance;
 }
 
@@ -10773,7 +10736,7 @@ function getTomorrowFocus(signals = buildSignals()) {
 }
 
 function buildDailyLogRow({ includeReflectionRoot = false } = {}) {
-  const reflection = includeReflectionRoot ? ensureReflectionSignature(appState.generatedReflection) : "";
+  const reflection = includeReflectionRoot ? appState.generatedReflection : "";
   const reflectionRootMetadata = includeReflectionRoot ? getReflectionRootMetadata() : null;
   const tomorrowFocus = getTomorrowFocus();
   const reminder = getMindfulReminder();
@@ -11206,7 +11169,7 @@ function showDailyLogWriteBlocked() {
   if (saveStatus) saveStatus.textContent = t("dailyLogIntegrityWriteBlocked");
 }
 
-function setDailyLog(rows, { allowMalformedRecovery = false, expectedRawValue } = {}) {
+function setDailyLog(rows, { allowMalformedRecovery = false, expectedRawValue, dailySave } = {}) {
   const state = getDailyLogStorageState();
   if (state.status === "unavailable") {
     document.querySelector("#saveStatus").textContent = t("dailyLogSaveFailed");
@@ -11227,7 +11190,14 @@ function setDailyLog(rows, { allowMalformedRecovery = false, expectedRawValue } 
     }
     const cleanRows = rows
       .filter((row) => row && row.Date)
-      .map(normalizeLogRow)
+      .map(row => {
+        // A single-day save must preserve unrelated records and the exact
+        // reflection wording. Workbook imports keep their existing normalization.
+        if (dailySave && row !== dailySave.row) return row;
+        const normalized = normalizeLogRow(row);
+        if (typeof dailySave?.reflectionText === "string") normalized.Reflection_Text = dailySave.reflectionText;
+        return normalized;
+      })
       .sort((a, b) => String(a.Date).localeCompare(String(b.Date)));
     const serialized = JSON.stringify(cleanRows);
     localStorage.setItem(DAILY_LOG_KEY, serialized);
@@ -11560,8 +11530,10 @@ function saveCurrentDailyLog({ saveSource = "reflection" } = {}) {
   const rows = storageState.records;
   const existingIndex = rows.findIndex((item) => item.Date === row.Date);
   const invalidate = reflectionSourceChanged(row, existingIndex >= 0 ? saveSource : "reflection");
+  const previous = rows[existingIndex];
+  const reflectionText = saveSource === "reflection" && !invalidate ? row.Reflection_Text : previous?.Reflection_Text;
   if (invalidate && saveSource === "reflection") {
-    copyDailyLogFields(row, rows[existingIndex] || {}, reflectionLogFields);
+    copyDailyLogFields(row, previous || {}, reflectionLogFields);
   }
 
   if (existingIndex >= 0) {
@@ -11570,7 +11542,7 @@ function saveCurrentDailyLog({ saveSource = "reflection" } = {}) {
       document.querySelector("#saveStatus").textContent = t("replaceCancelled");
       return;
     }
-    rows[existingIndex] = mergeDailyLogRow(rows[existingIndex], row, saveSource);
+    rows[existingIndex] = mergeDailyLogRow(previous, row, saveSource);
   } else {
     rows.push(row);
   }
@@ -11578,7 +11550,8 @@ function saveCurrentDailyLog({ saveSource = "reflection" } = {}) {
   // Retain the existing draft-first write order. A failed log write must leave
   // the preview intact, including in the draft, unless another writer intervened.
   if (!saveCurrentForm({ omitPreview: invalidate })) return;
-  if (!setDailyLog(rows, { expectedRawValue: storageState.rawValue })) {
+  const dailySave = { row: rows[existingIndex] ?? row, reflectionText };
+  if (!setDailyLog(rows, { expectedRawValue: storageState.rawValue, dailySave })) {
     if (invalidate) saveCurrentForm({ expectedRawValue: serializeCurrentForm(true) });
     return;
   }

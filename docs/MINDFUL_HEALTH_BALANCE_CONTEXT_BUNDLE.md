@@ -4,9 +4,9 @@ This bundle combines the key design notes for Mindful Health Balance v1.9 and th
 
 ## Current release context (v2.5 — Back to Balance; Hydration interaction stability)
 
-The current product identity is **v2.5 — Back to Balance**. The PWA shell uses `v0.1.17`; this delivery cache version is separate from the product version. MHB remains a lightweight, local-first application for everyday self-care and reflection, sharing selected experiences and principles of MindfulSystem × AI. Desktop and mobile return to hydration, drinks, load/recovery, sleep, energy, mind state, Reflection and Daily Log. Meal and Meal Vision remain dormant by default; historical Meal records retain their metadata and `Meal_Log` export eligibility. Local Reflection uses recorded signals, deterministic rules, predefined language patterns and supported personalization without a live LLM. P1.6.1 makes the primary privacy message and Record → Save → Export → Import guide easier to read while retaining technical and legacy-data details in expanded guidance. P1.7 adds general work and physical activity choices using the arithmetic mean of existing scores within each respective category; generic Reflection wording does not infer occupation or felt intensity. P1.8-lite clarifies that after Excel import the user can manually use Restore Today’s Log to bring the selected date’s saved row into Current Form; no automatic restore or synchronization was added.
+The current product identity is **v2.5 — Back to Balance**. The PWA shell uses `v0.1.18`; this delivery cache version is separate from the product version. MHB remains a lightweight, local-first application for everyday self-care and reflection, sharing selected experiences and principles of MindfulSystem × AI. Desktop and mobile return to hydration, drinks, load/recovery, sleep, energy, mind state, Reflection and Daily Log. Meal and Meal Vision remain dormant by default; historical Meal records retain their metadata and `Meal_Log` export eligibility. Local Reflection uses recorded signals, deterministic rules, predefined language patterns and supported personalization without a live LLM. P1.6.1 makes the primary privacy message and Record → Save → Export → Import guide easier to read while retaining technical and legacy-data details in expanded guidance. P1.7 adds general work and physical activity choices using the arithmetic mean of existing scores within each respective category; generic Reflection wording does not infer occupation or felt intensity. P1.8-lite clarifies that after Excel import the user can manually use Restore Today’s Log to bring the selected date’s saved row into Current Form; no automatic restore or synchronization was added.
 
-**Daily Reflection.** [D-R1](design_notes/MHB_DAILY_REFLECTION_INVALIDATION_V0_1.md) composes the compact and full readings only on an explicit Orb press. A changed source save invalidates a known generated preview and clears its draft text. Saved history and manual edits survive. D-R1.1 stores versioned provenance in the same dated draft. After reload, a generated reading retains the source from the Orb press and its compact display. Human edits and legacy or ambiguous texts remain protected. The metadata stays within the current form.
+**Daily Reflection.** [D-R1](design_notes/MHB_DAILY_REFLECTION_INVALIDATION_V0_1.md) composes the compact and full readings only on an explicit Orb press. A changed source save invalidates a known generated preview and clears its draft text. Saved history and manual edits survive. D-R1.1 stores versioned provenance in the same dated draft. After reload, a generated reading retains the source from the Orb press and its compact display. Human edits and legacy or ambiguous texts remain protected. The metadata stays within the current form. [D-R2](design_notes/MHB_READ_ONLY_REFLECTION_CONTRACT_V0_1.md) makes the daily reading read-only. Users edit Today or Mind Note, then choose when to reflect and whether to save. The compact display and the full signed result retain their distinct roles. Earlier edited and unclassified drafts remain readable and save verbatim.
 
 On mobile, selecting Hydration now scrolls immediately to the panel so the water controls are stationary for the next tap. Chrome reproduced movement during a successful increment and verified the correction. The reported iPhone transition to Mind Note remains unconfirmed. See [First interaction navigation drift](design_notes/MHB_FIRST_INTERACTION_NAVIGATION_DRIFT_RESOLUTION.md).
 
@@ -1198,7 +1198,7 @@ During generation:
 
 The delay should stay short enough that the app still feels responsive.
 
-`Clear Reflection` resets only the current preview/edit state and returns the card to the empty state. It must not clear Today’s Signals, saved Daily Log rows, or exported/imported data.
+`Clear Reflection` resets only the current preview and returns the card to the empty state. It must not clear Today’s Signals, saved Daily Log rows, or exported/imported data.
 
 The generated state intentionally removes `Reflect Again` / `สรุปใหม่` / `重新回顾` to reduce action clutter. A new reflection starts by clearing the preview first, then returning to the empty circular CTA.
 
@@ -1422,7 +1422,7 @@ Daily logging should not require Reflection first:
 
 - Today Input 1/2 can save body, water, drink, activity, sleep, and load signals.
 - Today Input 2/2 can save the same current state plus Mind Note fields.
-- Reflection/NuTuenSai uses `บันทึก Reflection วันนี้` / `Save Today’s Reflection` / `保存今日 Reflection` to save current state plus generated/edited Reflection text.
+- Reflection/NuTuenSai uses `บันทึก Reflection วันนี้` / `Save Today’s Reflection` / `保存今日 Reflection` to save current state plus the full generated text or an existing legacy draft.
 - Same-date saves should update the section being saved and keep other saved sections instead of silently creating duplicate rows or replacing the whole row.
 - Saving from Today should not auto-generate Reflection text.
 - The Daily Save Status bar derives from today’s saved Daily_Log row and shows the three save layers explicitly: Today’s Signals, Mind Note, and Reflection. It is orientation only, not a completion score; blank sections mean not recorded.
@@ -3172,7 +3172,7 @@ Today | Reflection/NuTuenSai | Log
 บทบาทปัจจุบันคือ:
 
 - `Today`: กรอกข้อมูลวันนี้ เช่น Energy, Mind, Sleep, Hydration, Drink Profile, Load & Recovery และ Mind Note
-- `Reflection/NuTuenSai`: ดู mindful reminder, generate/review/edit End-of-Day Reflection และบันทึก Reflection วันนี้
+- `Reflection/NuTuenSai`: ดู mindful reminder, สร้างและอ่าน End-of-Day Reflection และบันทึก Reflection วันนี้
 - `Log`: ดู Daily Log, Export Master Excel, Import Master Excel และ Clear Daily Log
 
 โครงนี้เหมาะกับ v1.9 เพราะระบบยังวนอยู่กับ daily logging และ daily closure เป็นหลัก
@@ -3242,7 +3242,7 @@ Reflection ควรเป็นพื้นที่สำหรับปิด
 
 - Mindful Reminder / NuTuenSai note
 - End-of-Day Reflection preview
-- Light edit สำหรับ stored reflection
+- ปรับข้อมูลที่ Today หรือ Mind Note แล้วกดสรุปใหม่เมื่อพร้อม
 - Save to Daily Log
 - Daily closure language ที่ช่วยให้ผู้ใช้วางวันลง ไม่ใช่เริ่มวิเคราะห์หลายวัน
 
