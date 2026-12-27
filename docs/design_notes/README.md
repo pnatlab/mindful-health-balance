@@ -13,6 +13,9 @@ Future folder migration may happen later as a dedicated docs patch.
 
 ## Current capability boundary and historical Meal contract
 
+- [MHB_REFLECTION_TONE_PREVIEW_SCOPE_CLARITY_V0_1.md](MHB_REFLECTION_TONE_PREVIEW_SCOPE_CLARITY_V0_1.md) — U3.3-B live Thai closing preview, language support and unnamed Daily paragraph consistency.
+- [MHB_REFLECTION_TONE_POLICY_DISCOVERY_V0_1.md](MHB_REFLECTION_TONE_POLICY_DISCOVERY_V0_1.md) — U3.3-A baseline and exact comparison of the six tone settings.
+
 - [MHB_LIVING_BALANCE_VISUAL_EXPERIENCE_V0_1.md](MHB_LIVING_BALANCE_VISUAL_EXPERIENCE_V0_1.md) — P1.5 Living Balance, mobile-first presentation, compact Reflection focus, Overview, About, and P1.5.1 Welcome preference access and Daily Signal feedback.
 - [MHB_RESPONSIBLE_SHARING_AND_DATA_TRANSPARENCY_V0_1.md](MHB_RESPONSIBLE_SHARING_AND_DATA_TRANSPARENCY_V0_1.md) — P1.6 evidence audit of local storage, origin, network, persistence, Excel continuity and public-facing guidance.
 

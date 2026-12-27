@@ -98,6 +98,33 @@ test('saved daily signals and Mind Note invalidate only their relevant layers', 
   }
 });
 
+test('unnamed Thai readings retain their original line breaks and duplicate lines before the closing', () => {
+  const app = setup({ language: 'th' });
+  const { run, node, press } = app;
+  app.useProductionProfileForm();
+  run('setSelectedReflectionRoot("auto"); appState.sleepHours = 7; appState.activities = ["เดินเยอะ"]');
+  app.generate();
+  const original = [app.preview(), app.text()];
+  const provenance = app.draft().reflectionProvenance;
+  press('saveDailyLog');
+  node('#intentionPreferredTone').value = 'concise';
+  app.listeners['#intentionPreferredTone:change']();
+  press('saveIntentionProfile');
+  assert.equal(run('fullCalls + displayCalls'), 2);
+  assert.deepEqual(app.draft().reflectionProvenance, provenance);
+  assert.equal(app.daily()[0].Reflection_Text, original[1]);
+  assert.deepEqual(app.reload().draft().reflectionProvenance, provenance);
+  run('clearGeneratedReflection()');
+  app.generate();
+  const closing = node('#intentionTonePreview').textContent.split('\n')[0].replace('รายวัน · ', '');
+  for (const [index, output] of [app.preview(), app.text()].entries()) {
+    assert.equal(output, original[index].replace(/ 🩵$/, '') + '\n\n' + closing);
+  }
+  const repeated = 'บันทึก\n\nบันทึก\nบันทึก';
+  assert.equal(run('personalizeReflectionOutput(' + JSON.stringify(repeated) + ')'),
+    repeated + '\n\n' + closing);
+});
+
 test('Mind Note saves that skip an empty signal group preserve the matching reading', () => {
   const app = setup();
   app.generate();

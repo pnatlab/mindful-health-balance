@@ -13,7 +13,7 @@ The first announcement explains the existing same-day Excel transfer guide from 
 | Purpose | Value | Source |
 | --- | --- | --- |
 | Product identity | v2.5 — Back to Balance | About and localized version labels |
-| Offline application assets | `mhb-app-shell-v0.1.19` | `sw.js` |
+| Offline application assets | `mhb-app-shell-v0.1.20` | `sw.js` |
 | Current announcement | `living-overview-introduction` | `releaseNotice` in `script.js` |
 
 At startup, `initializeReleaseNotice()` checks for an existing theme or language preference before startup writes the theme. When both preferences and the notice key are absent, it treats the visit as new, uses a neutral greeting and records the current ID as the starting point. This heuristic can classify a browser with cleared preferences as new.
@@ -21,6 +21,8 @@ At startup, `initializeReleaseNotice()` checks for an existing theme or language
 On each `showWelcome()`, the running page compares its ID with `mindfulHealthReleaseNotice` in localStorage. A mismatch makes the card eligible. Starting without reading leaves it eligible next time. Welcome itself retains its existing daily session behavior. Choosing either notice action stores only the ID. Language and theme switches preserve it. About always offers the current announcement.
 
 The key belongs to the current browser or installed web app's storage context. It contains one public string. Notice handling reads preferences and this key only. Clearing site data resets the baseline. If storage writes fail, dismissal lasts for the open page. A read failure hides the card and About remains available.
+
+The U3.3-B Profile preview advances the shell to v0.1.20. The existing localized notice and its acknowledgment remain in effect.
 
 ## Living Overview announcement (2026-12-27)
 

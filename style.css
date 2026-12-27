@@ -2936,8 +2936,13 @@ body[data-theme="dark"] .daily-save-status {
   font-weight: 800;
 }
 
+.intention-tone,
 .intention-custom-address {
   grid-column: 1 / -1;
+}
+
+.intention-profile-grid .field-label {
+  min-width: 0;
 }
 
 .intention-date-picker {
@@ -2947,12 +2952,20 @@ body[data-theme="dark"] .daily-save-status {
 }
 
 .intention-preview {
+  overflow-wrap: anywhere;
   padding: 12px 14px;
   border: 1px solid rgba(111, 167, 232, 0.24);
   border-radius: 8px;
   color: var(--text-main) !important;
   background: rgba(232, 246, 252, 0.56);
   font-weight: 800;
+}
+
+.intention-preview #intentionTonePreview {
+  margin-top: 8px;
+  white-space: pre-line;
+  font-weight: 500;
+  line-height: 1.6;
 }
 
 .intention-field-note {

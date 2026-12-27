@@ -92,7 +92,11 @@ const translations = {
     profileAddressSenior: "พี่ + ชื่อ",
     profileAddressPolite: "คุณ + ชื่อ",
     profileAddressName: "ชื่ออย่างเดียว",
-    profileTone: "รูปแบบข้อความปิดท้าย Reflection ภาษาไทย (ไม่บังคับ)",
+    profileTone: "โทนข้อความปิดท้ายภาษาไทย (ไม่บังคับ)",
+    profileToneHelp: "หลังบันทึก โทนนี้ใช้กับคำสะท้อนรายวันและภาพรวมช่วงเวลาในภาษาไทยครั้งถัดไป ข้อมูลและข้อสังเกตยังเหมือนเดิม แบบกระชับมีคำลงท้ายสั้น ๆ โดยไม่ย่อเนื้อหาหลัก",
+    profileToneNone: "ค่าเริ่มต้นไม่เพิ่มข้อความปิดท้าย",
+    profileToneDaily: "รายวัน · {closing}",
+    profileToneOverview: "ภาพรวมช่วงเวลา · {closing}",
     profileToneDefault: "ค่าเริ่มต้น",
     profileToneGentle: "อ่อนโยน",
     profileToneConcise: "กระชับ",
@@ -1328,7 +1332,10 @@ const translations = {
     profileAddressSenior: "พี่ + name (familiar Thai)",
     profileAddressPolite: "คุณ + name (polite Thai)",
     profileAddressName: "Name only",
-    profileTone: "Thai Reflection closing style (optional)",
+    profileTone: "Thai closing tone (optional)",
+    profileToneHelp: "After saving, new Thai readings in Daily Reflection and Living Overview use this closing. Evidence and observations stay the same. Concise adds a short ending without shortening the main text.",
+    profileToneNone: "Default adds no closing message.",
+    profileToneUnavailable: "Closing previews are available in Thai. English and Chinese readings use their usual wording.",
     profileToneDefault: "Default",
     profileToneGentle: "Gentle",
     profileToneConcise: "Concise",
@@ -2564,7 +2571,10 @@ const translations = {
     profileAddressSenior: "พี่ + 名字（泰语亲切称呼）",
     profileAddressPolite: "คุณ + 名字（泰语礼貌称呼）",
     profileAddressName: "仅名字",
-    profileTone: "泰语反思结束语风格（可选）",
+    profileTone: "泰语结束语风格（可选）",
+    profileToneHelp: "保存后，新生成的泰语每日反思和生活概览会使用所选结束语。依据和观察内容保持不变。“简洁”只添加一句简短的结束语，不会缩短正文。",
+    profileToneNone: "默认不添加结束语。",
+    profileToneUnavailable: "切换到泰语即可预览结束语。英语和中文反思仍使用原有表述。",
     profileToneDefault: "默认",
     profileToneGentle: "温和",
     profileToneConcise: "简洁",
@@ -4964,18 +4974,22 @@ function personalizeReflectionOutput(text, { root = selectedReflectionRoot, rhyt
   const addressContext = getReflectionAddressContext(profile);
   const hasDisplayName = addressContext.hasDisplayName;
   const tone = getReflectionTonePreference(profile);
-  if (!hasDisplayName && !tone) return cleanText;
-
   const separator = cleanText.includes("\n\n") ? "\n\n" : "\n";
+  // A closing alone needs no address substitution or line deduplication.
+  if (!hasDisplayName) {
+    if (!tone) return cleanText;
+    const closing = buildPersonalizedReflectionClosing(profile);
+    return cleanText.split(/\n+/).some(line => line.trim() === closing)
+      ? cleanText : cleanText + separator + closing;
+  }
+
   const blocks = cleanText.split(/\n+/).map((line) => line.trim()).filter(Boolean);
   if (!blocks.length) return cleanText;
 
-  if (hasDisplayName) {
-    blocks.splice(0, blocks.length, ...blocks.map((line) => applyReflectionAddressTokens(line, addressContext)));
-  }
+  blocks.splice(0, blocks.length, ...blocks.map((line) => applyReflectionAddressTokens(line, addressContext)));
 
-  let addressUsed = rhythmApplied && hasDisplayName;
-  if (hasDisplayName && !rhythmApplied) {
+  let addressUsed = rhythmApplied;
+  if (!rhythmApplied) {
     const rootKey = getSelectedReflectionRootKey(root);
     const addressPrefix = buildPersonalizedReflectionOpening(profile, { root });
     if (rootKey !== "auto" && addressPrefix && !blocks[0].startsWith(addressPrefix)) {
@@ -5224,6 +5238,17 @@ function renderIntentionBirthPickerOptions() {
   yearSelect.value = currentValues.year;
 }
 
+function getIntentionTonePreview() {
+  const preferredTone = normalizeUserIntentionTone(document.querySelector("#intentionPreferredTone")?.value);
+  if (!preferredTone) return t("profileToneNone");
+  if (currentLanguage !== "th") return t("profileToneUnavailable");
+
+  const daily = ensureReflectionSignature(buildPersonalizedReflectionClosing({ preferredTone }));
+  const overview = window.MHBLivingOverviewReflection.thaiStyle({ preferredTone }).closing;
+  if (daily === overview) return daily;
+  return [t("profileToneDaily", { closing: daily }), t("profileToneOverview", { closing: overview })].join("\n");
+}
+
 function renderIntentionProfileScaffold() {
   const addressStyle = document.querySelector("#intentionAddressStyle");
   const preview = document.querySelector("#intentionAddressPreview");
@@ -5231,6 +5256,8 @@ function renderIntentionProfileScaffold() {
 
   if (EXTENDED_PERSONAL_CONTEXT_ENABLED) renderIntentionBirthPickerOptions();
   preview.textContent = getIntentionProfileAddressPreview();
+  const tonePreview = document.querySelector("#intentionTonePreview");
+  if (tonePreview) tonePreview.textContent = getIntentionTonePreview();
 }
 
 function clearIntentionProfileScaffold() {
@@ -6349,6 +6376,7 @@ function bindEvents() {
   document.querySelector("#openIntentionProfile")?.addEventListener("click", openIntentionProfileScaffold);
   document.querySelector("#intentionDisplayName")?.addEventListener("input", renderIntentionProfileScaffold);
   document.querySelector("#intentionAddressStyle")?.addEventListener("change", renderIntentionProfileScaffold);
+  document.querySelector("#intentionPreferredTone")?.addEventListener("change", renderIntentionProfileScaffold);
   document.querySelector("#saveIntentionProfile")?.addEventListener("click", saveUserIntentionProfileFromForm);
   document.querySelector("#skipIntentionProfile")?.addEventListener("click", () => setActiveView("today"));
   document.querySelector("#clearIntentionProfile")?.addEventListener("click", clearSavedUserIntentionProfileFromForm);

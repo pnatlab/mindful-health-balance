@@ -107,7 +107,7 @@ Switching views does not reset current inputs and does not delete saved Daily Lo
 
 ### Profile (Intention Profile)
 
-Choose a preferred name, Thai form of address (`senior_name`, `polite_name`, `name_only`), and optionally a Thai Reflection closing style. The Today greeting is Thai and uses your name and form of address. Thai Reflection uses deterministic address formatting and a selected fixed closing phrase. English and Chinese Reflection do not use that formatter. The recorded signals and calculations remain the basis of local rule-generated Reflection.
+Choose a preferred name, Thai form of address (`senior_name`, `polite_name`, `name_only`) and optional closing tone. The greeting preview uses your name and form of address. Switch to Thai to compare the Daily Reflection and Living Overview endings before saving. Default adds no ending. Concise adds a short ending and keeps the full reading. After Save, the next Thai reading you create uses your choice. English and Chinese readings keep their usual wording.
 
 Earlier birth date/year, context and boundary notes remain in browser storage and may be included in `User_Intention_Profile` when exporting a workbook. They are not collected in the current form or interpreted by the app. Save and Clear name, address and tone preserve these older fields. Delete entire saved profile removes the local profile after confirmation; prior Daily Logs, Meals, Reflection text and exported workbooks remain. Optional external AI review requires the user to share the workbook separately.
 

@@ -367,7 +367,7 @@
     };
   }
 
-  const api = Object.freeze({ composePeriodReflection });
+  const api = Object.freeze({ composePeriodReflection, thaiStyle });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") window.MHBLivingOverviewReflection = api;
 })();

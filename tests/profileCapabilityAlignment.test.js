@@ -37,6 +37,48 @@ test('profile release exposes name, address and limited Thai tone; extended cont
   }
 });
 
+test('live tone samples use the actual Thai endings and leave the saved profile and readings alone', () => {
+  const tones = ['', 'gentle', 'concise', 'data_first', 'friendly', 'mindful'];
+  for (const language of ['th', 'en', 'zh']) {
+    const f = open({ language });
+    const { node, run, listeners } = f;
+    run('bindEvents()');
+    const before = [...f.values];
+    f.failures.read = '*';
+    run('buildReflection = buildReflectionDisplay = readPeriod = () => { throw Error("Unexpected reading"); }');
+    for (const name of ['', 'เมฆ']) {
+      node('#intentionDisplayName').value = name;
+      listeners['#intentionDisplayName:input']();
+      for (const style of ['senior_name', 'polite_name', 'name_only']) {
+        node('#intentionAddressStyle').value = style;
+        listeners['#intentionAddressStyle:change']();
+        const greeting = node('#intentionAddressPreview').textContent;
+        if (name) assert.ok(greeting.includes(name));
+        for (const tone of tones) {
+          node('#intentionPreferredTone').value = tone;
+          listeners['#intentionPreferredTone:change']();
+          const sample = node('#intentionTonePreview').textContent;
+          assert.equal(node('#intentionAddressPreview').textContent, greeting);
+          if (!tone) assert.equal(sample, run('t("profileToneNone")'));
+          else if (language !== 'th') assert.equal(sample, run('t("profileToneUnavailable")'));
+          else {
+            const daily = run('ensureReflectionSignature(buildPersonalizedReflectionClosing({preferredTone:"' + tone + '"}))');
+            const overview = f.context.window.MHBLivingOverviewReflection.thaiStyle({ preferredTone: tone }).closing;
+            assert.equal(sample, 'รายวัน · ' + daily + '\nภาพรวมช่วงเวลา · ' + overview);
+          }
+        }
+      }
+    }
+    assert.deepEqual([...f.values], before);
+    assert.deepEqual(f.writes, []);
+    f.failures.read = null;
+    run('loadUserIntentionProfileIntoForm()');
+    assert.equal(node('#intentionPreferredTone').value, 'concise');
+    run('clearSavedUserIntentionProfileFromForm()');
+    assert.equal(node('#intentionTonePreview').textContent, run('t("profileToneNone")'));
+  }
+});
+
 test('active profile edit and clear preserve raw dormant values and existing health records', () => {
   const f = open();
   assert.equal(f.node('#intentionDisplayName').value, legacy.displayName);
