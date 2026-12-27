@@ -4087,6 +4087,51 @@ function normalizeMindStateValue(value) {
   return mindStateAliases[text] || text;
 }
 
+const todaySignalMergeGroups = [
+  {
+    sourceKeys: ["selectedState", "sleepHours"],
+    fields: ["Energy", "Mind", "Sleep", "Sleep_Hours"],
+    hasSignal: (row) => hasDailyLogValue(row.Energy)
+      || hasDailyLogValue(row.Mind)
+      || hasDailyLogValue(row.Sleep)
+      || hasDailyLogValue(row.Sleep_Hours)
+  },
+  {
+    sourceKeys: ["waterMl"],
+    fields: ["Water_ml", "Hydration_Status"],
+    hasSignal: (row) => Number(row.Water_ml) > 0
+  },
+  {
+    sourceKeys: ["drinks", "drinkProfiles"],
+    fields: [
+      "Drinks",
+      "Sweet_Drinks_Count",
+      "Drink_Profile_JSON",
+      "Sugar_Score",
+      "Caffeine_Score",
+      "Milk_Drink_Count",
+      "Hydration_Support_Count"
+    ],
+    hasSignal: (row) => hasDailyLogValue(row.Drink_Profile_JSON)
+      || hasDailyLogValue(row.Drinks)
+  },
+  {
+    sourceKeys: ["activities", "runDetail", "energyCauses"],
+    fields: [
+      "Activities",
+      "Run_Detail_JSON",
+      "Energy_Causes",
+      "Load_Score",
+      "Load_Level"
+    ],
+    hasSignal: (row) => hasDailyLogValue(row.Activities)
+      || hasDailyLogValue(row.Run_Detail_JSON)
+      || hasDailyLogValue(row.Energy_Causes)
+      || Number(row.Load_Score) > 0
+  }
+];
+const dailyMindKeys = ["mindNoteText", "mindNoteFeeling", "mindNoteSupport"];
+
 let currentLanguage = loadLanguage();
 let currentThemePreference = getThemePreference();
 let appState = loadState();
@@ -5934,8 +5979,7 @@ function loadState(date = todayIso) {
   }
   if (saved) {
     try {
-      const parsed = normalizeDraftState(JSON.parse(saved));
-      parsed.date = date;
+      const parsed = restoreDraftState(JSON.parse(saved), date);
       if (hasMeaningfulCurrentFormDraft(parsed)) return parsed;
     } catch {
       // Fall through to today's saved Daily_Log row if the draft is malformed.
@@ -5959,6 +6003,50 @@ function getTodayRawDailyLogRow(date = todayIso) {
   return getDailyLog().find((row) => normalizeExcelDate(row?.Date) === date) || null;
 }
 
+function restoreDraftState(draft, date) {
+  const state = normalizeDraftState(draft);
+  state.date = date;
+  const provenance = draft?.reflectionProvenance;
+  delete state.reflectionProvenance;
+  // A legacy or ambiguous draft is protected by default. Only a complete
+  // generation record bound to this date and exact text permits invalidation.
+  if (!state.generatedReflection.trim() || draft?.date !== date || provenance?.version !== 1) return state;
+  if (provenance.kind === "human_edited") {
+    state.reflectionProvenance = { version: 1, kind: "human_edited" };
+  } else if (provenance.kind === "generated" && provenance.text === state.generatedReflection
+    && typeof provenance.display === "string" && provenance.display.trim()
+    && validReflectionSource(provenance.source, date)) {
+    state.reflectionProvenance = provenance;
+  }
+  return state;
+}
+
+function validReflectionSource(source, date) {
+  if (source?.date !== date || !Array.isArray(source.signals) || source.signals.length !== todaySignalMergeGroups.length) return false;
+  const validGroup = (signature, keys) => {
+    if (typeof signature !== "string") return false;
+    const values = JSON.parse(signature);
+    if (!Array.isArray(values) || values.length !== keys.length) return false;
+    return keys.every((key, index) => {
+      const value = values[index];
+      const expected = defaultState[key];
+      if (key === "sleepHours") return value === "" || (Number.isFinite(value) && normalizeSleepHours(value) === value);
+      if (Array.isArray(expected)) return Array.isArray(value);
+      if (typeof expected === "object") {
+        return value && !Array.isArray(value) && Object.keys(expected).every(field => Object.hasOwn(value, field));
+      }
+      return typeof value === typeof expected;
+    });
+  };
+  try {
+    return validGroup(source.mind, dailyMindKeys)
+      && todaySignalMergeGroups.every((group, index) => validGroup(source.signals[index], group.sourceKeys));
+  } catch {
+    // Invalid metadata must never turn a readable draft into a failed restore.
+    return false;
+  }
+}
+
 function normalizeDraftState(state = {}) {
   const parsed = { ...structuredClone(defaultState), ...(state || {}), date: todayIso };
   parsed.drinkProfiles = Array.isArray(parsed.drinkProfiles) && parsed.drinkProfiles.length
@@ -5975,7 +6063,7 @@ function normalizeDraftState(state = {}) {
   parsed.practiceMinutes = normalizePracticeMinutes(parsed.practiceMinutes);
   parsed.practiceNote = cleanRestoreTextValue(parsed.practiceNote || "");
   parsed.mindNoteText = cleanRestoreTextValue(parsed.mindNoteText || "");
-  parsed.generatedReflection = cleanRestoreTextValue(parsed.generatedReflection || "");
+  parsed.generatedReflection = typeof parsed.generatedReflection === "string" ? parsed.generatedReflection : "";
   applyDerivedSleepFromHours(parsed);
   return parsed;
 }
@@ -6001,8 +6089,36 @@ function renderDate() {
 function dailyDraftSignature(state) {
   const normalized = normalizeDraftState(state);
   const fields = ["waterMl", "drinks", "drinkProfiles", "activities", "energyCauses", "selectedState", "sleepHours", "runDetail",
-    "practiceRoot", "practiceType", "practiceMinutes", "practiceNote", "mindNoteText", "mindNoteFeeling", "mindNoteSupport", "generatedReflection"];
+    "practiceRoot", "practiceType", "practiceMinutes", "practiceNote", ...dailyMindKeys, "generatedReflection"];
   return JSON.stringify(fields.map((key) => normalized[key]));
+}
+
+function dailyReflectionSource() {
+  const normalized = normalizeDraftState(appState);
+  const signature = keys => JSON.stringify(keys.map(key => normalized[key]));
+  return {
+    date: appState.date,
+    signals: todaySignalMergeGroups.map(group => signature(group.sourceKeys)),
+    mind: signature(dailyMindKeys)
+  };
+}
+
+function getGeneratedPreview() {
+  const preview = appState.reflectionProvenance;
+  return preview?.kind === "generated" && preview.text === appState.generatedReflection ? preview : null;
+}
+
+function reflectionSourceChanged(row, saveSource) {
+  const generatedPreview = getGeneratedPreview();
+  if (!generatedPreview) return false;
+  const current = dailyReflectionSource();
+  const original = generatedPreview.source;
+  if (current.date !== original.date) return true;
+  if (saveSource !== "today_signals" && current.mind !== original.mind) return true;
+  return todaySignalMergeGroups.some((group, index) =>
+    current.signals[index] !== original.signals[index]
+    && (saveSource !== "mind_note" || group.hasSignal(row))
+  );
 }
 
 function hasUnsavedDailyDraft() {
@@ -6023,7 +6139,7 @@ function readRecordingDraft(date) {
     const parsed = JSON.parse(rawValue);
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)
       || (parsed.date && parsed.date !== date)) throw new Error("Ambiguous draft date");
-    const state = { ...normalizeDraftState(parsed), date };
+    const state = restoreDraftState(parsed, date);
     return { ok: true, rawValue, state, meaningful: hasMeaningfulCurrentFormDraft(state) };
   } catch {
     return { ok: false };
@@ -6059,6 +6175,7 @@ function setRecordingDate(date, { explicit = true, preserveDraft = true } = {}) 
         document.querySelector("#saveStatus").textContent = t("recordingDateDraftUnavailable");
         return false;
       }
+      stopReflectionGeneration();
       appState = destination.state;
       mealComposerUI?.setDate(date, { preserveDraft });
       recordingDateFollowsToday = !explicit;
@@ -6069,7 +6186,17 @@ function setRecordingDate(date, { explicit = true, preserveDraft = true } = {}) 
       // Opening another existing draft always pauses the current Save for review.
       return false;
     }
+    if (preserveDraft && appState.generatedReflection) {
+      const source = readRecordingDraft(appState.date);
+      if (!source.ok || (source.state && source.state.generatedReflection !== appState.generatedReflection)) {
+        document.querySelector("#saveStatus").textContent = t("recordingDateDraftUnavailable");
+        return false;
+      }
+      if (!source.state && !saveCurrentForm({ expectedRawValue: source.rawValue })) return false;
+    }
+    stopReflectionGeneration();
     if (!preserveDraft) appState = loadState(date);
+    else appState.generatedReflection = "";
     appState.date = date;
     mealComposerUI?.setDate(date, { preserveDraft });
     // Date selection itself never persists a destination draft, including blanks.
@@ -6389,7 +6516,11 @@ function bindEvents() {
   });
 
   document.querySelector("#reflectionOutput").addEventListener("input", (event) => {
+    if (event.target.value === appState.generatedReflection) return;
+    if (isGeneratingReflection) stopReflectionGeneration();
     appState.generatedReflection = event.target.value;
+    if (appState.generatedReflection.trim()) appState.reflectionProvenance = { version: 1, kind: "human_edited" };
+    else delete appState.reflectionProvenance;
     updateReflectionPreview();
     persistCurrentFormDraft();
   });
@@ -6963,7 +7094,7 @@ function syncUI() {
 
 function persistCurrentFormDraft() {
   document.querySelector("#saveStatus").textContent = "";
-  return saveCurrentForm({ generateReflection: false });
+  return saveCurrentForm();
 }
 
 function syncUIAndPersistDraft() {
@@ -7539,7 +7670,7 @@ function updateReflectionPreview() {
   if (emptyState) emptyState.classList.toggle("is-hidden", hasReflection || isGeneratingReflection);
   if (previewStatus) previewStatus.classList.toggle("is-hidden", !hasReflection || isGeneratingReflection);
   if (previewText) {
-    renderReflectionPreviewText(previewText, ensureReflectionSignature(buildReflectionDisplay()));
+    renderReflectionPreviewText(previewText, getGeneratedPreview()?.display ?? reflectionText);
     previewText.classList.toggle("is-hidden", !hasReflection || isEditingReflection || isGeneratingReflection);
     previewText.classList.toggle("is-revealed", hasReflection && !isEditingReflection && !isGeneratingReflection);
   }
@@ -10042,12 +10173,23 @@ function generateReflectionWithPulse() {
   }
 
   appState.generatedReflection = ensureReflectionSignature(buildReflection());
+  appState.reflectionProvenance = {
+    version: 1,
+    kind: "generated",
+    text: appState.generatedReflection,
+    source: dailyReflectionSource(),
+    display: ensureReflectionSignature(buildReflectionDisplay())
+  };
   isEditingReflection = false;
   isGeneratingReflection = true;
   updateReflectionPreview();
   persistCurrentFormDraft();
 
   reflectionGenerationTimerId = setTimeout(() => {
+    if (reflectionSourceChanged()) {
+      clearGeneratedReflection();
+      return;
+    }
     isGeneratingReflection = false;
     reflectionGenerationTimerId = null;
     resolveMealReflectionContextAfterGeneration();
@@ -10055,7 +10197,7 @@ function generateReflectionWithPulse() {
   }, getReflectionGenerationDelay());
 }
 
-function clearGeneratedReflection() {
+function stopReflectionGeneration() {
   if (reflectionGenerationTimerId) {
     clearTimeout(reflectionGenerationTimerId);
     reflectionGenerationTimerId = null;
@@ -10063,6 +10205,11 @@ function clearGeneratedReflection() {
 
   isGeneratingReflection = false;
   isEditingReflection = false;
+  delete appState.reflectionProvenance;
+}
+
+function clearGeneratedReflection() {
+  stopReflectionGeneration();
   appState.generatedReflection = "";
   if (MEAL_ENABLED) {
     mealDraftReflectionBridgeState = MEAL_DRAFT_REFLECTION_CONTEXT?.hideCue?.(mealDraftReflectionBridgeState)
@@ -10625,10 +10772,8 @@ function getTomorrowFocus(signals = buildSignals()) {
   return t("tomorrowFocus.steady");
 }
 
-function buildDailyLogRow({ generateReflection = true, includeReflectionRoot = false } = {}) {
-  const reflection = generateReflection
-    ? ensureReflectionSignature(appState.generatedReflection || buildReflection())
-    : ensureReflectionSignature(appState.generatedReflection || "");
+function buildDailyLogRow({ includeReflectionRoot = false } = {}) {
+  const reflection = includeReflectionRoot ? ensureReflectionSignature(appState.generatedReflection) : "";
   const reflectionRootMetadata = includeReflectionRoot ? getReflectionRootMetadata() : null;
   const tomorrowFocus = getTomorrowFocus();
   const reminder = getMindfulReminder();
@@ -10718,46 +10863,6 @@ const reflectionLogFields = [
   "Reflection_Text",
   "Tomorrow_Focus",
   "NuTuenSai_Reminder"
-];
-
-const todaySignalMergeGroups = [
-  {
-    fields: ["Energy", "Mind", "Sleep", "Sleep_Hours"],
-    hasSignal: (row) => hasDailyLogValue(row.Energy)
-      || hasDailyLogValue(row.Mind)
-      || hasDailyLogValue(row.Sleep)
-      || hasDailyLogValue(row.Sleep_Hours)
-  },
-  {
-    fields: ["Water_ml", "Hydration_Status"],
-    hasSignal: (row) => Number(row.Water_ml) > 0
-  },
-  {
-    fields: [
-      "Drinks",
-      "Sweet_Drinks_Count",
-      "Drink_Profile_JSON",
-      "Sugar_Score",
-      "Caffeine_Score",
-      "Milk_Drink_Count",
-      "Hydration_Support_Count"
-    ],
-    hasSignal: (row) => hasDailyLogValue(row.Drink_Profile_JSON)
-      || hasDailyLogValue(row.Drinks)
-  },
-  {
-    fields: [
-      "Activities",
-      "Run_Detail_JSON",
-      "Energy_Causes",
-      "Load_Score",
-      "Load_Level"
-    ],
-    hasSignal: (row) => hasDailyLogValue(row.Activities)
-      || hasDailyLogValue(row.Run_Detail_JSON)
-      || hasDailyLogValue(row.Energy_Causes)
-      || Number(row.Load_Score) > 0
-  }
 ];
 
 function hasDailyLogValue(value) {
@@ -10933,13 +11038,17 @@ function wasCurrentFormIntentionallyClearedToday() {
   return localStorage.getItem(currentFormClearedKey()) === "true";
 }
 
-function saveCurrentForm({ generateReflection = false, expectedRawValue } = {}) {
-  if (generateReflection) {
-    appState.generatedReflection = ensureReflectionSignature(appState.generatedReflection || buildReflection());
-  }
+function serializeCurrentForm(omitPreview) {
+  if (!omitPreview) return JSON.stringify(appState);
+  const draft = { ...appState, generatedReflection: "" };
+  delete draft.reflectionProvenance;
+  return JSON.stringify(draft);
+}
+
+function saveCurrentForm({ expectedRawValue, omitPreview = false } = {}) {
   try {
     if (expectedRawValue !== undefined && localStorage.getItem(storageKey(appState.date)) !== expectedRawValue) throw new Error("Source draft changed");
-    const serialized = JSON.stringify(appState);
+    const serialized = serializeCurrentForm(omitPreview);
     localStorage.setItem(storageKey(appState.date), serialized);
     if (localStorage.getItem(storageKey(appState.date)) !== serialized) throw new Error("Draft write not confirmed");
     clearCurrentFormClearedMarker();
@@ -10953,7 +11062,7 @@ function saveCurrentForm({ generateReflection = false, expectedRawValue } = {}) 
 function resetCurrentForm() {
   if (!confirm(t("resetCurrentFormConfirm"))) return;
 
-  isEditingReflection = false;
+  stopReflectionGeneration();
   appState = { ...structuredClone(defaultState), date: appState.date };
   localStorage.removeItem(storageKey(appState.date));
   markCurrentFormClearedToday();
@@ -11011,7 +11120,7 @@ function restoreCurrentFormFromDailyLog() {
   }
 
   loadDailyLogRowIntoCurrentState(row);
-  const draftSaved = saveCurrentForm({ generateReflection: false });
+  const draftSaved = saveCurrentForm();
   renderPracticeTypeOptions();
   resetDrinkProfileForm();
   syncUI();
@@ -11072,9 +11181,9 @@ function buildStateFromDailyLogRow(row) {
 function loadDailyLogRowIntoCurrentState(row) {
   // Restore inputs into the selected recording day; loading an older source
   // row must not independently change date ownership or the Meal Composer.
+  stopReflectionGeneration();
   appState = { ...buildStateFromDailyLogRow(row), date: appState.date };
   selectedReflectionRoot = normalizeReflectionRootMetadataValue(row?.Reflection_Root) || "auto";
-  isEditingReflection = false;
 }
 
 function getDailyLog() {
@@ -11429,7 +11538,7 @@ Object.assign(window, {
   getDailyMealViewModel
 });
 
-function saveCurrentDailyLog({ generateReflection = true, saveSource = "reflection" } = {}) {
+function saveCurrentDailyLog({ saveSource = "reflection" } = {}) {
   document.querySelector("#saveStatus").textContent = "";
   if (!prepareRecordingDateForSave()) return;
   const storageState = getDailyLogStorageState();
@@ -11442,16 +11551,18 @@ function saveCurrentDailyLog({ generateReflection = true, saveSource = "reflecti
     return;
   }
 
-  if (generateReflection) {
-    appState.generatedReflection = ensureReflectionSignature(appState.generatedReflection || buildReflection());
+  if (saveSource === "reflection" && !appState.generatedReflection.trim()) {
+    document.querySelector("#saveStatus").textContent = t("reflectionPlaceholder");
+    return;
   }
 
-  const row = buildDailyLogRow({
-    generateReflection,
-    includeReflectionRoot: saveSource === "reflection"
-  });
+  const row = buildDailyLogRow({ includeReflectionRoot: saveSource === "reflection" });
   const rows = storageState.records;
   const existingIndex = rows.findIndex((item) => item.Date === row.Date);
+  const invalidate = reflectionSourceChanged(row, existingIndex >= 0 ? saveSource : "reflection");
+  if (invalidate && saveSource === "reflection") {
+    copyDailyLogFields(row, rows[existingIndex] || {}, reflectionLogFields);
+  }
 
   if (existingIndex >= 0) {
     const shouldReplace = confirm(t("replaceConfirm"));
@@ -11464,20 +11575,29 @@ function saveCurrentDailyLog({ generateReflection = true, saveSource = "reflecti
     rows.push(row);
   }
 
-  if (!saveCurrentForm({ generateReflection: false })) return;
-  if (!setDailyLog(rows, { expectedRawValue: storageState.rawValue })) return;
+  // Retain the existing draft-first write order. A failed log write must leave
+  // the preview intact, including in the draft, unless another writer intervened.
+  if (!saveCurrentForm({ omitPreview: invalidate })) return;
+  if (!setDailyLog(rows, { expectedRawValue: storageState.rawValue })) {
+    if (invalidate) saveCurrentForm({ expectedRawValue: serializeCurrentForm(true) });
+    return;
+  }
+  if (invalidate) {
+    stopReflectionGeneration();
+    appState.generatedReflection = "";
+  }
   resetTodayInputStep();
   document.querySelector("#saveStatus").textContent = t("savedDailyLog");
   syncUI();
 }
 
 function saveToDailyLog() {
-  saveCurrentDailyLog({ generateReflection: true, saveSource: "reflection" });
+  saveCurrentDailyLog({ saveSource: "reflection" });
 }
 
 function saveTodayLog({ source = "today_1" } = {}) {
   const saveSource = source === "today_2" ? "mind_note" : "today_signals";
-  saveCurrentDailyLog({ generateReflection: false, saveSource });
+  saveCurrentDailyLog({ saveSource });
 }
 
 function clearDailyLog() {

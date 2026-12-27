@@ -85,6 +85,7 @@ Field Review Slice A, future Field Review Companion, timeframe-aware review, v2 
 - [MHB_LIVING_OVERVIEW_EXPERIENCE_V0_1.md](MHB_LIVING_OVERVIEW_EXPERIENCE_V0_1.md) — O3-A integrated Overview, transient context, evidence disclosure, mobile measurements and release review.
 - [MHB_LIVING_OVERVIEW_EVIDENCE_EXPLORATION_V0_1.md](MHB_LIVING_OVERVIEW_EVIDENCE_EXPLORATION_V0_1.md) — O3-B claim evidence, localized dates, denominator audit, independent exploration and O4 review samples.
 - [MHB_LIVING_OVERVIEW_EXPERIENCE_SIMPLIFICATION_V0_1.md](MHB_LIVING_OVERVIEW_EXPERIENCE_SIMPLIFICATION_V0_1.md) — O4-A design and O4-B implementation of topic colors, reversible reading and exploration through evidence. Physical acceptance remains open.
+- [MHB_DAILY_REFLECTION_INVALIDATION_V0_1.md](MHB_DAILY_REFLECTION_INVALIDATION_V0_1.md) — D-R1 explicit generation, source-aware preview invalidation, edit protection and the limits of draft provenance.
 - [MHB_LIVING_OVERVIEW_PERIOD_REFLECTION_DISCOVERY_V0_1.md](MHB_LIVING_OVERVIEW_PERIOD_REFLECTION_DISCOVERY_V0_1.md) — Current row selection, evidence semantics, mobile measurements and proposed period composer for owner review.
 - [FIELD_REVIEW_SLICE_A_RULE_BASED.md](FIELD_REVIEW_SLICE_A_RULE_BASED.md) - Locks MHB 2.0 Slice A as rule-based Daily_Log review and documents the current bounded Signal Engine relationship layer.
 - [SIGNAL_ENGINE_CORRELATION_REFERENCE.md](SIGNAL_ENGINE_CORRELATION_REFERENCE.md) - Locks conservative Pearson correlation interpretation bands for Signal Engine before the future Meaning Voice Matrix.
