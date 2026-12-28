@@ -64,7 +64,7 @@ Latest refinements include:
 - current-reading indicator, light read progress, left/right navigation grammar, and related-room transition cards for Guided Field Rooms
 - Field Review remains local-first, read-only, non-medical, non-chatbot, and non-LLM
 - Signal Engine for bounded numeric-to-numeric relationship review from `Daily_Log`, now shown as top relationship rows with semantic pair accents, a deterministic NuTuenSai Meaning Dictionary, raw column audit lines, pair-specific `MHB · NuTuenSai` meaning details, and a Gentle Next Observation layer, with no LLM, chart, matrix, or category mapping
-- Profile for optional name, Thai form of address and Thai Reflection closing style
+- Profile for optional name, Thai form of address, Thai Reflection closing style and previous-day awareness
 - profile-aware Today/Hydration welcome text that uses only saved display name and address style
 - optional `User_Intention_Profile` workbook sheet, exported only when a saved profile exists and imported only after preview + human confirmation
 - `Practice_Note` for a short practice note, good action, or wholesome context, stored in `Daily_Log` and duplicated in `Practice_Context_JSON.note`
@@ -87,7 +87,7 @@ The app currently has five main views:
 - `Today`: signals for the displayed recording date, hydration, drinks, load/recovery, sleep, energy, mind state, Practice Context and Mind Note
 - `Reflection/NuTuenSai`: explicit generation, read-only review and optional save
 - `Overview` offers a transient reading of saved Daily Log records. Explore your data appears at the end of the supporting evidence.
-- `Profile`: optional local name, address and Thai Reflection closing style
+- `Profile`: optional local name, address, Thai Reflection closing style and Gentle Yesterday Context
 - `About`: Record, Reflect and Understand, system disclosure, local data ownership, language, theme and Open Welcome. Language and theme can also be changed directly from Welcome.
 
 The three experiences Record, Reflect and Understand can each be used independently. Today’s Living Balance uses the currently displayed form, while the status line reports existing saved Daily Log layers. Each of seven visual layers appears only when its own input exists. There is no combined score. The four Daily Signal cards show the existing three-dot availability state and concise current-form values; their empty, partial and complete states describe input presence only. Mind Note shows your own text, and the existing edit and explicit Save actions remain authoritative.
@@ -199,6 +199,20 @@ The optional profile in this browser contains a preferred name, Thai form of add
 Previously recorded birth date/year, User Context Note and Do Not Assume Note remain stored and may be included in the existing `User_Intention_Profile` workbook sheet. The current interface does not collect these fields or use them to interpret the user's context. A compact explanation preserves the underlying MSxAI principle. Save and Clear personalization preserve older fields. Delete entire saved profile explicitly removes the local profile, including earlier context; previously saved logs, meals, reflections and exported files remain. Workbook profile import continues to require separate confirmation for whole-profile replacement.
 
 See [Capability & UX Alignment](docs/design_notes/MHB_CAPABILITY_AND_UX_ALIGNMENT_V0_1.md) for the current capability matrix.
+
+### Gentle Yesterday Context
+
+In **Profile → Awareness from the previous day**, choose what you want to see above Daily Reflection. The default is **Off**. The Welcome notice is informational. **Got it** and **Dismiss** close it, and **About → Gentle Yesterday Context** keeps it available.
+
+- **Auto** highlights positive recorded water up to 1,500 ml and activity load of 6 or more MHB points.
+- **Custom** lets you choose one or both topics. Keep the MHB water rule or choose **My target**. A positive recorded amount must be strictly below your target to appear. Targets range from 500 to 4,000 ml in 250 ml steps. Activity load uses the same fixed rule.
+- Select **Save awareness settings** to apply your choice. The saved mode remains in use while you edit. **Discard changes** restores it. Open **Where do these guidelines come from?** to explore the rules and sources.
+
+In **Reflection**, the strip uses only matching Daily Log entries saved for the calendar day immediately before the selected recording date. A gap stays a gap. **Why am I seeing this?** shows the date, recorded value and rule or personal target. The strip is separate from the reading you generate with the Orb and choose to save.
+
+Recorded water may cover only part of the day. Load points describe activities recorded in MHB. These observations cannot establish hydration, fatigue or recovery needs. Your target is a personal comparison. An empty space offers no health assessment.
+
+To pause, save **Off**. To remove the preference and remembered choices, choose **Forget awareness settings** and confirm. Clearing your name, address and tone leaves awareness settings intact. Deleting the entire saved profile also removes them. Awareness settings stay in this browser and are excluded from Excel export and import. A workbook is only a partial backup.
 
 ## Features
 
@@ -337,7 +351,8 @@ Thai documentation, field notes, and original design context remain available in
 
 ## Version History / Design Trace
 
-- **Gentle Update Notice v0.1** gives returning users a brief update on Welcome. Choose Got it or Dismiss to hide it on this browser, or start recording immediately. About → What’s new in MHB keeps the current note available. PWA shell `v0.1.12`.
+- **Gentle Yesterday Context** adds optional previous-day water and activity context above Daily Reflection and a dedicated Profile Save. The current notice is available in Thai, English and Simplified Chinese. PWA shell `v0.1.24`.
+- **Gentle Update Notice v0.1** gives returning users a brief update on Welcome. Choose Got it or Dismiss to hide it on this browser, or start recording immediately. About keeps the current note available. The original notice used PWA shell `v0.1.12`.
 - **P1.8-lite — Cross-device Continuity Guidance**: clarifies that after importing a workbook, users can use Restore Today’s Log to continue the selected day in Current Form. Restore and import behavior are unchanged; PWA shell advances to `v0.1.11`.
 - **P1.6.1 — Human-readable Data Guidance**: simplifies the privacy explanation and daily data guide while preserving expanded technical and Excel limitations. Product v2.5 is unchanged; the PWA shell is `v0.1.9`.
 - **P1.7 — Inclusive Activity & Load Coverage**: adds general work and exercise choices using each category’s existing mean score. Existing load rules and data contracts remain unchanged; shell is `v0.1.10`.

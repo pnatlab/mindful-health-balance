@@ -1,5 +1,6 @@
 # Mindful Health Balance Design Notes
 
+- [MHB_GYC_RELEASE_COMMUNICATION_V0_1.md](MHB_GYC_RELEASE_COMMUNICATION_V0_1.md) — GYC-E.3 localized Welcome and About notice, public guides, consent isolation, offline verification and 2026 closing checkpoint.
 - [MHB_GYC_FINAL_EXPERIENCE_REFINEMENT_V0_1.md](MHB_GYC_FINAL_EXPERIENCE_REFINEMENT_V0_1.md) — GYC-E.2 Profile status and consent clarity, sparse-day evidence audit, localized comparisons and offline upgrade verification.
 - [MHB_GYC_REFLECTION_SURFACE_V0_1.md](MHB_GYC_REFLECTION_SURFACE_V0_1.md) — GYC-D read-only Reflection strip, explicit reconfirmation of C.2 settings, exact-date evidence, offline verification and GYC-E review.
 - [MHB_GYC_PREFERENCE_PERSISTENCE_CONSENT_V0_1.md](MHB_GYC_PREFERENCE_PERSISTENCE_CONSENT_V0_1.md) — GYC-C.2 production Profile, explicit local Save, version and conflict handling, worker transition recovery and offline verification. The original Save covered configuration only.

@@ -1,8 +1,11 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
 const { syntheticApp } = require('./helpers/syntheticApp');
+const { createStore, key: awarenessKey } = require('../js/awarenessPreferences');
+const { copy } = require('../js/awarenessProfile');
 
 const key = 'mindfulHealthReleaseNotice';
+const noticeId = 'gentle-yesterday-context-introduction';
 const returning = {
   mindfulHealthTheme: 'light',
   mindfulHealthDailyLog: JSON.stringify([{ Date: '2026-10-31', Water_ml: 500 }]),
@@ -35,6 +38,7 @@ for (const action of ['acknowledgeRelease', 'dismissRelease']) {
     f.listeners['#' + action + ':click']();
     assert.equal(f.node('#welcomeRelease').hidden, true);
     assert.deepEqual(f.writes, [key]);
+    assert.equal(f.values.has(awarenessKey), false);
     for (const [name, value] of Object.entries(returning)) {
       assert.equal(f.values.get(name), value);
     }
@@ -49,18 +53,20 @@ for (const action of ['acknowledgeRelease', 'dismissRelease']) {
 
 test('all locales provide concise release content for Welcome and About', () => {
   const f = syntheticApp();
-  assert.equal(f.run('releaseNotice.id'), 'living-overview-introduction');
+  assert.equal(f.run('releaseNotice.id'), noticeId);
+  const titles = { th: 'การใส่ใจจากวันก่อน', en: 'Gentle Yesterday Context', zh: '轻轻回看前一天' };
   for (const language of ['th', 'en', 'zh']) {
     f.run(`currentLanguage = '${language}'`);
     const note = f.run('releaseNotice[currentLanguage]');
     assert.ok(note.description && note.highlights.length === 3);
-    assert.match(note.highlights.join(' '), /7|14|30|7、14/);
-    assert.match(note.highlights.join(' '), /Auto/);
-    assert.match(note.highlights.join(' '), /Today|วันนี้|今天/);
-    assert.match(note.highlights.join(' '), /Mind Note/);
-    assert.match(note.highlights.join(' '), /Orb|วงกลม|圆球/);
-    assert.match(note.highlights.join(' '), /save|บันทึก|保存/);
-    assert.match(note.highlights.join(' '), /read-only|อ่านอย่างเดียว|只读/);
+    assert.equal(f.run('translations[currentLanguage].releaseTitle'), titles[language]);
+    const labels = copy[language];
+    for (const field of ['off', 'auto', 'custom', 'save']) {
+      assert.ok(note.highlights[0].includes(labels[field]));
+    }
+    assert.match(note.highlights[1], /MHB/);
+    assert.match(note.highlights[1], /water target|เป้าหมายน้ำ|饮水目标/);
+    assert.match(note.highlights[2], /day before your selected date|วันก่อนวันที่เลือก|所选日期前一天/);
     for (const label of ['firstWelcomeTitle', 'releaseTitle', 'releaseAcknowledge', 'releaseDismiss']) {
       assert.ok(f.run(`translations[currentLanguage].${label}`));
     }
@@ -74,9 +80,30 @@ test('the new notice replaces an earlier ID locally without changing personal re
   assert.equal(f.values.get(key), 'same-day-restore-guide');
   f.writes.length = 0;
   f.listeners['#acknowledgeRelease:click']();
-  assert.equal(f.values.get(key), 'living-overview-introduction');
+  assert.equal(f.values.get(key), noticeId);
   for (const [name, value] of Object.entries(returning)) {
     assert.equal(f.values.get(name), value);
   }
   assert.deepEqual(f.writes, [key]);
+});
+
+test('Living Overview acknowledgment allows the new notice without altering confirmed awareness', () => {
+  const confirmed = JSON.stringify({
+    schemaVersion: 1, policyVersion: '0.1', mode: 'custom', revision: 2, reflectionConsent: true,
+    custom: { water: { choice: 'target', targetMl: 2000 } }
+  });
+  for (const action of ['acknowledgeRelease', 'dismissRelease']) {
+    const f = openWelcome({ ...returning, [key]: 'living-overview-introduction', [awarenessKey]: confirmed });
+    const store = createStore(() => f.storage);
+    assert.equal(f.node('#welcomeRelease').hidden, false);
+    const before = store.read().effective;
+    assert.equal(before.mode, 'custom');
+    f.writes.length = 0;
+    f.listeners['#' + action + ':click']();
+    assert.deepEqual(f.writes, [key]);
+    assert.equal(f.values.get(key), noticeId);
+    assert.equal(f.values.get(awarenessKey), confirmed);
+    assert.deepEqual(store.read().effective, before);
+    assert.equal(openWelcome(Object.fromEntries(f.values)).node('#welcomeRelease').hidden, true);
+  }
 });

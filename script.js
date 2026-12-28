@@ -54,29 +54,29 @@ let excelImportGeneration = 0;
 
 // Change the ID only when publishing a meaningful announcement.
 const releaseNotice = {
-  id: "living-overview-introduction",
+  id: "gentle-yesterday-context-introduction",
   th: {
-    description: "กลับมาทบทวนบันทึกที่ผ่านมาได้ใน Living Overview และเลือกจังหวะสะท้อนวันนี้ด้วยตัวเอง",
+    description: "บันทึกวันก่อนอาจช่วยให้เราสังเกตจังหวะของวันนี้ได้มากขึ้น",
     highlights: [
-      "เลือกทบทวน 7, 14 หรือ 30 บันทึกล่าสุดที่เข้าเกณฑ์ หรือดูบันทึกที่เข้าเกณฑ์ทั้งหมด พร้อมเลือกหัวข้อหรือใช้ Auto",
-      "อ่านภาพสะท้อนอย่างอ่อนโยน ดูข้อมูลประกอบเมื่ออยากรู้เพิ่ม และเลือกสำรวจเครื่องมือวิเคราะห์ได้",
-      "Reflection ประจำวันจะสร้างเมื่อคุณกด Orb เท่านั้น ข้อความอ่านอย่างเดียว หากข้อมูลต้นทางที่เกี่ยวข้องเปลี่ยนหลังบันทึก ให้แก้ที่วันนี้หรือ Mind Note แล้วกด Orb เพื่อสร้างใหม่ คุณเลือกได้ว่าจะบันทึกหรือไม่"
+      "ค่าเริ่มต้นคือปิด หากต้องการเปิด ให้เลือกอัตโนมัติหรือกำหนดเองในโปรไฟล์ แล้วกดบันทึกการตั้งค่าการใส่ใจ",
+      "โหมดกำหนดเองให้คุณเลือกดูน้ำที่บันทึก คะแนนโหลดกิจกรรมของ MHB หรือทั้งสองอย่าง และตั้งเป้าหมายน้ำได้",
+      "เหนือคำสะท้อนรายวัน คุณจะเห็นบันทึกที่ตรงเกณฑ์จากวันก่อนวันที่เลือก กด “ทำไมจึงแสดงข้อความนี้?” เพื่อดูที่มา"
     ]
   },
   en: {
-    description: "Living Overview offers a gentler way to look back, while Daily Reflection stays in your hands.",
+    description: "Yesterday’s notes can help you notice your pace today.",
     highlights: [
-      "Review your latest 7, 14, or 30 eligible saved records, or all available records. Choose a focus or use Auto.",
-      "Read a gentle reflection, open its supporting evidence if you wish, or explore the existing analysis tools.",
-      "Daily Reflection is created only when you press the Orb, and its text is read-only. After a relevant saved source change, update Today or Mind Note and press the Orb to generate again. Saving is your choice."
+      "Off by default. In Profile, choose Auto or Custom, then select Save awareness settings.",
+      "In Custom, choose recorded water, MHB activity load points, or both. Set your own water target if you like.",
+      "Above Daily Reflection, see matches from the saved log for the day before your selected date. Open “Why am I seeing this?” for details."
     ]
   },
   zh: {
-    description: "Living Overview 让回顾过往记录更轻松；每日反思仍由你决定何时开始。",
+    description: "回看昨天的记录，也许能帮你留意今天的节奏。",
     highlights: [
-      "可回顾最近 7、14 或 30 条符合条件的记录，也可查看全部记录；选择主题或使用 Auto。",
-      "阅读温和、以记录为依据的反思；按需查看相关证据，或继续探索现有分析工具。",
-      "每日反思只会在你主动点击圆球后生成，生成的内容为只读。相关记录保存后有变更时，可在“今天”或 Mind Note 修改，再点击圆球重新生成。是否保存由你决定。"
+      "默认关闭。想开启时，在个人设置中选择自动或自定义，再点击“保存关注设置”。",
+      "自定义模式下，可选择饮水记录、MHB 活动负荷评分或两者，也可以自己设定饮水目标。",
+      "每日反思上方会显示所选日期前一天已保存且符合条件的记录。展开“为什么显示这些内容？”即可查看依据。"
     ]
   }
 };
@@ -569,7 +569,7 @@ const translations = {
     welcomeKicker: "PNAT2026 HEALTH BALANCE",
     welcomeTitle: "ยินดีต้อนรับกลับมา",
     firstWelcomeTitle: "ยินดีต้อนรับ",
-    releaseTitle: "Living Overview — มองเห็นสมดุลในระยะยาว",
+    releaseTitle: "การใส่ใจจากวันก่อน",
     releaseAcknowledge: "รับทราบ",
     releaseDismiss: "ปิดประกาศ",
     welcomeSubtitle: "ดูแลคนอื่นมาเยอะแล้ว\nอย่าลืมดูแลตัวเองด้วยน๊าา",
@@ -1809,7 +1809,7 @@ const translations = {
     welcomeKicker: "PNAT2026 HEALTH BALANCE",
     welcomeTitle: "Welcome back,",
     firstWelcomeTitle: "Welcome",
-    releaseTitle: "Living Overview — A wider view of your days",
+    releaseTitle: "Gentle Yesterday Context",
     releaseAcknowledge: "Got it",
     releaseDismiss: "Dismiss",
     welcomeSubtitle: "You have cared for many things today.\nDon't forget to care for yourself too.",
@@ -3049,7 +3049,7 @@ const translations = {
     welcomeKicker: "PNAT2026 HEALTH BALANCE",
     welcomeTitle: "欢迎回来",
     firstWelcomeTitle: "欢迎",
-    releaseTitle: "Living Overview — 温和看见更长远的日常",
+    releaseTitle: "轻轻回看前一天",
     releaseAcknowledge: "知道了",
     releaseDismiss: "关闭通知",
     welcomeSubtitle: "今天你已经照顾了很多事情。\n也别忘了温柔地照顾自己。",

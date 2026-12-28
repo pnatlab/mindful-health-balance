@@ -98,7 +98,7 @@ After Welcome, the app is organized into five main views:
 - After you save changed daily signals or Mind Note, the generated reading returns to the **Reflect** orb. Press it to read the updated information. Saving the same information keeps the reading. Source saves preserve previously edited drafts and the reflection already in Daily Log. This also works after reopening the app. Older drafts with an uncertain origin stay in place. To start again, choose **Clear Reflection**, then **Reflect**.
 - Open **Overview** and choose the latest 7, 14 or 30 saved records, or all eligible records. The date range shows when you recorded them. Several entries can share a date. Choose a focus and press **Reflect**. Auto starts with topics supported on more dates. Open **What shaped this reflection?** for the counts and limits behind the reading. A change to the selection or saved data clears the reading. You can generate it again.
 - Press **Close reflection** to fold the evidence and return to the orb. Press **Reflect** again to reopen the same reading if its context still matches. The color follows your chosen topic. At the end of **What shaped this reflection?**, choose **Explore your data** for Local Field Review, Guided Field Rooms and Signal Engine. **Log & Excel** remains available from Overview.
-- `Profile` for optional name, form of address and Thai Reflection closing style
+- `Profile` for optional name, form of address, Thai Reflection closing style and previous-day awareness
 - `About` for the Record, Reflect and Understand introduction, system disclosures, language, theme and Open Welcome
 
 Living Balance shows the selected date’s current form: water, drinks, sleep, activities, energy, mind and practice. Each entered dimension has its own visual layer and readable value. Blank dimensions remain unentered, and the Daily Log line reports previously saved layers for that date. Mind Note previews your own words, identifies text that matches the saved note, and opens the existing editor. Save explicitly when ready. Record, Reflect and Understand may be used independently.
@@ -110,6 +110,20 @@ Switching views does not reset current inputs and does not delete saved Daily Lo
 Choose a preferred name, Thai form of address (`senior_name`, `polite_name`, `name_only`) and optional closing tone. The greeting preview uses your name and form of address. Switch to Thai to compare the Daily Reflection and Living Overview endings before saving. Default adds no ending. Concise adds a short ending and keeps the full reading. After Save, the next Thai reading you create uses your choice. English and Chinese readings keep their usual wording.
 
 Earlier birth date/year, context and boundary notes remain in browser storage and may be included in `User_Intention_Profile` when exporting a workbook. They are not collected in the current form or interpreted by the app. Save and Clear name, address and tone preserve these older fields. Delete entire saved profile removes the local profile after confirmation; prior Daily Logs, Meals, Reflection text and exported workbooks remain. Optional external AI review requires the user to share the workbook separately.
+
+### Gentle Yesterday Context
+
+**Profile → Awareness from the previous day** lets you choose what to notice before Daily Reflection. It starts **Off**. Choosing **Got it** or **Dismiss** on Welcome only closes the update notice. You can read it again in **About → Gentle Yesterday Context**.
+
+- **Auto** uses both MHB rules. It highlights recorded water above zero and up to 1,500 ml, or activity load of at least 6 MHB points.
+- **Custom** lets you choose water, activity load, or both. For water, use the MHB rule or choose **My target**. The app highlights positive recorded amounts strictly below your target. For example, 1,800 ml appears with a 2,000 ml target, while 2,000 ml does not. You can select 500–4,000 ml in 250 ml steps. Load keeps the same rule.
+- Choose **Save awareness settings** to confirm. Until then, the mode shown next to **In use** still applies. **Discard changes** restores your saved choices. For the rules and sources, open **Where do these guidelines come from?**
+
+Open **Reflection**. Above the heading, MHB shows matching saved Daily Log entries from exactly one calendar day before the selected recording date. For 1 January it checks 31 December. If that day has no saved record, MHB skips the strip. Open **Why am I seeing this?** to see the source date, recorded value and comparison. The strip works independently of the Orb and stays separate from the generated and saved reading.
+
+Recorded water can cover only part of the day. MHB load points describe recorded activities. Neither establishes hydration, fatigue or recovery needs. Your target is a personal comparison, not medical advice. An absent strip tells you nothing about your health.
+
+To pause, select **Off** and **Save awareness settings**. To remove the saved settings and remembered Custom choices, choose **Forget awareness settings** and confirm. The name, address and tone controls are separate. Deleting the entire saved profile also removes awareness settings. These settings stay in this browser. Excel cannot back them up or restore them. Importing a log keeps your choices and updates the records available for comparison.
 
 Starting in v1.9.2 — Today Input Step Flow, `Clear Current Form` appears only on Today’s Signals 1/2. Today’s Signals 1/2 and Mind Note 2/2 now include `Save to Daily Log`, so you can save the Daily Log without visiting Reflection first. Going to Reflection/NuTuenSai is navigation only; it does not save data.
 
