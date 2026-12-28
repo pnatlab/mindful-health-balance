@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "mhb-app-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v0.1.20`;
+const CACHE_NAME = `${CACHE_PREFIX}v0.1.21`;
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -40,7 +40,11 @@ const SHELL_ASSETS = [
   "./js/pwa.js",
   "./js/livingOverviewEvidence.js",
   "./js/livingOverviewReflection.js",
-  "./script.js"
+  "./js/config/awarenessPolicy.js",
+  "./js/yesterdayContext.js",
+  "./js/awarenessPreferences.js",
+  "./script.js",
+  "./js/awarenessProfile.js"
 ];
 
 const workerScope = new URL(self.registration.scope);

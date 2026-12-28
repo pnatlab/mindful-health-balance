@@ -404,8 +404,8 @@ test("standalone loading and evaluation touch no storage, network, DOM, timers o
   const result = sandbox.window.MHBYesterdayContext.evaluateYesterdayContext(input);
   assert.deepEqual(JSON.parse(JSON.stringify(result)), evaluateYesterdayContext(input));
   assert.deepEqual(accesses, []);
-  for (const file of ["index.html", "sw.js", "script.js"]) {
+  for (const file of ["script.js", "js/awarenessProfile.js", "js/awarenessPreferences.js"]) {
     const source = fs.readFileSync(path.join(__dirname, "..", file), "utf8");
-    assert.doesNotMatch(source, /awarenessPolicy|yesterdayContext|MHBAwarenessPolicy|MHBYesterdayContext/);
+    assert.doesNotMatch(source, /evaluateYesterdayContext|previousCalendarDate/);
   }
 });

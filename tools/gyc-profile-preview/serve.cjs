@@ -8,23 +8,14 @@ const read = file => fs.readFileSync(path.join(root, file));
 
 function previewAssets() {
   const original = read("index.html").toString();
-  const panel = read("tools/gyc-profile-preview/profile.html").toString();
-  const anchor = '<aside class="intention-context-trace"';
-  if (!original.includes(anchor)) throw new Error("Profile placement has changed");
   const html = original
     .replace(/<script async src="https:\/\/cdn\.sheetjs\.com\/[^"]+"><\/script>/, "")
     .replace('<script defer src="js/pwa.js"></script>', "")
-    .replace('<link rel="manifest" href="./manifest.webmanifest">', "")
-    .replace("</head>", `  <link rel="stylesheet" href="tools/gyc-profile-preview/profile.css">
-  <script defer src="js/config/awarenessPolicy.js"></script>
-  <script defer src="js/yesterdayContext.js"></script>
-  <script defer src="tools/gyc-profile-preview/profile.js"></script>
-</head>`)
-    .replace(anchor, panel + anchor);
+    .replace('<link rel="manifest" href="./manifest.webmanifest">', "");
 
   const assets = new Map([["/index.html", { type: "text/html", body: html }]]);
   const types = { ".css": "text/css", ".js": "text/javascript", ".png": "image/png" };
-  for (const [, file] of html.matchAll(/(?:src|href)="((?:js\/|assets\/|tools\/gyc-profile-preview\/|script\.js|style\.css)[\w./-]*)"/g)) {
+  for (const [, file] of html.matchAll(/(?:src|href)="((?:js\/|assets\/|script\.js|style\.css)[\w./-]*)"/g)) {
     const type = types[path.extname(file)];
     if (type && !file.includes("..")) assets.set("/" + file, { type, body: read(file) });
   }

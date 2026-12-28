@@ -27,7 +27,11 @@ function syntheticApp(options = {}) {
       if (failures.ignore === key) return;
       writes.push(key); values.set(key, String(value));
     },
-    removeItem(key) { if (failures.write === '*') throw Error('synthetic storage unavailable'); writes.push(key); values.delete(key); }
+    removeItem(key) {
+      if (failures.write === '*' || failures.write === key) throw Error('synthetic storage unavailable');
+      writes.push(key);
+      if (failures.ignore !== key) values.delete(key);
+    }
   };
   const nodes = new Map();
   function node(selector) {

@@ -104,14 +104,15 @@ const translations = {
     profileToneFriendly: "เป็นเพื่อน",
     profileToneMindful: "ภาวนาเบา ๆ",
     profileGreetingPreview: "ตัวอย่างคำทักทาย: {greeting}",
-    profileSave: "บันทึก",
+    profileSave: "บันทึกชื่อ คำเรียก และโทน",
     profileClearPersonalization: "ล้างชื่อ คำเรียก และโทน",
     profileContextTitle: "พื้นที่สำหรับบริบทของคุณ",
     profileContextTrace: "MindfulSystem × AI ให้ความสำคัญกับบริบทที่มนุษย์เลือกบอกและเคารพขอบเขตที่มนุษย์กำหนด MHB ใช้กฎและข้อมูลที่บันทึกไว้เพื่อช่วยทบทวน การตีความบริบทส่วนตัวเพิ่มเติมยังไม่ได้เปิดใช้งาน",
     profileStoredDataNote: "ข้อมูลโปรไฟล์ที่เก็บไว้ก่อนหน้านี้ยังคงอยู่และอาจรวมอยู่ในไฟล์ Excel ที่ส่งออก",
     profileDeleteAll: "ลบโปรไฟล์ทั้งหมดที่บันทึกไว้",
     profileClearConfirm: "ล้างชื่อ คำเรียก และโทนในเครื่องนี้ไหม? บริบทเดิมและบันทึกสุขภาพจะยังอยู่",
-    profileDeleteConfirm: "ลบโปรไฟล์ทั้งหมดในเครื่องนี้ รวมถึงบริบทที่เคยเก็บไว้ไหม? Daily Log มื้ออาหาร Reflection ที่บันทึกแล้ว และไฟล์ที่ส่งออกไปแล้วจะยังอยู่",
+    profileDeleteConfirm: "ลบโปรไฟล์ทั้งหมดในเครื่องนี้ รวมถึงบริบทเดิมและการตั้งค่าการใส่ใจไหม? Daily Log มื้ออาหาร Reflection ที่บันทึกแล้ว และไฟล์ที่ส่งออกไปแล้วจะยังอยู่",
+    profileDeletePartial: "ลบการตั้งค่าการใส่ใจแล้ว แต่ยังยืนยันการลบโปรไฟล์ส่วนอื่นไม่ได้",
     profileUnreadable: "อ่านโปรไฟล์เดิมไม่สำเร็จ จึงหยุดการแก้ไขไว้ก่อน สามารถเลือกลบโปรไฟล์ทั้งหมดได้เมื่อพร้อม",
     profileWriteFailed: "ยังยืนยันการบันทึกโปรไฟล์ไม่ได้ โปรดลองอีกครั้ง",
     profileSaved: "บันทึกการตั้งค่าการเรียกแล้วค่ะ",
@@ -1343,14 +1344,15 @@ const translations = {
     profileToneFriendly: "Friendly",
     profileToneMindful: "Mindful",
     profileGreetingPreview: "Today greeting (Thai): {greeting}",
-    profileSave: "Save",
+    profileSave: "Save name, address and tone",
     profileClearPersonalization: "Clear name, address and tone",
     profileContextTitle: "Space for Your Context",
     profileContextTrace: "MindfulSystem × AI values the context people choose to share and the boundaries they set. MHB uses recorded signals and local rules to support reflection. Extended personal-context interpretation is currently inactive.",
     profileStoredDataNote: "Previously saved profile details remain on this device and may be included in exported Excel files.",
     profileDeleteAll: "Delete entire saved profile",
     profileClearConfirm: "Clear name, form of address and tone on this device? Previously stored context and health records will remain.",
-    profileDeleteConfirm: "Delete the entire local profile, including previously stored context? Saved Daily Log, Meals, Reflections and exported files will remain.",
+    profileDeleteConfirm: "Delete the entire local profile, including stored context and awareness settings? Saved Daily Log, Meals, Reflections and exported files will remain.",
+    profileDeletePartial: "Awareness settings removed. Deletion of the rest of your profile could not be confirmed.",
     profileUnreadable: "The existing profile could not be read. Profile edits are paused. You can explicitly delete the entire profile if you choose.",
     profileWriteFailed: "Profile save could not be confirmed. Please try again.",
     profileSaved: "Personalization saved.",
@@ -2582,14 +2584,15 @@ const translations = {
     profileToneFriendly: "友好",
     profileToneMindful: "正念",
     profileGreetingPreview: "今日问候（泰语）：{greeting}",
-    profileSave: "保存",
+    profileSave: "保存名字、称呼和语气",
     profileClearPersonalization: "清除名字、称呼和语气",
     profileContextTitle: "你的个人情境空间",
     profileContextTrace: "MindfulSystem × AI 重视人们主动分享的情境，并尊重他们设定的边界。MHB 使用已记录的信号和本地规则辅助反思。扩展个人情境解读目前未启用。",
     profileStoredDataNote: "此前保存的个人资料仍留在此设备上，可能包含在导出的 Excel 文件中。",
     profileDeleteAll: "删除已保存的全部个人资料",
     profileClearConfirm: "清除此设备上的名字、称呼和语气？此前保存的情境及健康记录将保留。",
-    profileDeleteConfirm: "删除此设备上的全部个人资料，包括此前保存的情境？已保存的 Daily Log、餐食、反思及已导出的文件将保留。",
+    profileDeleteConfirm: "删除此设备上的全部个人资料，包括此前保存的情境和关注设置？已保存的 Daily Log、餐食、反思及已导出的文件将保留。",
+    profileDeletePartial: "已删除关注设置，但无法确认其余个人资料是否已删除。",
     profileUnreadable: "无法读取原有个人资料，已暂停编辑。你可以主动选择删除全部个人资料。",
     profileWriteFailed: "无法确认个人资料已保存，请重试。",
     profileSaved: "个性化设置已保存。",
@@ -5151,10 +5154,14 @@ function writeProfileForm(profile = getDefaultUserIntentionProfile()) {
     setValue("#intentionBirthMonth", birthParts ? String(Number(birthParts[2])) : "");
     setValue("#intentionBirthYear", birthParts ? birthParts[1] : normalized.birthYear);
   }
-  const dataActions = document.querySelector("#intentionProfileDataActions");
-  if (dataActions) dataActions.hidden = !readStoredUserIntentionProfile().exists;
+  updateProfileDataActions();
   updateProfilePreview();
   renderTodayHydrationWelcome();
+}
+
+function updateProfileDataActions() {
+  const dataActions = document.querySelector("#intentionProfileDataActions");
+  if (dataActions) dataActions.hidden = !window.MHBAwarenessProfile?.hasSaved() && !readStoredUserIntentionProfile().exists;
 }
 
 function updateProfilePreview() {
@@ -5204,8 +5211,14 @@ function clearSavedUserIntentionProfileFromForm() {
 function deleteEntireUserIntentionProfileFromForm() {
   if (!confirm(t("profileDeleteConfirm"))) return;
   const status = document.querySelector("#intentionProfileStatus");
-  if (!clearUserIntentionProfile()) {
+  const awareness = window.MHBAwarenessProfile;
+  const hadAwareness = awareness?.hasSaved();
+  if (awareness && !awareness.forgetForProfileDelete()) {
     if (status) status.textContent = t("profileDeleteFailed");
+    return;
+  }
+  if (!clearUserIntentionProfile()) {
+    if (status) status.textContent = t(hadAwareness ? "profileDeletePartial" : "profileDeleteFailed");
     return;
   }
   writeProfileForm(getDefaultUserIntentionProfile());
@@ -6816,6 +6829,7 @@ function hideWelcome({ remember = true, instant = false } = {}) {
 	  updateViewPanels();
     if (view === "overview") refreshPeriod();
 	  if (view === "intention-profile") {
+	    window.MHBAwarenessProfile?.refresh();
 	    loadUserIntentionProfileIntoForm({ showMalformedNotice: true });
 	  }
 	  if (view === "field-review") {

@@ -8951,3 +8951,196 @@ body[data-theme="dark"] #periodGlass::after {
 .living-note summary::-webkit-details-marker { display: none; }
 .living-read-note::before { content: "▸ "; text-decoration: none; }
 .living-note details[open] .living-read-note::before { content: "▾ "; }
+
+/* Profile awareness settings */
+#awarenessPreview {
+  min-width: 0;
+  padding: 16px 18px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+#awarenessPreview[hidden],
+#awarenessPreview [hidden] {
+  display: none;
+}
+
+#awarenessPreview h3 {
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+#awarenessPreview .aw-note {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+#awNotice {
+  margin-top: 6px;
+  font-weight: 650;
+}
+
+#awarenessPreview fieldset {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+
+#awarenessPreview legend {
+  padding: 0;
+  font-weight: 650;
+  margin-bottom: 4px;
+}
+
+.aw-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+#awarenessPreview label:not(.field-label) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+#awarenessPreview label,
+#awarenessPreview summary,
+#awDiscard, #awForget {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.aw-modes label {
+  justify-content: center;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--button-bg);
+  padding: 6px;
+}
+
+.aw-modes label:has(:checked) {
+  background: var(--button-soft-bg);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+#awarenessPreview input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+
+#awWaterOptions {
+  display: grid;
+  gap: 10px;
+  padding: 4px 0 8px 24px;
+}
+
+#awWaterOptions .field-label {
+  min-width: 0;
+  gap: 4px;
+  font-weight: 600;
+}
+
+#awResult {
+  font-weight: 500;
+  line-height: 1.6;
+  padding: 10px 12px;
+}
+
+#awResult p + p,
+#awExplanation p + p {
+  margin-top: 6px;
+}
+
+.aw-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.aw-sources summary,
+#awDiscard, #awForget {
+  min-height: 44px;
+  padding: 10px 4px;
+  color: var(--text-main);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#awDiscard, #awForget {
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#awStatus {
+  font-weight: 600;
+}
+
+#awSave {
+  min-height: 44px;
+  white-space: normal;
+}
+
+#awarenessPreview button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+#awExplanation {
+  padding: 4px 4px 8px;
+}
+
+#awExplanation h4 {
+  margin: 18px 0 8px;
+  font-size: 1rem;
+}
+
+#awExplanation h4 + p {
+  font-weight: 650;
+}
+
+#awExplanation .aw-rule {
+  margin-top: 14px;
+  font-weight: 700;
+}
+
+#awExplanation a {
+  display: block;
+  padding-block: 10px;
+  min-height: 44px;
+  color: var(--text-main);
+  text-underline-offset: 3px;
+}
+
+#awarenessPreview :focus-visible {
+  outline: 3px solid var(--text-main);
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .aw-actions {
+    gap: 4px 12px;
+  }
+
+  #awSave {
+    width: 100%;
+  }
+
+  .aw-modes label {
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  #awarenessPreview {
+    padding: 14px;
+  }
+}

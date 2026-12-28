@@ -2,84 +2,37 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const vm = require("node:vm");
-const { syntheticApp } = require("./helpers/syntheticApp");
+const { setup, html, preview, source } = require("./helpers/awarenessProfile");
 const registry = require("../js/config/awarenessPolicy");
-const { resolveAwarenessPolicy } = require("../js/yesterdayContext");
 const { previewAssets } = require("../tools/gyc-profile-preview/serve.cjs");
-const { copy } = require("../tools/gyc-profile-preview/profile");
+const { copy } = require("../js/awarenessProfile");
 
-const html = previewAssets().get("/index.html").body;
-const preview = html.slice(html.indexOf('<section id="awarenessPreview"'), html.indexOf('<aside class="intention-context-trace"'));
-const source = fs.readFileSync(path.join(__dirname, "../tools/gyc-profile-preview/profile.js"), "utf8");
-
-// Exercise the real preview script using the app's synthetic Profile and a
-// minimal DOM for the separate controls. Browser tests cover native behavior.
-function setup(language = "en") {
-  const app = syntheticApp({ language, daily: "[]" });
-  app.useProductionProfileForm();
-  app.run("bindEvents(); loadUserIntentionProfileIntoForm()");
-  const { context, node, listeners } = app;
-  const panel = node("#awarenessPreview");
-  const radios = ["off", "auto", "custom"].map(value => ({ value, checked: false }));
-  const translated = Array.from(preview.matchAll(/data-aw="([^"]+)"/g), match => ({ dataset: { aw: match[1] } }));
-  panel.querySelector = node;
-  panel.querySelectorAll = selector => selector === "[data-aw]" ? translated : radios;
-  for (const selector of ["#awResult", "#awExplanation", "#awTarget"]) {
-    const element = node(selector);
-    element.replaceChildren = () => { element.children = []; };
-    element.append = child => element.children.push(child);
-    element.removeAttribute = name => { delete element.attributes[name]; };
-  }
-  context.document.documentElement = { lang: language === "zh" ? "zh-CN" : language };
-  context.document.createElement = tag => ({ tag });
-  context.MutationObserver = class {
-    constructor(callback) { app.translate = callback; }
-    observe() {}
-  };
-  const choices = [];
-  context.window.MHBAwarenessPolicy = registry;
-  context.window.MHBYesterdayContext = {
-    resolveAwarenessPolicy(input) {
-      const policy = resolveAwarenessPolicy(input);
-      choices.push(policy);
-      return policy;
-    },
-    evaluateYesterdayContext() { assert.fail("preview evaluated records"); }
-  };
-  context.fetch = () => assert.fail("preview fetched external data");
-  app.run("buildReflection = buildReflectionDisplay = readPeriod = () => { throw Error('Unexpected reading'); }");
-  app.failures.read = "*";
-  vm.runInContext(source, context);
-  listeners["DOMContentLoaded"]();
-  const change = () => listeners["#awarenessPreview:change"]();
-  const mode = value => {
-    radios.forEach(input => { input.checked = input.value === value; });
-    change();
-  };
-  const lines = id => node("#" + id).children.map(item => item.textContent);
-  return { ...app, mode, change, lines, choices, radios, translated };
-}
-
-test("the local preview adds one compact section after Profile actions and keeps production entry points separate", () => {
+test("production Profile and the local review server use the same awareness section and assets", () => {
   assert.ok(html.indexOf('id="saveIntentionProfile"') < html.indexOf('id="awarenessPreview"'));
   assert.equal(html.match(/id="awarenessPreview"/g).length, 1);
   assert.equal(preview.match(/type="radio"/g).length, 3);
   assert.equal(preview.match(/type="checkbox"/g).length, 2);
   assert.equal(preview.match(/<select /g).length, 2);
-  assert.equal(preview.match(/<button /g).length, 1);
+  assert.equal(preview.match(/<button /g).length, 3);
   assert.match(preview, /<details id="awSources">\s*<summary/);
   assert.match(preview, /role="status" aria-atomic="true"/);
   assert.match(preview, /aria-labelledby="awTitle"/);
   assert.match(preview, /aria-describedby="awResult"/);
   assert.doesNotMatch(preview, /<form|type="submit"|<input[^>]*name="(?!awMode)/);
-  assert.doesNotMatch(html, /cdn\.sheetjs|js\/pwa\.js|manifest\.webmanifest/);
-  assert.ok(html.indexOf("config/awarenessPolicy.js") < html.indexOf("js/yesterdayContext.js"));
-  assert.ok(html.indexOf("js/yesterdayContext.js") < html.indexOf("gyc-profile-preview/profile.js"));
-  for (const file of ["index.html", "script.js", "sw.js", "style.css"]) {
-    assert.doesNotMatch(fs.readFileSync(path.join(__dirname, "..", file), "utf8"), /awarenessPreview|gyc-profile-preview/);
+  const review = previewAssets().get("/index.html").body;
+  assert.ok(review.includes(preview));
+  assert.doesNotMatch(review, /cdn\.sheetjs|js\/pwa\.js|manifest\.webmanifest/);
+  const scripts = ["config/awarenessPolicy", "yesterdayContext", "awarenessPreferences", "awarenessProfile"];
+  let offset = 0;
+  for (const name of scripts) {
+    const asset = "js/" + name + ".js";
+    assert.ok(html.indexOf(asset) > offset);
+    offset = html.indexOf(asset);
+    assert.ok(review.includes(asset));
+    assert.ok(fs.readFileSync(path.join(__dirname, "../sw.js"), "utf8").includes(asset));
   }
-  assert.doesNotMatch(source, /localStorage|sessionStorage|evaluateYesterdayContext|getDailyLog|fetch\(|buildReflection|readPeriod/);
+  assert.doesNotMatch(html, /tools\/gyc-profile-preview/);
+  assert.doesNotMatch(source, /sessionStorage|evaluateYesterdayContext|getDailyLog|fetch\(|buildReflection|readPeriod/);
 });
 
 test("Off, Auto, empty Custom and the two independent switches resolve through the real engine", () => {
@@ -95,6 +48,7 @@ test("Off, Auto, empty Custom and the two independent switches resolve through t
   mode("custom");
   assert.equal(node("#awCustom").hidden, false);
   assert.equal(choices.at(-1).reason, "empty_custom");
+  assert.equal(node("#awSave").disabled, true);
   assert.deepEqual(lines("awResult"), [copy.en.empty]);
   node("#awLoad").checked = true;
   change();
@@ -112,6 +66,7 @@ test("Off, Auto, empty Custom and the two independent switches resolve through t
   node("#awWater").checked = false;
   change();
   assert.equal(choices.at(-1).reason, "empty_custom");
+  assert.equal(node("#awSave").disabled, true);
   assert.deepEqual(f.writes, []);
 });
 
@@ -132,6 +87,7 @@ test("the target menu uses registry steps and invalid values never substitute a 
     change();
     assert.equal(choices.at(-1).reason, "invalid_custom");
     assert.equal(target.attributes["aria-invalid"], "true");
+    assert.equal(node("#awSave").disabled, true);
     assert.deepEqual(lines("awResult"), [copy.en.invalidTarget]);
   }
   for (const value of expected.slice(1)) {
@@ -191,7 +147,7 @@ test("all locales present the same rule ownership, comparator, version and offli
   }
 });
 
-test("language changes preserve the draft and reset clears only the preview", () => {
+test("language changes preserve the draft and discard restores only awareness settings", () => {
   const f = setup("th");
   const { node, mode, change, lines, run } = f;
   node("#intentionDisplayName").value = "เมฆ";
@@ -210,8 +166,7 @@ test("language changes preserve the draft and reset clears only the preview", ()
   assert.ok(lines("awResult")[0].includes(copy.zh.userDeclaration));
   assert.equal(node("#awTarget").value, "2000");
   assert.equal(node("#awSources").open, true);
-  f.listeners["#awReset:click"]();
-  assert.equal(node("#awSources").open, false);
+  f.listeners["#awDiscard:click"]();
   assert.equal(node("#awTarget").value, "");
   assert.equal(node("#awWater").checked, false);
   assert.deepEqual(lines("awResult"), [copy.zh.inactive]);
@@ -221,7 +176,7 @@ test("language changes preserve the draft and reset clears only the preview", ()
   assert.deepEqual(f.writes, []);
 });
 
-test("Profile Save and Clear retain their own scope, and a new preview starts Off", () => {
+test("Profile Save and Clear retain their own scope, and an unsaved draft starts Off on reload", () => {
   const f = setup("th");
   const { node, mode, change, listeners, values, run } = f;
   const key = "mhb_user_intention_profile_v1";
