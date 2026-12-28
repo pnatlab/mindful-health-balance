@@ -1,5 +1,6 @@
 # Mindful Health Balance Design Notes
 
+- [MHB_GYC_PROFILE_POLICY_TRANSPARENCY_V0_1.md](MHB_GYC_PROFILE_POLICY_TRANSPARENCY_V0_1.md) — GYC-C.1 local Profile preview for water and activity load, temporary choices and offline explanations. Includes review instructions and verification.
 - [MHB_GYC_EVIDENCE_POLICY_ENGINE_V0_1.md](MHB_GYC_EVIDENCE_POLICY_ENGINE_V0_1.md) — GYC-B implements isolated water and load evaluation, explicit policy resolution, exact-date evidence and synthetic tests. Profile and Reflection integration await review.
 - [MHB_AWARENESS_POLICY_TRANSPARENCY_CONTRACT_V0_1.md](MHB_AWARENESS_POLICY_TRANSPARENCY_CONTRACT_V0_1.md) — GYC-A.1 proposes explicit awareness modes, independent evidence rules, offline Profile explanations and a staged water/load trial. Awaiting Human Owner and NuTuenSai review.
 - [MHB_GENTLE_YESTERDAY_CONTEXT_DISCOVERY_V0_1.md](MHB_GENTLE_YESTERDAY_CONTEXT_DISCOVERY_V0_1.md) — GYC-A research on prior-date evidence, candidate signals, localized language and Reflection placement. Pending review.
