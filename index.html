@@ -661,8 +661,11 @@
         <section id="awarenessPreview" class="glass-card intention-profile-card" aria-labelledby="awTitle" hidden>
           <header>
             <h3 id="awTitle" data-aw="title"></h3>
-            <p class="aw-note" data-aw="intro"></p>
-            <p id="awNotice" data-aw="notice"></p>
+            <div id="awNotice">
+              <p data-aw="intro"></p>
+              <p data-aw="notice"></p>
+              <p class="aw-note" data-aw="localOnly"></p>
+            </div>
           </header>
           <fieldset aria-describedby="awNotice">
             <legend data-aw="mode"></legend>

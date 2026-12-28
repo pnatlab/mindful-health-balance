@@ -13,6 +13,7 @@ const custom = {
   custom: { water: { choice: "target", targetMl: 2000 }, load: { choice: "app" } }
 };
 const saved = record => ({ values: { [key]: JSON.stringify(record) } });
+const inUse = (labels, mode) => labels.activeMode.replace("{mode}", labels[mode]);
 
 function chooseCustom(f) {
   f.mode("custom");
@@ -28,21 +29,42 @@ test("new and existing profiles start Off and only the dedicated Save establishe
     const f = setup("en", { values });
     const before = [...f.values];
     assert.equal(f.profile.effective().mode, "off");
-    assert.equal(f.statusText(), copy.en.missing);
+    assert.equal(f.statusText(), [copy.en.missing, inUse(copy.en, "off")].join("\n"));
     f.mode("auto");
     assert.equal(f.profile.effective().mode, "off");
-    assert.ok(f.statusText().includes(copy.en.dirty));
+    assert.equal(f.statusText(), [copy.en.dirty, inUse(copy.en, "off")].join("\n"));
     assert.deepEqual([...f.values], before);
     assert.deepEqual(f.writes, []);
     f.click("awSave");
     assert.deepEqual(JSON.parse(f.values.get(key)), auto);
     assert.equal(f.profile.effective().mode, "auto");
-    assert.ok(f.statusText().includes(copy.en.saved));
+    assert.equal(f.statusText(), [copy.en.saved, inUse(copy.en, "auto")].join("\n"));
     assert.equal(f.node("#awSave").disabled, true);
     f.click("awSave");
     assert.deepEqual(f.writes, [key]);
     assert.equal(f.values.get(profileKey), values[profileKey]);
     assert.equal(setup("en", saved(auto)).profile.effective().mode, "auto");
+  }
+});
+
+test("localized status separates the action from the confirmed mode, including a failed change", () => {
+  for (const language of ["th", "en", "zh"]) {
+    const labels = copy[language];
+    const f = setup(language, saved(auto));
+    assert.equal(f.statusText(), inUse(labels, "auto"));
+    chooseCustom(f);
+    assert.equal(f.statusText(), [labels.dirty, inUse(labels, "auto")].join("\n"));
+    f.failures.write = key;
+    f.click("awSave");
+    assert.equal(f.statusText(), [labels.failed, inUse(labels, "auto")].join("\n"));
+    f.failures.write = null;
+    f.click("awSave");
+    assert.equal(f.statusText(), [labels.saved, inUse(labels, "custom")].join("\n"));
+    f.mode("off");
+    f.values.set(key, JSON.stringify({ ...legacyAuto, mode: "off", revision: 3 }));
+    f.listeners.storage({ key });
+    assert.equal(f.statusText(), [labels.conflict, inUse(labels, "off")].join("\n"));
+    assert.equal(f.node("#awSave").disabled, true);
   }
 });
 
@@ -116,7 +138,7 @@ test("a changed policy version preserves a reviewable draft but needs explicit r
     const f = setup(language, saved(old));
     assert.equal(f.profile.effective().mode, "off");
     assert.equal(f.node("#awTarget").value, "2000");
-    assert.ok(f.statusText().includes(copy[language].review));
+    assert.equal(f.statusText(), [copy[language].review, inUse(copy[language], "off")].join("\n"));
     assert.deepEqual(f.writes, []);
     f.click("awSave");
     assert.deepEqual(JSON.parse(f.values.get(key)), { ...custom, revision: 2 });
@@ -204,7 +226,7 @@ test("clean external updates refresh the controls and dirty updates preserve the
   assert.ok(f.statusText().includes(copy.en.invalidStored));
   f.values.delete(key);
   f.listeners.storage({ key: null });
-  assert.equal(f.statusText(), copy.en.missing);
+  assert.equal(f.statusText(), [copy.en.missing, inUse(copy.en, "off")].join("\n"));
   assert.deepEqual(f.writes, []);
 });
 

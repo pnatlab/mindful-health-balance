@@ -33,6 +33,47 @@ function setup(options = {}) {
   return app;
 }
 
+test('sparse-day continuity preserves the earlier topic without inferring a current recovery need', () => {
+  const cues = [
+    [{ Load_Score: 6, Water_ml: 1250 }, "previousLoad"],
+    [{ Load_Level: "High load" }, "previousLoad"],
+    [{ Activities: "แบดมินตัน", Load_Score: 3 }, "previousLoad"],
+    [{ Water_ml: 1250 }, "previousWater"],
+    [{ Sleep_Hours: 5 }, "previousSleep"]
+  ];
+  for (const language of ["th", "en", "zh"]) {
+    for (const [fields, cue] of cues) {
+      const history = [{ Date: "2026-10-27", ...fields }];
+      const app = setup({ language, daily: JSON.stringify(history) });
+      app.run('setSelectedReflectionRoot("auto")');
+      assert.equal(app.run("getPreviousLogContinuityCue(buildSignals().continuity.rows).key"), cue);
+      app.generate();
+      const body = app.run(`t("lowDataReflection.${cue}")`).replace(/^สวัสดีค่ะ\s*/, "");
+      assert.ok(app.text().includes(body));
+      assert.ok(app.preview().includes(body));
+      assert.doesNotMatch(body, /ร่างกาย|พัก|เร่งเพิ่มงาน|recovery|rest|恢复|休息/i);
+      assert.deepEqual(app.daily(), history);
+      const reloaded = app.reload();
+      assert.equal(reloaded.text(), app.text());
+      assert.deepEqual(reloaded.draft().reflectionProvenance, app.draft().reflectionProvenance);
+    }
+  }
+});
+
+test('current observations and the three-row history limit keep their own communication branches', () => {
+  const app = setup({ daily: JSON.stringify([
+    { Date: "2026-10-25", Load_Score: 8 },
+    { Date: "2026-10-27", Water_ml: 1250 },
+    { Date: "2026-10-29", Water_ml: 1800 },
+    { Date: "2026-10-30", Water_ml: 2000 }
+  ]) });
+  assert.equal(app.run("getPreviousLogContinuityCue(buildSignals().continuity.rows).key"), "previousWater");
+  app.run("appState.waterMl = 500");
+  assert.equal(app.run("buildLowDataNuTuenSaiReflection(buildSignals())"), app.run('t("lowDataReflection.thinData")'));
+  app.run('appState.activities = ["แบดมินตัน"]; appState.sleepHours = 7');
+  assert.equal(app.run("buildLowDataNuTuenSaiReflection(buildSignals())"), "");
+});
+
 test('only the Orb calls the composers, with a frozen display until a changed source is saved', () => {
   for (const language of ['th', 'en', 'zh']) {
     const app = setup({ language });

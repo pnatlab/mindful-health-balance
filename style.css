@@ -9014,10 +9014,8 @@ body[data-theme="dark"] #yesterdayContext { background: var(--reminder-bg); }
   font-size: 0.9rem;
 }
 
-#awNotice {
-  margin-top: 6px;
-  font-weight: 650;
-}
+#awNotice p + p { margin-top: 4px; }
+#awNotice .aw-note { margin-top: 6px; }
 
 #awarenessPreview fieldset {
   border: 0;
@@ -9120,7 +9118,9 @@ body[data-theme="dark"] #yesterdayContext { background: var(--reminder-bg); }
 }
 
 #awStatus {
+  white-space: pre-line;
   font-weight: 600;
+  line-height: 1.5;
 }
 
 #awSave {
