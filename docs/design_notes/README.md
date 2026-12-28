@@ -1,5 +1,6 @@
 # Mindful Health Balance Design Notes
 
+- [MHB_AWARENESS_POLICY_TRANSPARENCY_CONTRACT_V0_1.md](MHB_AWARENESS_POLICY_TRANSPARENCY_CONTRACT_V0_1.md) — GYC-A.1 proposes explicit awareness modes, independent evidence rules, offline Profile explanations and a staged water/load trial. Awaiting Human Owner and NuTuenSai review.
 - [MHB_GENTLE_YESTERDAY_CONTEXT_DISCOVERY_V0_1.md](MHB_GENTLE_YESTERDAY_CONTEXT_DISCOVERY_V0_1.md) — GYC-A research on prior-date evidence, candidate signals, localized language and Reflection placement. Pending review.
 - [MHB_FIRST_INTERACTION_NAVIGATION_DRIFT_RESOLUTION.md](MHB_FIRST_INTERACTION_NAVIGATION_DRIFT_RESOLUTION.md) — Mobile Hydration scroll timing, first tap evidence and pending iPhone acceptance.
 - [MHB_RELEASE_COMMUNICATION_PROTOCOL.md](../MHB_RELEASE_COMMUNICATION_PROTOCOL.md) — Persistent change classification, announcement authoring, version boundaries and Human Owner review workflow.
