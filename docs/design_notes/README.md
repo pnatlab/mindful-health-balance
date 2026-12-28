@@ -1,5 +1,6 @@
 # Mindful Health Balance Design Notes
 
+- [MHB_GENTLE_YESTERDAY_CONTEXT_DISCOVERY_V0_1.md](MHB_GENTLE_YESTERDAY_CONTEXT_DISCOVERY_V0_1.md) — GYC-A research on prior-date evidence, candidate signals, localized language and Reflection placement. Pending review.
 - [MHB_FIRST_INTERACTION_NAVIGATION_DRIFT_RESOLUTION.md](MHB_FIRST_INTERACTION_NAVIGATION_DRIFT_RESOLUTION.md) — Mobile Hydration scroll timing, first tap evidence and pending iPhone acceptance.
 - [MHB_RELEASE_COMMUNICATION_PROTOCOL.md](../MHB_RELEASE_COMMUNICATION_PROTOCOL.md) — Persistent change classification, announcement authoring, version boundaries and Human Owner review workflow.
 - [MHB_GENTLE_UPDATE_NOTICE_V0_1.md](MHB_GENTLE_UPDATE_NOTICE_V0_1.md) — Welcome and About release guidance, local acknowledgment and publication steps.
