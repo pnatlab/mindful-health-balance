@@ -4285,18 +4285,24 @@ document.addEventListener("DOMContentLoaded", () => {
   startTodayStateOrbRefresh();
   syncUI();
   renderDailyLogTable();
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) {
-      refreshRecordingDate();
-      refreshPeriod();
-    }
-  });
-  window.addEventListener("pageshow", refreshPeriod);
-  window.addEventListener("focus", refreshPeriod);
+  const resume = () => {
+    if (document.hidden) return;
+    refreshRecordingDate();
+    refreshYesterdaySurface();
+    refreshPeriod();
+  };
+  document.addEventListener("visibilitychange", resume);
+  window.addEventListener("pageshow", resume);
+  window.addEventListener("focus", resume);
   window.addEventListener("storage", event => {
     if (!event.key || [DAILY_LOG_KEY, USER_INTENTION_PROFILE_KEY].includes(event.key)) refreshPeriod();
+    if (!event.key || event.key === DAILY_LOG_KEY || event.key === window.MHBAwarenessPreferences?.key) {
+      refreshYesterdaySurface();
+    }
   });
-  window.addEventListener("focus", () => refreshRecordingDate());
+  document.querySelector("#yesterdayContext details")?.addEventListener("toggle", event => {
+    if (event.target.open) refreshYesterdaySurface();
+  });
   document.addEventListener("focusin", () => refreshRecordingDate());
   // Resolve a clean overnight form before the first control mutates its draft.
   document.addEventListener("pointerdown", () => refreshRecordingDate(), true);
@@ -5999,6 +6005,7 @@ function startTodayStateOrbRefresh() {
   stateOrbIntervalId = setInterval(() => {
     updateTodayStateOrb();
     if (currentView === "overview" && localCalendarDate() !== periodDate) refreshPeriod();
+    if (currentView === "reflection" && localCalendarDate() !== todayIso) refreshRecordingDate();
   }, 60 * 1000);
 }
 
@@ -6119,6 +6126,25 @@ function renderDate() {
   }
 }
 
+function refreshYesterdaySurface() {
+  const surface = window.MHBYesterdaySurface;
+  if (!surface) return;
+  const panel = document.querySelector("#yesterdayContext");
+  if (!panel) return;
+  if (currentView !== "reflection") return surface.clear(panel);
+  const today = localCalendarDate();
+  surface.refresh(panel, {
+    profile: window.MHBAwarenessProfile,
+    engine: window.MHBYesterdayContext,
+    selectedDate: appState.date,
+    today,
+    rolloverPending: recordingDateDecisionPending || (recordingDateFollowsToday && appState.date !== today),
+    readLog: getDailyLogStorageState,
+    language: currentLanguage,
+    formatDate: formatPeriodDate
+  });
+}
+
 function dailyDraftSignature(state) {
   const normalized = normalizeDraftState(state);
   const fields = ["waterMl", "drinks", "drinkProfiles", "activities", "energyCauses", "selectedState", "sleepHours", "runDetail",
@@ -6214,6 +6240,7 @@ function setRecordingDate(date, { explicit = true, preserveDraft = true } = {}) 
       recordingDateFollowsToday = !explicit;
       recordingDateDecisionPending = false;
       renderDate();
+      refreshYesterdaySurface();
       syncUI();
       document.querySelector("#saveStatus").textContent = t("recordingDateDraftOpened", { date });
       // Opening another existing draft always pauses the current Save for review.
@@ -6237,12 +6264,14 @@ function setRecordingDate(date, { explicit = true, preserveDraft = true } = {}) 
   recordingDateFollowsToday = !explicit;
   recordingDateDecisionPending = false;
   renderDate();
+  refreshYesterdaySurface();
   return true;
 }
 
 function refreshRecordingDate({ beforeSave = false, editingMeal = false } = {}) {
   const currentIso = localCalendarDate();
   if (currentIso !== todayIso) {
+    if (currentView === "reflection") window.MHBYesterdaySurface?.clear(document.querySelector("#yesterdayContext"));
     const priorToday = todayIso;
     todayIso = currentIso;
     todayInputStep = 1;
@@ -6255,6 +6284,7 @@ function refreshRecordingDate({ beforeSave = false, editingMeal = false } = {}) 
         syncUI();
       }
     } else recordingDateFollowsToday = false;
+    refreshYesterdaySurface();
   }
   if (recordingDateFollowsToday && appState.date !== todayIso && !hasUnsavedRecordingDraft()) {
     if (!setRecordingDate(todayIso, { explicit: false, preserveDraft: false })) return false;
@@ -6271,6 +6301,7 @@ function refreshRecordingDate({ beforeSave = false, editingMeal = false } = {}) 
     } else {
       recordingDateFollowsToday = false;
       recordingDateDecisionPending = false;
+      refreshYesterdaySurface();
     }
   }
   renderDate();
@@ -6454,6 +6485,7 @@ function bindEvents() {
       if (!button || !setLanguagePreference(button.dataset.lang)) return;
       applyTranslations();
       renderDate();
+      refreshYesterdaySurface();
       renderDrinkOptions();
       renderActivityOptions();
       renderEnergyCauseOptions();
@@ -6827,6 +6859,7 @@ function hideWelcome({ remember = true, instant = false } = {}) {
 	  }
 	  currentView = view;
 	  updateViewPanels();
+    refreshYesterdaySurface();
     if (view === "overview") refreshPeriod();
 	  if (view === "intention-profile") {
 	    window.MHBAwarenessProfile?.refresh();
@@ -11249,8 +11282,10 @@ function setDailyLog(rows, { allowMalformedRecovery = false, expectedRawValue, d
     if (localStorage.getItem(DAILY_LOG_KEY) !== serialized) throw new Error("Daily Log write not confirmed");
   } catch {
     document.querySelector("#saveStatus").textContent = t("dailyLogSaveFailed");
+    refreshYesterdaySurface();
     return false;
   }
+  refreshYesterdaySurface();
   try { renderDailyLogTable(); }
   catch { console.warn("Daily Log persistence was confirmed, but its view could not refresh."); }
   return true;
@@ -11630,6 +11665,7 @@ function clearDailyLog() {
   }
 
   localStorage.removeItem(DAILY_LOG_KEY);
+  refreshYesterdaySurface();
   renderDailyLogTable();
   document.querySelector("#saveStatus").textContent = t("clearedDailyLog");
 }

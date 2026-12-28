@@ -6,7 +6,8 @@ const { copy } = require("../js/awarenessProfile");
 
 const profileKey = "mhb_user_intention_profile_v1";
 const logKey = "mindfulHealthDailyLog";
-const auto = { schemaVersion: 1, policyVersion: "0.1", mode: "auto", revision: 1 };
+const legacyAuto = { schemaVersion: 1, policyVersion: "0.1", mode: "auto", revision: 1 };
+const auto = { ...legacyAuto, reflectionConsent: true };
 const custom = {
   ...auto, mode: "custom",
   custom: { water: { choice: "target", targetMl: 2000 }, load: { choice: "app" } }
@@ -66,7 +67,7 @@ test("Custom survives reload, discard restores saved fields and Off retains only
   next.click("awSave");
   assert.equal(next.profile.effective().mode, "off");
   const off = JSON.parse(next.values.get(key));
-  assert.deepEqual(off, { ...custom, revision: 2, mode: "off" });
+  assert.deepEqual(off, { ...legacyAuto, custom: custom.custom, revision: 2, mode: "off" });
   const reloaded = setup("en", saved(off));
   reloaded.mode("custom");
   assert.equal(reloaded.node("#awTarget").value, "2000");
@@ -85,6 +86,7 @@ test("invalid Custom, unsupported domains and malformed storage fail closed with
     JSON.stringify({ ...auto, mode: "other" }), JSON.stringify({ ...auto, policyVersion: undefined }),
     JSON.stringify({ ...custom, custom: {} }), JSON.stringify({ ...custom, custom: { mind: { choice: "app" } } }),
     JSON.stringify({ ...auto, mode: "off", custom: { caffeine: { choice: "app" } } }),
+    JSON.stringify({ ...auto, reflectionConsent: "true" }), JSON.stringify({ ...auto, reflectionConsent: false }),
     JSON.stringify({ ...auto, extra: 1 }), JSON.stringify({ ...custom, custom: { water: { choice: "target", targetMl: 501 } } })]) {
     const f = setup("en", { values: { [key]: raw } });
     assert.equal(f.profile.effective().mode, "off");
@@ -186,7 +188,7 @@ test("clean external updates refresh the controls and dirty updates preserve the
   assert.equal(f.node("#awTarget").value, "2000");
   f.node("#awTarget").value = "2500";
   f.change();
-  f.values.set(key, JSON.stringify({ ...auto, mode: "off", revision: 3 }));
+  f.values.set(key, JSON.stringify({ ...legacyAuto, mode: "off", revision: 3 }));
   f.listeners.storage({ key });
   assert.equal(f.profile.effective().mode, "off");
   assert.equal(f.node("#awTarget").value, "2500");
@@ -210,7 +212,7 @@ test("stale Save and Forget recheck the exact stored bytes even before a storage
   for (const action of ["awSave", "awForget"]) {
     const f = setup("en", saved(auto));
     chooseCustom(f);
-    const replacement = JSON.stringify({ ...auto, mode: "off" });
+    const replacement = JSON.stringify({ ...legacyAuto, mode: "off" });
     f.values.set(key, replacement);
     f.click(action);
     assert.equal(f.values.get(key), replacement);

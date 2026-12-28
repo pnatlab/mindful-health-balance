@@ -1,8 +1,9 @@
 # Mindful Health Balance Design Notes
 
-- [MHB_GYC_PREFERENCE_PERSISTENCE_CONSENT_V0_1.md](MHB_GYC_PREFERENCE_PERSISTENCE_CONSENT_V0_1.md) — GYC-C.2 production Profile, explicit local Save, version and conflict handling, worker transition recovery and offline verification. Previous-day evaluation awaits GYC-D.
+- [MHB_GYC_REFLECTION_SURFACE_V0_1.md](MHB_GYC_REFLECTION_SURFACE_V0_1.md) — GYC-D read-only Reflection strip, explicit reconfirmation of C.2 settings, exact-date evidence, offline verification and GYC-E review.
+- [MHB_GYC_PREFERENCE_PERSISTENCE_CONSENT_V0_1.md](MHB_GYC_PREFERENCE_PERSISTENCE_CONSENT_V0_1.md) — GYC-C.2 production Profile, explicit local Save, version and conflict handling, worker transition recovery and offline verification. The original Save covered configuration only.
 - [MHB_GYC_PROFILE_POLICY_TRANSPARENCY_V0_1.md](MHB_GYC_PROFILE_POLICY_TRANSPARENCY_V0_1.md) — GYC-C.1 historical local Profile preview for water and activity load, temporary choices and offline explanations. Includes review instructions and verification.
-- [MHB_GYC_EVIDENCE_POLICY_ENGINE_V0_1.md](MHB_GYC_EVIDENCE_POLICY_ENGINE_V0_1.md) — GYC-B implements isolated water and load evaluation, explicit policy resolution, exact-date evidence and synthetic tests. Profile now uses the resolver. Reflection integration awaits review.
+- [MHB_GYC_EVIDENCE_POLICY_ENGINE_V0_1.md](MHB_GYC_EVIDENCE_POLICY_ENGINE_V0_1.md) — GYC-B implements isolated water and load evaluation, explicit policy resolution, exact-date evidence and synthetic tests. GYC-D uses this engine for the optional Reflection strip.
 - [MHB_AWARENESS_POLICY_TRANSPARENCY_CONTRACT_V0_1.md](MHB_AWARENESS_POLICY_TRANSPARENCY_CONTRACT_V0_1.md) — GYC-A.1 proposes explicit awareness modes, independent evidence rules, offline Profile explanations and a staged water/load trial. Awaiting Human Owner and NuTuenSai review.
 - [MHB_GENTLE_YESTERDAY_CONTEXT_DISCOVERY_V0_1.md](MHB_GENTLE_YESTERDAY_CONTEXT_DISCOVERY_V0_1.md) — GYC-A research on prior-date evidence, candidate signals, localized language and Reflection placement. Pending review.
 - [MHB_FIRST_INTERACTION_NAVIGATION_DRIFT_RESOLUTION.md](MHB_FIRST_INTERACTION_NAVIGATION_DRIFT_RESOLUTION.md) — Mobile Hydration scroll timing, first tap evidence and pending iPhone acceptance.

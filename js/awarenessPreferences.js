@@ -22,19 +22,22 @@
   function decode(raw) {
     if (raw === null) return { status: "missing", raw, effective: resolve(null) };
     const invalid = { status: "invalid", raw, effective: resolve(null) };
-    let record;
+    let stored;
     try {
-      record = JSON.parse(raw);
+      stored = JSON.parse(raw);
     } catch {
       return invalid;
     }
-    if (!record || typeof record !== "object" || Array.isArray(record)) return invalid;
+    if (!stored || typeof stored !== "object" || Array.isArray(stored)) return invalid;
+    // Consent belongs to the storage contract. Pass only policy fields to GYC-B.
+    const { reflectionConsent, ...record } = stored;
+    if (reflectionConsent !== undefined && (reflectionConsent !== true || record.mode === "off")) return invalid;
     if (record.schemaVersion !== schemaVersion) return { ...invalid, status: "unsupported_schema" };
     if (!Number.isSafeInteger(record.revision) || record.revision < 1
         || typeof record.policyVersion !== "string" || !record.policyVersion) return invalid;
-    if (record.policyVersion !== policyVersion) {
-      // A compatible shape can be reviewed as a draft only. Never resolve
-      // the old record as an active policy using the new version.
+    if (record.policyVersion !== policyVersion || (record.mode !== "off" && !reflectionConsent)) {
+      // C.2 saved choices before the Reflection surface was available.
+      // Keep them reviewable without granting permission to read the log.
       const review = { ...record, policyVersion };
       return { ...invalid, status: "review", review: validConfiguration(review) ? review : null };
     }
@@ -62,6 +65,7 @@
           return { outcome: "blocked", snapshot: current };
         }
         const record = { schemaVersion, policyVersion, mode: draft.mode };
+        if (draft.mode !== "off") record.reflectionConsent = true;
         if (draft.mode === "custom") record.custom = draft.custom;
         else if (current.record?.custom) record.custom = current.record.custom;
         const revision = current.record?.revision ?? current.review?.revision ?? 0;

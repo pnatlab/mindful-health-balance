@@ -4,8 +4,8 @@
   const copy = {
     th: {
       title: "การใส่ใจจากวันก่อน",
-      intro: "เลือกเรื่องที่อยากให้ MHB ช่วยสังเกตจากบันทึกวันก่อนหน้า",
-      notice: "ตัวเลือกมีผลเมื่อบันทึกในเบราว์เซอร์นี้เท่านั้น ไฟล์ Excel ไม่รวมการตั้งค่านี้ ข้อความจากวันก่อนยังไม่แสดงในคำสะท้อนรายวัน",
+      intro: "เลือกสิ่งที่อยากให้ MHB ชวนสังเกตก่อนอ่านคำสะท้อนรายวัน",
+      notice: "เมื่อบันทึกแบบอัตโนมัติหรือกำหนดเอง MHB จะใช้รายการใน Daily Log ของวันก่อนวันที่เลือกที่ตรงตามเกณฑ์เพื่อแสดงข้อมูลในคำสะท้อนรายวัน การตั้งค่านี้อยู่ในเบราว์เซอร์นี้เท่านั้นและไม่รวมในไฟล์ Excel",
       mode: "รูปแบบการดูบันทึก", off: "ปิด", auto: "อัตโนมัติ", custom: "กำหนดเอง",
       topics: "เรื่องที่อยากสังเกต", waterRule: "เกณฑ์น้ำ", app: "ใช้เกณฑ์ของ MHB",
       personal: "ใช้เป้าหมายของฉัน", targetLabel: "เป้าหมายน้ำที่บันทึกต่อวัน",
@@ -28,7 +28,7 @@
       failed: "บันทึกไม่สำเร็จ โปรดลองอีกครั้ง",
       removeFailed: "ลบไม่สำเร็จ โปรดลองอีกครั้ง",
       unavailable: "ตรวจสอบการตั้งค่าที่บันทึกไว้ไม่ได้ ระบบใช้โหมดปิด ลองกู้ค่าที่บันทึกไว้อีกครั้ง",
-      review: "เกณฑ์เปลี่ยนไป ระบบใช้โหมดปิด โปรดตรวจสอบและบันทึกอีกครั้ง",
+      review: "ยังปิดอยู่ โปรดตรวจสอบและบันทึกอีกครั้งเพื่อยืนยันการแสดงข้อมูลในคำสะท้อนรายวัน",
       invalidStored: "การตั้งค่าที่บันทึกไว้ใช้ไม่ได้ ระบบใช้โหมดปิด ลืมการตั้งค่าเดิมก่อนเลือกใหม่",
       conflict: "มีการเปลี่ยนแปลงจากอีกแท็บ ตัวเลือกของคุณยังอยู่ ยกเลิกการแก้ไขเพื่อโหลดค่าล่าสุด",
       latest: "การตั้งค่าล่าสุด · {mode}",
@@ -49,8 +49,8 @@
     },
     en: {
       title: "Awareness from the previous day",
-      intro: "Choose what MHB could highlight from the previous day’s entries.",
-      notice: "Only Save awareness settings confirms your choices in this browser. Excel excludes them. Daily Reflection does not yet show previous-day messages.",
+      intro: "Choose what you’d like to notice before reading your Daily Reflection.",
+      notice: "Saving Auto or Custom lets MHB show matching Daily Log entries from the calendar day before your selected date in Daily Reflection. These settings stay in this browser and are excluded from Excel.",
       mode: "Review mode", off: "Off", auto: "Auto", custom: "Custom",
       topics: "Topics to notice", waterRule: "Water comparison", app: "MHB rule",
       personal: "My target", targetLabel: "Daily recorded water target",
@@ -73,7 +73,7 @@
       failed: "Could not save. Please try again.",
       removeFailed: "Could not remove settings. Please try again.",
       unavailable: "Settings could not be verified. Off for now. Discard changes to check again.",
-      review: "The rules have changed. Off until you review and save again.",
+      review: "Off until you review and save again to confirm use in Daily Reflection.",
       invalidStored: "Saved settings are incompatible. Off for now. Forget them to start again.",
       conflict: "Settings changed in another tab. Your draft is intact. Discard changes to load the latest settings.",
       latest: "Latest mode · {mode}",
@@ -94,8 +94,8 @@
     },
     zh: {
       title: "前一天的关注设置",
-      intro: "选择希望 MHB 帮你留意的前一天记录。",
-      notice: "只有保存关注设置后，选择才会在此浏览器中生效。Excel 文件不包含这些设置。每日反思暂不显示前一天的提醒。",
+      intro: "选择你想在阅读每日反思前留意的内容。",
+      notice: "保存自动或自定义设置后，MHB 会在每日反思中显示所选日期前一天符合条件的 Daily Log 记录。设置仅保存在此浏览器中，Excel 文件不包含这些设置。",
       mode: "回顾方式", off: "关闭", auto: "自动", custom: "自定义",
       topics: "想留意的内容", waterRule: "饮水比较方式", app: "使用 MHB 规则",
       personal: "使用我的目标", targetLabel: "每日饮水记录目标",
@@ -118,7 +118,7 @@
       failed: "保存失败，请重试。",
       removeFailed: "删除失败，请重试。",
       unavailable: "无法确认已保存的设置，暂时关闭。请放弃更改后重新检查。",
-      review: "规则已更新，暂时关闭。请检查设置并重新保存。",
+      review: "目前已关闭。请检查设置并重新保存，确认在每日反思中显示相关内容。",
       invalidStored: "已保存的设置不兼容，暂时关闭。请先忘记原设置再重新选择。",
       conflict: "另一个标签页更改了设置。草稿已保留。放弃更改即可加载最新设置。",
       latest: "最新模式 · {mode}",
@@ -361,6 +361,11 @@
     panel.hidden = false;
     return Object.freeze({
       refresh,
+      confirmed() {
+        refresh();
+        return snapshot.effective.mode === "off" ? null : snapshot.record;
+      },
+      policyCopy: copy,
       hasSaved: () => snapshot.status !== "missing" && snapshot.status !== "unavailable",
       effective: () => snapshot.effective,
       forgetForProfileDelete: () => commit(true)

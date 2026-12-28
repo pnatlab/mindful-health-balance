@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "mhb-app-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v0.1.21`;
+const CACHE_NAME = `${CACHE_PREFIX}v0.1.22`;
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -44,7 +44,8 @@ const SHELL_ASSETS = [
   "./js/yesterdayContext.js",
   "./js/awarenessPreferences.js",
   "./script.js",
-  "./js/awarenessProfile.js"
+  "./js/awarenessProfile.js",
+  "./js/yesterdaySurface.js"
 ];
 
 const workerScope = new URL(self.registration.scope);

@@ -36,6 +36,7 @@
   <script defer src="js/awarenessPreferences.js"></script>
   <script defer src="script.js"></script>
   <script defer src="js/awarenessProfile.js"></script>
+  <script defer src="js/yesterdaySurface.js"></script>
 </head>
 <body>
   <section class="welcome-overlay" id="welcomeOverlay" aria-labelledby="welcomeTitle" aria-modal="true" role="dialog">
@@ -716,6 +717,18 @@
     </section>
 
     <section class="view-panel" data-view-panel="reflection" aria-labelledby="reflectionViewTitle">
+      <aside id="yesterdayContext" aria-labelledby="yesterdayTitle" hidden>
+        <header>
+          <h3 id="yesterdayTitle"></h3>
+          <time></time>
+        </header>
+        <ul id="yesterdayFacts"></ul>
+        <p id="yesterdayInvitation" hidden></p>
+        <details>
+          <summary></summary>
+          <div id="yesterdayExplanation"></div>
+        </details>
+      </aside>
       <div class="view-heading">
         <p class="section-kicker" data-i18n="tabReflection">Reflection/NuTuenSai</p>
         <h2 id="reflectionViewTitle" data-i18n="reflectionViewTitle" tabindex="-1">Reflection</h2>
