@@ -594,7 +594,7 @@ const translations = {
     sleepLabel: "Sleep",
     sleepHoursLabel: "นอนกี่ชั่วโมง",
     sleepHoursUnit: "ชั่วโมง",
-    sleepHoursPlaceholder: "6.5",
+    sleepHoursPlaceholder: "เช่น 6.5",
     sleepDerivedEmpty: "เติมชั่วโมงนอนถ้ามี",
     sleepDerivedBadge: "ระบบอ่านเป็น: {sleep}",
     sleepFallbackHelper: "ถ้าไม่แน่ใจชั่วโมง เลือกหมวดคร่าว ๆ ด้านล่างได้",
@@ -646,6 +646,10 @@ const translations = {
     loadHelper: "เลือกสิ่งที่ใช้พลังวันนี้ ระบบจะดูทั้งร่างกาย สมอง และการฟื้นตัว",
     runDetailTitle: "รายละเอียดการวิ่งวันนี้ (เติมถ้ามี)",
     runDetailHelper: "ใช้เพื่ออ่าน load / hydration / recovery เบา ๆ ไม่ใช่ coaching",
+    runDistancePlaceholder: "เช่น 8.5",
+    runDurationHoursPlaceholder: "เช่น 1",
+    runDurationMinutesPlaceholder: "เช่น 50",
+    incompleteNumber: "กรุณาเติมตัวเลขให้ครบ หรือเว้นช่องว่างก่อนบันทึก",
     runDistanceLabel: "ระยะทาง (km)",
     runDurationLabel: "เวลา",
     runDurationHoursLabel: "ชั่วโมง",
@@ -694,8 +698,8 @@ const translations = {
     practiceDurationLabel: "ระยะเวลา",
     practiceHoursLabel: "ชั่วโมง",
     practiceMinutesLabel: "นาที",
-    practiceHoursPlaceholder: "0",
-    practiceMinutesPlaceholder: "15",
+    practiceHoursPlaceholder: "เช่น 0",
+    practiceMinutesPlaceholder: "เช่น 15",
     practiceNoteLabel: "หมายเหตุ / สิ่งดีที่ได้ทำ",
     practiceNotePlaceholder: "เช่น ไปให้อาหารปลาที่วัด, ระลึกถึงความดีที่ทำ, วางใจไม่ตอบโต้",
     practiceNoteHelper: "เขียนสั้น ๆ ได้ ไม่ใช่คะแนนบุญหรือการประเมินตัวเอง",
@@ -1834,7 +1838,7 @@ const translations = {
     sleepLabel: "Sleep",
     sleepHoursLabel: "Sleep hours",
     sleepHoursUnit: "hours",
-    sleepHoursPlaceholder: "6.5",
+    sleepHoursPlaceholder: "e.g. 6.5",
     sleepDerivedEmpty: "Add hours if available",
     sleepDerivedBadge: "Read as: {sleep}",
     sleepFallbackHelper: "If hours are unclear, choose a rough category below.",
@@ -1886,6 +1890,10 @@ const translations = {
     loadHelper: "Choose what used energy today. The system considers body, focus, and recovery.",
     runDetailTitle: "Run detail today (optional)",
     runDetailHelper: "Used only for load / hydration / recovery context, not coaching.",
+    runDistancePlaceholder: "e.g. 8.5",
+    runDurationHoursPlaceholder: "e.g. 1",
+    runDurationMinutesPlaceholder: "e.g. 50",
+    incompleteNumber: "Complete the number or clear the field before saving.",
     runDistanceLabel: "Distance (km)",
     runDurationLabel: "Duration",
     runDurationHoursLabel: "Hours",
@@ -1934,8 +1942,8 @@ const translations = {
     practiceDurationLabel: "Duration",
     practiceHoursLabel: "Hours",
     practiceMinutesLabel: "Minutes",
-    practiceHoursPlaceholder: "0",
-    practiceMinutesPlaceholder: "15",
+    practiceHoursPlaceholder: "e.g. 0",
+    practiceMinutesPlaceholder: "e.g. 15",
     practiceNoteLabel: "Practice note / Good action",
     practiceNotePlaceholder: "e.g. fed fish at the temple, recollected a good action, chose not to react",
     practiceNoteHelper: "A short note is enough. This is context, not a score.",
@@ -3074,7 +3082,7 @@ const translations = {
     sleepLabel: "Sleep",
     sleepHoursLabel: "睡了几小时",
     sleepHoursUnit: "小时",
-    sleepHoursPlaceholder: "6.5",
+    sleepHoursPlaceholder: "例如 6.5",
     sleepDerivedEmpty: "有的话可以填写睡眠小时",
     sleepDerivedBadge: "系统读取为：{sleep}",
     sleepFallbackHelper: "如果不确定小时，可以在下方选一个大概分类。",
@@ -3126,6 +3134,10 @@ const translations = {
     loadHelper: "选择今天消耗能量的事项。系统会同时参考身体、专注力与恢复。",
     runDetailTitle: "今天跑步详情（可选）",
     runDetailHelper: "只用于理解 load / hydration / recovery，不是训练建议。",
+    runDistancePlaceholder: "例如 8.5",
+    runDurationHoursPlaceholder: "例如 1",
+    runDurationMinutesPlaceholder: "例如 50",
+    incompleteNumber: "请先填写完整的数字或清空输入框，再保存。",
     runDistanceLabel: "距离 (km)",
     runDurationLabel: "时间",
     runDurationHoursLabel: "小时",
@@ -3174,8 +3186,8 @@ const translations = {
     practiceDurationLabel: "时长",
     practiceHoursLabel: "小时",
     practiceMinutesLabel: "分钟",
-    practiceHoursPlaceholder: "0",
-    practiceMinutesPlaceholder: "15",
+    practiceHoursPlaceholder: "例如 0",
+    practiceMinutesPlaceholder: "例如 15",
     practiceNoteLabel: "练习备注 / 善行",
     practiceNotePlaceholder: "例如：在寺院喂鱼、忆念善行、选择不反应",
     practiceNoteHelper: "简单记录即可。这是背景，不是评分。",
@@ -6236,6 +6248,7 @@ function setRecordingDate(date, { explicit = true, preserveDraft = true } = {}) 
       }
       stopReflectionGeneration();
       appState = destination.state;
+      clearNumericEdits();
       mealComposerUI?.setDate(date, { preserveDraft });
       recordingDateFollowsToday = !explicit;
       recordingDateDecisionPending = false;
@@ -6255,8 +6268,10 @@ function setRecordingDate(date, { explicit = true, preserveDraft = true } = {}) 
       if (!source.state && !saveCurrentForm({ expectedRawValue: source.rawValue })) return false;
     }
     stopReflectionGeneration();
-    if (!preserveDraft) appState = loadState(date);
-    else appState.generatedReflection = "";
+    if (!preserveDraft) {
+      appState = loadState(date);
+      clearNumericEdits();
+    } else appState.generatedReflection = "";
     appState.date = date;
     mealComposerUI?.setDate(date, { preserveDraft });
     // Date selection itself never persists a destination draft, including blanks.
@@ -6503,6 +6518,7 @@ function bindEvents() {
       if (!button || !group.dataset.field) return;
       if (group.dataset.field === "sleep") {
         appState.sleepHours = "";
+        document.querySelector("#sleepHoursInput").value = "";
       }
       appState.selectedState[group.dataset.field] = button.dataset.value;
       if (group.dataset.field === "sleep" && button.dataset.value !== "น้อย") {
@@ -6512,8 +6528,8 @@ function bindEvents() {
     });
   });
 
-  document.querySelector("#sleepHoursInput").addEventListener("input", (event) => {
-    appState.sleepHours = normalizeSleepHours(event.target.value);
+  bindDecimalInput("#sleepHoursInput", () => appState.sleepHours, (event) => {
+    appState.sleepHours = normalizeSleepHours(parseDecimalText(event.target.value));
     applyDerivedSleepFromHours(appState);
     syncUIAndPersistDraft();
   });
@@ -6558,7 +6574,8 @@ function bindEvents() {
 	    syncUIAndPersistDraft();
 	  });
 
-  ["#runDistanceInput", "#runDurationHoursInput", "#runDurationMinutesInput", "#runSweatSelect"].forEach((selector) => {
+  bindDecimalInput("#runDistanceInput", () => appState.runDetail.distanceKm, updateRunDetailFromForm);
+  ["#runDurationHoursInput", "#runDurationMinutesInput", "#runSweatSelect"].forEach((selector) => {
     document.querySelector(selector)?.addEventListener("input", updateRunDetailFromForm);
     document.querySelector(selector)?.addEventListener("change", updateRunDetailFromForm);
   });
@@ -7865,6 +7882,44 @@ function updateMindNoteButtons() {
   });
 }
 
+// Keep the raw edit in the control. Only complete decimals enter the existing
+// range checks and rounding. A comma is a decimal separator, never grouping.
+function parseDecimalText(value) {
+  const text = value.trim();
+  if (!/^(?:\d+|\d*\.\d+|\d*,\d{1,2})$/u.test(text)) return "";
+  return text.replace(",", ".");
+}
+
+function bindDecimalInput(selector, readValue, update) {
+  const input = document.querySelector(selector);
+  const commit = (event) => {
+    update(event);
+    input.setAttribute("aria-invalid", String(Boolean(input.value) && readValue() === ""));
+  };
+  input.addEventListener("input", (event) => {
+    if (!event.isComposing) commit(event);
+  });
+  input.addEventListener("compositionend", commit);
+  input.addEventListener("blur", () => {
+    const value = readValue();
+    if (value !== "" && input.value !== String(value)) input.value = String(value);
+  });
+}
+
+function syncDecimalInput(input, value) {
+  if (!input || (input === document.activeElement && input.value)) return;
+  // An unfinished edit remains available for correction after a focus change.
+  if (value === "" && input.value) return;
+  if (input.value !== String(value)) input.value = String(value);
+  input.setAttribute("aria-invalid", "false");
+}
+
+function clearNumericEdits() {
+  for (const selector of ["#sleepHoursInput", "#runDistanceInput", "#runDurationHoursInput", "#runDurationMinutesInput"]) {
+    document.querySelector(selector).value = "";
+  }
+}
+
 function normalizeSleepHours(value) {
   if (value === "" || value === null || value === undefined) return "";
   const number = Number(value);
@@ -7905,7 +7960,7 @@ function updateSleepHoursUI() {
   const badge = document.querySelector("#sleepDerivedBadge");
   if (!input || !badge) return;
 
-  input.value = appState.sleepHours === "" ? "" : String(appState.sleepHours);
+  syncDecimalInput(input, appState.sleepHours);
   const sleepCategory = getSleepDisplayFromHoursOrCategory();
   badge.textContent = sleepCategory
     ? t("sleepDerivedBadge", { sleep: localizeStateValue("Sleep", sleepCategory) })
@@ -8040,13 +8095,13 @@ function buildRunDetailJson() {
 }
 
 function updateRunDetailFromForm() {
+  const hours = document.querySelector("#runDurationHoursInput");
+  const minutes = document.querySelector("#runDurationMinutesInput");
+  const invalidDuration = hours.validity?.badInput || minutes.validity?.badInput;
   appState.runDetail = normalizeRunDetail({
     type: getPrimaryRunningActivityKey(),
-    distanceKm: document.querySelector("#runDistanceInput")?.value || "",
-    durationMin: buildRunDurationMinFromInputs(
-      document.querySelector("#runDurationHoursInput")?.value || "",
-      document.querySelector("#runDurationMinutesInput")?.value || ""
-    ),
+    distanceKm: parseDecimalText(document.querySelector("#runDistanceInput")?.value || ""),
+    durationMin: invalidDuration ? "" : buildRunDurationMinFromInputs(hours.value, minutes.value),
     sweat: document.querySelector("#runSweatSelect")?.value || ""
   });
   syncUIAndPersistDraft();
@@ -8072,9 +8127,12 @@ function updateRunDetailUI() {
   const paceBadge = document.querySelector("#runPaceBadge");
   const durationParts = splitRunDuration(detail.durationMin);
 
-  if (distanceInput) distanceInput.value = detail.distanceKm === "" ? "" : String(detail.distanceKm);
-  if (durationHoursInput) durationHoursInput.value = durationParts.hours;
-  if (durationMinutesInput) durationMinutesInput.value = durationParts.minutes;
+  syncDecimalInput(distanceInput, detail.distanceKm);
+  if (durationHoursInput && durationMinutesInput && detail.durationMin !== "" &&
+      buildRunDurationMinFromInputs(durationHoursInput.value, durationMinutesInput.value) !== detail.durationMin) {
+    durationHoursInput.value = durationParts.hours;
+    durationMinutesInput.value = durationParts.minutes;
+  }
   if (sweatSelect) sweatSelect.value = detail.sweat || "";
   if (paceBadge) {
     paceBadge.textContent = detail.avgPace ? t("runPaceBadge", { pace: detail.avgPace }) : t("runPaceEmpty");
@@ -11105,6 +11163,7 @@ function resetCurrentForm() {
 
   stopReflectionGeneration();
   appState = { ...structuredClone(defaultState), date: appState.date };
+  clearNumericEdits();
   localStorage.removeItem(storageKey(appState.date));
   markCurrentFormClearedToday();
   resetTodayInputStep();
@@ -11224,6 +11283,7 @@ function loadDailyLogRowIntoCurrentState(row) {
   // row must not independently change date ownership or the Meal Composer.
   stopReflectionGeneration();
   appState = { ...buildStateFromDailyLogRow(row), date: appState.date };
+  clearNumericEdits();
   selectedReflectionRoot = normalizeReflectionRootMetadataValue(row?.Reflection_Root) || "auto";
 }
 
@@ -11588,8 +11648,22 @@ Object.assign(window, {
   getDailyMealViewModel
 });
 
+function hasIncompleteNumericInput() {
+  if (document.querySelector("#sleepHoursInput").value && appState.sleepHours === "") return true;
+  if (!isRunningActivitySelected()) return false;
+  if (document.querySelector("#runDistanceInput").value && appState.runDetail.distanceKm === "") return true;
+  const hours = document.querySelector("#runDurationHoursInput");
+  const minutes = document.querySelector("#runDurationMinutesInput");
+  return appState.runDetail.durationMin === "" && Boolean(hours.value || minutes.value ||
+    hours.validity?.badInput || minutes.validity?.badInput);
+}
+
 function saveCurrentDailyLog({ saveSource = "reflection" } = {}) {
   document.querySelector("#saveStatus").textContent = "";
+  if (hasIncompleteNumericInput()) {
+    document.querySelector("#saveStatus").textContent = t("incompleteNumber");
+    return;
+  }
   if (!prepareRecordingDateForSave()) return;
   const storageState = getDailyLogStorageState();
   if (storageState.status === "unavailable") {

@@ -4659,6 +4659,13 @@ input[type="number"] {
   background: var(--textarea-bg);
 }
 
+input[inputmode="decimal"]::placeholder,
+input[inputmode="numeric"]::placeholder {
+  color: var(--text-soft);
+  font-size: 0.9em;
+  opacity: 1;
+}
+
 .drink-score-row {
   display: flex;
   flex-wrap: wrap;

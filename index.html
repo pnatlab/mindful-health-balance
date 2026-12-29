@@ -289,7 +289,7 @@
             <label for="sleepHoursInput">
               <span class="choice-label" data-i18n="sleepHoursLabel">นอนกี่ชั่วโมง</span>
               <span class="sleep-hours-input-row">
-                <input type="number" id="sleepHoursInput" min="0" max="16" step="0.25" inputmode="decimal" data-i18n-placeholder="sleepHoursPlaceholder" placeholder="6.5">
+                <input type="text" id="sleepHoursInput" inputmode="decimal" autocomplete="off" data-i18n-placeholder="sleepHoursPlaceholder" placeholder="เช่น 6.5">
                 <span class="field-unit" data-i18n="sleepHoursUnit">ชั่วโมง</span>
               </span>
             </label>
@@ -384,18 +384,18 @@
           <div class="run-detail-grid">
             <label>
               <span class="choice-label" data-i18n="runDistanceLabel">ระยะทาง (km)</span>
-              <input type="number" id="runDistanceInput" min="0" max="100" step="0.1" inputmode="decimal" placeholder="5.0">
+              <input type="text" id="runDistanceInput" inputmode="decimal" autocomplete="off" data-i18n-placeholder="runDistancePlaceholder" placeholder="เช่น 8.5">
             </label>
             <div class="run-duration-field">
               <span class="choice-label" data-i18n="runDurationLabel">เวลา</span>
               <div class="run-duration-inputs">
                 <label>
                   <span class="field-helper" data-i18n="runDurationHoursLabel">ชั่วโมง</span>
-                  <input type="number" id="runDurationHoursInput" min="0" max="10" step="1" inputmode="numeric" placeholder="1">
+                  <input type="number" id="runDurationHoursInput" min="0" max="10" step="1" inputmode="numeric" data-i18n-placeholder="runDurationHoursPlaceholder" placeholder="เช่น 1">
                 </label>
                 <label>
                   <span class="field-helper" data-i18n="runDurationMinutesLabel">นาที</span>
-                  <input type="number" id="runDurationMinutesInput" min="0" max="59" step="1" inputmode="numeric" placeholder="50">
+                  <input type="number" id="runDurationMinutesInput" min="0" max="59" step="1" inputmode="numeric" data-i18n-placeholder="runDurationMinutesPlaceholder" placeholder="เช่น 50">
                 </label>
               </div>
             </div>
@@ -461,11 +461,11 @@
           <div class="practice-duration-grid">
             <label>
               <span data-i18n="practiceHoursLabel">ชั่วโมง</span>
-              <input type="number" id="practiceDurationHoursInput" min="0" max="24" step="1" inputmode="numeric" data-i18n-placeholder="practiceHoursPlaceholder" placeholder="0">
+              <input type="number" id="practiceDurationHoursInput" min="0" max="24" step="1" inputmode="numeric" data-i18n-placeholder="practiceHoursPlaceholder" placeholder="เช่น 0">
             </label>
             <label>
               <span data-i18n="practiceMinutesLabel">นาที</span>
-              <input type="number" id="practiceDurationMinutesInput" min="0" max="59" step="1" inputmode="numeric" data-i18n-placeholder="practiceMinutesPlaceholder" placeholder="15">
+              <input type="number" id="practiceDurationMinutesInput" min="0" max="59" step="1" inputmode="numeric" data-i18n-placeholder="practiceMinutesPlaceholder" placeholder="เช่น 15">
             </label>
           </div>
           <p class="field-helper practice-duration-badge" id="practiceDurationBadge" data-i18n="practiceDurationHint">เว้นว่างได้ ไม่มีคะแนนหรือ streak</p>
