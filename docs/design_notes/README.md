@@ -1,5 +1,6 @@
 # Mindful Health Balance Design Notes
 
+- [MHB_SLEEP_FIRST_CHECKIN_UX_PATCH_V0_1.md](MHB_SLEEP_FIRST_CHECKIN_UX_PATCH_V0_1.md) — Sleep-first Today order, preserved independent input behavior, browser verification and pending physical iPhone review.
 - [MHB_NUMERIC_INPUT_UX_HOTFIX_V0_1.md](MHB_NUMERIC_INPUT_UX_HOTFIX_V0_1.md) — Localized numeric examples, decimal editing, pace and draft verification, and pending physical iPhone review.
 - [MHB_GYC_RELEASE_COMMUNICATION_V0_1.md](MHB_GYC_RELEASE_COMMUNICATION_V0_1.md) — GYC-E.3 localized Welcome and About notice, public guides, consent isolation, offline verification and 2026 closing checkpoint.
 - [MHB_GYC_FINAL_EXPERIENCE_REFINEMENT_V0_1.md](MHB_GYC_FINAL_EXPERIENCE_REFINEMENT_V0_1.md) — GYC-E.2 Profile status and consent clarity, sparse-day evidence audit, localized comparisons and offline upgrade verification.

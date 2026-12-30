@@ -252,6 +252,26 @@
         </div>
         <button type="button" class="ghost-button mobile-cockpit-back-control" data-scroll-cockpit data-i18n="backToSignalCockpit">กลับไปแผงสัญญาณ</button>
 
+        <div class="choice-group" data-field="sleep">
+          <span class="choice-label" data-i18n="sleepLabel">Sleep</span>
+          <div class="sleep-hours-control">
+            <label for="sleepHoursInput">
+              <span class="choice-label" data-i18n="sleepHoursLabel">นอนกี่ชั่วโมง</span>
+              <span class="sleep-hours-input-row">
+                <input type="text" id="sleepHoursInput" inputmode="decimal" autocomplete="off" data-i18n-placeholder="sleepHoursPlaceholder" placeholder="เช่น 6.5">
+                <span class="field-unit" data-i18n="sleepHoursUnit">ชั่วโมง</span>
+              </span>
+            </label>
+            <span class="soft-badge sleep-derived-badge" id="sleepDerivedBadge" data-i18n="sleepDerivedEmpty">เติมชั่วโมงนอนถ้ามี</span>
+            <span class="field-helper" data-i18n="sleepFallbackHelper">ถ้าไม่แน่ใจชั่วโมง เลือกหมวดคร่าว ๆ ด้านล่างได้</span>
+          </div>
+          <div class="segmented" role="group" aria-label="Sleep">
+            <button type="button" data-value="น้อย" data-option-group="sleep" data-option-key="low">น้อย</button>
+            <button type="button" data-value="พอใช้" data-option-group="sleep" data-option-key="okay">พอใช้</button>
+            <button type="button" data-value="ดี" data-option-group="sleep" data-option-key="good">ดี</button>
+          </div>
+        </div>
+
         <div class="choice-group" data-field="energy">
           <span class="choice-label" data-i18n="energyLabel">Energy</span>
           <div class="segmented" role="group" aria-label="Energy">
@@ -283,25 +303,6 @@
           </div>
         </div>
 
-        <div class="choice-group" data-field="sleep">
-          <span class="choice-label" data-i18n="sleepLabel">Sleep</span>
-          <div class="sleep-hours-control">
-            <label for="sleepHoursInput">
-              <span class="choice-label" data-i18n="sleepHoursLabel">นอนกี่ชั่วโมง</span>
-              <span class="sleep-hours-input-row">
-                <input type="text" id="sleepHoursInput" inputmode="decimal" autocomplete="off" data-i18n-placeholder="sleepHoursPlaceholder" placeholder="เช่น 6.5">
-                <span class="field-unit" data-i18n="sleepHoursUnit">ชั่วโมง</span>
-              </span>
-            </label>
-            <span class="soft-badge sleep-derived-badge" id="sleepDerivedBadge" data-i18n="sleepDerivedEmpty">เติมชั่วโมงนอนถ้ามี</span>
-            <span class="field-helper" data-i18n="sleepFallbackHelper">ถ้าไม่แน่ใจชั่วโมง เลือกหมวดคร่าว ๆ ด้านล่างได้</span>
-          </div>
-          <div class="segmented" role="group" aria-label="Sleep">
-            <button type="button" data-value="น้อย" data-option-group="sleep" data-option-key="low">น้อย</button>
-            <button type="button" data-value="พอใช้" data-option-group="sleep" data-option-key="okay">พอใช้</button>
-            <button type="button" data-value="ดี" data-option-group="sleep" data-option-key="good">ดี</button>
-          </div>
-        </div>
       </article>
 
       <article class="glass-card drink-profile-card today-signal-detail-card" id="todaySignalDrinksDetail" data-today-step="1" data-today-signal-detail="drinks" role="region">
