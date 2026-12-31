@@ -1,5 +1,6 @@
 # Mindful Health Balance Design Notes
 
+- [MHB_SEMANTIC_REFLECTION_ENGINE_V0_1.md](MHB_SEMANTIC_REFLECTION_ENGINE_V0_1.md) — R2-B shared Daily plan, six manual contracts, deterministic Auto attention, synthetic comparisons, integrity and offline upgrade evidence. Pending human review.
 - [MHB_REFLECTION_INTEGRITY_FOUNDATION_V0_1.md](MHB_REFLECTION_INTEGRITY_FOUNDATION_V0_1.md) — R2-A generation-bound root metadata, practice invalidation, evidence admission, shared display and saved text, synthetic regression and offline upgrade verification. Pending human review.
 - [MHB_CONTEXTUAL_REFLECTION_INTELLIGENCE_ARCHITECTURE_V0_1.md](MHB_CONTEXTUAL_REFLECTION_INTELLIGENCE_ARCHITECTURE_V0_1.md) — R1 discovery and proposal for seven Daily roots, time-aware framing, evidence and language rules, synthetic evaluation and saved-root provenance. Pending human review.
 - [MHB_SLEEP_FIRST_CHECKIN_UX_PATCH_V0_1.md](MHB_SLEEP_FIRST_CHECKIN_UX_PATCH_V0_1.md) — Sleep-first Today order, preserved independent input behavior, browser verification and pending physical iPhone review.

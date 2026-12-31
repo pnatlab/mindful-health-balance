@@ -136,7 +136,7 @@ const REFLECTION_ROOT_MATRIX = {
     background: [],
     lowWeight: [],
     boundaryTags: ["no_summarize_everything", "no_hidden_root_guessing", "source_bound_only"],
-    status: "future_policy_only"
+    status: "active"
   }
 };
 

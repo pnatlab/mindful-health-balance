@@ -74,9 +74,14 @@ test('current observations and the three-row history limit keep their own commun
   ]) });
   assert.equal(app.run("getPreviousLogContinuityCue(buildSignals().continuity.rows).key"), "previousWater");
   app.run("appState.waterMl = 500");
-  assert.equal(app.run("buildLowDataNuTuenSaiReflection(buildSignals())"), app.run('t("lowDataReflection.thinData")'));
+  select(app, 'auto');
+  app.generate();
+  assert.match(app.text(), /500 ml/);
+  assert.doesNotMatch(app.text(), /Earlier water entries/);
   app.run('appState.activities = ["แบดมินตัน"]; appState.sleepHours = 7');
-  assert.equal(app.run("buildLowDataNuTuenSaiReflection(buildSignals())"), "");
+  app.generate();
+  assert.match(app.text(), /Badminton/i);
+  assert.doesNotMatch(app.text(), /Earlier water entries/);
 });
 
 test('only the Orb composes once per request, with a frozen display until a changed source is saved', () => {
@@ -930,4 +935,55 @@ test('R2-A explicit restoration preserves exact same-day history and keeps other
   assert.equal(other.run('appState.waterMl'), historical.Water_ml);
   assert.equal(other.text(), '');
   assert.equal(other.daily()[0].Reflection_Text, historical.Reflection_Text);
+});
+
+test('R2-B correcting a disputed sleep or practice entry during the pulse rejects the old result', () => {
+  for (const [root, conflict, correction] of [
+    ['sleep_recovery', 'appState.sleepHours=7; appState.selectedState.sleep="น้อย"', 'appState.selectedState.sleep="ดี"'],
+    ['practice_context', 'appState.practiceType="none"; appState.practiceMinutes=8', 'appState.practiceMinutes=0']
+  ]) {
+    const app = setup({ daily: '[]' });
+    select(app, root);
+    app.run(conflict);
+    app.press('generateReflection');
+    assert.match(app.run('pendingReflection.text'), /disagree/);
+    app.run(correction);
+    app.finish();
+    assert.equal(app.text(), '');
+    app.generate();
+    assert.doesNotMatch(app.text(), /disagree/);
+    assert.match(app.text(), /7 hours|No practice/);
+  }
+});
+
+test('R2-B changing Auto attention needs an explicit new generation and leaves old saved words intact', async () => {
+  const app = setup({ daily: '[]' });
+  select(app, 'auto');
+  app.run('appState.sleepHours=4.5;appState.selectedState.energy="ดี";appState.energyCauses=["unknown"];appState.mindNoteSupport="thank_self"');
+  app.generate();
+  const original = app.text();
+  assert.match(original, /Not sure yet/);
+  app.press('saveDailyLog');
+  const reopened = app.reload();
+  assert.equal(reopened.text(), original);
+  reopened.run('appState.energyCauses=[]');
+  reopened.press('saveTodayFromStepOne');
+  assert.equal(reopened.daily()[0].Reflection_Text, original);
+  assert.equal(reopened.text(), '');
+  assert.equal(reopened.run('fullCalls'), 0);
+  reopened.generate();
+  assert.match(reopened.text(), /Thank myself/);
+  assert.doesNotMatch(reopened.text(), /Not sure yet/);
+  reopened.run('currentLanguage="zh"');
+  select(reopened, 'hydration');
+  reopened.press('saveDailyLog');
+  const sheets = await exportSheets(reopened);
+  for (const row of [reopened.daily()[0], sheets.Daily_Log.rows[0], sheets.Reflections.rows[0]]) {
+    assert.equal(row.Reflection_Root, 'auto');
+    assert.equal(row.Reflection_Root_Label, 'Auto');
+    assert.equal(row.Reflection_Root_Source, 'manual_picker');
+    assert.equal(row.focus, undefined);
+  }
+  assert.equal(sheets.Reflections.rows[0].Reflection_Text, reopened.text());
+  assert.equal(reopened.draft().reflectionProvenance.focus, undefined);
 });

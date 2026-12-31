@@ -831,91 +831,16 @@ const translations = {
       closing1: "วันนี้ไม่ต้องแก้ทุกอย่าง แค่เห็นสิ่งที่เกิดขึ้นชัดขึ้นก็พอแล้วค่ะ",
       closing2: "เป้าหมายไม่ใช่เลขดีเร็ว แต่คือระบบที่ไม่พังซ้ำเพราะการรีบแก้"
     },
-    reflectionDisplay: {
-      overviewEnergyLayered: "วันนี้ระดับพลังงานกับเหตุที่พี่เลือกอาจกำลังบอกคนละด้านของวัน ทั้งสองอย่างอยู่ด้วยกันได้โดยไม่ต้องหักล้างกันค่ะ",
-      overviewRecoveryHydratedRest: "วันนี้ภาพรวมเหมือนเป็นวันที่ร่างกายต้องการ recovery มากกว่าการเพิ่มอะไรใหม่ น้ำพอเป็นฐานได้แล้ว และการเลือกพักก่อนถือว่าเข้ากับพลังงานของวัน",
-      overviewRecoveryHydrated: "วันนี้เหมือนร่างกายต้องการจังหวะฟื้นตัวมากกว่าการเพิ่มอะไรใหม่ น้ำพอเป็นฐานได้แล้ว และไม่ต้องรีบสรุปตัวเองจากวันเดียว",
-      overviewRecovery: "วันนี้เหมือนร่างกายขอจังหวะ recovery มากกว่าการเพิ่มอะไรใหม่ ค่อย ๆ วางน้ำ การพัก และใจให้กลับมาเป็นฐานเดียวกันก็พอ",
-      overviewActivityHydrated: "วันนี้ใช้พลังงานมากกว่าวันพัก น้ำพอเป็นฐานได้แล้ว และการพักควรค่อย ๆ ตามแรงที่ใช้ไปค่ะ",
-      overviewActivity: "วันนี้ใช้พลังงานมากกว่าวันพัก ถ้ามีเหงื่อหรือกิจกรรมต่อเนื่อง ค่อย ๆ ให้น้ำและการพักตามร่างกายให้ทันก็พอค่ะ",
-      overviewPositiveMindActivity: "วันนี้มีการใช้พลังงานอยู่ ขณะเดียวกันใจก็พอเป็นแรงหนุนได้ ใช้แรงนี้อย่างพอดีและเว้นที่ให้การพักด้วยนะคะ",
-      overviewPositiveMindRecovery: "วันนี้ใจพอเป็นแรงหนุนได้ แต่ร่างกายยังอาจอยากพัก ทั้งสองอย่างอยู่ด้วยกันได้โดยไม่ต้องรีบสรุปว่าวันนี้ดีทั้งหมดค่ะ",
-      overviewPositiveMindSupport: "วันนี้ใจโดยรวมดูเบาขึ้นเล็กน้อย จึงดูแลตัวเองต่อได้โดยไม่ต้องอาศัยแรงกดดันมากนักค่ะ",
-      overviewMindNoteFeelingGoodActivity: "บันทึกนี้มีความรู้สึกดีอยู่ ขณะเดียวกันวันนี้ก็ใช้พลังงานจริง เก็บความรู้สึกนั้นไว้เป็นแรงหนุนเล็ก ๆ และเว้นที่ให้การพักด้วยค่ะ",
-      overviewMindNoteFeelingGoodRecovery: "บันทึกนี้มีความรู้สึกดีอยู่ แต่ร่างกายยังอาจอยากพัก ทั้งสองอย่างอยู่ด้วยกันได้โดยไม่ต้องทำให้วันนี้สมบูรณ์แบบค่ะ",
-      overviewMindNoteFeelingGoodSupport: "บันทึกนี้มีความรู้สึกดีอยู่ เก็บไว้เป็นสิ่งเล็ก ๆ ที่ใจรับรู้ได้ โดยไม่ต้องสรุปว่าวันนี้สมบูรณ์แบบค่ะ",
-      overviewCaffeine: "วันนี้คาเฟอีนอาจช่วยให้ตื่นหรือพยุงจังหวะของวันได้ แค่ให้น้ำเปล่ากลับมาเป็นฐานโดยไม่ต้องดุกาแฟก็พอ",
-      overviewSteadyHydration: "วันนี้น้ำพอเป็นฐานของวันแล้ว ภาพรวมจึงเหมาะกับการรักษาความสม่ำเสมอมากกว่าการเติมอะไรเกินจำเป็น",
-      overviewBase: "จากสิ่งที่พี่บันทึกไว้ วันนี้ยังค่อย ๆ ดูน้ำ การพัก และใจไปทีละอย่างได้ โดยไม่ต้องรีบสรุปค่ะ",
-      adjustRecovery: "ถ้าจะปรับเล็ก ๆ วันนี้ แค่ให้การพักกับน้ำเดินไปด้วยกัน โดยไม่ต้องรีบแก้ทุกอย่างในวันเดียวก็พอ",
-      adjustActivity: "ถ้าจะปรับเล็ก ๆ วันนี้ ให้น้ำเป็นส่วนหนึ่งของการพักหลังใช้แรง ไม่ใช่ตัวเลขที่ต้องรีบทำให้ครบค่ะ",
-      adjustCaffeine: "ถ้าจะปรับเล็ก ๆ วันนี้ แค่คืนพื้นที่ให้น้ำเปล่าระหว่างคาเฟอีนกับการพักก็พอ",
-      adjustWater: "ถ้าจะปรับเล็ก ๆ วันนี้ ลองวางจุดจิบน้ำให้กระจายขึ้น โดยไม่ต้องอัดทีเดียว",
-      adjustSteady: "ถ้าจะปรับเล็ก ๆ วันนี้ คือรักษาจังหวะที่พอดีไว้ โดยไม่ต้องเพิ่มอะไรเกินจำเป็น",
-      adjustEnergyLayered: "ถ้าจะปรับเล็ก ๆ วันนี้ ลองฟังกายกับใจแยกกันก่อน โดยไม่ต้องรีบตัดสินว่าวันนี้ดีหรือแย่ค่ะ",
-      tomorrowRecovery: "พรุ่งนี้ให้การพักมาก่อน แล้วค่อยดูวันต่อไปโดยไม่เร่งตัวเองค่ะ",
-      tomorrowActivity: "พรุ่งนี้ให้น้ำกับการพักเดินไปด้วยกัน แล้วค่อยดูว่าร่างกายพร้อมเพิ่มอะไรไหมค่ะ",
-      tomorrowCaffeine: "พรุ่งนี้ลดคาเฟอีนลงหนึ่งจังหวะ แล้วให้น้ำเปล่ากลับมาเป็นฐาน",
-      tomorrowEnergyLayered: "พรุ่งนี้ลองดูกายกับใจแยกกัน แล้วค่อยเลือกจังหวะที่พอดีค่ะ",
-      tomorrowPositiveMind: "พรุ่งนี้เก็บใจที่พออยู่ได้ไว้ แล้วค่อย ๆ เดินต่อโดยไม่เร่งตัวเองค่ะ",
-      tomorrowSteady: "พรุ่งนี้รักษาจังหวะที่พอดีไว้ แล้วค่อย ๆ เดินต่อโดยไม่เร่งตัวเองค่ะ",
-      mindNote: "Mind Note: {note}"
-    },
-    inputGroundedComposer: {
-      waterLow: "น้ำวันนี้ประมาณ {water} ml และยังค่อย ๆ กลับฐานอยู่",
-      waterBase: "น้ำวันนี้ประมาณ {water} ml และเริ่มเป็นฐานของวันได้",
-      sleepHours: "นอนประมาณ {hours} ชั่วโมง",
-      drinkCaffeine: "วันนี้มีคาเฟอีนอยู่ด้วย",
-      drinkSweetness: "วันนี้มีความหวานจากเครื่องดื่มอยู่ด้วย",
-      drinkContext: "วันนี้มีคาเฟอีนหรือความหวานจากเครื่องดื่มอยู่ด้วย",
-      activity: "วันนี้มี {activity} และใช้พลังงานไปส่วนหนึ่ง",
-      run: "วันนี้มี {run} จึงควรวางคู่กับน้ำและการพัก",
-      mindFeeling: "Mind Note มีโทน {feeling}",
-      mindSupport: "วันนี้ใจอยากได้ {support}",
-      mindText: "มี Mind Note ว่า “{note}”",
-      continuity: "เมื่อดูต่อจากวันที่บันทึกไว้ก่อนหน้า ยังมีบางอย่างที่ค่อย ๆ ต่อเนื่องมาถึงวันนี้",
-      restore_baseline: "จาก {anchors} วันนี้อาจอ่านได้ว่าเป็นวันที่ค่อย ๆ กลับมาดูแลจังหวะพื้นฐาน มากกว่าการเร่งชดเชยอะไรทันที",
-      reduce_guilt: "จาก {anchors} วันนี้ไม่จำเป็นต้องกลายเป็นเรื่องให้โทษตัวเอง แค่ค่อย ๆ กลับมาดูแลสิ่งพื้นฐานก็พอ",
-      notice_pattern: "จาก {anchors} วันนี้มีบางอย่างให้สังเกตเล็กน้อย แต่ยังไม่ใช่ข้อสรุปใหญ่เกี่ยวกับตัวเอง",
-      protect_agency: "จาก {anchors} ข้อมูลเหล่านี้ช่วยให้เลือกจังหวะที่พอดีได้ ส่วนความหมายของวันนี้ยังเป็นของพี่ค่ะ",
-      pause_not_push: "จาก {anchors} วันนี้การพักและไม่เร่งเพิ่มอาจเหมาะกว่าการฝืนทำต่อ",
-      soft_continue: "จาก {anchors} วันนี้อาจอ่านได้ว่าเป็นจังหวะที่ค่อย ๆ ต่อเนื่องได้ โดยไม่ต้องทำให้ทุกอย่างสมบูรณ์แบบ",
-      fallback: "จากสิ่งที่บันทึกไว้วันนี้ หนูขอเริ่มอ่านแบบเบา ๆ โดยยังไม่รีบสรุปนะคะ"
-    },
     lowDataReflection: {
       noData: "สวัสดีค่ะ วันนี้ยังมีข้อมูลไม่มาก ลองเติมสิ่งที่จำได้จริงเพียงเล็กน้อย แล้วค่อยกลับมาอ่านวันนี้ด้วยกันนะคะ",
       previousOnly: "สวัสดีค่ะ วันนี้ยังไม่มีข้อมูลใหม่มากนัก หนูพอเห็น log ก่อนหน้าเป็นฉากหลังได้เล็กน้อย แต่ยังไม่อยากสรุปวันนี้แทนข้อมูลจริงนะคะ เติมเท่าที่จำได้จริงสักนิดก็พอค่ะ",
       previousLoad: "สวัสดีค่ะ วันนี้ยังมีข้อมูลไม่มาก บันทึกกิจกรรมก่อนหน้าเป็นเพียงบริบท ถ้าอยากเติมอะไร ลองเริ่มจากสิ่งที่สังเกตได้ตอนนี้สักอย่างนะคะ",
       previousWater: "สวัสดีค่ะ วันนี้ยังมีข้อมูลไม่มาก บันทึกน้ำก่อนหน้าเป็นเพียงบริบท ถ้าอยากเติมอะไร ลองเริ่มจากสิ่งที่สังเกตได้ตอนนี้สักอย่างนะคะ",
       previousSleep: "สวัสดีค่ะ วันนี้ยังมีข้อมูลไม่มาก บันทึกการนอนก่อนหน้าเป็นเพียงบริบท ถ้าอยากเติมอะไร ลองเริ่มจากสิ่งที่สังเกตได้ตอนนี้สักอย่างนะคะ",
-      previousMind: "สวัสดีค่ะ วันนี้ข้อมูลใหม่ยังน้อย จาก Mind Note ก่อนหน้า ความกดดันอาจเป็นสิ่งที่วางเบา ๆ ไว้ก่อนได้ วันนี้ยังไม่ต้องสรุปไกล เติมเพียงสิ่งที่รู้จริงตอนนี้ก็พอค่ะ",
-      previousDrink: "สวัสดีค่ะ วันนี้ข้อมูลใหม่ยังไม่มาก จากวันที่บันทึกไว้ก่อนหน้า ลองเก็บเรื่องน้ำกับพลังงานไว้ข้าง ๆ ก่อน แล้วเติมสิ่งที่จริงของวันนี้สัก 1–2 อย่างก็พอค่ะ",
+      previousMind: "วันนี้ยังมีข้อมูลน้อย บันทึกเรื่องใจก่อนหน้าเป็นเพียงบริบทค่ะ",
+      previousDrink: "วันนี้ยังมีข้อมูลน้อย รายการเครื่องดื่มก่อนหน้าเป็นเพียงบริบทค่ะ",
       previousGeneric: "สวัสดีค่ะ วันนี้ข้อมูลใหม่ยังไม่มาก วันที่บันทึกไว้ก่อนหน้าช่วยเตือนได้เพียงเล็กน้อย แต่ยังพูดแทนวันนี้ไม่ได้ ลองเติมสิ่งที่จริงของวันนี้สัก 1–2 อย่างก็พอค่ะ",
       thinData: "วันนี้เริ่มมีสิ่งที่บันทึกไว้บ้างแล้วค่ะ หนูจะอ่านเท่าที่มี และยังไม่รีบสรุปเกินกว่านั้นนะคะ"
-    },
-    reflectionInputIntegration: {
-      sleepLowHours: "วันนี้นอนประมาณ {hours} ชั่วโมง สัญญาณพลังงานจึงควรถูกอ่านอย่างอ่อนโยนขึ้น และควรเผื่อพื้นที่ให้ recovery",
-      sleepOkayHours: "วันนี้นอนประมาณ {hours} ชั่วโมง ระบบอ่านเป็นโซนพอใช้ แต่ยังควรเผื่อแรงฟื้นตัวไว้",
-      sleepGoodHours: "วันนี้นอนประมาณ {hours} ชั่วโมง เป็นฐานการพักที่พอช่วยให้ดูแลจังหวะวันได้",
-      easyRun: "วันนี้มี easy run เป็นจังหวะเคลื่อนไหวเบา ๆ ให้ recovery เดินตามร่างกายแบบไม่ต้องเร่ง",
-      shortQualityRun: "วันนี้เป็นวิ่งคุณภาพระยะสั้น ระยะอาจไม่ยาว แต่ intensity ยังนับเป็น load ที่ควรให้ recovery ตาม",
-      longRun: "วันนี้มีการวิ่ง {distance} {duration} จึงควรอ่านวันนี้ผ่าน load, hydration และ recovery มากกว่าการเร่งเพิ่ม",
-      runGeneric: "วันนี้มีการวิ่งเป็นส่วนหนึ่งของ load ให้ recovery ตาม effort แบบไม่ต้องเปลี่ยนเป็นคำแนะนำการซ้อม",
-      runSweat: "มีสัญญาณเหงื่อระดับ {sweat} จึงควรให้น้ำและ recovery เดินตามแบบค่อย ๆ",
-      hydrationRunGoodZone: "น้ำวันนี้สอดคล้องกับวันที่มีวิ่งหรือเหงื่อมากขึ้น ไม่ใช่น้ำเยอะลอย ๆ แค่กระจายและดูสัญญาณร่างกายร่วม",
-      hydrationHighRest: "วันนี้น้ำค่อนข้างสูงเมื่อเทียบกับวันที่ไม่มี load/เหงื่อชัดเจน ไม่ต้องฝืนเพิ่ม แค่กระจายและฟังร่างกาย",
-      lightCodingAiAssist: "วันนี้มีโค้ดดิ้งเบา ๆ / AI ช่วยงาน จึงเป็น cognitive load แบบประคอง ไม่ใช่วันพักว่างจริง"
-    },
-    continuity: {
-      sleepDebtHint: "ต่อจาก log ก่อนหน้า วันนี้อาจควรถูกอ่านผ่าน recovery มากกว่าการเร่งเพิ่ม เพราะมีสัญญาณนอนน้อยสะสมอยู่เล็กน้อย",
-      sleepRecoverySupport: "วันนี้นอนดีขึ้นเมื่อเทียบกับ log ก่อนหน้า จึงเป็น support signal เล็ก ๆ ให้ระบบค่อย ๆ กลับมามีฐาน",
-      loadStreak: "เมื่ออ่านต่อจากวันที่มี load ต่อเนื่อง วันนี้สัญญาณหลักอาจเป็นการประคอง recovery มากกว่าการเพิ่ม output",
-      runRecoveryCarryover: "ถ้าวันก่อนหน้ามี run/load อยู่ วันนี้ไม่จำเป็นต้องเร่งเพิ่ม แค่ให้ร่างกายตาม recovery ทันก็พอ",
-      hydrationHigher: "น้ำวันนี้ขยับสูงขึ้นจาก log ก่อนหน้าเล็กน้อย ให้อ่านเป็นจังหวะปรับฐาน ไม่ใช่คะแนนที่ต้องชนะ",
-      hydrationLower: "น้ำวันนี้ต่ำกว่า log ก่อนหน้าเล็กน้อย แค่กลับมาวางจุดจิบน้ำแบบกระจายก็พอ",
-      mindCarryover: "ต่อจาก log ก่อนหน้า ใจวันนี้เหมือนยังมีแรงกดหรือความฟุ้งบางส่วน ให้ค่อย ๆ วาง ไม่ต้องรีบสรุป",
-      mindSoftening: "เมื่ออ่านต่อจาก log ก่อนหน้า ใจวันนี้ดูเหมือนเริ่มนุ่มลงเล็กน้อย เป็นสัญญาณสนับสนุน ไม่ใช่ข้อสรุปใหญ่",
-      cognitiveLoadContinuity: "หลังจากหลายวันที่ใช้สมองหรือคุมบริบทต่อเนื่อง วันนี้ควรถูกอ่านผ่าน recovery ของระบบประสาทมากกว่าการเพิ่ม output"
     },
     energyCauseInsight: {
       alignedLow: "พลังงานต่ำวันนี้สัมพันธ์กับปัจจัยที่ใช้พลังงานหรือฟื้นตัวยังไม่พอได้ โดยไม่ต้องมองว่าเป็นความผิดพลาด",
@@ -2076,91 +2001,16 @@ const translations = {
       closing1: "You do not have to fix everything today. Seeing what happened more clearly is already enough.",
       closing2: "The goal is not a better number quickly. The goal is a system that does not break from rushing."
     },
-    reflectionDisplay: {
-      overviewEnergyLayered: "Today, the energy level and what may have shaped it are showing different parts of the day. Both can be true at the same time.",
-      overviewRecoveryHydratedRest: "Today looks like a day where recovery mattered more than adding more effort. Hydration was enough to serve as a base, and choosing rest first matched the day's energy.",
-      overviewRecoveryHydrated: "Today looks like a day where the body needed recovery more than adding anything new. Hydration was enough to serve as a base, and one detail does not need to define the whole day.",
-      overviewRecovery: "Today seems to ask for recovery more than adding anything new. Let hydration, rest, and mind state return to a steady base gradually.",
-      overviewActivityHydrated: "Today had more activity load than a rest day. Hydration was enough to serve as a base, and recovery can move together with the day's load.",
-      overviewActivity: "Today had more activity load than a rest day. If sweat or sustained effort was part of it, hydration and recovery can gradually catch up with the body.",
-      overviewPositiveMindActivity: "Today included real energy use, while the overall mind state seems supportive. Let that support stay gentle, with recovery following the effort.",
-      overviewPositiveMindRecovery: "Today the mind seems supportive, while the body may still be asking for recovery. Both can be true without making the whole day automatically fine.",
-      overviewPositiveMindSupport: "Today's overall mind state seems more positive, which may support self-care without needing to push harder.",
-      overviewMindNoteFeelingGoodActivity: "This note carries a good feeling, while today still included real energy use. Let it offer a little support, with recovery following the effort.",
-      overviewMindNoteFeelingGoodRecovery: "This note carries a good feeling, while the body may still be asking for recovery. Both can be true without making the whole day perfect.",
-      overviewMindNoteFeelingGoodSupport: "This note carries a good feeling. It can offer a little support without needing the whole day to be perfect.",
-      overviewCaffeine: "Today, caffeine may have supported alertness or rhythm. Plain water can return as the base without making coffee something to feel bad about.",
-      overviewSteadyHydration: "Hydration was enough to serve as a base today, so the picture is more about keeping consistency than adding more.",
-      overviewBase: "Today can be read gently through hydration, rest, and mind state. Each can return to a workable rhythm in its own time.",
-      adjustRecovery: "If there is one gentle adjustment, it may be to let rest and hydration move together without trying to fix the whole day at once.",
-      adjustActivity: "If there is one gentle adjustment, let hydration support recovery after today’s effort rather than becoming a number to chase.",
-      adjustCaffeine: "If there is one gentle adjustment, give plain water some space between caffeine and rest.",
-      adjustWater: "If there is one gentle adjustment, place small water moments across the day without forcing them all at once.",
-      adjustSteady: "If there is one gentle adjustment, keep the rhythm that already feels workable without adding more than needed.",
-      adjustEnergyLayered: "If there is one gentle adjustment, listen to body and mind separately without deciding that the day must be good or bad.",
-      tomorrowRecovery: "Tomorrow, let recovery come first, then see how the day unfolds without rushing yourself.",
-      tomorrowActivity: "Tomorrow, let recovery and hydration move together, then see what the body is ready to add.",
-      tomorrowCaffeine: "Tomorrow, lower caffeine by one step and let plain water return as the base.",
-      tomorrowEnergyLayered: "Tomorrow, notice body and mind separately, then choose a rhythm that fits.",
-      tomorrowPositiveMind: "Tomorrow, keep the mind state that feels workable and continue without rushing yourself.",
-      tomorrowSteady: "Tomorrow, keep the workable rhythm and continue without rushing yourself.",
-      mindNote: "Mind Note: {note}"
-    },
-    inputGroundedComposer: {
-      waterLow: "water is around {water} ml and still returning toward baseline",
-      waterBase: "water is around {water} ml and can already serve as a base",
-      sleepHours: "sleep was about {hours} hours",
-      drinkCaffeine: "caffeine was present today",
-      drinkSweetness: "sweetness was recorded in today’s drinks",
-      drinkContext: "caffeine or sweet drinks were part of today",
-      activity: "{activity} used some of today’s energy",
-      run: "{run} used energy and may need recovery beside it",
-      mindFeeling: "the Mind Note carried a {feeling} tone",
-      mindSupport: "what may help today is {support}",
-      mindText: "there was a Mind Note: “{note}”",
-      continuity: "recent logs add a little continuity",
-      restore_baseline: "With {anchors}, today may be better read as a gentle return-to-baseline day rather than something to quickly correct.",
-      reduce_guilt: "With {anchors}, today does not need to become self-blame. These are simply things to notice and meet gently.",
-      notice_pattern: "With {anchors}, there is something small to notice today, not a large conclusion about yourself.",
-      protect_agency: "With {anchors}, the data can support a clearer choice of rhythm while the meaning of the day stays with you.",
-      pause_not_push: "With {anchors}, rest and not pushing more may fit the day better than adding more.",
-      soft_continue: "With {anchors}, today can continue gently without needing everything to be perfect.",
-      fallback: "From what was recorded today, this can be a gentle place to begin without rushing to a conclusion."
-    },
     lowDataReflection: {
       noData: "There is not much recorded for today yet. Add only what feels true enough, then return when ready.",
       previousOnly: "There is not much new data for today yet. Previous logs can be light background, but they should not speak for today. Add only what feels true enough when ready.",
       previousLoad: "There’s little recorded for today. Earlier activity entries offer context. If you like, add one thing you notice now.",
       previousWater: "There’s little recorded for today. Earlier water entries offer context. If you like, add one thing you notice now.",
       previousSleep: "There’s little recorded for today. Earlier sleep entries offer context. If you like, add one thing you notice now.",
-      previousMind: "There is not much recorded for today yet. The previous Mind Note can gently remind us to reduce pressure, not define today. Add one small true detail when ready.",
-      previousDrink: "There is not much recorded for today yet. Previous drinks can gently point back to water or a steadier energy base. Add one or two true details when ready.",
+      previousMind: "There’s little recorded for today. Earlier mind entries offer context.",
+      previousDrink: "There’s little recorded for today. Earlier drink entries offer context.",
       previousGeneric: "There is not much recorded for today yet. Previous logs can sit quietly nearby, but they should not speak for today. Add one or two true details when ready.",
       thinData: "There are a few details recorded today. That is enough for a light beginning, with no need to conclude more than they can hold."
-    },
-    reflectionInputIntegration: {
-      sleepLowHours: "Today had about {hours} hours of sleep, so energy signals deserve to be read more gently with recovery space.",
-      sleepOkayHours: "Today had about {hours} hours of sleep. That can be okay-ish, while still leaving room for recovery.",
-      sleepGoodHours: "Today had about {hours} hours of sleep, which can support the day's rhythm.",
-      easyRun: "Today included an easy run as gentle movement. Let recovery follow the body without rushing.",
-      shortQualityRun: "Today reads as a short quality run. The distance may not be long, but intensity still counts as load that deserves recovery.",
-      longRun: "Today included a run {distance} {duration}, so the day can be read through load, hydration, and recovery rather than adding more.",
-      runGeneric: "Today included running as part of the load. Let recovery follow the effort without turning this into training advice.",
-      runSweat: "Sweat was logged as {sweat}, so hydration and recovery can follow gradually.",
-      hydrationRunGoodZone: "Today's water fits a day with running or more sweat. It is not simply high water; spread it out and observe body cues.",
-      hydrationHighRest: "Water is quite high for a day without clear load or sweat. No need to force more; spread it out and listen to the body.",
-      lightCodingAiAssist: "Today included light coding / AI-assisted work, so this is light cognitive load rather than a true empty rest day."
-    },
-    continuity: {
-      sleepDebtHint: "Continuing from recent logs, today may be better read through recovery than adding more, because low-sleep signals are still present.",
-      sleepRecoverySupport: "Sleep looks better today compared with recent logs, which can be a small support signal for rebuilding a base.",
-      loadStreak: "Read alongside recent higher-load logs, today may be more about carrying recovery than increasing output.",
-      runRecoveryCarryover: "If the previous log included running or load, today does not need more push; letting the body catch up may be enough.",
-      hydrationHigher: "Water is a little higher than recent logs. Read it as a base adjustment, not a number to beat.",
-      hydrationLower: "Water is lower than recent logs. A few steady sip points may be enough.",
-      mindCarryover: "Continuing from recent logs, some pressure or scatteredness may still be present. Let it be placed down gently.",
-      mindSoftening: "Compared with recent logs, the mind seems to be softening a little. Treat it as support, not a big conclusion.",
-      cognitiveLoadContinuity: "After several logs with cognitive or context-guiding load, today may need nervous-system recovery more than more output."
     },
     energyCauseInsight: {
       alignedLow: "Low energy today may relate to factors that used energy or left recovery incomplete. This is information, not a mistake.",
@@ -3321,91 +3171,16 @@ const translations = {
       closing1: "今天不需要把所有事都修好。能更清楚地看见发生了什么，就已经足够。",
       closing2: "目标不是数字很快变好，而是建立一个不会因为急着修正而反复崩掉的系统。"
     },
-    reflectionDisplay: {
-      overviewEnergyLayered: "今天的能量状态和可能影响它的事情，呈现了这一天不同的部分。两者可以同时成立。",
-      overviewRecoveryHydratedRest: "今天整体像是 recovery 比增加更多事情更重要。饮水已经可以作为基础，先休息也符合今天的能量。",
-      overviewRecoveryHydrated: "今天像是身体更需要恢复节奏，而不是增加新的负荷。饮水已经可以作为基础，也不需要用单一天来判断自己。",
-      overviewRecovery: "今天像是在提醒 recovery 比增加更多事情更重要。让补水、休息和心里的状态慢慢回到一个稳定基础就好。",
-      overviewActivityHydrated: "今天有比休息日更多的活动消耗。饮水已经可以作为基础，recovery 可以和今天的 load 一起往前走。",
-      overviewActivity: "今天有比休息日更多的活动消耗。如果有出汗或持续用力，补水和 recovery 慢慢跟上身体就好。",
-      overviewPositiveMindActivity: "今天确实用了一些力，同时整体心境也带着支持感。让这份支持轻轻留着，也给身体留出恢复的空间。",
-      overviewPositiveMindRecovery: "今天的心境像是有支持感，但身体可能仍然需要恢复。两者可以同时存在，不代表整天都一定没事。",
-      overviewPositiveMindSupport: "今天整体心境较好，可以成为一种支持，不需要额外用力。",
-      overviewMindNoteFeelingGoodActivity: "这条记录里有一种不错的感觉，同时今天也确实用了一些力。让它带来一点支持，也给身体留出恢复的空间。",
-      overviewMindNoteFeelingGoodRecovery: "这条记录里有一种不错的感觉，但身体可能仍然需要恢复。两者可以同时存在，不代表整天都必须完美。",
-      overviewMindNoteFeelingGoodSupport: "这条记录里有一种不错的感觉，可以带来一点支持，不需要整天都是完美的。",
-      overviewCaffeine: "今天咖啡因可能帮助清醒或维持节奏。让白水回到基础就好，不需要因此责备咖啡。",
-      overviewSteadyHydration: "今天饮水已经可以作为基础，整体更适合维持稳定，而不是增加超过需要的东西。",
-      overviewBase: "今天可以从补水、休息和心里的状态慢慢读起，让它们各自回到可持续的节奏。",
-      adjustRecovery: "如果要轻轻调整一点，可以让休息和补水一起走，不需要一天内修好全部。",
-      adjustActivity: "如果要轻轻调整一点，可以让补水陪着今天的用力慢慢恢复，而不是急着追数字。",
-      adjustCaffeine: "如果要轻轻调整一点，可以在咖啡因和休息之间，把空间还给白水。",
-      adjustWater: "如果要轻轻调整一点，把小口喝水分散到一天里，不需要一次喝完。",
-      adjustSteady: "如果要轻轻调整一点，就是维持已经可行的节奏，不增加超过需要的东西。",
-      adjustEnergyLayered: "如果要轻轻调整一点，可以分别听听身体和心，不急着判断今天是好或不好。",
-      tomorrowRecovery: "明天先把恢复放在前面，再不着急地看看一天如何展开。",
-      tomorrowActivity: "明天让 recovery 和补水一起走，再看身体准备好增加什么。",
-      tomorrowCaffeine: "明天把咖啡因降一个节奏，让白水回到基础。",
-      tomorrowEnergyLayered: "明天分别看看身体和心，再选择合适的节奏。",
-      tomorrowPositiveMind: "明天保留这种比较能待住的心境，不着急地继续就好。",
-      tomorrowSteady: "明天维持可持续的节奏，不着急地继续就好。",
-      mindNote: "Mind Note: {note}"
-    },
-    inputGroundedComposer: {
-      waterLow: "今天饮水约 {water} ml，还在慢慢回到基础",
-      waterBase: "今天饮水约 {water} ml，已经可以作为基础",
-      sleepHours: "今天大约睡了 {hours} 小时",
-      drinkCaffeine: "今天记录了咖啡因",
-      drinkSweetness: "今天的饮品记录了甜度",
-      drinkContext: "今天有咖啡因或甜饮",
-      activity: "今天的 {activity} 用去了一些力",
-      run: "今天的 {run} 用去了一些力，也需要留出恢复空间",
-      mindFeeling: "Mind Note 带着 {feeling} 的语气",
-      mindSupport: "今天心里想要的是 {support}",
-      mindText: "今天有 Mind Note：“{note}”",
-      continuity: "前几条记录也带来了一点连续性",
-      restore_baseline: "从 {anchors} 来看，今天更适合慢慢回到基础节奏，而不是急着修正。",
-      reduce_guilt: "从 {anchors} 来看，今天不需要变成自责，只是一些可以看见并温柔对待的事情。",
-      notice_pattern: "从 {anchors} 来看，今天有一件小事值得留意，不是关于自己的大结论。",
-      protect_agency: "从 {anchors} 来看，这些资料可以帮助选择合适节奏，但今天的意义仍然由你来决定。",
-      pause_not_push: "从 {anchors} 来看，休息和不再勉强自己，可能比继续增加事情更适合今天。",
-      soft_continue: "从 {anchors} 来看，今天可以温和地继续，不需要每件事都完美。",
-      fallback: "从今天记录的内容来看，可以先从这里温和地读起，不急着下结论。"
-    },
     lowDataReflection: {
       noData: "今天记录的内容还很少。可以先写下一点真实确定的事情，准备好时再回来看看。",
       previousOnly: "今天的新数据还很少。之前的 log 只能作为轻轻的背景，不能替今天下结论。准备好时，填写真实把握的一点就可以。",
       previousLoad: "今天的记录还很少。之前的活动记录可以作为参考。如果愿意，可以写下此刻留意到的一件事。",
       previousWater: "今天的记录还很少。之前的饮水记录可以作为参考。如果愿意，可以写下此刻留意到的一件事。",
       previousSleep: "今天的记录还很少。之前的睡眠记录可以作为参考。如果愿意，可以写下此刻留意到的一件事。",
-      previousMind: "今天记录的内容还很少。之前的 Mind Note 只能轻轻提醒我们减少压力，不能替今天下结论。先写下一件真实的小事就可以。",
-      previousDrink: "今天记录的内容还很少。之前的饮品记录可以轻轻提醒我们回到饮水或稳定的能量基础。准备好时，写下一两件真实的事就可以。",
+      previousMind: "今天的记录还很少。之前的心情记录只作为背景。",
+      previousDrink: "今天的记录还很少。之前的饮品记录只作为背景。",
       previousGeneric: "今天记录的内容还很少。之前的记录可以轻轻放在旁边，但不能替今天下结论。可以先写下一两件真实的事。",
       thinData: "今天已经记录了一点内容，可以从这里温和地开始，不需要作出超过这些内容的结论。"
-    },
-    reflectionInputIntegration: {
-      sleepLowHours: "今天大约睡了 {hours} 小时，所以能量信号可以更温和地阅读，并给 recovery 留空间。",
-      sleepOkayHours: "今天大约睡了 {hours} 小时，系统会读作还可以，但仍然可以给恢复留一点余地。",
-      sleepGoodHours: "今天大约睡了 {hours} 小时，可以成为今天节奏的一点支持。",
-      easyRun: "今天有 easy run，像是温和的身体移动，让 recovery 慢慢跟上就好。",
-      shortQualityRun: "今天更像短距离质量跑，距离不一定长，但强度仍然算作需要 recovery 跟上的 load。",
-      longRun: "今天有跑步 {distance} {duration}，可以从 load、补水和 recovery 来阅读，而不是继续增加。",
-      runGeneric: "今天有跑步作为 load 的一部分，让 recovery 跟上 effort 就好，不需要变成训练建议。",
-      runSweat: "今天记录的出汗程度是 {sweat}，补水和 recovery 可以慢慢跟上。",
-      hydrationRunGoodZone: "今天的饮水和有跑步或出汗的日子相符，不只是单纯偏高；分散喝，并一起观察身体信号。",
-      hydrationHighRest: "如果今天没有明显 load 或出汗，饮水已经偏高，不需要再勉强增加，分散并听身体信号就好。",
-      lightCodingAiAssist: "今天有轻量编码 / AI 协助工作，所以是轻量认知 load，不是真正完全休息的一天。"
-    },
-    continuity: {
-      sleepDebtHint: "接着前几条 log 来看，今天也许更适合从 recovery 来读，而不是继续增加，因为睡少的信号还在。",
-      sleepRecoverySupport: "今天的睡眠比前面的 log 好一些，可以作为系统慢慢回到基础的小小支持。",
-      loadStreak: "和前面几天的 load 连在一起看，今天也许更像是在承接 recovery，而不是增加 output。",
-      runRecoveryCarryover: "如果前一条 log 有跑步或 load，今天不需要急着再增加，让身体跟上 recovery 就够了。",
-      hydrationHigher: "今天饮水比前面的 log 高一点，可以读作基础正在调整，不是要赢过数字。",
-      hydrationLower: "今天饮水比前面的 log 低一点，放几个稳定的小口喝水点就够了。",
-      mindCarryover: "接着前面的 log 来看，今天可能还有一些压力或分散感，可以先轻轻放下。",
-      mindSoftening: "和前面的 log 比起来，今天的心像是软下来一点点。这是支持信号，不是大结论。",
-      cognitiveLoadContinuity: "如果前几条 log 都有认知或管理 context 的 load，今天更适合读作神经系统 recovery，而不是继续增加 output。"
     },
     energyCauseInsight: {
       alignedLow: "今天能量低，可能和消耗能量或 recovery 还不够完整有关。这是信息，不是错误。",
@@ -4223,52 +3998,6 @@ let pendingReflection = null;
 const REFLECTION_GENERATION_DELAY_MS = 850;
 const REFLECTION_SIGNATURE = "🩵";
 const FIELD_REVIEW_DEFAULT_TIMEFRAME = "30";
-const REFLECTION_ROOT_HINT_KEYS = {
-  hydration: "reflectionRootHintHydration",
-  sleep_recovery: "reflectionRootHintSleep",
-  load_activity: "reflectionRootHintLoad",
-  drinks_caffeine_sweetness: "reflectionRootHintDrinks",
-  mind_state: "reflectionRootHintMind",
-  practice_context: "reflectionRootHintPractice"
-};
-const REFLECTION_ROOT_ATTENTION_POLICY = {
-  hydration: {
-    emphasize: ["Water_ml", "Hydration_Status"],
-    context: ["Load_Score", "Caffeine_Score", "Activities", "Run_Detail_JSON", "Sleep_Hours"],
-    reduce: ["Mind_Note_Text", "Practice_Minutes"]
-  },
-  sleep_recovery: {
-    emphasize: ["Sleep_Hours", "Sleep", "Energy"],
-    context: ["Load_Score", "Caffeine_Score", "Water_ml"],
-    reduce: ["Sugar_Score", "Practice_Minutes"]
-  },
-  load_activity: {
-    emphasize: ["Load_Score", "Activities", "Run_Detail_JSON"],
-    context: ["Water_ml", "Sleep_Hours", "Energy", "Caffeine_Score"],
-    reduce: ["Mind_Note_Text", "Practice_Minutes", "Sugar_Score"]
-  },
-  drinks_caffeine_sweetness: {
-    emphasize: ["Caffeine_Score", "Sugar_Score", "Drink_Profile_JSON"],
-    context: ["Sleep_Hours", "Load_Score", "Energy", "Water_ml"],
-    reduce: ["Mind_Note_Text", "Practice_Minutes"]
-  },
-  mind_state: {
-    emphasize: ["Mind", "Mind_Note_Text", "Mind_Note_Feeling", "Mind_Note_Support"],
-    context: ["Sleep_Hours", "Load_Score", "Practice_Minutes", "Energy"],
-    reduce: ["Water_ml", "Caffeine_Score", "Sugar_Score"]
-  },
-  practice_context: {
-    emphasize: ["Practice_Minutes", "Practice_Note", "Practice_Context_JSON"],
-    context: ["Mind", "Sleep_Hours", "Load_Score"],
-    reduce: ["Water_ml", "Caffeine_Score", "Sugar_Score"]
-  },
-  auto: {
-    emphasize: [],
-    context: [],
-    reduce: []
-  }
-};
-
 document.addEventListener("DOMContentLoaded", () => {
   if (MEAL_ENABLED) {
     for (const id of ["mealComposerTemplate", "mealReflectionContextTemplate"]) {
@@ -4866,42 +4595,13 @@ function buildNeutralUserReference() {
   return "ข้อมูลที่บันทึกไว้";
 }
 
-function protectReflectionSourceText(text) {
-  const protectedValues = [
-    appState.mindNoteText,
-    appState.practiceNote
-  ]
-    .map((value) => String(value || "").trim())
-    .filter(Boolean)
-    .flatMap((value) => [value, truncateText(value, 80), truncateText(value, 90)])
-    .filter(Boolean)
-    .sort((a, b) => b.length - a.length);
-  const protectedParts = [];
-  let protectedText = String(text || "");
-  const protect = (value) => {
-    const token = `__MHB_REFLECTION_SOURCE_${protectedParts.length}__`;
-    protectedParts.push(value);
-    return token;
-  };
-
-  protectedText = protectedText.replace(/“[^”]*”/g, (quote) => protect(quote));
-  protectedValues.forEach((value) => {
-    if (protectedText.includes(value)) protectedText = protectedText.replaceAll(value, protect(value));
-  });
-  return {
-    text: protectedText,
-    restore: (value) => protectedParts.reduce(
-      (restored, source, index) => restored.replaceAll(`__MHB_REFLECTION_SOURCE_${index}__`, source),
-      value
-    )
-  };
-}
-
 function applyReflectionAddressTokens(text, addressContext) {
   if (!addressContext?.hasDisplayName || currentLanguage !== "th") return String(text || "");
-  const protectedText = protectReflectionSourceText(text);
-  let normalizedText = protectedText.text;
+  return text.split(/(“[^”]*”)/).map((part, index) =>
+    index % 2 ? part : addressReflectionProse(part, addressContext)).join("");
+}
 
+function addressReflectionProse(normalizedText, addressContext) {
   if (addressContext.shortAddress) {
     normalizedText = normalizedText.replaceAll("พี่", addressContext.shortAddress);
   } else {
@@ -4929,7 +4629,7 @@ function applyReflectionAddressTokens(text, addressContext) {
     normalizedText = normalizedText.replaceAll("พี่", "").replace(/[ \t]{2,}/g, " ");
   }
 
-  return protectedText.restore(normalizedText);
+  return normalizedText;
 }
 
 function getReflectionTonePreference(profile = getDefaultUserIntentionProfile()) {
@@ -4946,7 +4646,7 @@ function buildPersonalizedReflectionOpening(profile, { root = selectedReflection
   return `สวัสดีค่ะ${addressGap}${address} วันนี้หนูจะอ่านเท่าที่บันทึกไว้แบบเบา ๆ นะคะ`;
 }
 
-function buildPersonalizedReflectionClosing(profile, { addressUsed = false } = {}) {
+function buildPersonalizedReflectionClosing(profile, { addressUsed = false, current = true } = {}) {
   const normalized = normalizeUserIntentionProfile(profile);
   if (currentLanguage !== "th") return "";
   const tone = getReflectionTonePreference(normalized);
@@ -4961,7 +4661,8 @@ function buildPersonalizedReflectionClosing(profile, { addressUsed = false } = {
     friendly: `วันนี้อ่านด้วยกันได้เท่านี้ก่อนก็พอค่ะ${softGap}ไม่ต้องรีบสรุปทุกอย่างในรอบเดียวนะคะ 🩵`,
     mindful: "วันนี้เห็นจังหวะหนึ่งได้เท่านี้ก็พอค่ะ ความหมายสุดท้ายยังอยู่กับผู้บันทึกเสมอ 🩵"
   };
-  return closings[tone] || "";
+  const closing = closings[tone] || "";
+  return current ? closing : closing.replace("วันนี้", "ในบันทึกนี้");
 }
 
 function buildReflectionRhythmOpening(signals = {}) {
@@ -4980,6 +4681,11 @@ function buildReflectionRhythmOpening(signals = {}) {
     const address = addressContext.hasDisplayName ? addressContext.fullAddress : "พี่";
     replacements.address = addressContext.usesNeutralBody ? ` ${address}` : address;
   }
+  if (signals.recordDate && !signals.current) {
+    const date = signals.recordDate;
+    return dailyCopy(`สวัสดีค่ะ${replacements.address} ลองดูบันทึกวันที่ ${date} กันนะคะ`,
+      `Let’s look at your entry for ${date}.`, `一起看看 ${date} 的记录。`);
+  }
   return t(keyByState[rhythmState], replacements);
 }
 
@@ -4992,7 +4698,7 @@ function applyReflectionRhythmOpening(text, signals = {}) {
   return [opening, reflectionText].filter(Boolean).join("\n\n");
 }
 
-function personalizeReflectionOutput(text, { root = selectedReflectionRoot, rhythmApplied = false } = {}) {
+function personalizeReflectionOutput(text, { root = selectedReflectionRoot, rhythmApplied = false, current = true } = {}) {
   const cleanText = String(text || "").trim();
   if (!cleanText || currentLanguage !== "th") return cleanText;
 
@@ -5004,7 +4710,7 @@ function personalizeReflectionOutput(text, { root = selectedReflectionRoot, rhyt
   // A closing alone needs no address substitution or line deduplication.
   if (!hasDisplayName) {
     if (!tone) return cleanText;
-    const closing = buildPersonalizedReflectionClosing(profile);
+    const closing = buildPersonalizedReflectionClosing(profile, { current });
     return cleanText.split(/\n+/).some(line => line.trim() === closing)
       ? cleanText : cleanText + separator + closing;
   }
@@ -5012,7 +4718,7 @@ function personalizeReflectionOutput(text, { root = selectedReflectionRoot, rhyt
   const blocks = cleanText.split(/\n+/).map((line) => line.trim()).filter(Boolean);
   if (!blocks.length) return cleanText;
 
-  blocks.splice(0, blocks.length, ...blocks.map((line) => applyReflectionAddressTokens(line, addressContext)));
+  blocks.splice(0, blocks.length, ...blocks.map((line, index) => rhythmApplied && !index ? line : applyReflectionAddressTokens(line, addressContext)));
 
   let addressUsed = rhythmApplied;
   if (!rhythmApplied) {
@@ -5033,12 +4739,12 @@ function personalizeReflectionOutput(text, { root = selectedReflectionRoot, rhyt
     }
   }
 
-  const closing = buildPersonalizedReflectionClosing(profile, { addressUsed });
+  const closing = buildPersonalizedReflectionClosing(profile, { addressUsed, current });
   if (closing && !blocks.some((line) => line === closing)) {
     blocks.push(closing);
   }
 
-  return dedupeReflectionLines(blocks).join(separator);
+  return blocks.join(separator);
 }
 
 function saveUserIntentionProfile(profile, { includeExtended = false } = {}) {
@@ -5342,508 +5048,325 @@ function getRootAwareReflectionOpening(root) {
   return openingKey ? t(openingKey) : "";
 }
 
-function hasRootSpecificReflectionData(root, signals = buildSignals({ forReflection: true })) {
-  const rootKey = getSelectedReflectionRootKey(root);
-  if (rootKey === "hydration") return Number(signals.hydration?.waterMl || 0) > 0;
-  if (rootKey === "sleep_recovery") return Boolean(signals.sleepDetail.hasHours || signals.sleepDetail.category);
-  if (rootKey === "load_activity") return signals.recoveryLoad.activities.length > 0;
-  if (rootKey === "drinks_caffeine_sweetness") return signals.drinkLoad.profiles.length > 0;
-  if (rootKey === "mind_state") return Boolean((signals.mindNote?.text || "").trim() || signals.mindNote?.mind || signals.mindNote?.feeling || signals.mindNote?.support);
-  if (rootKey === "practice_context") return signals.practice?.hasPracticeEvidence || signals.practice?.practiceType === "none";
-  return false;
-}
+// Only canonical facts cross this boundary. No feedback strings, inferred
+// causes, note analysis, totals from drink defaults or adaptive targets.
+function dailyReflectionFacts(signals, requested) {
+  const { sleepDetail, energySleep, recoveryLoad, runDetail, practice, mindNote } = signals;
+  const activities = getSelectedActivityKeys(recoveryLoad.activities).filter(key => key !== "lowSleep");
+  const waterActivity = activities.find(key => {
+    const entry = getActivityOptionByValue(key);
+    return entry.group === "sports" || key === "outdoorWork";
+  });
+  const run = runDetail.hasRunActivity && runDetail.hasDetail
+    ? { type: runDetail.type, km: runDetail.distanceKm, minutes: runDetail.durationMin, sweat: runDetail.sweat }
+    : null;
+  const drinks = signals.drinkLoad.profiles.map(({ type, caffeine, sweetness }) => ({
+    type,
+    caffeine: caffeineOptions.includes(caffeine) ? caffeine : null,
+    sweetness: sweetnessOptions.includes(sweetness) ? sweetness : null
+  }));
+  const causes = energyCauseOptions.filter(key => energySleep.causes.includes(key));
+  const energy = energySleep.energy ? {
+    kind: "energy", rating: energySleep.energy,
+    uncertain: causes.includes("unknown"),
+    attributed: causes.filter(key => key !== "unknown")
+  } : null;
+  const sleep = sleepDetail.hasHours ? { kind: "hours", hours: sleepDetail.hours }
+    : sleepDetail.category ? { kind: "sleepChoice", category: sleepDetail.category } : null;
 
-function getRootAwareSupportingHint(root, signals = buildSignals({ forReflection: true })) {
-  const rootKey = getSelectedReflectionRootKey(root);
-  if (rootKey === "auto") return "";
-  if (!hasRootSpecificReflectionData(rootKey, signals)) return t("reflectionRootHintThin");
-  const hintKey = REFLECTION_ROOT_HINT_KEYS[rootKey];
-  return hintKey ? t(hintKey) : "";
-}
-
-function getRootReflectionAttentionPolicy(root) {
-  const rootKey = getSelectedReflectionRootKey(root);
-  const policy = REFLECTION_ROOT_ATTENTION_POLICY[rootKey] || REFLECTION_ROOT_ATTENTION_POLICY.auto;
+  // Preserve the manual note boundary. Never make an excerpt stand in for
+  // a complete thought, or quote a private note in Auto or another domain.
+  function note(value, owner) {
+    const text = value.trim();
+    if (!text) return null;
+    const whole = requested === owner && text.length <= 90 && !/[\r\n“”]/.test(text);
+    return { kind: owner === "mind_state" ? "mindNote" : "practiceNote", quote: whole ? text : null };
+  }
+  const mind = [
+    mindNote.mind && { kind: "overallMind", value: mindNote.mind },
+    note(mindNote.text, "mind_state"),
+    mindNote.feeling && { kind: "feeling", value: mindNote.feeling },
+    mindNote.support && { kind: "need", value: mindNote.support }
+  ].filter(Boolean);
+  const session = practice.practiceType || practice.hasPracticeMinutes
+    ? { kind: "practice", type: practice.practiceType, minutes: practice.practiceMinutes, band: practice.practiceIntensityBand }
+    : null;
   return {
-    emphasize: [...(policy.emphasize || [])],
-    context: [...(policy.context || [])],
-    reduce: [...(policy.reduce || [])]
+    water: signals.hydration.waterMl ? { kind: "water", ml: Number(signals.hydration.waterMl) } : null,
+    sleep, energy, activities, waterActivity, run, drinks, mind,
+    practice: signals.limits.practice_context ? [] : [session, note(practice.practiceNote, "practice_context")].filter(Boolean),
+    mixedRest: activities.includes("rest") && activities.some(key => !recoveryModeActivityKeys.includes(key))
   };
 }
 
-function formatRootWaterValue(signals) {
-  const water = Number(signals.hydration?.waterMl || 0);
-  return water > 0 ? `${formatNumberForLocale(water)} ml` : "";
+// First satisfied opportunity wins. These are relationships and explicit
+// choices, never severity, field counts, or a ranking of the person.
+function chooseDailyAttention(facts) {
+  const { water, sleep, energy, activities, waterActivity, run, drinks, mind, mixedRest } = facts;
+  const activity = activities.length > 0;
+  const [focus, reason] = [
+    ["sleep_recovery", "unexplainedEnergy", sleep && energy?.uncertain],
+    ["mind_state", "expressedNeed", mind.some(item => item.kind === "need")],
+    ["sleep_recovery", "sleepAndEnergy", sleep && energy],
+    ["mind_state", "twoPerspectives", mind.some(item => item.kind === "feeling") && mind.some(item => item.kind === "overallMind")],
+    ["load_activity", "restAndActivity", mixedRest],
+    ["hydration", "waterAndSweat", water && run?.sweat],
+    ["energy", "energyAttribution", energy && (energy.uncertain || energy.attributed.length)],
+    ["load_activity", "runDetail", run],
+    ["drinks_caffeine_sweetness", "drinkAttributes", drinks.some(item => item.caffeine || item.sweetness)],
+    ["load_activity", "activityWithContext", activity && (energy || sleep)],
+    ["hydration", "waterWithContext", water && (waterActivity || drinks.length)],
+    ["mind_state", "personalEntry", mind.length],
+    ["sleep_recovery", "sleepEntry", sleep],
+    ["load_activity", "activityEntry", activity],
+    ["hydration", "waterEntry", water],
+    ["drinks_caffeine_sweetness", "drinkEntry", drinks.length],
+    ["energy", "energyEntry", energy]
+  ].find(([, , eligible]) => eligible) || [null, "insufficient"];
+  return { focus, reason };
 }
 
-function getRootLoadContextLabel(signals) {
-  if (signals.recoveryLoad?.high) {
-    if (currentLanguage === "en") return "a high-load day";
-    if (currentLanguage === "zh") return "今天的负荷偏高";
-    return "load ของวันค่อนข้างสูง";
+// Transient ordered propositions. A supporting observation can never
+// substitute for the missing primary of a requested manual root.
+function planDailyReflection(requested, signals) {
+  const facts = dailyReflectionFacts(signals, requested);
+  const { water, sleep, energy, activities, waterActivity, run, drinks, mind, practice, mixedRest } = facts;
+  const boundaries = [];
+  const auto = requested === "auto";
+  const { focus, reason } = auto ? chooseDailyAttention(facts) : { focus: requested, reason: "manual" };
+  const primary = [];
+  const support = [];
+  let relation = "single";
+  const activity = { kind: "activities", keys: activities };
+  switch (focus) {
+    case "hydration": {
+      if (!water) break;
+      primary.push(water);
+      const key = run?.type || waterActivity;
+      if (key) {
+        support.push({ kind: "activities", keys: [key] });
+        if (run?.sweat) support.push({ kind: "sweat", value: run.sweat });
+        relation = "activityContext";
+      } else if (drinks.length) {
+        support.push({ kind: "drink", type: drinks[0].type });
+        relation = "separateEntries";
+      }
+      break;
+    }
+    case "sleep_recovery":
+      if (!sleep) break;
+      primary.push(sleep);
+      if (energy) {
+        support.push(energy);
+        relation = (signals.sleepDetail.low && energy.rating === "ดี")
+          || (signals.sleepDetail.good && energy.rating === "ต่ำ") ? "differentPerspectives" : "coexist";
+        if (auto && mixedRest) {
+          const active = activities.find(key => !recoveryModeActivityKeys.includes(key));
+          support.push({ kind: "activities", keys: [active, "rest"] });
+        }
+      } else if (activities.length) {
+        support.push(activity);
+        relation = "activityContext";
+      }
+      break;
+    case "load_activity":
+      if (!activities.length) break;
+      primary.push(activity);
+      if (run) primary.push({ kind: "run", ...run });
+      if (activities.length === signals.recoveryLoad.activities.length && !mixedRest && !activities.every(key => recoveryModeActivityKeys.includes(key))) {
+        primary.push({ kind: "appLoad", level: signals.recoveryLoad.high ? "high" : signals.recoveryLoad.medium ? "medium" : "light" });
+      }
+      if (mixedRest) relation = "restAndActivity";
+      else if (energy || sleep) {
+        support.push(energy || sleep);
+        relation = "coexist";
+      }
+      break;
+    case "drinks_caffeine_sweetness": {
+      if (!drinks.length) break;
+      // Keep every attribute attached to its entry. Auto can select a
+      // later, described item without borrowing its details for the first.
+      const described = drinks.find(item => item.caffeine || item.sweetness);
+      const first = drinks[0];
+      const different = drinks.find(item => item.type !== first.type || item.caffeine !== first.caffeine
+        || item.sweetness !== first.sweetness);
+      const items = auto ? [described || first] : [first, different].filter(Boolean);
+      primary.push(...items.map(item => ({ kind: "drink", ...item })));
+      if (water && drinks.length === 1 && drinks[0].type !== "water") {
+        support.push(water);
+        relation = "separateEntries";
+      } else if (items.length > 1) relation = "separateEntries";
+      break;
+    }
+    case "mind_state":
+      if (!mind.length) break;
+      primary.push(...mind);
+      boundaries.push("mindOwnership");
+      if (signals.mindNote.feeling && signals.mindNote.mind) relation = "twoPerspectives";
+      else if (!auto && signals.allowPracticeInMind && practice[0]?.kind === "practice" && practice[0].type !== "none") {
+        support.push(practice[0]);
+        relation = "coexist";
+      }
+      break;
+    case "practice_context":
+      if (!practice.length) break;
+      primary.push(...practice);
+      if (practice[0].type !== "none") boundaries.push("practiceOwnership");
+      if (practice[0].kind === "practice" && practice[0].type !== "none") {
+        if (practice[0].minutes) boundaries.unshift(practice[0].band === "short" ? "noDurationTarget" : "durationOnly");
+        const companion = mind.find(item => item.kind !== "need") || sleep || (activities.length && activity);
+        if (companion) {
+          support.push(companion);
+          relation = "coexist";
+        }
+      }
+      break;
+    case "energy":
+      primary.push(energy);
+      break;
   }
-  if (signals.recoveryLoad?.medium) {
-    if (currentLanguage === "en") return "a steady-load day";
-    if (currentLanguage === "zh") return "今天有一定负荷";
-    return "มี load ของวันอยู่พอสมควร";
-  }
-  if ((signals.recoveryLoad?.activities || []).length) {
-    if (currentLanguage === "en") return "some activity context";
-    if (currentLanguage === "zh") return "有一些活动背景";
-    return "มีบริบทกิจกรรมอยู่บ้าง";
-  }
-  return "";
+  const status = primary.length ? "supported" : signals.limits[focus] || "missing";
+  if (support.some(item => item.kind === "sweat")) boundaries.push("noWaterTarget");
+  const earlier = !focus && signals.current && signals.continuity.rows.length
+    ? getPreviousLogContinuityCue(signals.continuity.rows).key : null;
+  return { requested, focus, reason, status, relation, primary, support, earlier,
+    boundaries, date: signals.recordDate, current: signals.current };
 }
 
-function getRootDrinkContextLabel(signals) {
-  const hasCaffeine = Boolean(signals.drinkLoad?.hasCaffeine || signals.drinkLoad?.caffeineHigh);
-  const hasSweetness = Boolean(signals.drinkLoad?.sweetDrinksCount || signals.drinkLoad?.sugarHigh);
-  if (hasCaffeine && hasSweetness) {
-    if (currentLanguage === "en") return "caffeine and sweetness";
-    if (currentLanguage === "zh") return "咖啡因和甜度";
-    return "คาเฟอีนและความหวาน";
-  }
-  if (hasCaffeine) {
-    if (currentLanguage === "en") return "caffeine";
-    if (currentLanguage === "zh") return "咖啡因";
-    return "คาเฟอีน";
-  }
-  if (hasSweetness) {
-    if (currentLanguage === "en") return "sweetness";
-    if (currentLanguage === "zh") return "甜度";
-    return "ความหวาน";
-  }
-  return "";
+function dailyCopy(th, en, zh) {
+  return currentLanguage === "th" ? th : currentLanguage === "zh" ? zh : en;
 }
 
-function getRootSleepContextLabel(signals) {
-  if (signals.sleepDetail?.hasHours) {
-    const hours = `${formatNumberForLocale(signals.sleepDetail.hours)} ${currentLanguage === "en" ? "hours" : currentLanguage === "zh" ? "小时" : "ชั่วโมง"}`;
-    if (currentLanguage === "en") return `sleep was about ${hours}`;
-    if (currentLanguage === "zh") return `睡眠约 ${hours}`;
-    return `นอนประมาณ ${hours}`;
-  }
-  if (signals.sleepDetail.category) {
-    const label = localizeStateValue("Sleep", signals.sleepDetail.category);
-    if (currentLanguage === "en") return `sleep was marked “${label}”`;
-    if (currentLanguage === "zh") return `睡眠选项为“${label}”`;
-    return `เลือกการนอนว่า “${label}”`;
-  }
-  return "";
-}
-
-function getRootPracticeContextLabel(practice) {
-  if (practice.practiceNote) return truncateText(practice.practiceNote, 64);
-  if (practice.hasPracticeMinutes) {
-    const minutes = formatNumberForLocale(practice.practiceMinutes);
-    if (currentLanguage === "en") return `about ${minutes} practice minutes`;
-    if (currentLanguage === "zh") return `约 ${minutes} 分钟练习`;
-    return `ภาวนาประมาณ ${minutes} นาที`;
-  }
-  return practice.hasPracticeEvidence ? t("options.practiceTypes." + practice.practiceType) : "";
-}
-
-function formatRootDetailQuote(value) {
-  const text = String(value || "").trim();
-  return text ? `“${text}”` : "";
-}
-
-function getRootActivityDetailLabels(signals, limit) {
-  return getSelectedActivityKeys(signals.recoveryLoad.activities)
-    .slice(0, limit)
-    .map(key => t(`options.activities.${key}`));
-}
-
-function getRootDrinkDetailLabels(signals, limit, predicate = () => true) {
-  return signals.drinkLoad.profiles.filter(predicate).slice(0, limit)
-    .map(profile => t(`options.drinks.${getDrinkMetaByType(profile.type).key}`));
-}
-
-function formatRootDetailList(items = []) {
-  return joinListNaturally(items.map(formatRootDetailQuote).filter(Boolean));
-}
-
-function buildRootSpecificDetailAnchors(root, signals = buildSignals({ forReflection: true })) {
-  const rootKey = getSelectedReflectionRootKey(root);
-  const builders = {
-    hydration: buildHydrationDetailAnchors,
-    sleep_recovery: buildSleepDetailAnchors,
-    load_activity: buildLoadDetailAnchors,
-    drinks_caffeine_sweetness: buildDrinksDetailAnchors,
-    mind_state: buildMindDetailAnchors,
-    practice_context: buildPracticeDetailAnchors
+function expressDailyObservation(item) {
+  const say = dailyCopy;
+  const number = formatNumberForLocale;
+  const quote = value => "“" + value + "”";
+  const option = (group, key) => quote(t("options." + group + "." + key));
+  const minutes = count => say(number(count) + " นาที", number(count) + (count === 1 ? " minute" : " minutes"), number(count) + " 分钟");
+  const sweat = key => {
+    const value = t("runSweat" + key[0].toUpperCase() + key.slice(1));
+    return say("ระดับเหงื่อที่เลือกคือ " + value, "Sweat was marked " + quote(value) + ".", "出汗量选了" + quote(value) + "。");
   };
-  const builder = builders[rootKey];
-  return builder ? builder(signals).filter(Boolean).slice(0, 2) : [];
-}
-
-function buildHydrationDetailAnchors(signals) {
-  const water = formatRootWaterValue(signals);
-  const anchors = [];
-  if (water) {
-    if (currentLanguage === "en") {
-      anchors.push(`Water today was about ${water}${signals.hydration?.low || signals.hydration?.rising ? ", still gently returning to base." : ", giving the day a steadier base."}`);
-    } else if (currentLanguage === "zh") {
-      anchors.push(`今天饮水约 ${water}${signals.hydration?.low || signals.hydration?.rising ? "，还在慢慢回到基础。" : "，可以作为今天比较稳定的基础。"}`);
-    } else {
-      anchors.push(`วันนี้น้ำประมาณ ${water}${signals.hydration?.low || signals.hydration?.rising ? " และยังค่อย ๆ กลับฐานอยู่" : " และพอเป็นฐานให้ประคองวันได้"}`);
+  switch (item.kind) {
+    case "water": {
+      const ml = number(item.ml);
+      return say(`บันทึกน้ำไว้ ${ml} มล. ค่ะ`, `You logged ${ml} ml of water.`, `记录了 ${ml} 毫升水。`);
+    }
+    case "hours": {
+      const hours = number(item.hours);
+      return say(`บันทึกว่านอน ${hours} ชั่วโมงค่ะ`, `You logged ${hours} ${item.hours === 1 ? "hour" : "hours"} of sleep.`, `记录的睡眠时长是 ${hours} 小时。`);
+    }
+    case "sleepChoice": {
+      const label = quote(localizeStateValue("Sleep", item.category));
+      return say(`การนอนที่เลือกไว้คือ ${label}`, `You marked sleep as ${label}.`, `睡眠选了${label}。`);
+    }
+    case "energy": {
+      const label = quote(localizeStateValue("Energy", item.rating));
+      const parts = [say(`ระดับพลังงานที่เลือกไว้คือ ${label}`, `You rated your energy ${label}.`, `你给自己的精力选了${label}。`)];
+      if (item.attributed.length) {
+        const choices = joinListNaturally(item.attributed.map(key => option("energyCauses", key)));
+        parts.push(say(`สิ่งที่เลือกไว้ว่าอาจเกี่ยวกับพลังงานคือ ${choices}`, `You listed ${choices} as possible context for your energy.`, `你选了${choices}作为精力的可能相关因素。`));
+      }
+      if (item.uncertain) {
+        const reason = option("energyCauses", "unknown");
+        parts.push(say(`ส่วนสาเหตุ เลือกไว้ว่า ${reason} ค่ะ`, `You marked the reason as ${reason}.`, `至于原因，你选了${reason}。`));
+      }
+      return parts.join(currentLanguage === "zh" ? "" : " ");
+    }
+    case "activities": {
+      const labels = joinListNaturally(item.keys.map(key => option("activities", key)));
+      return say(`ในส่วนกิจกรรม มีบันทึก ${labels} ไว้ค่ะ`, `Your activity choices include ${labels}.`, `活动记录中有${labels}。`);
+    }
+    case "sweat": return sweat(item.value);
+    case "run": {
+      const details = [];
+      if (item.km !== "") details.push(number(item.km) + say(" กม.", " km", " 公里"));
+      if (item.minutes !== "") details.push(minutes(item.minutes));
+      const label = option("activities", item.type);
+      return [details.length && say(`${label} บันทึกไว้ ${details.join(" ")}`, `${label} was logged with ${joinListNaturally(details)}.`, `${label}记录了${details.join("、")}。`),
+        item.sweat && sweat(item.sweat)].filter(Boolean).join(" ");
+    }
+    case "appLoad": {
+      const level = quote({
+        light: say("เบา", t("loadLevel.light"), "轻负荷"),
+        medium: say("ปานกลาง", t("loadLevel.medium"), "中等负荷"),
+        high: say("สูง", t("loadLevel.high"), "高负荷")
+      }[item.level]);
+      return say(`แอปจัดกิจกรรมที่เลือกไว้ในระดับ ${level}`, `The app groups these entries under ${level}.`, `应用将所选活动归为${level}。`);
+    }
+    case "drink": {
+      const name = option("drinks", getDrinkMetaByType(item.type).key);
+      const details = [];
+      if (item.caffeine) details.push(say("คาเฟอีน ", "caffeine ", "咖啡因") + option("caffeine", item.caffeine));
+      if (item.sweetness) details.push(say("ความหวาน ", "sweetness ", "甜度") + option("sweetness", item.sweetness));
+      if (!details.length) return say(`มีบันทึกเครื่องดื่ม ${name} ค่ะ`, `You logged ${name} as a drink.`, `饮品记录里有${name}。`);
+      const labels = joinListNaturally(details);
+      return say(`${name} ระบุ${labels} ค่ะ`, `The ${name} entry lists ${labels}.`, `${name}这条记录标了${labels}。`);
+    }
+    case "overallMind": {
+      const label = quote(localizeStateValue("Mind", item.value));
+      return say(`ภาพรวมของใจที่เลือกไว้คือ ${label}`, `For your overall state of mind, you chose ${label}.`, `整体心情选了${label}。`);
+    }
+    case "feeling": {
+      const label = option("mindNote.feeling", item.value);
+      return say(`ความรู้สึกในบันทึกใจคือ ${label}`, `For the feeling in your Mind Note, you chose ${label}.`, `心情笔记里的感受选了${label}。`);
+    }
+    case "need": {
+      const label = option("mindNote.support", item.value);
+      return say(`สิ่งที่อยากให้ตัวเองคือ ${label}`, `For what you need, you chose ${label}.`, `在需要的支持里，你选了${label}。`);
+    }
+    case "mindNote":
+      return item.quote ? say("ในบันทึกใจ เขียนไว้ว่า ", "In your Mind Note you wrote ", "你在心情笔记中写下了") + quote(item.quote)
+        : say("มีข้อความที่เขียนไว้ในบันทึกใจค่ะ", "You wrote a Mind Note.", "心情笔记里保留了你的原话。");
+    case "practiceNote":
+      return item.quote ? say("ในบันทึกการภาวนา เขียนไว้ว่า ", "In your practice note you wrote ", "你在练习笔记中写下了") + quote(item.quote)
+        : say("มีข้อความในบันทึกการภาวนาค่ะ", "You included a practice note.", "你还写了练习笔记。");
+    case "practice": {
+      const name = item.type ? option("practiceTypes", item.type) : say("การภาวนา", "practice", "练习");
+      if (item.type === "none") return say(`เลือกไว้ว่า ${name} ค่ะ`, `You selected ${name}.`, `你选了${name}。`);
+      const time = item.minutes && minutes(item.minutes);
+      if (time) return say(`บันทึก ${name} ไว้ ${time} ค่ะ`, `You recorded ${name} for ${time}.`, `你记录了${name}，共 ${time}。`);
+      return say(`บันทึกการภาวนาแบบ ${name} ไว้ค่ะ`, `You recorded ${name} as your practice.`, `练习方式选了${name}。`);
     }
   }
-  const caffeineLabels = getRootDrinkDetailLabels(signals, 1, profile => caffeineScores[profile.caffeine] > 0);
-  const activityLabels = getRootActivityDetailLabels(signals, 1);
-  if (caffeineLabels.length) {
-    if (currentLanguage === "en") anchors.push(`${formatRootDetailList(caffeineLabels)} also brought caffeine into the day.`);
-    else if (currentLanguage === "zh") anchors.push(`${formatRootDetailList(caffeineLabels)}也让今天有了咖啡因。`);
-    else anchors.push(`วันนี้ยังมีคาเฟอีนจาก${formatRootDetailList(caffeineLabels)}ด้วยค่ะ`);
-  } else if (activityLabels.length) {
-    if (currentLanguage === "en") anchors.push(`${formatRootDetailList(activityLabels)} was also part of today, so water can be read beside that effort.`);
-    else if (currentLanguage === "zh") anchors.push(`今天也有${formatRootDetailList(activityLabels)}，饮水可以和这份用力放在一起看。`);
-    else anchors.push(`วันนี้ยังมี${formatRootDetailList(activityLabels)} จึงลองวางเรื่องน้ำไว้ข้างกิจกรรมนั้นค่ะ`);
-  }
-  return anchors.length ? anchors : [getRootAwareSupportingHint("hydration", signals)];
 }
 
-function buildSleepDetailAnchors(signals) {
-  const anchors = [];
-  const sleepContext = getRootSleepContextLabel(signals);
-  if (sleepContext) {
-    if (currentLanguage === "en") anchors.push(`The sleep entry says ${sleepContext}.`);
-    else if (currentLanguage === "zh") anchors.push(`已记录的睡眠细节是：${sleepContext}。`);
-    else anchors.push(`ข้อมูลที่บันทึกไว้บอกว่า${sleepContext}`);
-  }
-  const caffeineLabels = getRootDrinkDetailLabels(signals, 1, profile => caffeineScores[profile.caffeine] > 0);
-  const loadContext = getRootLoadContextLabel(signals);
-  if (caffeineLabels.length) {
-    if (currentLanguage === "en") anchors.push(`${formatRootDetailList(caffeineLabels)} also brought caffeine into the day, so it can sit beside the sleep reading.`);
-    else if (currentLanguage === "zh") anchors.push(`${formatRootDetailList(caffeineLabels)}也让今天有了咖啡因，可以和睡眠放在一起看。`);
-    else anchors.push(`วันนี้ยังมีคาเฟอีนจาก${formatRootDetailList(caffeineLabels)} จึงลองวางไว้ข้างเรื่องการพักค่ะ`);
-  } else if (loadContext) {
-    if (currentLanguage === "en") anchors.push(`The day also has ${loadContext}, so recovery is read with that load nearby.`);
-    else if (currentLanguage === "zh") anchors.push(`今天也有${loadContext}，所以恢复会放在这个负荷旁边读。`);
-    else anchors.push(`วันนี้${loadContext} จึงอ่านการพักโดยมี load นี้อยู่ข้าง ๆ`);
-  }
-  return anchors.length ? anchors : [getRootAwareSupportingHint("sleep_recovery", signals)];
-}
-
-function buildLoadDetailAnchors(signals) {
-  const anchors = [];
-  const activityLabels = getRootActivityDetailLabels(signals, 2);
-  const names = formatRootDetailList(activityLabels);
-  if (currentLanguage === "en") anchors.push(`You recorded ${names}.`);
-  else if (currentLanguage === "zh") anchors.push(`你记录了${names}。`);
-  else anchors.push(`วันนี้บันทึกกิจกรรมไว้ว่า ${names}`);
-  const sleepContext = getRootSleepContextLabel(signals);
-  const water = formatRootWaterValue(signals);
-  if (sleepContext && signals.recoveryLoad.loadScore > 0) {
-    if (currentLanguage === "en") anchors.push(`Placed beside ${sleepContext}, this load asks to be read with recovery nearby.`);
-    else if (currentLanguage === "zh") anchors.push(`放在${sleepContext}旁边看，这个负荷适合和恢复一起读。`);
-    else anchors.push(`เมื่อวางคู่กับ${sleepContext} หนูอ่าน load นี้พร้อมพื้นที่ recovery ค่ะ`);
-  } else if (water && signals.recoveryLoad.loadScore > 0) {
-    if (currentLanguage === "en") anchors.push(`Water is about ${water}, so it can help support the body after that effort.`);
-    else if (currentLanguage === "zh") anchors.push(`饮水约 ${water}，可以在这份用力之后支持身体。`);
-    else anchors.push(`น้ำประมาณ ${water} พอช่วยพยุงร่างกายหลังใช้แรงได้ค่ะ`);
-  }
-  return anchors.length ? anchors : [getRootAwareSupportingHint("load_activity", signals)];
-}
-
-function buildDrinksDetailAnchors(signals) {
-  const anchors = [];
-  const drinkLabels = getRootDrinkDetailLabels(signals, 2);
-  const caffeineLabels = getRootDrinkDetailLabels(signals, 2, profile => caffeineScores[profile.caffeine] > 0);
-  const sweetLabels = getRootDrinkDetailLabels(signals, 2, profile => sweetnessScores[profile.sweetness] >= 2);
-  if (caffeineLabels.length) {
-    if (currentLanguage === "en") anchors.push(`Today’s caffeine came from ${formatRootDetailList(caffeineLabels)}.`);
-    else if (currentLanguage === "zh") anchors.push(`今天的咖啡因来自${formatRootDetailList(caffeineLabels)}。`);
-    else anchors.push(`วันนี้มีคาเฟอีนจาก${formatRootDetailList(caffeineLabels)}`);
-  } else if (drinkLabels.length) {
-    if (currentLanguage === "en") anchors.push(`Today’s drinks included ${formatRootDetailList(drinkLabels)}.`);
-    else if (currentLanguage === "zh") anchors.push(`今天的饮品包括${formatRootDetailList(drinkLabels)}。`);
-    else anchors.push(`เครื่องดื่มวันนี้มี${formatRootDetailList(drinkLabels)}`);
-  }
-  if (sweetLabels.length) {
-    if (currentLanguage === "en") anchors.push(`${formatRootDetailList(sweetLabels)} was recorded with sweetness.`);
-    else if (currentLanguage === "zh") anchors.push(`${formatRootDetailList(sweetLabels)}记录了甜度。`);
-    else anchors.push(`${formatRootDetailList(sweetLabels)}มีความหวานตามที่บันทึกไว้`);
+function expressDailyPlan(plan) {
+  const say = dailyCopy;
+  const parts = [getRootAwareReflectionOpening(plan.requested)];
+  if (!plan.focus && !plan.current) return say("บันทึกนี้ยังมีข้อมูลไม่พอที่จะสะท้อนค่ะ",
+    "There’s little here for an automatic reading.", "这条记录中可供自动回顾的信息还很少。");
+  if (!plan.focus) return t("lowDataReflection." + (plan.earlier || "noData"));
+  if (plan.status !== "supported") {
+    if (plan.status === "conflict") parts.push(say("ข้อมูลในส่วนนี้ไม่ตรงกันค่ะ", "These entries disagree.", "这部分记录不一致。"));
+    parts.push(t("reflectionRootHintThin"));
   } else {
-    const water = formatRootWaterValue(signals);
-    if (water) {
-      if (currentLanguage === "en") anchors.push(`Water is about ${water}, so it can remain the base around these drinks.`);
-      else if (currentLanguage === "zh") anchors.push(`饮水约 ${water}，可以继续作为这些饮品旁边的基础。`);
-      else anchors.push(`น้ำประมาณ ${water} ยังกลับมาเป็นฐานข้างเครื่องดื่มเหล่านี้ได้ค่ะ`);
+    parts.push(...plan.primary.map(expressDailyObservation));
+    // Keep the sleep–energy qualifier next to that pair, before a secondary activity.
+    if (plan.support.length) parts.push(expressDailyObservation(plan.support[0]));
+    if (plan.relation === "twoPerspectives") {
+      parts.push(say("ภาพรวมของใจกับความรู้สึกในบันทึกใจเป็นคนละมุมกันได้ค่ะ",
+        "Your overall mood and the feeling in your note can each have their place.",
+        "整体心情和笔记里的感受可以各有自己的位置。"));
+    } else if (plan.relation === "differentPerspectives") {
+      parts.push(say("ทั้งสองอย่างอยู่ด้วยกันได้ โดยยังไม่ต้องหาคำอธิบายค่ะ", "Both can be true without needing an explanation.", "这两项记录可以并存，不必急着解释。"));
+    } else if (plan.relation === "separateEntries" && plan.support.length) {
+      parts.push(say("ปริมาณน้ำกับรายการเครื่องดื่มแยกกันอยู่ค่ะ", "The water amount and drink entry are recorded separately.", "饮水量和饮品是分开记录的。"));
     }
-  }
-  return anchors.length ? anchors : [getRootAwareSupportingHint("drinks_caffeine_sweetness", signals)];
-}
-
-function buildMindDetailAnchors(signals) {
-  const anchors = [];
-  const note = truncateText(signals.mindNote?.text || "", 90);
-  if (note) {
-    if (currentLanguage === "en") anchors.push(`Mind Note today says ${formatRootDetailQuote(note)}.`);
-    else if (currentLanguage === "zh") anchors.push(`今天的 Mind Note 是${formatRootDetailQuote(note)}。`);
-    else anchors.push(`Mind Note ที่พี่วางไว้วันนี้คือ ${formatRootDetailQuote(note)}`);
-  } else if (signals.mindNote?.mind) {
-    if (currentLanguage === "en") anchors.push(`The selected mind state is ${localizeStateValue("Mind", signals.mindNote.mind)}.`);
-    else if (currentLanguage === "zh") anchors.push(`今天选择的心的状态是 ${localizeStateValue("Mind", signals.mindNote.mind)}。`);
-    else anchors.push(`วันนี้ state ใจที่เลือกไว้คือ ${localizeStateValue("Mind", signals.mindNote.mind)}`);
-  }
-  if (!anchors.length && signals.mindNote.feeling) {
-    const feeling = localizeMindNoteValue("Mind_Note_Feeling", signals.mindNote.feeling);
-    anchors.push(t("reflectionDisplay.mindNote", { note: feeling }));
-  }
-  if (signals.mindNote?.support) {
-    const support = localizeMindNoteValue("Mind_Note_Support", signals.mindNote.support);
-    if (currentLanguage === "en") anchors.push(`The selected support cue is ${support}.`);
-    else if (currentLanguage === "zh") anchors.push(`已选择的支持提示是 ${support}。`);
-    else anchors.push(`วันนี้ใจอยากได้ ${support}`);
-  } else {
-    const loadContext = getRootLoadContextLabel(signals);
-    if (loadContext && (note || signals.mindNote.feeling)) {
-      if (currentLanguage === "en") anchors.push(`${loadContext} can stay beside the Mind Note without deciding its meaning.`);
-      else if (currentLanguage === "zh") anchors.push(`${loadContext}可以放在 Mind Note 旁边，但不替它决定意义。`);
-      else anchors.push(`${loadContext}อยู่ข้าง Mind Note ได้ โดยไม่ต้องสรุปความหมายแทนค่ะ`);
+    if (plan.relation === "restAndActivity") {
+      parts.push(say("วันพักก็มีพื้นที่ให้กิจกรรมที่บันทึกไว้ได้ค่ะ", "A rest day can still include the activities you recorded.", "休息日也可以有这些活动。"));
     }
+    parts.push(...plan.support.slice(1).map(expressDailyObservation));
+    const limits = {
+      mindOwnership: say("ความหมายของบันทึกนี้ยังเป็นของพี่เองค่ะ", "What this means is yours to say.", "这份记录的意义由你自己来理解。"),
+      practiceOwnership: say("ความหมายของการภาวนายังเป็นของพี่เองค่ะ", "The meaning of this practice remains yours.", "练习的意义仍然属于你。"),
+      noDurationTarget: say("ช่วงเวลาสั้น ๆ นี้อยู่ได้ในแบบของมันค่ะ", "A short practice can stand on its own.", "这段短练习本身就有它的位置。"),
+      durationOnly: say("เวลาที่บันทึกไว้บอกเพียงระยะเวลาที่ภาวนาค่ะ", "The minutes describe only how long you practiced.", "分钟数只说明练习的时长。"),
+      noWaterTarget: say("ระดับเหงื่อเพียงอย่างเดียวบอกไม่ได้ว่าต้องดื่มน้ำเท่าไรค่ะ", "That sweat rating alone can’t tell us how much water you need.", "仅凭出汗量的选择无法判断你需要喝多少水。")
+    };
+    parts.push(...plan.boundaries.map(key => limits[key]));
   }
-  return anchors.length ? anchors : [getRootAwareSupportingHint("mind_state", signals)];
-}
-
-function buildPracticeDetailAnchors(signals) {
-  const todayPractice = signals.practice;
-  if (!todayPractice.hasPracticeEvidence) return [];
-
-  const anchors = [];
-  const typeLabel = todayPractice.practiceType && todayPractice.practiceType !== "none"
-    ? t(`options.practiceTypes.${todayPractice.practiceType}`)
-    : "";
-  const minutes = todayPractice.hasPracticeMinutes
-    ? formatNumberForLocale(todayPractice.practiceMinutes)
-    : "";
-  const note = truncateText(todayPractice.practiceNote, 90);
-  if (typeLabel || minutes) {
-    if (currentLanguage === "en") anchors.push(`Today included ${typeLabel || "practice"}${minutes ? ` for about ${minutes} minutes` : ""}.`);
-    else if (currentLanguage === "zh") anchors.push(`今天有${typeLabel || "练习"}${minutes ? `，约 ${minutes} 分钟` : ""}。`);
-    else anchors.push(`วันนี้มี${typeLabel || "การภาวนา"}${minutes ? `ประมาณ ${minutes} นาที` : ""}`);
-  }
-  if (note) {
-    if (currentLanguage === "en") anchors.push(`The practice note says ${formatRootDetailQuote(note)}.`);
-    else if (currentLanguage === "zh") anchors.push(`Practice note 是${formatRootDetailQuote(note)}。`);
-    else anchors.push(`สิ่งที่พี่บันทึกไว้ใน practice note คือ ${formatRootDetailQuote(note)}`);
-  }
-  return anchors.slice(0, 2);
-}
-
-function buildRootAwareReflectionSegments(root, signals = buildSignals({ forReflection: true })) {
-  const rootKey = getSelectedReflectionRootKey(root);
-  const opening = getRootAwareReflectionOpening(rootKey);
-  const builders = {
-    hydration: buildHydrationRootReflectionSegments,
-    sleep_recovery: buildSleepRootReflectionSegments,
-    load_activity: buildLoadRootReflectionSegments,
-    drinks_caffeine_sweetness: buildDrinksRootReflectionSegments,
-    mind_state: buildMindRootReflectionSegments,
-    practice_context: buildPracticeRootReflectionSegments
-  };
-  const builder = builders[rootKey];
-  if (!builder) return [];
-  if (!hasRootSpecificReflectionData(rootKey, signals)) return [opening, t("reflectionRootHintThin")];
-  return dedupeReflectionLines([opening, ...builder(signals)]);
-}
-
-function buildHydrationRootReflectionSegments(signals) {
-  const detailAnchors = buildRootSpecificDetailAnchors("hydration", signals);
-  const loadContext = getRootLoadContextLabel(signals);
-  const drinkContext = getRootDrinkContextLabel(signals);
-  const contexts = [loadContext, drinkContext].filter(Boolean);
-
-  if (currentLanguage === "en") {
-    const contextLine = contexts.length
-      ? `Placed beside ${joinListNaturally(contexts)}, this reads more like returning to a basic care rhythm than rushing to compensate.`
-      : "This reads as a simple care base rather than a large conclusion.";
-    return [...detailAnchors, contextLine, "For the next loop, letting water and short pauses come back in gently is enough."];
-  }
-
-  if (currentLanguage === "zh") {
-    const contextLine = contexts.length
-      ? `放在${joinListNaturally(contexts)}旁边看，它更像是回到基础照顾的节奏，而不是急着补偿。`
-      : "这里更像是一个基础照顾的提示，不是大的结论。";
-    return [...detailAnchors, contextLine, "下一小段，让饮水和短暂停顿轻轻回到节奏里就好。"];
-  }
-
-  const contextLine = contexts.length
-    ? `เมื่อวางคู่กับ${joinListNaturally(contexts)} หนูอ่านเป็นจังหวะกลับมาดูแลพื้นฐาน มากกว่าการเร่งชดเชยทันที`
-    : "หนูอ่านเป็นฐานดูแลตัวเองเล็ก ๆ มากกว่าข้อสรุปใหญ่ของวัน";
-  return [...detailAnchors, contextLine, "รอบถัดไปแค่ค่อย ๆ ปิด loop ด้วยน้ำและพักเป็นช่วง ๆ ก็พอค่ะ"];
-}
-
-function buildSleepRootReflectionSegments(signals) {
-  const detailAnchors = buildRootSpecificDetailAnchors("sleep_recovery", signals);
-  const loadContext = getRootLoadContextLabel(signals);
-  const drinkContext = getRootDrinkContextLabel(signals);
-  const contexts = [loadContext, drinkContext].filter(Boolean);
-
-  if (currentLanguage === "en") {
-    const contextLine = contexts.length
-      ? `${joinListNaturally(contexts)} can sit beside the sleep reading, but does not prove a cause.`
-      : "Other details can stay quietly nearby without taking over this reading.";
-    return [...detailAnchors, contextLine, "If the body still feels underfilled, recovery can lead the next rhythm before adding more."];
-  }
-
-  if (currentLanguage === "zh") {
-    const contextLine = contexts.length
-      ? `${joinListNaturally(contexts)}可以和睡眠放在一起看，但不能证明原因。`
-      : "其他细节可以轻轻放在旁边，不需要盖过这次阅读。";
-    return [...detailAnchors, contextLine, "如果身体还没满，下一段先让恢复走在前面就好。"];
-  }
-
-  const contextLine = contexts.length
-    ? `${joinListNaturally(contexts)}วางไว้ข้างเรื่องการพักได้ แต่ยังไม่ใช่เหตุและผลค่ะ`
-    : "รายละเอียดอื่นขอวางไว้ข้าง ๆ เพื่อให้เรื่องการพักมีพื้นที่ในรอบนี้ค่ะ";
-  return [...detailAnchors, contextLine, "ถ้าร่างกายยังไม่เต็ม รอบถัดไปให้ recovery เดินนำหนึ่งจังหวะก่อนก็พอค่ะ"];
-}
-
-function buildLoadRootReflectionSegments(signals) {
-  const detailAnchors = buildRootSpecificDetailAnchors("load_activity", signals);
-  if (signals.recoveryLoad.loadScore === 0) return detailAnchors;
-
-  if (currentLanguage === "en") {
-    return [...detailAnchors, "The question is not whether the day performed well, but whether recovery has room to follow."];
-  }
-
-  if (currentLanguage === "zh") {
-    return [...detailAnchors, "重点不是表现好不好，而是恢复有没有空间跟上。"];
-  }
-
-  return [...detailAnchors, "ภาพรวมไม่ใช่เรื่อง performance ดีหรือไม่ดี แต่เป็นการดูว่า recovery มีพื้นที่ตามจังหวะที่ใช้แรงไปไหม"];
-}
-
-function buildDrinksRootReflectionSegments(signals) {
-  const detailAnchors = buildRootSpecificDetailAnchors("drinks_caffeine_sweetness", signals);
-  const loadContext = getRootLoadContextLabel(signals);
-  const sleepContext = getRootSleepContextLabel(signals);
-  const water = formatRootWaterValue(signals);
-  const contexts = [loadContext, sleepContext, water ? (currentLanguage === "en" ? `${water} water` : currentLanguage === "zh" ? `${water} 饮水` : `น้ำ ${water}`) : ""].filter(Boolean);
-
-  if (currentLanguage === "en") {
-    const contextLine = contexts.length
-      ? `Placed beside ${joinListNaturally(contexts)}, drinks read as rhythm information rather than something to judge.`
-      : "Drinks read here as rhythm information, not something to judge or correct immediately.";
-    return [...detailAnchors, contextLine, "Letting the next cup or next pause bring plain water back as a base is enough."];
-  }
-
-  if (currentLanguage === "zh") {
-    const contextLine = contexts.length
-      ? `放在${joinListNaturally(contexts)}旁边看，饮品更像节奏资料，不是用来评价的东西。`
-      : "这里把饮品读作一天的节奏资料，不急着评价或修正。";
-    return [...detailAnchors, contextLine, "下一杯或下一小段让清水慢慢回到基础就好。"];
-  }
-
-  const contextLine = contexts.length
-    ? `เมื่อวางข้าง${joinListNaturally(contexts)} หนูอ่านเครื่องดื่มเป็นข้อมูลของจังหวะวัน ไม่ใช่เรื่องให้ดุหรือรีบแก้ทันที`
-    : "หนูอ่านเครื่องดื่มเป็นข้อมูลของจังหวะวัน ไม่ใช่เรื่องให้ดุหรือรีบแก้ทันที";
-  return [...detailAnchors, contextLine, "แค่ให้แก้วถัดไปหรือช่วงถัดไปพาน้ำเปล่ากลับมาเป็นฐาน ก็พอค่ะ"];
-}
-
-function buildMindRootReflectionSegments(signals) {
-  const detailAnchors = buildRootSpecificDetailAnchors("mind_state", signals);
-  const loadContext = getRootLoadContextLabel(signals);
-  const sleepContext = getRootSleepContextLabel(signals);
-  const contexts = detailAnchors.length < 2
-    ? [loadContext, sleepContext, getRootPracticeContextLabel(signals.practice)].filter(Boolean)
-    : [];
-
-  if (currentLanguage === "en") {
-    const contextLine = contexts.length && detailAnchors.length < 2
-      ? `${joinListNaturally(contexts)} can stay nearby without deciding the main meaning.`
-      : "";
-    return [...detailAnchors, contextLine, "The final meaning still belongs to you. NuTuenSai is only holding a small light beside it."];
-  }
-
-  if (currentLanguage === "zh") {
-    const contextLine = contexts.length && detailAnchors.length < 2
-      ? `${joinListNaturally(contexts)}可以放在旁边，但不替你决定主要意义。`
-      : "";
-    return [...detailAnchors, contextLine, "最后的意义仍然属于你。NuTuenSai 只是轻轻帮你照亮这一块。"];
-  }
-
-  const contextLine = contexts.length && detailAnchors.length < 2
-    ? `${joinListNaturally(contexts)}อยู่ข้าง ๆ ได้ โดยไม่ต้องกลายเป็นความหมายหลักค่ะ`
-    : "";
-  return [...detailAnchors, contextLine, "ความหมายสุดท้ายยังอยู่กับพี่นะคะ หนูแค่ช่วยถือไฟฉายเบา ๆ ให้เห็นพื้นที่นั้นชัดขึ้น"];
-}
-
-function buildPracticeRootReflectionSegments(signals) {
-  const todayPractice = signals.practice;
-  const detailAnchors = buildRootSpecificDetailAnchors("practice_context", signals);
-  if (todayPractice.practiceType === "none") return [t("options.practiceTypes.none"), ...detailAnchors];
-  if (!todayPractice.hasPracticeMinutes && !todayPractice.practiceType) return detailAnchors;
-  const mindContext = signals.mindNote?.feeling || signals.mindNote?.support || signals.mindNote?.text
-    ? (currentLanguage === "en" ? "what was recorded in the Mind Note" : currentLanguage === "zh" ? "Mind Note 中记录的内容" : "สิ่งที่บันทึกไว้ใน Mind Note")
-    : "";
-  const sleepContext = getRootSleepContextLabel(signals);
-  const loadContext = getRootLoadContextLabel(signals);
-  const contextLabel = [mindContext, sleepContext, loadContext].find(Boolean) || "";
-
-  let meaningLine;
-  if (todayPractice.practiceIntensityBand === "short") {
-    if (currentLanguage === "en") meaningLine = "This short record is a small place to return to self-care today, not something to measure or increase.";
-    else if (currentLanguage === "zh") meaningLine = "这段短短的记录，是今天回到自我照顾的一小块空间，不是需要衡量或增加的东西。";
-    else meaningLine = "เวลาสั้น ๆ ที่พี่บันทึกไว้เป็นพื้นที่เล็ก ๆ ของการกลับมาดูแลใจในวันนี้ ไม่ใช่สิ่งที่เอาไปวัดหรือเร่งเพิ่มค่ะ";
-  } else if (todayPractice.practiceIntensityBand === "longer") {
-    if (currentLanguage === "en") meaningLine = "There is a recorded space for self-care today; it can stay light and steady rather than becoming a performance.";
-    else if (currentLanguage === "zh") meaningLine = "今天记录里有一段自我照顾的空间，可以保持轻盈和稳定，不需要变成表现。";
-    else meaningLine = "วันนี้มีพื้นที่ของการกลับมาดูแลใจที่บันทึกไว้ หนูขออ่านเป็นจังหวะที่ค่อย ๆ ดูแล ไม่ใช่ผลงานที่เอาไปวัดหรือเปรียบเทียบค่ะ";
-  } else {
-    if (currentLanguage === "en") meaningLine = "The practice recorded today can stay as a gentle part of self-care, without judging its length or quality.";
-    else if (currentLanguage === "zh") meaningLine = "今天记录的练习可以温和地成为自我照顾的一部分，不评价时长或质量。";
-    else meaningLine = "การภาวนาที่บันทึกไว้วันนี้เป็นส่วนหนึ่งของการดูแลใจได้ โดยไม่ต้องตัดสินระยะเวลาหรือคุณภาพค่ะ";
-  }
-
-  const contextLine = contextLabel
-    ? currentLanguage === "en"
-      ? `${contextLabel} can sit beside this practice without turning either one into a conclusion.`
-      : currentLanguage === "zh"
-        ? `${contextLabel}可以放在练习旁边，不把任何一项读成结论。`
-        : `${contextLabel}อยู่ข้างการภาวนาได้ โดยไม่เปลี่ยนสิ่งใดให้เป็นข้อสรุปค่ะ`
-    : "";
-  const closingLine = currentLanguage === "en"
-    ? "When ready, returning gently is enough; the meaning of this practice remains yours."
-    : currentLanguage === "zh"
-      ? "准备好时，轻轻回来就好；这段练习的意义仍然属于你。"
-      : "เมื่อพร้อมค่อยกลับมาอย่างเบา ๆ ก็พอค่ะ ความหมายของการภาวนายังเป็นของพี่เอง";
-
-  return [...detailAnchors, meaningLine, contextLine, closingLine].filter(Boolean).slice(0, 5);
-}
-
-function normalizeReflectionLineForDedupe(line) {
-  return String(line || "")
-    .toLowerCase()
-    .replace(/[“”"'.。,，、!！?？:：;；()[\]{}]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function dedupeReflectionLines(lines = []) {
-  const seen = new Set();
-  return lines
-    .map((line) => String(line || "").trim())
-    .filter(Boolean)
-    .filter((line) => {
-      const key = normalizeReflectionLineForDedupe(line);
-      if (!key || seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
-}
-
-function composeRootAwareReflection(baseReflection, root = selectedReflectionRoot, signals = buildSignals({ forReflection: true })) {
-  const rootKey = getSelectedReflectionRootKey(root);
-  const cleanBase = String(baseReflection || "").trim();
-  if (rootKey === "auto") return cleanBase;
-
-  const rootAwareBlocks = buildRootAwareReflectionSegments(rootKey, signals);
-  if (!rootAwareBlocks.length) return cleanBase;
-
-  return rootAwareBlocks.join("\n\n");
+  return parts.filter(Boolean).join("\n\n");
 }
 
 function getReflectionRootMetadata(root = selectedReflectionRoot, lang = currentLanguage) {
@@ -6157,10 +5680,11 @@ function dailyReflectionSource(root, state = appState) {
     normalized.mindNoteFeeling = String(normalized.mindNoteFeeling || "").trim();
     normalized.mindNoteSupport = String(normalized.mindNoteSupport || "").trim();
     normalized.waterMl = Number(normalized.waterMl) || 0;
+    // Keep visible conflicts distinct from a later correction to the derived category.
     normalized.selectedState = {
       energy: normalizeStateChoiceValue("energy", normalized.selectedState.energy),
       mind: normalized.selectedState.mind,
-      sleep: normalizeStateChoiceValue("sleep", normalized.selectedState.sleep)
+      sleep: normalizeStateChoiceValue("sleep", state.selectedState?.sleep) || normalized.selectedState.sleep
     };
   }
   const signature = keys => JSON.stringify(keys.map(key => normalized[key]));
@@ -6171,7 +5695,10 @@ function dailyReflectionSource(root, state = appState) {
   };
   if (reflectionUsesPractice(root, source)) {
     const practice = buildPracticeContextObject(normalized);
-    source.practice = JSON.stringify([practice?.root || "", practice?.type || "", practice?.minutes ?? "", practice?.note || ""]);
+    // The form projection forces none to zero. A conflicting positive duration matters here.
+    const minutes = practice?.type === "none" && Number(normalized.practiceMinutes) > 0
+      ? normalized.practiceMinutes : practice?.minutes ?? "";
+    source.practice = JSON.stringify([practice?.root || "", practice?.type || "", minutes, practice?.note || ""]);
   }
   return source;
 }
@@ -6184,7 +5711,11 @@ function reflectionUsesPractice(root, source) {
   const [text, feeling, support] = JSON.parse(source.mind);
   const [state] = JSON.parse(source.signals[0]);
   const [activities] = JSON.parse(source.signals[3]);
-  const primary = text || state.mind || feeling;
+  return mindAllowsPractice({ text, mind: state.mind, feeling, support }, activities);
+}
+
+function mindAllowsPractice({ text, mind, feeling, support }, activities) {
+  const primary = text || mind || feeling;
   if (!primary) return Boolean(support);
   return !support && !(activities.length && (text || feeling));
 }
@@ -8930,33 +8461,47 @@ function buildSignals({ forReflection = false } = {}) {
   // Multiple rows for one date cannot establish an independent recurrence
   // or a unique total. Keep the existing window without pulling older rows in.
   const earlier = forReflection ? previous.filter(row => previous.filter(item => item.Date === row.Date).length === 1) : previous;
-  signals.continuity = buildContinuitySignals(signals, earlier);
+  signals.continuity = { rows: earlier };
   return signals;
 }
 
 function admitReflectionEvidence(signals) {
   const { hydration, sleepDetail, energySleep, drinkLoad, runDetail } = signals;
   const water = Number(hydration.waterMl);
-  if (!Number.isFinite(water) || water <= 0) {
+  signals.recordDate = appState.date;
+  signals.current = appState.date === todayIso;
+  signals.limits = {};
+  // Match the v1 dependency decision even when malformed inputs are withheld.
+  signals.allowPracticeInMind = mindAllowsPractice({
+    text: signals.mindNote.text.trim(), mind: signals.mindNote.mind,
+    feeling: String(signals.mindNote.feeling || "").trim(), support: String(signals.mindNote.support || "").trim()
+  }, appState.activities);
+  const isNumericEntry = value => typeof value === "number"
+    ? Number.isFinite(value) : typeof value === "string" && /^\d+(?:\.\d+)?$/.test(value.trim());
+  if (!isNumericEntry(hydration.waterMl) || !Number.isFinite(water) || water <= 0) {
+    if (water !== 0) signals.limits.hydration = "invalid";
     Object.assign(hydration, { waterMl: 0, low: false, rising: false, steady: false, enough: false, belowAdaptiveRange: false });
   }
 
   const activityKeys = getSelectedActivityKeys(appState.activities);
   if (activityKeys.length !== appState.activities.length || new Set(activityKeys).size !== activityKeys.length) {
+    signals.limits.load_activity = "invalid";
     signals.recoveryLoad = getRecoveryLoadSignal(0, []);
     hydration.strongActivityHydration = false;
   }
   const runs = activityKeys.filter(key => runningActivityKeys.includes(key));
   const detail = normalizeRunDetail(appState.runDetail);
   if (!signals.recoveryLoad.activities.length || runs.length !== 1 || (detail.type && detail.type !== runs[0])) {
-    Object.assign(runDetail, { hasRunActivity: false, isLongRun: false, isShortQualityRun: false, note: "" });
+    Object.assign(runDetail, { hasRunActivity: false, isLongRun: false, isShortQualityRun: false });
   }
   if (!signals.recoveryLoad.activities.length) signals.recoveryLoad.light = false;
   const selectedSleep = normalizeStateChoiceValue("sleep", appState.selectedState.sleep);
-  const invalidHours = appState.sleepHours != null && appState.sleepHours !== "" && !sleepDetail.hasHours;
+  const rawHours = appState.sleepHours;
+  const invalidHours = rawHours != null && rawHours !== "" && (!sleepDetail.hasHours || !isNumericEntry(rawHours));
   const mismatchedSleep = sleepDetail.hasHours && selectedSleep && selectedSleep !== sleepDetail.category;
   if (invalidHours || mismatchedSleep || (!sleepDetail.hasHours && !Object.values(translations.th.options.sleep).includes(selectedSleep))) {
-    Object.assign(sleepDetail, { category: "", hours: "", hasHours: false, low: false, okay: false, good: false, note: "" });
+    if (mismatchedSleep || invalidHours || selectedSleep) signals.limits.sleep_recovery = mismatchedSleep ? "conflict" : "invalid";
+    Object.assign(sleepDetail, { category: "", hours: "", hasHours: false, low: false, okay: false, good: false });
   } else if (!sleepDetail.hasHours) {
     sleepDetail.category = selectedSleep;
     sleepDetail.low = selectedSleep === "น้อย";
@@ -8978,7 +8523,8 @@ function admitReflectionEvidence(signals) {
   if (!Object.hasOwn(translations.th.options.mindNote.feeling, mind.feeling)) mind.feeling = "";
   if (!Object.hasOwn(translations.th.options.mindNote.support, mind.support)) mind.support = "";
   signals.practice = buildTodayPracticeContext(appState);
-  if (signals.practice.practiceType === "none" && Number(appState.practiceMinutes) > 0) {
+  if (signals.practice.practiceType === "none" && normalizePracticeMinutes(appState.practiceMinutes) > 0) {
+    signals.limits.practice_context = "conflict";
     signals.practice.practiceType = "";
   }
   signals.hasReflectionInput = Boolean(hydration.waterMl || sleepDetail.category || signals.recoveryLoad.activities.length
@@ -9057,126 +8603,14 @@ function getReflectionRhythmState(gapContext = {}) {
   return "first_record";
 }
 
-function buildContinuitySignals(currentSignals, previousRows = []) {
-  const rows = (previousRows || []).map(normalizeLogRow).filter((row) => row.Date);
-  if (!rows.length) {
-    return {
-      rows,
-      hasPrevious: false,
-      note: "",
-      sleepDebtHint: false,
-      sleepRecoverySupport: false,
-      loadStreak: false,
-      runRecoveryCarryover: false,
-      hydrationShift: "",
-      mindCarryover: false,
-      mindSoftening: false,
-      cognitiveLoadContinuity: false
-    };
-  }
-
-  const lowishSleepCount = rows.filter(rowHasLowishSleepSignal).length;
-  const highLoadCount = rows.filter(isHighLoadRow).length;
-  const cognitiveLoadCount = rows.filter(rowHasCognitiveContinuityLoad).length;
-  const pressuredMindCount = rows.filter(rowHasPressureMindSignal).length;
-  const previousWaterAverage = getAverageNumber(rows.map((row) => Number(row.Water_ml) || 0));
-  const currentWater = currentSignals.hydration.waterMl || 0;
-  const hydrationShift = previousWaterAverage && currentWater
-    ? currentWater - previousWaterAverage
-    : 0;
-
-  const sleepDebtHint = lowishSleepCount >= 2 || (lowishSleepCount >= 1 && currentSignals.sleepDetail.low);
-  const sleepRecoverySupport = currentSignals.sleepDetail.good && lowishSleepCount >= 1;
-  const loadStreak = highLoadCount >= 2;
-  const runRecoveryCarryover = rows.slice(0, 1).some(rowHasRunOrSportCarryover)
-    && (currentSignals.recoveryLoad.medium
-      || currentSignals.recoveryLoad.high
-      || currentSignals.recoveryLoad.loadTypes.includes("recovery")
-      || currentSignals.recoveryLoad.activityLoadRoots.includes("rest_base")
-      || currentSignals.energySleep.sleepLow
-      || currentSignals.runDetail.hasRunActivity
-      || isRecoveryOnlyReflection(currentSignals));
-  const cognitiveLoadContinuity = cognitiveLoadCount >= 2
-    || (cognitiveLoadCount >= 1 && getSelectedActivityKeys(currentSignals.recoveryLoad.activities).includes("lightCodingAiAssist"));
-  const mindCarryover = pressuredMindCount >= 1
-    && (currentSignals.mindNote.pressured || currentSignals.mindNote.worried);
-  const mindSoftening = pressuredMindCount >= 1 && currentSignals.mindNote.positive;
-  const hydrationShiftKey = hydrationShift >= 700 ? "higher" : hydrationShift <= -700 ? "lower" : "";
-
-  const continuity = {
-    rows,
-    hasPrevious: true,
-    sleepDebtHint,
-    sleepRecoverySupport,
-    loadStreak,
-    runRecoveryCarryover,
-    hydrationShift: hydrationShiftKey,
-    mindCarryover,
-    mindSoftening,
-    cognitiveLoadContinuity,
-    note: ""
-  };
-  continuity.note = getContinuityReflectionNote(continuity);
-  return continuity;
-}
-
-function getContinuityReflectionNote(continuity) {
-  if (!continuity?.hasPrevious) return "";
-  if (continuity.sleepRecoverySupport) return t("continuity.sleepRecoverySupport");
-  if (continuity.runRecoveryCarryover) return t("continuity.runRecoveryCarryover");
-  if (continuity.cognitiveLoadContinuity) return t("continuity.cognitiveLoadContinuity");
-  if (continuity.sleepDebtHint) return t("continuity.sleepDebtHint");
-  if (continuity.mindSoftening) return t("continuity.mindSoftening");
-  if (continuity.mindCarryover) return t("continuity.mindCarryover");
-  if (continuity.loadStreak) return t("continuity.loadStreak");
-  if (continuity.hydrationShift === "higher") return t("continuity.hydrationHigher");
-  if (continuity.hydrationShift === "lower") return t("continuity.hydrationLower");
-  return "";
-}
-
-function getAverageNumber(values = []) {
-  const cleanValues = values.filter((value) => Number.isFinite(value) && value > 0);
-  if (!cleanValues.length) return 0;
-  return cleanValues.reduce((sum, value) => sum + value, 0) / cleanValues.length;
-}
-
 function rowHasLowishSleepSignal(row) {
   const sleepHours = normalizeSleepHours(row?.Sleep_Hours);
   if (sleepHours !== "") return sleepHours < 6;
   return normalizeStateChoiceValue("sleep", row?.Sleep) === "น้อย";
 }
 
-function rowHasCognitiveContinuityLoad(row) {
-  return getRowActivityKeys(row).some((key) => ["deepWork", "lightCodingAiAssist", "marketWatch"].includes(key));
-}
-
 function rowHasRunOrSportCarryover(row) {
   return getRowActivityKeys(row).some((key) => ["easyRun", "shortQualityRun", "longRun", "badminton", "heavyPingPong"].includes(key));
-}
-
-function rowHasPressureMindSignal(row) {
-  const values = [
-    row?.Mind,
-    row?.Mind_Note_Feeling,
-    row?.Mind_Note_Text
-  ].map((value) => String(value || "").toLowerCase());
-  return values.some((value) => [
-    "หนักมาก",
-    "ไม่สบายใจ",
-    "กังวล",
-    "กดดัน",
-    "ฟุ้ง",
-    "very heavy",
-    "uneasy",
-    "worried",
-    "pressured",
-    "scattered",
-    "很沉重",
-    "不安",
-    "担心",
-    "有压力",
-    "分散"
-  ].some((token) => value.includes(token.toLowerCase())));
 }
 
 function getRowActivityKeys(row) {
@@ -9196,17 +8630,8 @@ function getSleepDetailSignal() {
     category,
     low: hasHours ? hours < 5 : category === "น้อย",
     okay: hasHours ? hours >= 5 && hours < 7 : category === "พอใช้",
-    good: hasHours ? hours >= 7 : category === "ดี",
-    note: getSleepDetailReflectionNote(hours)
+    good: hasHours ? hours >= 7 : category === "ดี"
   };
-}
-
-function getSleepDetailReflectionNote(hours) {
-  if (hours === "") return "";
-  const label = formatNumberForLocale(hours);
-  if (hours < 5) return t("reflectionInputIntegration.sleepLowHours", { hours: label });
-  if (hours < 7) return t("reflectionInputIntegration.sleepOkayHours", { hours: label });
-  return t("reflectionInputIntegration.sleepGoodHours", { hours: label });
 }
 
 function getRunDetailSignal() {
@@ -9225,33 +8650,8 @@ function getRunDetailSignal() {
     sweatHigh,
     isEasyRun: type === "easyRun",
     isShortQualityRun: type === "shortQualityRun",
-    isLongRun: type === "longRun",
-    note: getRunDetailReflectionNote({ ...detail, type, hasRunActivity }),
-    sweatNote: getRunSweatReflectionNote(detail)
+    isLongRun: type === "longRun"
   };
-}
-
-function getRunDetailReflectionNote(detail = {}) {
-  if (!detail.hasRunActivity && !detail.type) return "";
-  const distance = detail.distanceKm !== "" ? `${formatNumberForLocale(detail.distanceKm)} km` : "";
-  const duration = detail.durationMin !== "" ? formatRunDuration(detail.durationMin) : "";
-  if (detail.type === "longRun" && (distance || duration)) {
-    return t("reflectionInputIntegration.longRun", {
-      distance,
-      duration
-    }).replace(/\s+/g, " ").trim();
-  }
-  if (detail.type === "longRun") return t("activityRootReflection.sport_sweat");
-  if (detail.type === "shortQualityRun") return t("reflectionInputIntegration.shortQualityRun");
-  if (detail.type === "easyRun") return t("reflectionInputIntegration.easyRun");
-  return t("reflectionInputIntegration.runGeneric");
-}
-
-function getRunSweatReflectionNote(detail = {}) {
-  if (!detail.sweat) return "";
-  return t("reflectionInputIntegration.runSweat", {
-    sweat: t(`runSweat${detail.sweat[0].toUpperCase()}${detail.sweat.slice(1)}`)
-  });
 }
 
 function getHydrationSignal() {
@@ -9293,275 +8693,6 @@ function getDrinkLoadSignal(scores = getDrinkScores(), profiles = appState.drink
     sweetnessInsight,
     light: profiles.length === 0 || (scores.sugarScore <= 1 && scores.caffeineScore <= 1)
   };
-}
-
-function getDrinkReflectionNote(signals) {
-  const drinkLoad = signals?.drinkLoad;
-  if (!drinkLoad || drinkLoad.noExtraDrinks) return "";
-
-  const hasSweetnessContext = drinkLoad.sugarHigh
-    || drinkLoad.sweetDrinksCount >= 1
-    || drinkLoad.sweetnessInsight?.detailRelevant;
-  const hasCaffeineContext = drinkLoad.caffeineHigh || drinkLoad.hasCaffeine;
-  const waterNeedsBase = signals.hydration?.low || signals.hydration?.rising;
-  const waterIsBase = signals.hydration?.steady || signals.hydration?.enough;
-
-  if (waterNeedsBase && hasCaffeineContext) return t("drinkReflection.hydrationCaffeine");
-  if (drinkLoad.caffeineHigh && hasSweetnessContext) return t("drinkReflection.context");
-  if (hasSweetnessContext && waterIsBase) return t("drinkReflection.balanced");
-  if (hasSweetnessContext && drinkLoad.sweetDrinksCount) return t("drinkReflection.sweetSignal");
-  if (drinkLoad.caffeineHigh) return t("drinkReflection.caffeine");
-  return "";
-}
-
-function collectReflectionInputAnchors(signals) {
-  const anchors = [];
-  const water = Number(signals.hydration?.waterMl || 0);
-
-  if (water > 0) {
-    const waterText = water.toLocaleString(translations[currentLanguage].locale);
-    const waterIsLow = signals.hydration.low || signals.hydration.rising;
-    anchors.push({
-      key: "water",
-      type: "hydration",
-      priority: waterIsLow ? 72 : 48,
-      text: t(waterIsLow ? "inputGroundedComposer.waterLow" : "inputGroundedComposer.waterBase", { water: waterText }),
-      intents: waterIsLow ? ["restore_baseline"] : ["soft_continue"]
-    });
-  }
-
-  if (signals.sleepDetail?.hasHours) {
-    anchors.push({
-      key: "sleep",
-      type: "sleep",
-      priority: signals.sleepDetail.low ? 96 : signals.sleepDetail.okay ? 78 : 54,
-      text: t("inputGroundedComposer.sleepHours", { hours: formatNumberForLocale(signals.sleepDetail.hours) }),
-      intents: signals.sleepDetail.low ? ["pause_not_push", "restore_baseline"] : ["soft_continue"]
-    });
-  }
-
-  const drinkAnchor = getDrinkInputAnchor(signals);
-  if (drinkAnchor) anchors.push(drinkAnchor);
-
-  const runAnchor = getRunInputAnchor(signals);
-  if (runAnchor) anchors.push(runAnchor);
-
-  const activityAnchor = getActivityInputAnchor(signals);
-  if (activityAnchor) anchors.push(activityAnchor);
-
-  const mindAnchors = getMindInputAnchors(signals);
-  anchors.push(...mindAnchors);
-
-  if (signals.continuity?.note) {
-    anchors.push({
-      key: "continuity",
-      type: "continuity",
-      priority: 44,
-      text: t("inputGroundedComposer.continuity"),
-      intents: ["notice_pattern"]
-    });
-  }
-
-  return anchors;
-}
-
-function getDrinkInputAnchor(signals) {
-  const drinkLoad = signals.drinkLoad;
-  if (!drinkLoad || drinkLoad.noExtraDrinks) return null;
-  const hasSweetnessContext = drinkLoad.sugarHigh
-    || drinkLoad.sweetDrinksCount >= 1
-    || drinkLoad.sweetnessInsight?.detailRelevant;
-  const hasCaffeineContext = drinkLoad.caffeineHigh || drinkLoad.hasCaffeine;
-  const waterNeedsBase = signals.hydration?.low || signals.hydration?.rising;
-  const waterIsBase = signals.hydration?.steady || signals.hydration?.enough;
-
-  if (!hasSweetnessContext && !hasCaffeineContext) return null;
-  let textKey = "inputGroundedComposer.drinkContext";
-  if (hasSweetnessContext && !hasCaffeineContext) textKey = "inputGroundedComposer.drinkSweetness";
-  if (hasCaffeineContext && !hasSweetnessContext) textKey = "inputGroundedComposer.drinkCaffeine";
-
-  return {
-    key: "drink",
-    type: "drink",
-    priority: waterNeedsBase && hasCaffeineContext ? 88 : hasSweetnessContext && waterIsBase ? 68 : 74,
-    text: t(textKey),
-    intents: [
-      waterNeedsBase ? "restore_baseline" : "",
-      hasSweetnessContext ? "reduce_guilt" : "",
-      hasCaffeineContext ? "notice_pattern" : ""
-    ].filter(Boolean)
-  };
-}
-
-function getRunInputAnchor(signals) {
-  if (!signals.runDetail?.hasRunActivity) return null;
-  const parts = [];
-  const typeLabel = signals.runDetail.type
-    ? t(`options.activities.${signals.runDetail.type}`)
-    : t("runDetailTitle");
-  parts.push(typeLabel);
-  if (signals.runDetail.distanceKm !== "") parts.push(`${formatNumberForLocale(signals.runDetail.distanceKm)} km`);
-  if (signals.runDetail.durationMin !== "") parts.push(formatRunDuration(signals.runDetail.durationMin));
-  if (signals.runDetail.sweat) parts.push(t(`runSweat${signals.runDetail.sweat[0].toUpperCase()}${signals.runDetail.sweat.slice(1)}`));
-
-  return {
-    key: "run",
-    type: "run",
-    priority: signals.runDetail.isLongRun ? 92 : signals.runDetail.isShortQualityRun ? 84 : 68,
-    text: t("inputGroundedComposer.run", { run: parts.filter(Boolean).join(" / ") }),
-    intents: ["pause_not_push", "restore_baseline"]
-  };
-}
-
-function getActivityInputAnchor(signals) {
-  if (signals.runDetail?.hasRunActivity) return null;
-  const selectedActivityKey = getSelectedActivityKeys(signals.recoveryLoad.activities)[0];
-  if (!selectedActivityKey) return null;
-  const option = activityOptions.find((activity) => activity.key === selectedActivityKey);
-  if (!option) return null;
-  const isRecovery = signals.recoveryLoad.activityLoadRoots.includes("rest_base");
-  const isHighLoad = signals.recoveryLoad.high || ["deepWork", "marketWatch", "lightCodingAiAssist"].includes(selectedActivityKey);
-
-  return {
-    key: `activity:${selectedActivityKey}`,
-    type: "activity",
-    priority: isHighLoad ? 76 : isRecovery ? 62 : 58,
-    text: isRecovery ? t(`options.activities.${option.key}`) : t("inputGroundedComposer.activity", { activity: t(`options.activities.${option.key}`) }),
-    intents: isHighLoad ? ["pause_not_push"] : isRecovery ? ["restore_baseline"] : ["notice_pattern"]
-  };
-}
-
-function getMindInputAnchors(signals) {
-  const anchors = [];
-  if (signals.mindNote.feeling) {
-    anchors.push({
-      key: "mindFeeling",
-      type: "mind",
-      priority: signals.mindNote.pressured || signals.mindNote.worried || signals.mindNote.uneasy ? 82 : 52,
-      text: t("inputGroundedComposer.mindFeeling", {
-        feeling: localizeMindNoteValue("Mind_Note_Feeling", signals.mindNote.feeling)
-      }),
-      intents: signals.mindNote.pressured || signals.mindNote.worried || signals.mindNote.uneasy
-        ? ["reduce_guilt", "protect_agency"]
-        : ["soft_continue"]
-    });
-  }
-  if (signals.mindNote.support) {
-    anchors.push({
-      key: "mindSupport",
-      type: "mind",
-      priority: signals.mindNote.restFirst ? 86 : 66,
-      text: t("inputGroundedComposer.mindSupport", {
-        support: localizeMindNoteValue("Mind_Note_Support", signals.mindNote.support)
-      }),
-      intents: signals.mindNote.restFirst ? ["pause_not_push", "protect_agency"] : ["restore_baseline"]
-    });
-  }
-  if (signals.mindNote.text?.trim()) {
-    anchors.push({
-      key: "mindText",
-      type: "mind",
-      priority: 64,
-      text: t("inputGroundedComposer.mindText", {
-        note: truncateText(signals.mindNote.text, 48)
-      }),
-      intents: ["protect_agency", "notice_pattern"]
-    });
-  }
-  return anchors;
-}
-
-function rankReflectionAnchors(anchors, signals) {
-  const uniqueAnchors = [];
-  const seenTypes = new Set();
-  const sortedAnchors = [...(anchors || [])].sort((a, b) => b.priority - a.priority);
-
-  sortedAnchors.forEach((anchor) => {
-    const uniquenessKey = anchor.type === "mind" ? anchor.key : anchor.type;
-    if (seenTypes.has(uniquenessKey)) return;
-    seenTypes.add(uniquenessKey);
-    uniqueAnchors.push(anchor);
-  });
-
-  const limit = hasMeaningfulTodayInput() && (signals.hydration?.waterMl || signals.drinkLoad?.profiles?.length || signals.recoveryLoad?.activities?.length)
-    ? 4
-    : 3;
-  return uniqueAnchors.slice(0, limit);
-}
-
-function deriveReflectionIntent(anchors, signals) {
-  const intentScores = {
-    restore_baseline: 0,
-    reduce_guilt: 0,
-    notice_pattern: 0,
-    protect_agency: 0,
-    pause_not_push: 0,
-    soft_continue: 0
-  };
-
-  (anchors || []).forEach((anchor) => {
-    (anchor.intents || []).forEach((intent) => {
-      intentScores[intent] += 1;
-    });
-  });
-
-  if (signals.energySleep?.endorphinBlindSpot || signals.recoveryLoad?.high || signals.sleepDetail?.low) intentScores.pause_not_push += 2;
-  if (signals.drinkLoad?.sweetDrinksCount >= 1 || signals.mindNote?.pressured) intentScores.reduce_guilt += 1;
-  if (signals.hydration?.low || signals.hydration?.rising || signals.drinkLoad?.hasCaffeine) intentScores.restore_baseline += 1;
-  if (signals.continuity?.note) intentScores.notice_pattern += 1;
-  if (signals.mindNote?.positive || signals.sleepDetail?.good) intentScores.soft_continue += 1;
-
-  const priority = ["pause_not_push", "reduce_guilt", "restore_baseline", "protect_agency", "notice_pattern", "soft_continue"];
-  const primary = priority.sort((a, b) => intentScores[b] - intentScores[a])[0] || "notice_pattern";
-  const secondary = priority.find((intent) => intent !== primary && intentScores[intent] > 0) || "";
-  return { primary, secondary, scores: intentScores };
-}
-
-function composeInputGroundedReflection({ anchors = [], intent, signals, omitReading = false } = {}) {
-  if (!hasMeaningfulTodayInput()) return t("inputGroundedComposer.fallback");
-  const rankedAnchors = rankReflectionAnchors(anchors.length ? anchors : collectReflectionInputAnchors(signals), signals);
-  if (!rankedAnchors.length) return t("inputGroundedComposer.fallback");
-  const derivedIntent = intent || deriveReflectionIntent(rankedAnchors, signals);
-  const anchorText = joinReflectionAnchorsNaturally(rankedAnchors, currentLanguage);
-  const readingText = getInputGroundedReadingSentence(derivedIntent.primary);
-  const composedText = smoothReflectionConnectors(omitReading ? anchorText : `${anchorText}\n\n${readingText}`);
-  return applyNuTuenSaiOverviewVoice(composedText, { anchors: rankedAnchors, intent: derivedIntent, signals });
-}
-
-function getInputGroundedReflectionContext(signals, options = {}) {
-  const anchors = collectReflectionInputAnchors(signals);
-  const rankedAnchors = rankReflectionAnchors(anchors, signals);
-  const intent = deriveReflectionIntent(rankedAnchors, signals);
-  const text = composeInputGroundedReflection({
-    anchors: rankedAnchors,
-    intent,
-    signals,
-    omitReading: Boolean(options.omitReading)
-  });
-  return { anchors: rankedAnchors, intent, signals, text };
-}
-
-function getCurrentDayReflectionAnchors(signals) {
-  return collectReflectionInputAnchors(signals)
-    .filter((anchor) => anchor.type !== "continuity");
-}
-
-function isLowDataReflectionCase(signals, anchors = getCurrentDayReflectionAnchors(signals)) {
-  return !(signals.hasReflectionInput ?? hasMeaningfulTodayInput()) || anchors.length <= 1;
-}
-
-function buildLowDataNuTuenSaiReflection(signals) {
-  const currentAnchors = getCurrentDayReflectionAnchors(signals);
-  if (!(signals.hasReflectionInput ?? hasMeaningfulTodayInput())) {
-    const previousCue = getPreviousLogContinuityCue(signals.continuity?.rows || []);
-    return signals.continuity?.hasPrevious
-      ? t(`lowDataReflection.${previousCue.key}`)
-      : t("lowDataReflection.noData");
-  }
-  if (isLowDataReflectionCase(signals, currentAnchors)) {
-    return t("lowDataReflection.thinData");
-  }
-  return "";
 }
 
 function getPreviousLogContinuityCue(previousRows = []) {
@@ -9615,339 +8746,13 @@ function rowHasStructuredMindPressureCue(row) {
     "不安",
     "有压力",
     "分散"
-  ].some((token) => value.includes(token.toLowerCase())));
+  ].includes(value));
 }
 
 function rowHasDrinkLoadCue(row) {
   return Number(row?.Caffeine_Score) >= 5
     || Number(row?.Sugar_Score) >= 5
     || Number(row?.Sweet_Drinks_Count) > 0;
-}
-
-function getInputGroundedReflectionBlock(signals, options = {}) {
-  const context = options.context || getInputGroundedReflectionContext(signals, {
-    omitReading: shouldOmitInputGroundedReadingForRecovery(signals)
-  });
-  if (!options.withMarkers) return context.text;
-  const markers = selectReflectionBreathingMarkers({
-    anchors: context.anchors,
-    intent: context.intent,
-    signals,
-    compact: Boolean(options.compact)
-  });
-  return applyReflectionBreathingMarkers(context.text, markers, { compact: Boolean(options.compact) });
-}
-
-function shouldOmitInputGroundedReadingForRecovery(signals) {
-  return currentLanguage === "en"
-    && Boolean(getMergedRecoveryReflectionCue(signals));
-}
-
-function selectReflectionBreathingMarkers({ anchors = [], intent = {}, signals, compact = false } = {}) {
-  const markers = [];
-  const hasAnchorType = (type) => anchors.some((anchor) => anchor.type === type);
-  const hasAnchorKey = (key) => anchors.some((anchor) => anchor.key === key || anchor.key?.startsWith(`${key}:`));
-  const addMarker = (emoji, reason) => {
-    if (!emoji || markers.some((marker) => marker.emoji === emoji)) return;
-    markers.push({ emoji, reason });
-  };
-
-  if (["reduce_guilt", "protect_agency"].includes(intent.primary) || hasAnchorType("mind")) {
-    addMarker("🩵", "agency");
-  }
-
-  const drinkIsCentral = hasAnchorType("drink");
-  const hydrationIsCentral = hasAnchorType("hydration");
-  if (hydrationIsCentral || (drinkIsCentral && (signals.hydration?.low || signals.hydration?.rising))) {
-    addMarker("💧", "hydration");
-  } else if (drinkIsCentral && signals.drinkLoad?.hasCaffeine) {
-    addMarker("☕", "drink");
-  }
-
-  if (hasAnchorType("sleep") || signals.sleepDetail?.low || signals.mindNote?.restFirst) {
-    addMarker("🌙", "recovery");
-  }
-
-  if ((hasAnchorType("run") || hasAnchorKey("activity")) && markers.length < 2) {
-    addMarker("👣", "activity");
-  }
-
-  if (!compact && markers.length < 3 && ["restore_baseline", "soft_continue", "notice_pattern"].includes(intent.primary)) {
-    addMarker("🌱", "return");
-  }
-
-  const maxMarkers = compact ? 1 : 2;
-  return markers.slice(0, maxMarkers);
-}
-
-function applyReflectionBreathingMarkers(textOrBlocks, markers = [], context = {}) {
-  if (!markers.length) return textOrBlocks;
-  if (typeof textOrBlocks === "string") {
-    return appendSoftMarker(textOrBlocks, markers[0]?.emoji);
-  }
-
-  const blocks = (textOrBlocks || []).map((block) => (
-    typeof block === "string" ? { key: "", text: block } : { ...block }
-  ));
-  const used = new Set();
-  const preferredTargets = {
-    agency: ["overview", "mindNote", "mindHolding"],
-    hydration: ["hydration", "adjustment", "overview"],
-    drink: ["adjustment", "hydration", "overview"],
-    recovery: ["recovery", "overview", "adjustment"],
-    activity: ["recovery", "adjustment", "overview"],
-    return: ["tomorrow", "closing2", "overview"]
-  };
-
-  markers.forEach((marker) => {
-    const targets = preferredTargets[marker.reason] || ["overview"];
-    const target = blocks.find((block) => targets.includes(block.key) && block.text && !used.has(block.key));
-    if (!target) return;
-    target.text = appendSoftMarker(target.text, marker.emoji);
-    used.add(target.key);
-  });
-
-  return blocks.map((block) => block.text);
-}
-
-function appendSoftMarker(text, marker) {
-  if (!text || !marker) return text;
-  if (/[🩵💧☕🌙🌱👣]\s*$/.test(text)) return text;
-  return `${text} ${marker}`;
-}
-
-function applyNuTuenSaiOverviewVoice(text, context = {}) {
-  if (currentLanguage !== "th" || !text || text.includes("หนู")) return text;
-  if (!shouldUseNuTuenSaiVoiceSlot(context, "overview")) return text;
-
-  const variant = getNuTuenSaiVoiceVariant(context, 2);
-  const replacement = variant === 0
-    ? "วันนี้หนูอ่านได้ว่า"
-    : "จากสิ่งที่บันทึกไว้วันนี้ หนูอ่านได้ว่า";
-
-  return String(text)
-    .replace("วันนี้จึงอาจอ่านได้ว่า", replacement);
-}
-
-function shouldUseNuTuenSaiVoiceSlot(context = {}, slot = "overview") {
-  if (currentLanguage !== "th") return false;
-  if (slot === "overview" && context.signals?.mindNote?.uneasy) return false;
-  return true;
-}
-
-function getNuTuenSaiVoiceVariant(context = {}, modulo = 2) {
-  const anchorScore = (context.anchors || []).reduce((sum, anchor) => sum + String(anchor.key || anchor.type || "").length, 0);
-  const intentScore = String(context.intent?.primary || "").length;
-  const dateScore = String(appState.date || todayIso).split("").reduce((sum, char) => sum + char.charCodeAt(0), 0);
-  return Math.abs(anchorScore + intentScore + dateScore) % modulo;
-}
-
-function joinReflectionAnchorsNaturally(anchors = [], lang = currentLanguage) {
-  const phrases = anchors.map((anchor) => anchor.text).filter(Boolean);
-  if (!phrases.length) return "";
-  if (phrases.length === 1) {
-    if (lang === "en") return `Today includes ${formatEnglishAnchorPhrase(phrases[0])}.`;
-    return smoothReflectionConnectors(phrases[0]);
-  }
-
-  if (lang === "en") return joinEnglishReflectionAnchors(phrases);
-  if (lang === "zh") return joinChineseReflectionAnchors(phrases);
-  return joinThaiReflectionAnchors(phrases);
-}
-
-function joinThaiReflectionAnchors(phrases) {
-  const leadPhrases = phrases.map(formatThaiLeadAnchor);
-  const secondaryPhrases = phrases.map(formatThaiSecondaryAnchor);
-  if (phrases.length === 2) {
-    return `จากวันนี้${leadPhrases[0]} และ${leadPhrases[1]}`;
-  }
-  if (phrases.length === 3) {
-    return [
-      `จากวันนี้${leadPhrases[0]} และ${leadPhrases[1]}`,
-      `ส่วน${secondaryPhrases[2]}`
-    ].join("\n\n");
-  }
-  return [
-    `จากวันนี้${leadPhrases[0]} และ${leadPhrases[1]}`,
-    `วันนี้ยังมี${secondaryPhrases[2]} ส่วน${secondaryPhrases[3]}`
-  ].join("\n\n");
-}
-
-function joinEnglishReflectionAnchors(phrases) {
-  const cleanPhrases = phrases.map(formatEnglishAnchorPhrase);
-  if (phrases.length === 2) return `Today includes ${cleanPhrases[0]} and ${cleanPhrases[1]}.`;
-  if (phrases.length === 3) {
-    return [
-      `Today includes ${cleanPhrases[0]} and ${cleanPhrases[1]}.`,
-      `Today also includes ${cleanPhrases[2]}.`
-    ].join("\n\n");
-  }
-  return [
-    `Today includes ${cleanPhrases[0]} and ${cleanPhrases[1]}.`,
-    `Also recorded today: ${cleanPhrases[2]} and ${cleanPhrases[3]}.`
-  ].join("\n\n");
-}
-
-function joinChineseReflectionAnchors(phrases) {
-  const cleanPhrases = phrases.map(formatChineseAnchorPhrase);
-  if (phrases.length === 2) return `今天可以先看见：${cleanPhrases[0]}，也有${cleanPhrases[1]}。`;
-  if (phrases.length === 3) {
-    return [
-      `今天可以先看见：${cleanPhrases[0]}，也有${cleanPhrases[1]}。`,
-      `今天还记录了${cleanPhrases[2]}。`
-    ].join("\n\n");
-  }
-  return [
-    `今天可以先看见：${cleanPhrases[0]}，也有${cleanPhrases[1]}。`,
-    `今天还记录了${cleanPhrases[2]}，同时也有${cleanPhrases[3]}。`
-  ].join("\n\n");
-}
-
-function getInputGroundedReadingSentence(intentKey) {
-  const readingSentences = {
-    th: {
-      restore_baseline: "วันนี้จึงอาจอ่านได้ว่าเป็นวันที่ค่อย ๆ กลับมาดูแลจังหวะพื้นฐาน มากกว่าต้องเร่งชดเชยอะไรทันที",
-      reduce_guilt: "วันนี้ไม่จำเป็นต้องกลายเป็นเรื่องให้โทษตัวเอง แค่เห็นสิ่งที่เกิดขึ้นแล้วค่อย ๆ กลับมาดูแลก็พอ",
-      notice_pattern: "วันนี้มีเรื่องเล็ก ๆ ให้สังเกต โดยยังไม่ต้องรีบสรุปอะไรเกี่ยวกับตัวเอง",
-      protect_agency: "ข้อมูลวันนี้ช่วยให้เลือกจังหวะที่พอดีได้ ส่วนความหมายของวันยังอยู่กับพี่เสมอ",
-      pause_not_push: "วันนี้การพักและไม่เร่งเพิ่ม อาจพอดีกับร่างกายมากกว่าฝืนเดินต่อ",
-      soft_continue: "วันนี้จึงอาจอ่านได้ว่าเป็นจังหวะที่ค่อย ๆ ต่อเนื่องได้ โดยไม่ต้องทำให้ทุกอย่างสมบูรณ์แบบ"
-    },
-    en: {
-      restore_baseline: "Today may be better read as a gentle return-to-baseline day rather than something to quickly correct.",
-      reduce_guilt: "Today does not need to become self-blame. It is enough to notice what happened and meet it gently.",
-      notice_pattern: "There is something small to notice today, not a large conclusion about yourself.",
-      protect_agency: "The data can support a clearer choice of rhythm while the meaning of the day stays with you.",
-      pause_not_push: "Rest and not pushing more may fit the day better than adding more.",
-      soft_continue: "Today can continue gently without needing everything to be perfect."
-    },
-    zh: {
-      restore_baseline: "今天更适合慢慢回到基础节奏，而不是急着修正。",
-      reduce_guilt: "今天不需要变成自责。看见发生了什么，再温柔地回应就够了。",
-      notice_pattern: "今天有一件小事值得留意，不是关于自己的大结论。",
-      protect_agency: "这些资料可以帮助选择合适节奏，但今天的意义仍然由你来决定。",
-      pause_not_push: "休息和不再勉强自己，可能比继续增加事情更适合今天。",
-      soft_continue: "今天可以温和地继续，不需要每件事都完美。"
-    }
-  };
-  return readingSentences[currentLanguage]?.[intentKey] || readingSentences[currentLanguage]?.notice_pattern || "";
-}
-
-function stripTodayPrefix(value) {
-  return String(value || "")
-    .trim()
-    .replace(/^จากวันนี้\s*/, "")
-    .replace(/^วันนี้\s*/, "");
-}
-
-function formatThaiLeadAnchor(value) {
-  const text = stripTodayPrefix(value);
-  if (!text) return "";
-  if (text.startsWith("มี") || text.startsWith("นอน") || text.startsWith("น้ำ")) return text;
-  return `มี${text}`;
-}
-
-function formatThaiSecondaryAnchor(value) {
-  return stripTodayPrefix(value).replace(/^มี\s*/, "");
-}
-
-function formatEnglishAnchorPhrase(value) {
-  return String(value || "")
-    .trim()
-    .replace(/^water is around /i, "water around ")
-    .replace(/^sleep was about ([\d.]+) hours/i, "about $1 hours of sleep")
-    .replace(/^caffeine was part of the context/i, "caffeine as a body signal")
-    .replace(/^caffeine was present today/i, "caffeine as a body signal")
-    .replace(/^caffeine or sweetness was part of the drink context/i, "caffeine or sweet drinks as body cues")
-    .replace(/^caffeine or sweet drinks were present today/i, "caffeine or sweet drinks as body cues")
-    .replace(/^sweetness in drinks was one signal today/i, "sweetness in drinks")
-    .replace(/^(.+) was part of today's load$/i, "$1 as part of today's load")
-    .replace(/^(.+) was part of the load and recovery context$/i, (_, run) => formatEnglishRunAnchor(run))
-    .replace(/^the support need was (.+)$/i, (_, support) => formatEnglishSupportNeedAnchor(support))
-    .replace(/^the Mind Note carried a (.+) tone$/i, "a $1 tone in the Mind Note");
-}
-
-function formatEnglishRunAnchor(value) {
-  const parts = String(value || "")
-    .split("/")
-    .map((part) => part.trim())
-    .filter(Boolean);
-  const type = parts[0] || "";
-  const distance = parts.find((part) => /\bkm\b/i.test(part)) || "";
-  const duration = parts.find((part) => /\b(hr|min|hour|minute)\b/i.test(part)) || "";
-  const load = parts.find((part) => /^high$/i.test(part)) || "";
-
-  if (/long run/i.test(type)) {
-    const loadPrefix = load ? "a high-load long run" : "a long run";
-    const distanceText = distance ? ` of ${distance}` : "";
-    const durationText = duration ? ` in ${formatEnglishRunDurationPhrase(duration)}` : "";
-    return `${loadPrefix}${distanceText}${durationText}`;
-  }
-
-  if (/short quality run/i.test(type)) {
-    const distanceText = distance ? ` of ${distance}` : "";
-    const durationText = duration ? ` in ${formatEnglishRunDurationPhrase(duration)}` : "";
-    return `a short quality run${distanceText}${durationText}`;
-  }
-
-  return `${parts.join(" / ")} as part of the day's load and recovery picture`;
-}
-
-function formatEnglishRunDurationPhrase(value) {
-  return String(value || "")
-    .trim()
-    .replace(/^about\b/i, "around")
-    .replace(/\bhr\b/gi, "hour")
-    .replace(/\bhrs\b/gi, "hours")
-    .replace(/\bmin\b/gi, "minutes");
-}
-
-function formatEnglishSupportNeedAnchor(value) {
-  const support = String(value || "").trim();
-  if (!support) return "a support need";
-  if (/^rest first$/i.test(support)) return "a rest-first support need";
-  return `a support need of “${support}”`;
-}
-
-function formatChineseAnchorPhrase(value) {
-  return String(value || "")
-    .trim()
-    .replace(/^今天/, "");
-}
-
-function capitalizeFirstLetter(value) {
-  const text = String(value || "").trim();
-  return text ? `${text.charAt(0).toUpperCase()}${text.slice(1)}` : "";
-}
-
-function smoothReflectionConnectors(text) {
-  if (!text) return text;
-  return limitRepeatedReflectionTerms(text, currentLanguage)
-    .replace(/\s+\n/g, "\n")
-    .replace(/\n\s+/g, "\n")
-    .replace(/[ \t]{2,}/g, " ")
-    .trim();
-}
-
-function limitRepeatedReflectionTerms(text, lang = currentLanguage) {
-  let output = String(text || "");
-  if (lang === "th") {
-    output = output
-      .replace(/(?:\s*ร่วมกับ\s*){2,}/g, " และ")
-      .replace(/จาก\s+มี/g, "จากวันนี้มี")
-      .replace(/วันนี้\s+วันนี้/g, "วันนี้")
-      .replace(/บริบท\s+บริบท/g, "บริบท");
-  } else if (lang === "en") {
-    output = output
-      .replace(/\bwith with\b/gi, "with")
-      .replace(/\btoday today\b/gi, "today")
-      .replace(/\bcontext context\b/gi, "context");
-  } else if (lang === "zh") {
-    output = output
-      .replace(/今天今天/g, "今天")
-      .replace(/context context/g, "context");
-  }
-  return output;
 }
 
 function getRecoveryLoadSignal(loadScore = calculateLoadScore(), activities = appState.activities || []) {
@@ -10110,7 +8915,7 @@ function getActivityRootTomorrowFocus(signals = buildSignals()) {
 }
 
 function getEnergySleepSignal(loadScore = calculateLoadScore(), sleepDetail = getSleepDetailSignal()) {
-  const energy = appState.selectedState.energy;
+  const energy = normalizeStateChoiceValue("energy", appState.selectedState.energy);
   const sleep = sleepDetail.category || appState.selectedState.sleep;
   const causes = appState.energyCauses || [];
   const energyCausePattern = getEnergyCausePattern(energy, causes);
@@ -10183,7 +8988,7 @@ function getEnergyCauseInsight(pattern = getEnergyCausePattern()) {
 }
 
 function isDepletionEnergyCause(cause) {
-  return ["sleep_low", "heavy_exercise", "deep_work", "stress", "low_water", "low_food", "unknown"].includes(cause);
+  return ["sleep_low", "heavy_exercise", "deep_work", "stress", "low_water", "low_food"].includes(cause);
 }
 
 function isSupportEnergyCause(cause) {
@@ -10269,7 +9074,6 @@ function getReminderFromSignals(signals) {
   if (signals.mindNote.worried) return t("mindNoteReminder.worried");
   if (signals.mindNote.uneasy) return t("mindNoteReminder.uneasy");
   if (signals.mindNote.hydrateGently) return t("mindNoteReminder.hydrate_gently");
-  if (signals.continuity.note) return signals.continuity.note;
   const activityRootSummary = getActivitySpecificSummary(signals) || getActivityRootSummary(signals);
   if (activityRootSummary) return activityRootSummary;
   if (signals.energySleep.sleepLow) return t("reminder.lowSleep");
@@ -10343,22 +9147,6 @@ function ensureReflectionSignature(text) {
   return trimmed.endsWith(REFLECTION_SIGNATURE) ? trimmed : `${trimmed} ${REFLECTION_SIGNATURE}`;
 }
 
-function sanitizeReflectionOutputText(text) {
-  const output = String(text || "");
-  if (currentLanguage !== "en") return output;
-
-  return output
-    .replace(/,?\s*rather than repeating it in several ways/gi, "")
-    .replace(/\banti-repetition\b/gi, "reflection")
-    .replace(/\bdedupe\b/gi, "simplify")
-    .replace(/\breflection blocks?\b/gi, "reflection")
-    .replace(/\btheme grouping\b/gi, "reflection grouping")
-    .replace(/\bmerge logic\b/gi, "reflection flow")
-    .replace(/[ \t]{2,}/g, " ")
-    .replace(/\s+\n/g, "\n")
-    .trim();
-}
-
 function getReflectionGenerationDelay() {
   const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
   return prefersReducedMotion ? 120 : REFLECTION_GENERATION_DELAY_MS;
@@ -10366,188 +9154,21 @@ function getReflectionGenerationDelay() {
 
 function buildReflection() {
   const signals = buildSignals({ forReflection: true });
-  const reflection = composeRootAwareReflection(
-    selectedReflectionRoot === "auto" ? buildReflectionDisplayFromSignals(signals) : "",
-    selectedReflectionRoot,
-    signals
-  );
-  return sanitizeReflectionOutputText(personalizeReflectionOutput(
-    applyReflectionRhythmOpening(reflection, signals),
-    { root: selectedReflectionRoot, rhythmApplied: true }
-  ));
+  const plan = planDailyReflection(selectedReflectionRoot, signals);
+  const reflection = expressDailyPlan(plan);
+  return personalizeReflectionOutput(applyReflectionRhythmOpening(reflection, signals),
+    { root: plan.requested, rhythmApplied: true, current: plan.current });
 }
 
 function buildReflectionDisplay() {
   return buildReflection();
 }
 
-function buildReflectionDisplayFromSignals(signals) {
-  const lowDataReflection = buildLowDataNuTuenSaiReflection(signals);
-  if (lowDataReflection) return lowDataReflection;
-
-  const inputGroundedContext = getInputGroundedReflectionContext(signals, {
-    omitReading: shouldOmitInputGroundedReadingForRecovery(signals)
-  });
-  const displayBlocks = normalizeReflectionBlocks([
-    { key: "overview", text: getReflectionDisplayOverview(signals) },
-    { key: "inputGrounded", text: getInputGroundedReflectionBlock(signals, { context: inputGroundedContext, withMarkers: true, compact: true }) },
-    { key: "continuity", text: getReflectionDisplayContinuity(signals) },
-    { key: "adjustment", text: getReflectionDisplayAdjustment(signals) },
-    { key: "tomorrow", text: getReflectionDisplayTomorrow(signals) },
-    { key: "mindNote", text: getReflectionDisplayMindNote(signals) }
-  ], {
-    anchors: inputGroundedContext.anchors,
-    intent: inputGroundedContext.intent,
-    signals,
-    compact: true
-  });
-
-  return sanitizeReflectionOutputText(displayBlocks.map((block) => block.text).filter(Boolean).join("\n\n"));
-}
-
-function getReflectionDisplayContinuity(signals) {
-  return signals.continuity?.note || "";
-}
-
-function getReflectionDisplayOverview(signals) {
-  const hydrationIsBase = signals.hydration.steady || signals.hydration.enough;
-  const hasActivityLoad = signals.hydration.strongActivityHydration;
-  const hasRecoveryOnly = isRecoveryOnlyReflection(signals);
-
-  if (signals.energySleep.energy && signals.energySleep.energyCausePattern.hasLayeredSignal) return t("reflectionDisplay.overviewEnergyLayered");
-  if (signals.mindNote.noteFeelingGood && hasActivityLoad) return t("reflectionDisplay.overviewMindNoteFeelingGoodActivity");
-  if (signals.mindNote.noteFeelingGood && hasRecoveryOnly) return t("reflectionDisplay.overviewMindNoteFeelingGoodRecovery");
-  if (signals.mindNote.noteFeelingGood) return t("reflectionDisplay.overviewMindNoteFeelingGoodSupport");
-  if (signals.mindNote.mind && signals.mindNote.positive && hasActivityLoad) return t("reflectionDisplay.overviewPositiveMindActivity");
-  const activityRootSummary = getActivitySpecificSummary(signals) || getActivityRootSummary(signals);
-  if (activityRootSummary && hasActivityLoad) return activityRootSummary;
-  if (hasActivityLoad && hydrationIsBase) return t("reflectionDisplay.overviewActivityHydrated");
-  if (hasActivityLoad) return t("reflectionDisplay.overviewActivity");
-  if (signals.mindNote.mind && signals.mindNote.positive && hasRecoveryOnly) return t("reflectionDisplay.overviewPositiveMindRecovery");
-  if (hasRecoveryOnly && hydrationIsBase && signals.mindNote.restFirst) return t("reflectionDisplay.overviewRecoveryHydratedRest");
-  if (hasRecoveryOnly && hydrationIsBase) return t("reflectionDisplay.overviewRecoveryHydrated");
-  if (hasRecoveryOnly && signals.hydration.waterMl > 0) return t("reflectionDisplay.overviewRecovery");
-  if (signals.mindNote.mind && signals.mindNote.positive) return t("reflectionDisplay.overviewPositiveMindSupport");
-  if (signals.drinkLoad.caffeineHigh) return t("reflectionDisplay.overviewCaffeine");
-  if (hydrationIsBase) return t("reflectionDisplay.overviewSteadyHydration");
-  return "";
-}
-
-function getReflectionDisplayAdjustment(signals) {
-  const drinkReflectionNote = getDrinkReflectionNote(signals);
-  if (signals.energySleep.energy && signals.energySleep.energyCausePattern.hasLayeredSignal) return t("reflectionDisplay.adjustEnergyLayered");
-  if (signals.sleepDetail.hasHours && signals.sleepDetail.low) return signals.sleepDetail.note;
-  if (drinkReflectionNote) return drinkReflectionNote;
-  if (signals.drinkLoad.sweetnessInsight.previewRelevant && signals.drinkLoad.sweetnessInsight.key === "sodaHigh") {
-    return signals.drinkLoad.sweetnessInsight.text;
-  }
-  if (signals.runDetail.note && (signals.runDetail.isLongRun || signals.runDetail.isShortQualityRun)) return signals.runDetail.note;
-  if (signals.hydration.strongActivityHydration && signals.hydration.waterMl > 0) return t("reflectionDisplay.adjustActivity");
-  if (isRecoveryOnlyReflection(signals) && signals.hydration.waterMl > 0) return t("reflectionDisplay.adjustRecovery");
-  if (signals.drinkLoad.caffeineHigh) return t("reflectionDisplay.adjustCaffeine");
-  if (signals.hydration.low || signals.hydration.rising) return t("reflectionDisplay.adjustWater");
-  return "";
-}
-
-function getReflectionDisplayTomorrow(signals) {
-  if (signals.energySleep.energy && signals.energySleep.energyCausePattern.hasLayeredSignal) return t("reflectionDisplay.tomorrowEnergyLayered");
-  const activityRootFocus = getActivityRootTomorrowFocus(signals);
-  if (activityRootFocus && signals.hydration.strongActivityHydration) return activityRootFocus;
-  if (signals.hydration.strongActivityHydration && signals.hydration.waterMl > 0) return t("reflectionDisplay.tomorrowActivity");
-  if (isRecoveryOnlyReflection(signals)) return t("reflectionDisplay.tomorrowRecovery");
-  if (signals.drinkLoad.caffeineHigh) return t("reflectionDisplay.tomorrowCaffeine");
-  if (signals.mindNote.mind && signals.mindNote.positive) return t("reflectionDisplay.tomorrowPositiveMind");
-  return "";
-}
-
-function getReflectionDisplayMindNote(signals) {
-  const { support, feeling, text } = signals.mindNote;
-  const parts = [];
-  if (support) parts.push(localizeMindNoteValue("Mind_Note_Support", support));
-  if (feeling) parts.push(localizeMindNoteValue("Mind_Note_Feeling", feeling));
-  const note = parts.join(" / ") || truncateText(text, 80);
-  return note ? t("reflectionDisplay.mindNote", { note }) : "";
-}
-
-function isRecoveryOnlyReflection(signals) {
-  if (signals.hydration.strongActivityHydration) return false;
-  return signals.hydration.recoveryOnlyHydration
-    || signals.energySleep.sleepLow
-    || signals.energySleep.energyLow
-    || signals.mindNote.pressured
-    || signals.mindNote.worried
-    || signals.mindNote.restFirst;
-}
-
-function truncateText(value, limit) {
-  const text = String(value || "").trim();
-  if (text.length <= limit) return text;
-  return `${text.slice(0, limit - 1).trim()}…`;
-}
-
-function normalizeReflectionBlocks(blocks = [], context = {}) {
-  const preparedBlocks = mergeOverlappingReflectionThemes(blocks, context);
-  return dedupeReflectionBlocks(preparedBlocks, context);
-}
-
-function mergeOverlappingReflectionThemes(blocks = [], context = {}) {
-  const recoveryCue = getMergedRecoveryReflectionCue(context.signals);
-  if (!recoveryCue) return blocks;
-
-  const recoveryBlockCount = blocks.filter((block) => (
-    getReflectionBlockThemes(block, context).includes("recovery")
-  )).length;
-  if (recoveryBlockCount < 3) return blocks;
-
-  return blocks.map((block) => (
-    block.key === "adjustment" ? { ...block, text: recoveryCue } : block
-  ));
-}
-
-function getMergedRecoveryReflectionCue(signals = {}) {
-  const cues = [];
-  if (signals.sleepDetail?.low || signals.energySleep?.sleepLow) cues.push("sleep");
-  if (signals.runDetail?.hasRunActivity || signals.runDetail?.isLongRun || signals.runDetail?.isShortQualityRun) cues.push("run");
-  if (signals.recoveryLoad?.high) cues.push("load");
-  if (signals.mindNote?.restFirst) cues.push("rest");
-  if (signals.mindNote?.pressured || signals.mindNote?.uneasy) cues.push("mind");
-  if (unique(cues).length < 2) return "";
-
-  if (currentLanguage === "en") {
-    const parts = [];
-    if (cues.includes("sleep")) parts.push("low sleep");
-    if (cues.includes("run")) parts.push("running load");
-    else if (cues.includes("load")) parts.push("today's load");
-    if (cues.includes("rest")) parts.push("a rest-first support need");
-    if (!parts.length) return "";
-    return "Rest may fit today better than asking the body to do more.";
-  }
-
-  if (currentLanguage === "zh") {
-    const parts = [];
-    if (cues.includes("sleep")) parts.push("睡眠偏少");
-    if (cues.includes("run")) parts.push("跑步 load");
-    else if (cues.includes("load")) parts.push("今天的 load");
-    if (cues.includes("rest")) parts.push("Mind Note 指向先休息");
-    if (!parts.length) return "";
-    return `今天有${parts.join("、")}同时出现。可以先让恢复走在前面，不需要继续加压。`;
-  }
-
-  const parts = [];
-  if (cues.includes("sleep")) parts.push("นอนน้อย");
-  if (cues.includes("run")) parts.push("load จากการวิ่ง");
-  else if (cues.includes("load")) parts.push("load ของวัน");
-  if (cues.includes("rest")) parts.push("Mind Note ชี้ไปทางพักก่อน");
-  if (cues.includes("mind") && !cues.includes("rest")) parts.push("ภาวะใจมีแรงกด");
-  if (!parts.length) return "";
-  return `วันนี้มี${joinListNaturally(parts)}อยู่ด้วยกัน หนูขอชวนให้การพักนำก่อน โดยยังไม่ต้องเร่งเพิ่มนะคะ`;
-}
-
 function joinListNaturally(items = []) {
   const list = items.filter(Boolean);
   if (list.length <= 1) return list[0] || "";
   if (currentLanguage === "th") {
-    if (list.length === 2) return `${list[0]}และ${list[1]}`;
+    if (list.length === 2) return `${list[0]} และ${list[1]}`;
     return `${list.slice(0, -1).join(" ")} และ${list[list.length - 1]}`;
   }
   if (currentLanguage === "en") {
@@ -10555,115 +9176,6 @@ function joinListNaturally(items = []) {
     return `${list.slice(0, -1).join(", ")}, and ${list[list.length - 1]}`;
   }
   return list.join("、");
-}
-
-function dedupeReflectionBlocks(blocks = [], context = {}) {
-  const records = blocks.map((block, index) => {
-    const normalizedBlock = typeof block === "string" ? { key: "", text: block } : { ...block };
-    return {
-      ...normalizedBlock,
-      index,
-      text: String(normalizedBlock.text || "").trim(),
-      themes: getReflectionBlockThemes(normalizedBlock, context),
-      priority: getReflectionBlockPriority(normalizedBlock)
-    };
-  });
-  const themeBuckets = new Map();
-
-  records.forEach((record) => {
-    if (!record.text || isProtectedReflectionBlock(record)) return;
-    const themes = record.themes.filter((theme) => theme !== "closing");
-    if (!themes.length) return;
-
-    for (const theme of themes) {
-      const maxForTheme = getReflectionThemeLimit(theme, context);
-      const bucket = themeBuckets.get(theme) || [];
-      if (bucket.length < maxForTheme) {
-        bucket.push(record);
-        themeBuckets.set(theme, bucket);
-        continue;
-      }
-
-      const weakest = bucket.reduce((lowest, item) => (
-        item.priority < lowest.priority ? item : lowest
-      ), bucket[0]);
-      if (record.priority > weakest.priority) {
-        weakest.drop = true;
-        bucket.splice(bucket.indexOf(weakest), 1, record);
-        themeBuckets.set(theme, bucket);
-        continue;
-      }
-
-      record.drop = true;
-      break;
-    }
-  });
-
-  return records
-    .filter((record) => !record.drop)
-    .sort((a, b) => a.index - b.index)
-    .map(({ index, themes, priority, drop, ...block }) => block);
-}
-
-function isProtectedReflectionBlock(block) {
-  return ["overview", "inputGrounded", "closing1", "closing2", "spacer"].includes(block.key);
-}
-
-function getReflectionThemeLimit(theme, context = {}) {
-  if (theme === "mind_note") return 2;
-  if (theme === "recovery") return context.compact ? 1 : 2;
-  if (theme === "closing") return 3;
-  return 1;
-}
-
-function getReflectionBlockPriority(block) {
-  const priorities = {
-    overview: 100,
-    inputGrounded: 95,
-    adjustment: 90,
-    energyCause: 78,
-    hydration: 75,
-    recovery: 70,
-    mindNote: 68,
-    mindHolding: 62,
-    tomorrow: 58,
-    continuity: 55,
-    reminder: 45,
-    good: 35,
-    closing1: 20,
-    closing2: 20,
-    spacer: 0
-  };
-  return priorities[block.key] ?? 50;
-}
-
-function getReflectionBlockThemes(block = {}, context = {}) {
-  const themes = new Set();
-  const text = String(block.text || "").toLowerCase();
-  const add = (theme) => themes.add(theme);
-
-  if (["hydration"].includes(block.key)) add("hydration");
-  if (["recovery"].includes(block.key)) add("recovery");
-  if (["mindNote", "mindHolding"].includes(block.key)) add("mind_note");
-  if (["tomorrow", "closing1", "closing2"].includes(block.key)) add("closing");
-
-  const keywordThemes = [
-    ["recovery", ["recovery", "พัก", "ไม่เร่ง", "ไม่ push", "push", "พักก่อน", "ลดแรงกดดัน", "rest", "not pushing", "recover", "恢复", "不急", "พักตา"]],
-    ["hydration", ["น้ำ", "จิบ", "ดื่ม", "hydration", "water", "喝水", "饮水"]],
-    ["load", ["load", "run", "วิ่ง", "กิจกรรม", "งาน", "context", "output", "ผลลัพธ์", "activity", "work", "跑", "活动", "工作"]],
-    ["sleep_energy", ["นอน", "sleep", "ชั่วโมง", "energy", "พลังงาน", "睡", "小时", "能量"]],
-    ["mind_note", ["mind note", "ภาวะใจ", "ใจ", "กังวล", "กดดัน", "ล้า", "support need", "心", "心念"]],
-    ["drink", ["caffeine", "กาแฟ", "เครื่องดื่ม", "sweetness", "คาเฟอีน", "ความหวาน", "drink", "饮品", "咖啡因", "甜"]],
-    ["honest_data", ["ข้อมูลยังบาง", "เติมเท่าที่จริง", "log ก่อนหน้า", "previous log", "not much new data", "真实", "记录"]],
-    ["closing", ["พรุ่งนี้", "tomorrow", "ปิดวัน", "จังหวะพรุ่งนี้", "明天"]]
-  ];
-
-  keywordThemes.forEach(([theme, keywords]) => {
-    if (keywords.some((keyword) => text.includes(keyword.toLowerCase()))) add(theme);
-  });
-
-  if (block.key === "adjustment" && context.signals?.mindNote?.restFirst) add("recovery");
-  return [...themes];
 }
 
 function getEnergyCauseSummary() {
