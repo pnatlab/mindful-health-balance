@@ -22,7 +22,12 @@ function setup(options = {}) {
     const full = buildReflection, display = buildReflectionDisplay;
     buildReflection = () => { fullCalls++; return full(); };
     buildReflectionDisplay = () => { displayCalls++; return display(); };
-    setSelectedReflectionRoot("hydration");`);
+    if (!getGeneratedPreview()?.root) setSelectedReflectionRoot("hydration");`);
+  const hidden = new Set();
+  node('#generateReflection').classList = {
+    toggle(name, value) { if (value) hidden.add(name); else hidden.delete(name); },
+    contains: name => hidden.has(name)
+  };
   app.press = id => listeners['#' + id + ':click']();
   app.text = () => run('appState.generatedReflection');
   app.draft = () => JSON.parse(app.values.get(draftKey));
@@ -74,7 +79,7 @@ test('current observations and the three-row history limit keep their own commun
   assert.equal(app.run("buildLowDataNuTuenSaiReflection(buildSignals())"), "");
 });
 
-test('only the Orb calls the composers, with a frozen display until a changed source is saved', () => {
+test('only the Orb composes once per request, with a frozen display until a changed source is saved', () => {
   for (const language of ['th', 'en', 'zh']) {
     const app = setup({ language });
     const { run, node, press } = app;
@@ -97,7 +102,7 @@ test('only the Orb calls the composers, with a frozen display until a changed so
     assert.equal(app.text(), '');
     assert.equal(node('#generateReflection').textContent, run('t("reflectToday")'));
     assert.equal(run('selectedReflectionRoot'), 'hydration');
-    assert.equal(run('fullCalls + displayCalls'), 2);
+    assert.equal(run('fullCalls + displayCalls'), 1);
     assert.equal(app.daily()[0].Water_ml, 750);
     assert.equal(app.daily()[0].Reflection_Text, saved.Reflection_Text);
     assert.equal(app.draft().generatedReflection, '');
@@ -106,7 +111,7 @@ test('only the Orb calls the composers, with a frozen display until a changed so
     assert.equal(app.text(), '');
     app.generate();
     assert.notEqual(app.text(), original);
-    assert.equal(run('fullCalls + displayCalls'), 4);
+    assert.equal(run('fullCalls + displayCalls'), 2);
     assert.equal(app.text(), run('ensureReflectionSignature(full())'));
     press('saveDailyLog');
     assert.equal(app.daily()[0].Reflection_Text, app.text());
@@ -134,7 +139,7 @@ test('saved daily signals and Mind Note invalidate only their relevant layers', 
     assert.equal(app.text(), '', change);
     assert.equal(app.draft().generatedReflection, '');
     assert.equal(app.daily()[0].Reflection_Text, saved.Reflection_Text);
-    assert.equal(app.run('fullCalls + displayCalls'), 2);
+    assert.equal(app.run('fullCalls + displayCalls'), 1);
     if (change.includes('mindNoteText')) assert.equal(app.daily()[0].Mind_Note_Text, 'Synthetic note');
   }
 });
@@ -151,7 +156,7 @@ test('unnamed Thai readings retain their original line breaks and duplicate line
   node('#intentionPreferredTone').value = 'concise';
   app.listeners['#intentionPreferredTone:change']();
   press('saveIntentionProfile');
-  assert.equal(run('fullCalls + displayCalls'), 2);
+  assert.equal(run('fullCalls + displayCalls'), 1);
   assert.deepEqual(app.draft().reflectionProvenance, provenance);
   assert.equal(app.daily()[0].Reflection_Text, original[1]);
   assert.deepEqual(app.reload().draft().reflectionProvenance, provenance);
@@ -189,7 +194,7 @@ test('saving a stale reflection from the Reflection page preserves the earlier s
   assert.equal(app.daily()[0].Reflection_Text, saved.Reflection_Text);
   assert.equal(app.daily()[0].Reflection_Root, saved.Reflection_Root);
   assert.equal(app.text(), '');
-  assert.equal(app.run('fullCalls + displayCalls'), 2);
+  assert.equal(app.run('fullCalls + displayCalls'), 1);
 });
 
 test('unchanged saves, navigation, resume, theme and root selection preserve a reading', () => {
@@ -203,7 +208,7 @@ test('unchanged saves, navigation, resume, theme and root selection preserve a r
   app.render();
   assert.equal(app.text(), text);
   assert.equal(app.preview(), preview);
-  assert.equal(app.run('fullCalls + displayCalls'), 2);
+  assert.equal(app.run('fullCalls + displayCalls'), 1);
   assert.equal(app.draft().generatedReflection, text);
 });
 
@@ -218,7 +223,7 @@ test('cancelled and failed writes preserve the in-memory and persisted preview',
     assert.equal(app.text(), text);
     assert.equal(app.draft().generatedReflection, text);
     assert.equal(app.daily()[0].Water_ml, 250);
-    assert.equal(app.run('fullCalls + displayCalls'), 2);
+    assert.equal(app.run('fullCalls + displayCalls'), 1);
   }
 });
 
@@ -257,7 +262,7 @@ test('pending generation is cancelled by a changed save or rejected at reveal af
     assert.equal(app.run('isGeneratingReflection'), false);
     assert.equal(app.text(), '');
     assert.equal(app.draft().generatedReflection, '');
-    assert.equal(app.run('fullCalls + displayCalls'), 2);
+    assert.equal(app.run('fullCalls + displayCalls'), 1);
   }
 });
 
@@ -273,7 +278,7 @@ test('rollover keeps the previous day’s text with its date and never shows it 
   assert.equal(app.daily()[0].Reflection_Text, saved.Reflection_Text);
   app.run('restoreCurrentFormFromDailyLog()');
   assert.equal(app.text(), '');
-  assert.equal(app.run('fullCalls + displayCalls'), 2);
+  assert.equal(app.run('fullCalls + displayCalls'), 1);
 });
 
 test('clearing the last source and saving cannot revive old saved reflection text on reload', () => {
@@ -316,7 +321,7 @@ test('generated provenance survives reload and a changed save clears only the cu
   assert.equal(restored.run('fullCalls + displayCalls'), 0);
   restored.generate();
   assert.notEqual(restored.text(), first);
-  assert.equal(restored.run('fullCalls + displayCalls'), 2);
+  assert.equal(restored.run('fullCalls + displayCalls'), 1);
   assert.equal(restored.text(), restored.run('ensureReflectionSignature(full())'));
 });
 
@@ -420,7 +425,7 @@ test('clear, regenerate and interrupted generation leave only the appropriate pr
   assert.equal(restored.text(), '');
   assert.equal(restored.draft().reflectionProvenance, undefined);
   assert.equal(restored.reload().text(), '');
-  assert.equal(restored.run('fullCalls + displayCalls'), 2);
+  assert.equal(restored.run('fullCalls + displayCalls'), 1);
 });
 
 test('rollover retains provenance on the original day and never carries it into a new draft', () => {
@@ -483,7 +488,7 @@ test('Daily Reflection has no editing surface or handler in any locale, and both
     press('saveTodayFromStepTwo');
     assert.equal(app.text(), '');
     assert.equal(app.daily()[0].Mind_Note_Text, 'My note');
-    assert.equal(app.run('fullCalls + displayCalls'), 4);
+    assert.equal(app.run('fullCalls + displayCalls'), 2);
     app.generate();
     const generated = app.run('ensureReflectionSignature(full())');
     assert.equal(app.draft().reflectionProvenance.kind, 'generated');
@@ -525,4 +530,404 @@ test('unknown text remains literal and unclassified through reload, source save 
   assert.equal(restored.daily()[0].Reflection_Text, text);
   assert.equal(restored.draft().reflectionProvenance, undefined);
   assert.equal(restored.run('fullCalls + displayCalls'), 0);
+});
+
+const roots = ['auto', 'hydration', 'sleep_recovery', 'load_activity', 'drinks_caffeine_sweetness', 'mind_state', 'practice_context'];
+const rootFields = ['Reflection_Root', 'Reflection_Root_Label', 'Reflection_Root_Source', 'Reflection_Root_Declaration'];
+const practice = 'Object.assign(appState, {practiceRoot:"body", practiceType:"breath_awareness", practiceMinutes:8})';
+const rich = `${practice}; appState.sleepHours=4.5; appState.activities=["แบดมินตัน"];
+  appState.drinkProfiles=[{type:"black_coffee", caffeine:"medium", sweetness:"normal", milk:"no", amount:"1 glass"}];
+  appState.selectedState.mind="ผ่อนคลาย"; appState.mindNoteFeeling="worried"; appState.mindNoteSupport="rest_first"`;
+
+function select(app, root) {
+  app.listeners['#reflectionRootOptions:change']({ target: { value: root } });
+}
+
+async function exportSheets(app) {
+  const xlsx = app.context.XLSX;
+  xlsx.utils.book_new = () => ({ Sheets: {}, SheetNames: [] });
+  xlsx.utils.json_to_sheet = (rows, options = {}) => ({
+    rows: JSON.parse(JSON.stringify(rows)), headers: options.header || Object.keys(rows[0] || {}), '!ref': 'A1:K1'
+  });
+  xlsx.utils.book_append_sheet = (book, sheet, name) => {
+    book.SheetNames.push(name);
+    book.Sheets[name] = sheet;
+  };
+  xlsx.writeFile = book => { xlsx.output = book; };
+  await app.context.exportMasterExcel();
+  return xlsx.output.Sheets;
+}
+
+test('R2-A picker changes leave the original reading and both workbook projections bound to its root', async () => {
+  for (const [root, next] of [['hydration', 'sleep_recovery'], ['practice_context', 'auto']]) {
+    const app = setup();
+    app.run(practice);
+    select(app, root);
+    app.generate();
+    const original = app.text();
+    const metadata = app.run('getReflectionRootMetadata()');
+    select(app, next);
+    app.press('saveDailyLog');
+    const sheets = await exportSheets(app);
+    for (const row of [app.daily()[0], sheets.Daily_Log.rows[0], sheets.Reflections.rows[0]]) {
+      assert.deepEqual(rootFields.map(key => row[key]), [root, metadata.label, 'manual_picker', metadata.declaration]);
+    }
+    assert.equal(sheets.Reflections.rows[0].Reflection_Text, original);
+    assert.equal(app.text(), original);
+    assert.equal(app.node('#reflectionPreviewStatus').textContent.includes(metadata.label), true);
+    assert.equal(app.node('#generateReflection').classList.contains('is-hidden'), false);
+  }
+});
+
+test('R2-A practice changes invalidate a generated reading at save, including after reload', () => {
+  for (const reload of [false, true]) {
+    for (const change of ['practiceMinutes=18', 'practiceMinutes=""', 'practiceType="walking"', 'practiceNote="A pause"', 'practiceRoot="mind_thought"']) {
+      let app = setup();
+      app.run(practice);
+      select(app, 'practice_context');
+      app.generate();
+      assert.match(app.text(), /8 minutes/);
+      app.run('appState.' + change + '; persistCurrentFormDraft()');
+      if (reload) app = app.reload();
+      app.press('saveTodayFromStepTwo');
+      app.render();
+      assert.equal(app.text(), '', change);
+      assert.equal(app.preview(), '');
+      assert.equal(app.reload().text(), '');
+      assert.equal(app.daily()[0].Reflection_Text, saved.Reflection_Text);
+      assert.equal(app.daily()[0].Reflection_Root, saved.Reflection_Root);
+      if (change === 'practiceMinutes=18') {
+        app.generate();
+        assert.match(app.text(), /18 minutes/);
+        app.press('saveDailyLog');
+        assert.equal(app.daily()[0].Reflection_Root, 'practice_context');
+        assert.equal(app.daily()[0].Reflection_Text, app.text());
+      }
+    }
+  }
+});
+
+test('R2-A an empty activity record does not supply Light Load, even with a derived level or score', () => {
+  for (const input of ['', 'appState.loadScore=2', 'appState.activities=["unknown"]', 'appState.activities=["longWalk","unknown"]']) {
+    const app = setup({ daily: '[]' });
+    app.run(input);
+    select(app, 'load_activity');
+    app.generate();
+    assert.doesNotMatch(app.text(), /Light Load|unknown|used some of the day/);
+    assert.match(app.text(), /activity/i);
+  }
+  for (const activity of ['rest', 'officeWork']) {
+    const app = setup();
+    app.run('appState.activities=["' + activity + '"]');
+    select(app, 'load_activity');
+    app.generate();
+    assert.match(app.text(), activity === 'rest' ? /Rest day/ : /Office work/i);
+  }
+});
+
+test('R2-A every root has one signed reading across display, draft, save and Excel in three locales', async () => {
+  for (const language of ['th', 'en', 'zh']) {
+    for (const root of roots) {
+      const app = setup({ language });
+      app.run(rich);
+      select(app, root);
+      app.generate();
+      const text = app.text();
+      assert.ok(text.endsWith('🩵'));
+      assert.equal(app.draft().reflectionProvenance.display, text);
+      assert.equal(app.preview(), text);
+      const expected = app.run('getReflectionRootMetadata()');
+      const restored = app.reload();
+      restored.render();
+      assert.equal(restored.preview(), text);
+      restored.run('currentLanguage = "zh"; setSelectedReflectionRoot("sleep_recovery")');
+      restored.press('saveDailyLog');
+      const sheets = await exportSheets(restored);
+      const imported = syntheticApp({ book: { Sheets: { Daily_Log: sheets.Daily_Log, Reflections: sheets.Reflections } } });
+      imported.import();
+      for (const row of [restored.daily()[0], sheets.Daily_Log.rows[0], sheets.Reflections.rows[0], imported.daily()[0]]) {
+        assert.deepEqual(rootFields.map(key => row[key]), [root, expected.label, 'manual_picker', expected.declaration]);
+      }
+      assert.equal(sheets.Reflections.rows[0].Reflection_Text, text);
+      assert.equal(imported.daily()[0].Reflection_Text, text);
+    }
+  }
+});
+
+test('R2-A a same-date restore preserves saved words without inferring a new root', () => {
+  const app = setup();
+  app.run('restoreCurrentFormFromDailyLog()');
+  assert.equal(app.text(), saved.Reflection_Text);
+  select(app, 'sleep_recovery');
+  app.press('saveDailyLog');
+  assert.equal(app.daily()[0].Reflection_Text, saved.Reflection_Text);
+  assert.equal(app.daily()[0].Reflection_Root, saved.Reflection_Root);
+  assert.equal(app.daily()[0].Reflection_Root_Source, '');
+});
+
+test('R2-A Auto stays Auto until a new manual request completes', () => {
+  const app = setup();
+  select(app, 'auto');
+  app.generate();
+  const old = app.text();
+  select(app, 'hydration');
+  assert.equal(app.text(), old);
+  assert.equal(app.run('getGeneratedPreview().root.root'), 'auto');
+  app.press('generateReflection');
+  app.press('saveDailyLog');
+  assert.equal(app.daily()[0].Reflection_Text, saved.Reflection_Text);
+  app.finish();
+  assert.notEqual(app.text(), old);
+  app.press('saveDailyLog');
+  assert.equal(app.daily()[0].Reflection_Root, 'hydration');
+  assert.equal(app.daily()[0].Reflection_Text, app.text());
+});
+
+test('R2-A pending callbacks cannot publish after a root switch, date change or replacement', () => {
+  for (const action of ['picker', 'date', 'practice']) {
+    const app = setup();
+    app.run(practice);
+    select(app, 'practice_context');
+    app.press('generateReflection');
+    const obsolete = app.finish;
+    assert.equal(app.text(), '');
+    assert.equal(app.reload().text(), '');
+    if (action === 'picker') select(app, 'sleep_recovery');
+    if (action === 'date') app.run('setRecordingDate("2026-10-31")');
+    if (action === 'practice') {
+      app.run('appState.practiceMinutes=18; persistCurrentFormDraft()');
+      app.press('saveTodayFromStepTwo');
+    }
+    assert.equal(app.run('isGeneratingReflection'), false);
+    app.press('generateReflection');
+    obsolete();
+    assert.equal(app.text(), '');
+    assert.equal(app.run('isGeneratingReflection'), true);
+    app.finish();
+    assert.equal(app.run('appState.reflectionProvenance.source.date'), app.run('appState.date'));
+    assert.equal(app.run('appState.reflectionProvenance.root.root'), app.run('selectedReflectionRoot'));
+    if (action === 'practice') assert.match(app.text(), /18 minutes/);
+  }
+});
+
+test('R2-A changing only practice respects the original root and the saved source layer', () => {
+  for (const root of roots) {
+    const app = setup();
+    app.run(practice + ';appState.mindNoteFeeling="worried"');
+    select(app, root);
+    app.generate();
+    const original = app.text();
+    app.run('appState.practiceMinutes="8.0";appState.practiceNote="   "');
+    app.press('saveTodayFromStepTwo');
+    assert.equal(app.text(), original);
+    app.run('appState.practiceMinutes=18');
+    app.press('saveTodayFromStepOne');
+    assert.equal(app.text(), original);
+    app.press('saveTodayFromStepTwo');
+    assert.equal(app.text(), ['practice_context', 'mind_state'].includes(root) ? '' : original, root);
+    assert.equal(app.daily()[0].Reflection_Text, saved.Reflection_Text);
+  }
+});
+
+test('R2-A changed source groups invalidate every root and equivalent activity labels retain the reading', () => {
+  for (const root of roots) {
+    const app = setup();
+    app.run(rich);
+    select(app, root);
+    app.generate();
+    const original = app.text();
+    app.run('appState.activities=["badminton"]; appState.sleepHours="4.50"; appState.waterMl="250"');
+    app.press('saveTodayFromStepOne');
+    assert.equal(app.text(), original);
+    app.run('appState.waterMl=750');
+    app.press('saveTodayFromStepOne');
+    assert.equal(app.text(), '');
+    assert.equal(app.daily()[0].Reflection_Text, saved.Reflection_Text);
+  }
+});
+
+test('R2-A a failed practice save preserves the bound preview and retry invalidates it', () => {
+  for (const key of [draftKey, 'mindfulHealthDailyLog']) {
+    const app = setup();
+    app.run(practice);
+    select(app, 'practice_context');
+    app.generate();
+    const original = app.draft().reflectionProvenance;
+    app.run('appState.practiceMinutes=18; persistCurrentFormDraft()');
+    app.failures.write = key;
+    app.press('saveTodayFromStepTwo');
+    assert.deepEqual(app.draft().reflectionProvenance, original);
+    assert.equal(app.text(), original.text);
+    assert.equal(app.daily()[0].Reflection_Text, saved.Reflection_Text);
+    app.failures.write = null;
+    app.press('saveTodayFromStepTwo');
+    assert.equal(app.text(), '');
+    assert.equal(app.daily()[0].Practice_Minutes, 18);
+  }
+});
+
+test('R2-A older v1 and ambiguous drafts never acquire an inferred picker root', () => {
+  const app = setup();
+  app.run(practice);
+  select(app, 'practice_context');
+  app.generate();
+  const original = app.draft();
+  for (const modify of [
+    p => { delete p.root; delete p.language; delete p.source.practice; },
+    p => { p.root.root = 'sleep_recovery'; },
+    p => { delete p.source.practice; },
+    p => { p.display = 'A different reading'; },
+    p => { p.language = 'zh'; }
+  ]) {
+    const draft = structuredClone(original);
+    modify(draft.reflectionProvenance);
+    const restored = setup({ values: { [draftKey]: JSON.stringify(draft) } });
+    select(restored, 'sleep_recovery');
+    restored.press('saveDailyLog');
+    assert.equal(restored.daily()[0].Reflection_Text, original.generatedReflection);
+    assert.deepEqual(rootFields.map(key => restored.daily()[0][key]), ['', '', '', '']);
+  }
+});
+
+test('R2-A sparse manual roots stop at the missing topic when only supporting evidence exists', () => {
+  for (const language of ['th', 'en', 'zh']) {
+    for (const root of roots) {
+      const app = setup({ language, daily: '[]' });
+      if (root !== 'hydration') app.run('appState.waterMl=500');
+      if (root !== 'load_activity') app.run('appState.activities=["officeWork"]');
+      if (root === 'sleep_recovery') app.run('appState.energyCauses=["sleep_low"]');
+      select(app, root);
+      app.generate();
+      assert.equal(app.text(), app.draft().reflectionProvenance.display);
+      if (root === 'auto') continue;
+      assert.ok(app.text().includes(app.run('t("reflectionRootHintThin")')), root);
+      assert.ok(app.text().includes(app.run('getRootAwareReflectionOpening(selectedReflectionRoot)')));
+      assert.doesNotMatch(app.text(), /500|Light Load/);
+    }
+  }
+});
+
+test('R2-A explicit zero, explicit rest and no practice differ from missing, invalid and conflicting evidence', () => {
+  for (const [root, input, expected] of [
+    ['sleep_recovery', 'appState.sleepHours=0', /0 hours/],
+    ['sleep_recovery', 'appState.selectedState.sleep="ดี"', /Good/],
+    ['sleep_recovery', 'appState.sleepHours=7; appState.selectedState.sleep="น้อย"', /enough recorded detail/],
+    ['sleep_recovery', 'appState.sleepHours=99', /enough recorded detail/],
+    ['load_activity', 'appState.activities=["rest"]', /Rest day/],
+    ['load_activity', 'appState.activities=["rest","rest"]', /enough recorded detail/],
+    ['load_activity', 'appState.runDetail={type:"longRun",distanceKm:9}', /enough recorded detail/],
+    ['practice_context', 'appState.practiceType="none"', /No practice/],
+    ['practice_context', 'appState.practiceType="none";appState.practiceMinutes=8', /enough recorded detail/],
+    ['practice_context', 'appState.practiceMinutes=0', /enough recorded detail/],
+    ['mind_state', 'appState.mindNoteFeeling="worried"', /Worried/],
+    ['mind_state', 'appState.selectedState.mind="unknown"', /enough recorded detail/]
+  ]) {
+    const app = setup();
+    app.run(input);
+    select(app, root);
+    app.generate();
+    assert.match(app.text(), expected, input);
+  }
+});
+
+test('R2-A partial drink profiles and legacy names retain the item without importing caffeine defaults', () => {
+  for (const input of ['appState.drinkProfiles=[{type:"black_coffee"}]', 'appState.drinks=["กาแฟดำ"]']) {
+    const app = setup();
+    app.run(input + ';persistCurrentFormDraft()');
+    const restored = app.reload();
+    select(restored, 'drinks_caffeine_sweetness');
+    restored.generate();
+    assert.match(restored.text(), /Black coffee/);
+    assert.doesNotMatch(restored.text(), /caffeine came from|brought caffeine|recorded with sweetness/);
+    restored.press('saveDailyLog');
+    restored.run('restoreCurrentFormFromDailyLog()');
+    restored.generate();
+    assert.doesNotMatch(restored.text(), /caffeine came from|brought caffeine/);
+  }
+});
+
+test('R2-A a peer practice save clears only an affected reading and never writes over the peer draft', () => {
+  for (const root of ['practice_context', 'hydration']) {
+    const app = setup();
+    app.run(practice);
+    select(app, root);
+    app.generate();
+    app.press('saveDailyLog');
+    const before = app.values.get('mindfulHealthDailyLog');
+    const original = app.text();
+    const peer = app.reload();
+    peer.run('appState.practiceMinutes=18; saveTodayLog({source:"today_2"})');
+    const after = peer.values.get('mindfulHealthDailyLog');
+    app.values.set(draftKey, peer.values.get(draftKey));
+    app.values.set('mindfulHealthDailyLog', after);
+    app.writes.length = 0;
+    app.run('invalidateReflectionFromOtherTab(' + JSON.stringify({ oldValue: before, newValue: after }) + ')');
+    assert.equal(app.text(), root === 'practice_context' ? '' : original);
+    assert.deepEqual(app.writes, []);
+    assert.equal(app.daily()[0].Reflection_Text, original);
+    assert.equal(app.reload().text(), app.text());
+  }
+});
+
+test('R2-A a changed draft is marked previous on re-entry and the Orb is available without a save', () => {
+  const app = setup();
+  app.run(practice);
+  select(app, 'practice_context');
+  app.generate();
+  const original = app.text();
+  app.run('appState.practiceMinutes=18; persistCurrentFormDraft(); setActiveView("reflection")');
+  assert.equal(app.node('#reflectionPreviewStatus').textContent, 'Previous reading · Practice Context');
+  assert.equal(app.node('#generateReflection').classList.contains('is-hidden'), false);
+  assert.equal(app.text(), original);
+  assert.equal(app.daily()[0].Reflection_Text, saved.Reflection_Text);
+  assert.equal(app.run('fullCalls+displayCalls'), 1);
+  const restored = app.reload();
+  restored.render();
+  assert.equal(restored.node('#reflectionPreviewStatus').textContent, 'Previous reading · Practice Context');
+  restored.generate();
+  assert.match(restored.text(), /18 minutes/);
+});
+
+test('R2-A Mind ignores practice when primary and support already fill the reading', () => {
+  const app = setup();
+  app.run(practice + '; appState.mindNoteFeeling="worried"; appState.mindNoteSupport="rest_first"');
+  select(app, 'mind_state');
+  app.generate();
+  const original = app.text();
+  assert.doesNotMatch(original, /minutes/);
+  app.run('appState.practiceMinutes=18');
+  app.press('saveTodayFromStepTwo');
+  assert.equal(app.text(), original);
+});
+
+test('R2-A Auto excludes disputed earlier dates and cannot turn a default into a claim', () => {
+  const prior = [{ Date: '2026-10-30', Water_ml: 1000 }, { Date: '2026-10-30', Water_ml: 2500 }];
+  const app = setup({ daily: JSON.stringify(prior) });
+  select(app, 'auto');
+  app.generate();
+  assert.doesNotMatch(app.text(), /Earlier water entries|Light Load|extra drinks|low sleep/i);
+  app.run('appState.sleepHours=7; appState.mindNoteFeeling="worried"');
+  app.generate();
+  assert.doesNotMatch(app.text(), /light load|extra drinks|low sleep|water is still low|hydration was enough/i);
+  app.press('saveDailyLog');
+  const row = app.daily().at(-1);
+  assert.doesNotMatch(row.NuTuenSai_Reminder, /load is light|hydration was enough/i);
+  assert.doesNotMatch(row.Tomorrow_Focus, /small water-sipping/i);
+});
+
+test('R2-A explicit restoration preserves exact same-day history and keeps other dates separate', () => {
+  const historical = { ...saved, Reflection_Text: '  Literal history\n', Reflection_Root_Label: ' Old label ',
+    Reflection_Root_Source: 'manual_picker', Reflection_Root_Declaration: 'Earlier wording' };
+  const app = setup({ daily: JSON.stringify([historical]) });
+  app.run('restoreCurrentFormFromDailyLog()');
+  assert.equal(app.text(), historical.Reflection_Text);
+  app.run('appState.waterMl=800');
+  app.press('saveTodayFromStepOne');
+  const row = app.daily()[0];
+  for (const key of [...rootFields, 'Reflection_Text']) assert.equal(row[key], historical[key]);
+  const other = setup({ daily: JSON.stringify([{ ...historical, Date: '2026-10-30' }]) });
+  other.run('restoreCurrentFormFromDailyLog()');
+  assert.equal(other.run('appState.waterMl'), historical.Water_ml);
+  assert.equal(other.text(), '');
+  assert.equal(other.daily()[0].Reflection_Text, historical.Reflection_Text);
 });

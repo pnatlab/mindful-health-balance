@@ -357,7 +357,7 @@ const translations = {
     reflectionRootPreviewPractice: "รอบนี้หนูจะเริ่มจากการภาวนาและการดูแลใจ โดยไม่อ่านเป็นคะแนนหรือถูกผิดค่ะ",
     reflectionRootOpeningHydration: "รอบนี้หนูขอเริ่มอ่านจากเรื่องน้ำนะคะ",
     reflectionRootOpeningSleep: "รอบนี้หนูขอเริ่มอ่านจากการพักและการนอนนะคะ",
-    reflectionRootOpeningLoad: "รอบนี้หนูขอเริ่มอ่านจากกิจกรรมและแรงที่ใช้ไปนะคะ",
+    reflectionRootOpeningLoad: "รอบนี้หนูขอเริ่มจากเรื่องกิจกรรมนะคะ",
     reflectionRootOpeningDrinks: "รอบนี้หนูขอเริ่มอ่านจากเครื่องดื่ม คาเฟอีน และความหวานนะคะ",
     reflectionRootOpeningMind: "รอบนี้หนูขอเริ่มจากสิ่งที่พี่บันทึกเกี่ยวกับใจนะคะ",
     reflectionRootOpeningPractice: "รอบนี้หนูขอเริ่มจากการภาวนาและการดูแลใจนะคะ",
@@ -367,7 +367,7 @@ const translations = {
     reflectionRootHintDrinks: "หนูจะเริ่มจากเครื่องดื่ม คาเฟอีน และความหวาน แล้วค่อยดูการนอน ภาระของวัน และพลังงานแบบไม่ตัดสินค่ะ",
     reflectionRootHintMind: "หนูจะเริ่มจาก Mind Note และสิ่งที่พี่เลือกบันทึกเกี่ยวกับใจ โดยไม่สรุปความหมายแทนค่ะ",
     reflectionRootHintPractice: "หนูจะเริ่มจากเวลาภาวนาและบันทึกการดูแลใจ โดยไม่อ่านเป็นคะแนนหรือความสำเร็จค่ะ",
-    reflectionRootHintThin: "เรื่องนี้ยังมีข้อมูลไม่มาก หนูจะอ่านเท่าที่บันทึกไว้และไม่รีบสรุปค่ะ",
+    reflectionRootHintThin: "หนูยังไม่มีข้อมูลเรื่องนี้พอที่จะสะท้อนค่ะ",
     todayInputShortcutsAria: "Today input shortcuts",
     backToSignalCockpit: "กลับไปแผงสัญญาณ",
     backToTodayStepOne: "กลับ Today 1/2",
@@ -676,6 +676,7 @@ const translations = {
     reflectionRhythmReturning: "กลับมาแล้วนะคะ{address} มีช่วงว่างเล็ก ๆ จากบันทึกครั้งก่อน วันนี้หนูจะเริ่มจากสิ่งที่บันทึกไว้ตอนนี้ก่อนค่ะ",
     reflectionRhythmLongReturn: "กลับมาเจอกันอีกครั้งนะคะ{address} 🩵 ครั้งล่าสุดที่มีบันทึกไว้ผ่านมาสักพักแล้ว วันนี้เราเริ่มจากวันนี้ก่อนก็พอค่ะ",
     reflectionStateLabel: "Reflection",
+    reflectionPreviousReading: "ข้อความเดิม",
     reflectToday: "สรุปวันนี้",
     reflectAgain: "สรุปใหม่",
     clearReflection: "ล้าง Reflection",
@@ -1601,7 +1602,7 @@ const translations = {
     reflectionRootPreviewPractice: "This round begins with practice and self-care, without treating either as a score or right/wrong measure.",
     reflectionRootOpeningHydration: "This round, NuTuenSai will begin with water.",
     reflectionRootOpeningSleep: "This round, NuTuenSai will begin with sleep and rest.",
-    reflectionRootOpeningLoad: "This round, NuTuenSai will begin with activity and the energy used today.",
+    reflectionRootOpeningLoad: "This round, NuTuenSai will begin with activity.",
     reflectionRootOpeningDrinks: "This round, NuTuenSai will begin with drinks, caffeine, and sweetness.",
     reflectionRootOpeningMind: "This round, NuTuenSai will begin with what you recorded about your inner state.",
     reflectionRootOpeningPractice: "This round, NuTuenSai will begin with practice and self-care.",
@@ -1611,7 +1612,7 @@ const translations = {
     reflectionRootHintDrinks: "NuTuenSai will begin with drinks, caffeine, and sweetness, then notice sleep, the day’s demands, and energy without judgment.",
     reflectionRootHintMind: "NuTuenSai will begin with the Mind Note and what you chose to record, without defining its meaning for you.",
     reflectionRootHintPractice: "NuTuenSai will begin with practice time and self-care notes, without reading them as a score or success measure.",
-    reflectionRootHintThin: "There is only a little recorded here today, so NuTuenSai will stay close to what was saved and avoid a larger conclusion.",
+    reflectionRootHintThin: "I don’t have enough recorded detail on this topic to reflect on it yet.",
     todayInputShortcutsAria: "Today input shortcuts",
     backToSignalCockpit: "Back to cockpit",
     backToTodayStepOne: "Back to Today 1/2",
@@ -1920,6 +1921,7 @@ const translations = {
     reflectionRhythmReturning: "Welcome back. There has been a little space since the last saved entry. We can begin with what is here today.",
     reflectionRhythmLongReturn: "Welcome back 🩵 It has been a while since the last saved entry. Beginning with today is enough.",
     reflectionStateLabel: "Reflection",
+    reflectionPreviousReading: "Previous reading",
     reflectToday: "Reflect",
     reflectAgain: "Reflect Again",
     clearReflection: "Clear Reflection",
@@ -2845,7 +2847,7 @@ const translations = {
     reflectionRootPreviewPractice: "这一轮先从练习和自我照顾开始，不把它们读成分数或对错。",
     reflectionRootOpeningHydration: "这一轮 NuTuenSai 会先从饮水开始。",
     reflectionRootOpeningSleep: "这一轮 NuTuenSai 会先从睡眠和休息开始。",
-    reflectionRootOpeningLoad: "这一轮 NuTuenSai 会先从活动和今天用掉的力气开始。",
+    reflectionRootOpeningLoad: "这一轮 NuTuenSai 会先从活动开始。",
     reflectionRootOpeningDrinks: "这一轮 NuTuenSai 会先从饮品、咖啡因和甜度开始。",
     reflectionRootOpeningMind: "这一轮 NuTuenSai 会先从你记录的心情开始。",
     reflectionRootOpeningPractice: "这一轮 NuTuenSai 会先从练习和自我照顾开始。",
@@ -2855,7 +2857,7 @@ const translations = {
     reflectionRootHintDrinks: "NuTuenSai 会先看饮品、咖啡因和甜度，再温和地看看睡眠、当天的消耗和能量。",
     reflectionRootHintMind: "NuTuenSai 会先看 Mind Note 和你选择记录的心情，不替你决定它的意义。",
     reflectionRootHintPractice: "NuTuenSai 会先看练习时间和自我照顾记录，不把它们读成分数或成功衡量。",
-    reflectionRootHintThin: "今天这部分记录还不多，所以 NuTuenSai 会贴近已有内容，不急着做更大的总结。",
+    reflectionRootHintThin: "这方面的记录还不足以作出回顾。",
     todayInputShortcutsAria: "Today 输入快捷键",
     backToSignalCockpit: "返回信号面板",
     backToTodayStepOne: "返回 Today 1/2",
@@ -3164,6 +3166,7 @@ const translations = {
     reflectionRhythmReturning: "欢迎回来。距离上一次记录有一小段空白，今天从现在已有的内容开始就好。",
     reflectionRhythmLongReturn: "又见面了 🩵 距离上一次记录已经有一段时间。今天从今天开始就够了。",
     reflectionStateLabel: "回顾",
+    reflectionPreviousReading: "之前的回顾",
     reflectToday: "今日回顾",
     reflectAgain: "重新回顾",
     clearReflection: "清除回顾",
@@ -4153,37 +4156,6 @@ const dailyMindKeys = ["mindNoteText", "mindNoteFeeling", "mindNoteSupport"];
 
 let currentLanguage = loadLanguage();
 let currentThemePreference = getThemePreference();
-let appState = loadState();
-// appState.date owns the recording date. This flag describes intent, not a
-// second date value; an explicitly kept/backdated draft never follows Today.
-let recordingDateFollowsToday = appState.date === todayIso;
-let recordingDateDecisionPending = false;
-let themeIntervalId;
-let visionVocabularyAuditPanel;
-let stateOrbIntervalId;
-let drinkReflectionAcknowledgementState = DRINK_REFLECTION_ACKNOWLEDGEMENT?.createState?.() || { isOpen: false, message: "", triggerCount: 0 };
-let drinkReflectionModalTrigger = null;
-let currentView = "today";
-let periodReading = null;
-let todayInputStep = 1;
-let todayInputStepResetAfterSave = false;
-let activeTodaySignal = "hydration";
-let activeFieldReviewRoom = "hydration";
-let activeFieldReviewFocus = "overview";
-let activeSignalRelationshipPair = "";
-const guidedReadingStateByRoom = {};
-let guidedReadingTimeframe = "";
-let selectedReflectionRoot = "auto";
-let mealComposerUI = null;
-let mealDraftReflectionBridgeState = MEAL_ENABLED ? MEAL_DRAFT_REFLECTION_CONTEXT?.createBridgeState?.() || { snapshot: null, cueVisible: false } : null;
-let savedMealReflectionContext = null;
-let savedMealHistoryPanel;
-let historicalMealManagementOpen = false;
-let isGeneratingReflection = false;
-let reflectionGenerationTimerId;
-const REFLECTION_GENERATION_DELAY_MS = 850;
-const REFLECTION_SIGNATURE = "🩵";
-const FIELD_REVIEW_DEFAULT_TIMEFRAME = "30";
 const REFLECTION_ROOT_OPTIONS = [
   "auto",
   "hydration",
@@ -4219,6 +4191,38 @@ const REFLECTION_ROOT_OPENING_KEYS = {
   mind_state: "reflectionRootOpeningMind",
   practice_context: "reflectionRootOpeningPractice"
 };
+let appState = loadState();
+// appState.date owns the recording date. This flag describes intent, not a
+// second date value; an explicitly kept/backdated draft never follows Today.
+let recordingDateFollowsToday = appState.date === todayIso;
+let recordingDateDecisionPending = false;
+let themeIntervalId;
+let visionVocabularyAuditPanel;
+let stateOrbIntervalId;
+let drinkReflectionAcknowledgementState = DRINK_REFLECTION_ACKNOWLEDGEMENT?.createState?.() || { isOpen: false, message: "", triggerCount: 0 };
+let drinkReflectionModalTrigger = null;
+let currentView = "today";
+let periodReading = null;
+let todayInputStep = 1;
+let todayInputStepResetAfterSave = false;
+let activeTodaySignal = "hydration";
+let activeFieldReviewRoom = "hydration";
+let activeFieldReviewFocus = "overview";
+let activeSignalRelationshipPair = "";
+const guidedReadingStateByRoom = {};
+let guidedReadingTimeframe = "";
+let selectedReflectionRoot = getGeneratedPreview()?.root?.root || "auto";
+let mealComposerUI = null;
+let mealDraftReflectionBridgeState = MEAL_ENABLED ? MEAL_DRAFT_REFLECTION_CONTEXT?.createBridgeState?.() || { snapshot: null, cueVisible: false } : null;
+let savedMealReflectionContext = null;
+let savedMealHistoryPanel;
+let historicalMealManagementOpen = false;
+let isGeneratingReflection = false;
+let reflectionGenerationTimerId;
+let pendingReflection = null;
+const REFLECTION_GENERATION_DELAY_MS = 850;
+const REFLECTION_SIGNATURE = "🩵";
+const FIELD_REVIEW_DEFAULT_TIMEFRAME = "30";
 const REFLECTION_ROOT_HINT_KEYS = {
   hydration: "reflectionRootHintHydration",
   sleep_recovery: "reflectionRootHintSleep",
@@ -4307,6 +4311,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("pageshow", resume);
   window.addEventListener("focus", resume);
   window.addEventListener("storage", event => {
+    if (event.key === DAILY_LOG_KEY) invalidateReflectionFromOtherTab(event);
     if (!event.key || [DAILY_LOG_KEY, USER_INTENTION_PROFILE_KEY].includes(event.key)) refreshPeriod();
     if (!event.key || event.key === DAILY_LOG_KEY || event.key === window.MHBAwarenessPreferences?.key) {
       refreshYesterdaySurface();
@@ -5337,18 +5342,18 @@ function getRootAwareReflectionOpening(root) {
   return openingKey ? t(openingKey) : "";
 }
 
-function hasRootSpecificReflectionData(root, signals = buildSignals()) {
+function hasRootSpecificReflectionData(root, signals = buildSignals({ forReflection: true })) {
   const rootKey = getSelectedReflectionRootKey(root);
   if (rootKey === "hydration") return Number(signals.hydration?.waterMl || 0) > 0;
-  if (rootKey === "sleep_recovery") return Boolean(signals.sleepDetail?.hasHours || appState.selectedState.sleep);
-  if (rootKey === "load_activity") return Boolean((signals.recoveryLoad?.activities || []).length || Number(signals.recoveryLoad?.loadScore || 0) > 0);
-  if (rootKey === "drinks_caffeine_sweetness") return Boolean((signals.drinkLoad?.profiles || []).length || signals.drinkLoad?.hasCaffeine || signals.drinkLoad?.sweetDrinksCount);
+  if (rootKey === "sleep_recovery") return Boolean(signals.sleepDetail.hasHours || signals.sleepDetail.category);
+  if (rootKey === "load_activity") return signals.recoveryLoad.activities.length > 0;
+  if (rootKey === "drinks_caffeine_sweetness") return signals.drinkLoad.profiles.length > 0;
   if (rootKey === "mind_state") return Boolean((signals.mindNote?.text || "").trim() || signals.mindNote?.mind || signals.mindNote?.feeling || signals.mindNote?.support);
-  if (rootKey === "practice_context") return buildTodayPracticeContext(appState).hasPracticeEvidence;
+  if (rootKey === "practice_context") return signals.practice?.hasPracticeEvidence || signals.practice?.practiceType === "none";
   return false;
 }
 
-function getRootAwareSupportingHint(root, signals = buildSignals()) {
+function getRootAwareSupportingHint(root, signals = buildSignals({ forReflection: true })) {
   const rootKey = getSelectedReflectionRootKey(root);
   if (rootKey === "auto") return "";
   if (!hasRootSpecificReflectionData(rootKey, signals)) return t("reflectionRootHintThin");
@@ -5418,30 +5423,24 @@ function getRootSleepContextLabel(signals) {
     if (currentLanguage === "zh") return `睡眠约 ${hours}`;
     return `นอนประมาณ ${hours}`;
   }
-  if (signals.energySleep?.sleepLow || signals.sleepDetail?.low) {
-    if (currentLanguage === "en") return "sleep/recovery looked thin";
-    if (currentLanguage === "zh") return "睡眠/恢复有些薄";
-    return "sleep/recovery ยังบาง";
+  if (signals.sleepDetail.category) {
+    const label = localizeStateValue("Sleep", signals.sleepDetail.category);
+    if (currentLanguage === "en") return `sleep was marked “${label}”`;
+    if (currentLanguage === "zh") return `睡眠选项为“${label}”`;
+    return `เลือกการนอนว่า “${label}”`;
   }
   return "";
 }
 
-function getRootPracticeContextLabel() {
-  const practiceContext = buildPracticeContextObject();
-  const hasMinutes = normalizePracticeMinutes(appState.practiceMinutes) !== "";
-  const note = String(appState.practiceNote || "").trim();
-  if (note) return truncateText(note, 64);
-  if (hasMinutes && practiceContext?.minutes !== "") {
-    if (currentLanguage === "en") return `about ${formatNumberForLocale(practiceContext.minutes)} practice minutes`;
-    if (currentLanguage === "zh") return `约 ${formatNumberForLocale(practiceContext.minutes)} 分钟练习`;
-    return `ภาวนาประมาณ ${formatNumberForLocale(practiceContext.minutes)} นาที`;
+function getRootPracticeContextLabel(practice) {
+  if (practice.practiceNote) return truncateText(practice.practiceNote, 64);
+  if (practice.hasPracticeMinutes) {
+    const minutes = formatNumberForLocale(practice.practiceMinutes);
+    if (currentLanguage === "en") return `about ${minutes} practice minutes`;
+    if (currentLanguage === "zh") return `约 ${minutes} 分钟练习`;
+    return `ภาวนาประมาณ ${minutes} นาที`;
   }
-  if (practiceContext?.root || practiceContext?.type) {
-    if (currentLanguage === "en") return "a recorded practice";
-    if (currentLanguage === "zh") return "有一段练习记录";
-    return "มีการภาวนาที่บันทึกไว้";
-  }
-  return "";
+  return practice.hasPracticeEvidence ? t("options.practiceTypes." + practice.practiceType) : "";
 }
 
 function formatRootDetailQuote(value) {
@@ -5449,56 +5448,22 @@ function formatRootDetailQuote(value) {
   return text ? `“${text}”` : "";
 }
 
-function getRootActivityDetailLabels(limit = 2) {
-  return (appState.activities || [])
-    .map((activity) => {
-      const option = getActivityOptionByValue(activity);
-      return option ? t(`options.activities.${option.key}`) : String(activity || "").trim();
-    })
-    .filter(Boolean)
-    .slice(0, limit);
+function getRootActivityDetailLabels(signals, limit) {
+  return getSelectedActivityKeys(signals.recoveryLoad.activities)
+    .slice(0, limit)
+    .map(key => t(`options.activities.${key}`));
 }
 
-function getRootDrinkDetailLabels(limit = 2) {
-  return (appState.drinkProfiles || [])
-    .map(normalizeDrinkProfile)
-    .map((profile) => {
-      const meta = getDrinkMetaByType(profile.type);
-      return t(`options.drinks.${meta?.key || "other"}`);
-    })
-    .filter(Boolean)
-    .slice(0, limit);
-}
-
-function getRootCaffeinatedDrinkLabels(limit = 2) {
-  return (appState.drinkProfiles || [])
-    .map(normalizeDrinkProfile)
-    .filter((profile) => profile.caffeine && profile.caffeine !== "none")
-    .map((profile) => {
-      const meta = getDrinkMetaByType(profile.type);
-      return t(`options.drinks.${meta?.key || "other"}`);
-    })
-    .filter(Boolean)
-    .slice(0, limit);
-}
-
-function getRootSweetDrinkLabels(limit = 2) {
-  return (appState.drinkProfiles || [])
-    .map(normalizeDrinkProfile)
-    .filter((profile) => (sweetnessScores[profile.sweetness] || 0) >= 2)
-    .map((profile) => {
-      const meta = getDrinkMetaByType(profile.type);
-      return t(`options.drinks.${meta?.key || "other"}`);
-    })
-    .filter(Boolean)
-    .slice(0, limit);
+function getRootDrinkDetailLabels(signals, limit, predicate = () => true) {
+  return signals.drinkLoad.profiles.filter(predicate).slice(0, limit)
+    .map(profile => t(`options.drinks.${getDrinkMetaByType(profile.type).key}`));
 }
 
 function formatRootDetailList(items = []) {
   return joinListNaturally(items.map(formatRootDetailQuote).filter(Boolean));
 }
 
-function buildRootSpecificDetailAnchors(root, signals = buildSignals()) {
+function buildRootSpecificDetailAnchors(root, signals = buildSignals({ forReflection: true })) {
   const rootKey = getSelectedReflectionRootKey(root);
   const builders = {
     hydration: buildHydrationDetailAnchors,
@@ -5524,8 +5489,8 @@ function buildHydrationDetailAnchors(signals) {
       anchors.push(`วันนี้น้ำประมาณ ${water}${signals.hydration?.low || signals.hydration?.rising ? " และยังค่อย ๆ กลับฐานอยู่" : " และพอเป็นฐานให้ประคองวันได้"}`);
     }
   }
-  const caffeineLabels = getRootCaffeinatedDrinkLabels(1);
-  const activityLabels = getRootActivityDetailLabels(1);
+  const caffeineLabels = getRootDrinkDetailLabels(signals, 1, profile => caffeineScores[profile.caffeine] > 0);
+  const activityLabels = getRootActivityDetailLabels(signals, 1);
   if (caffeineLabels.length) {
     if (currentLanguage === "en") anchors.push(`${formatRootDetailList(caffeineLabels)} also brought caffeine into the day.`);
     else if (currentLanguage === "zh") anchors.push(`${formatRootDetailList(caffeineLabels)}也让今天有了咖啡因。`);
@@ -5542,11 +5507,11 @@ function buildSleepDetailAnchors(signals) {
   const anchors = [];
   const sleepContext = getRootSleepContextLabel(signals);
   if (sleepContext) {
-    if (currentLanguage === "en") anchors.push(`The saved sleep detail says ${sleepContext}.`);
+    if (currentLanguage === "en") anchors.push(`The sleep entry says ${sleepContext}.`);
     else if (currentLanguage === "zh") anchors.push(`已记录的睡眠细节是：${sleepContext}。`);
     else anchors.push(`ข้อมูลที่บันทึกไว้บอกว่า${sleepContext}`);
   }
-  const caffeineLabels = getRootCaffeinatedDrinkLabels(1);
+  const caffeineLabels = getRootDrinkDetailLabels(signals, 1, profile => caffeineScores[profile.caffeine] > 0);
   const loadContext = getRootLoadContextLabel(signals);
   if (caffeineLabels.length) {
     if (currentLanguage === "en") anchors.push(`${formatRootDetailList(caffeineLabels)} also brought caffeine into the day, so it can sit beside the sleep reading.`);
@@ -5562,25 +5527,18 @@ function buildSleepDetailAnchors(signals) {
 
 function buildLoadDetailAnchors(signals) {
   const anchors = [];
-  const activityLabels = getRootActivityDetailLabels(2);
-  const loadScore = Number(signals.recoveryLoad?.loadScore || 0);
-  const loadLevel = localizeLoadLevel(appState.loadLevel || getLoadLevel(loadScore));
-  if (activityLabels.length) {
-    if (currentLanguage === "en") anchors.push(`Today included ${formatRootDetailList(activityLabels)}, which used some of the day’s energy.`);
-    else if (currentLanguage === "zh") anchors.push(`今天有${formatRootDetailList(activityLabels)}，也用去了一些力。`);
-    else anchors.push(`วันนี้มี${formatRootDetailList(activityLabels)} และใช้แรงไปส่วนหนึ่ง`);
-  } else if (loadScore > 0 || loadLevel) {
-    if (currentLanguage === "en") anchors.push(`The saved load level is ${loadLevel}.`);
-    else if (currentLanguage === "zh") anchors.push(`已记录的负荷层级是 ${loadLevel}。`);
-    else anchors.push(`ข้อมูล load วันนี้อยู่ที่ ${loadLevel}`);
-  }
+  const activityLabels = getRootActivityDetailLabels(signals, 2);
+  const names = formatRootDetailList(activityLabels);
+  if (currentLanguage === "en") anchors.push(`You recorded ${names}.`);
+  else if (currentLanguage === "zh") anchors.push(`你记录了${names}。`);
+  else anchors.push(`วันนี้บันทึกกิจกรรมไว้ว่า ${names}`);
   const sleepContext = getRootSleepContextLabel(signals);
   const water = formatRootWaterValue(signals);
-  if (sleepContext) {
+  if (sleepContext && signals.recoveryLoad.loadScore > 0) {
     if (currentLanguage === "en") anchors.push(`Placed beside ${sleepContext}, this load asks to be read with recovery nearby.`);
     else if (currentLanguage === "zh") anchors.push(`放在${sleepContext}旁边看，这个负荷适合和恢复一起读。`);
     else anchors.push(`เมื่อวางคู่กับ${sleepContext} หนูอ่าน load นี้พร้อมพื้นที่ recovery ค่ะ`);
-  } else if (water) {
+  } else if (water && signals.recoveryLoad.loadScore > 0) {
     if (currentLanguage === "en") anchors.push(`Water is about ${water}, so it can help support the body after that effort.`);
     else if (currentLanguage === "zh") anchors.push(`饮水约 ${water}，可以在这份用力之后支持身体。`);
     else anchors.push(`น้ำประมาณ ${water} พอช่วยพยุงร่างกายหลังใช้แรงได้ค่ะ`);
@@ -5590,9 +5548,9 @@ function buildLoadDetailAnchors(signals) {
 
 function buildDrinksDetailAnchors(signals) {
   const anchors = [];
-  const drinkLabels = getRootDrinkDetailLabels(2);
-  const caffeineLabels = getRootCaffeinatedDrinkLabels(2);
-  const sweetLabels = getRootSweetDrinkLabels(2);
+  const drinkLabels = getRootDrinkDetailLabels(signals, 2);
+  const caffeineLabels = getRootDrinkDetailLabels(signals, 2, profile => caffeineScores[profile.caffeine] > 0);
+  const sweetLabels = getRootDrinkDetailLabels(signals, 2, profile => sweetnessScores[profile.sweetness] >= 2);
   if (caffeineLabels.length) {
     if (currentLanguage === "en") anchors.push(`Today’s caffeine came from ${formatRootDetailList(caffeineLabels)}.`);
     else if (currentLanguage === "zh") anchors.push(`今天的咖啡因来自${formatRootDetailList(caffeineLabels)}。`);
@@ -5629,6 +5587,10 @@ function buildMindDetailAnchors(signals) {
     else if (currentLanguage === "zh") anchors.push(`今天选择的心的状态是 ${localizeStateValue("Mind", signals.mindNote.mind)}。`);
     else anchors.push(`วันนี้ state ใจที่เลือกไว้คือ ${localizeStateValue("Mind", signals.mindNote.mind)}`);
   }
+  if (!anchors.length && signals.mindNote.feeling) {
+    const feeling = localizeMindNoteValue("Mind_Note_Feeling", signals.mindNote.feeling);
+    anchors.push(t("reflectionDisplay.mindNote", { note: feeling }));
+  }
   if (signals.mindNote?.support) {
     const support = localizeMindNoteValue("Mind_Note_Support", signals.mindNote.support);
     if (currentLanguage === "en") anchors.push(`The selected support cue is ${support}.`);
@@ -5636,7 +5598,7 @@ function buildMindDetailAnchors(signals) {
     else anchors.push(`วันนี้ใจอยากได้ ${support}`);
   } else {
     const loadContext = getRootLoadContextLabel(signals);
-    if (loadContext) {
+    if (loadContext && (note || signals.mindNote.feeling)) {
       if (currentLanguage === "en") anchors.push(`${loadContext} can stay beside the Mind Note without deciding its meaning.`);
       else if (currentLanguage === "zh") anchors.push(`${loadContext}可以放在 Mind Note 旁边，但不替它决定意义。`);
       else anchors.push(`${loadContext}อยู่ข้าง Mind Note ได้ โดยไม่ต้องสรุปความหมายแทนค่ะ`);
@@ -5645,8 +5607,8 @@ function buildMindDetailAnchors(signals) {
   return anchors.length ? anchors : [getRootAwareSupportingHint("mind_state", signals)];
 }
 
-function buildPracticeDetailAnchors() {
-  const todayPractice = buildTodayPracticeContext(appState);
+function buildPracticeDetailAnchors(signals) {
+  const todayPractice = signals.practice;
   if (!todayPractice.hasPracticeEvidence) return [];
 
   const anchors = [];
@@ -5670,7 +5632,7 @@ function buildPracticeDetailAnchors() {
   return anchors.slice(0, 2);
 }
 
-function buildRootAwareReflectionSegments(root, signals = buildSignals()) {
+function buildRootAwareReflectionSegments(root, signals = buildSignals({ forReflection: true })) {
   const rootKey = getSelectedReflectionRootKey(root);
   const opening = getRootAwareReflectionOpening(rootKey);
   const builders = {
@@ -5683,6 +5645,7 @@ function buildRootAwareReflectionSegments(root, signals = buildSignals()) {
   };
   const builder = builders[rootKey];
   if (!builder) return [];
+  if (!hasRootSpecificReflectionData(rootKey, signals)) return [opening, t("reflectionRootHintThin")];
   return dedupeReflectionLines([opening, ...builder(signals)]);
 }
 
@@ -5740,6 +5703,7 @@ function buildSleepRootReflectionSegments(signals) {
 
 function buildLoadRootReflectionSegments(signals) {
   const detailAnchors = buildRootSpecificDetailAnchors("load_activity", signals);
+  if (signals.recoveryLoad.loadScore === 0) return detailAnchors;
 
   if (currentLanguage === "en") {
     return [...detailAnchors, "The question is not whether the day performed well, but whether recovery has room to follow."];
@@ -5783,7 +5747,9 @@ function buildMindRootReflectionSegments(signals) {
   const detailAnchors = buildRootSpecificDetailAnchors("mind_state", signals);
   const loadContext = getRootLoadContextLabel(signals);
   const sleepContext = getRootSleepContextLabel(signals);
-  const contexts = [loadContext, sleepContext, getRootPracticeContextLabel()].filter(Boolean);
+  const contexts = detailAnchors.length < 2
+    ? [loadContext, sleepContext, getRootPracticeContextLabel(signals.practice)].filter(Boolean)
+    : [];
 
   if (currentLanguage === "en") {
     const contextLine = contexts.length && detailAnchors.length < 2
@@ -5806,33 +5772,16 @@ function buildMindRootReflectionSegments(signals) {
 }
 
 function buildPracticeRootReflectionSegments(signals) {
-  const todayPractice = buildTodayPracticeContext(appState);
+  const todayPractice = signals.practice;
   const detailAnchors = buildRootSpecificDetailAnchors("practice_context", signals);
-  const mindContext = signals.mindNote?.mind || signals.mindNote?.text
+  if (todayPractice.practiceType === "none") return [t("options.practiceTypes.none"), ...detailAnchors];
+  if (!todayPractice.hasPracticeMinutes && !todayPractice.practiceType) return detailAnchors;
+  const mindContext = signals.mindNote?.feeling || signals.mindNote?.support || signals.mindNote?.text
     ? (currentLanguage === "en" ? "what was recorded in the Mind Note" : currentLanguage === "zh" ? "Mind Note 中记录的内容" : "สิ่งที่บันทึกไว้ใน Mind Note")
     : "";
   const sleepContext = getRootSleepContextLabel(signals);
   const loadContext = getRootLoadContextLabel(signals);
   const contextLabel = [mindContext, sleepContext, loadContext].find(Boolean) || "";
-
-  if (!todayPractice.hasPracticeEvidence) {
-    if (currentLanguage === "en") {
-      return [
-        "I do not see practice data recorded for today, so I will not define the day for you.",
-        "If you would like to return, a short moment when you are ready is enough; it does not need to be complete."
-      ];
-    }
-    if (currentLanguage === "zh") {
-      return [
-        "今天还没有看到练习记录，所以不替你定义今天是什么样子。",
-        "如果想回来看看，准备好时从一小段开始就好，不需要做到完整。"
-      ];
-    }
-    return [
-      "วันนี้หนูยังไม่เห็นข้อมูลการภาวนาที่บันทึกไว้ จึงขอไม่สรุปแทนพี่นะคะ",
-      "ถ้าพี่อยากกลับมา เมื่อพร้อมอาจเริ่มจากช่วงสั้น ๆ ที่พอวางลงได้ ไม่ต้องทำให้สมบูรณ์ค่ะ"
-    ];
-  }
 
   let meaningLine;
   if (todayPractice.practiceIntensityBand === "short") {
@@ -5886,7 +5835,7 @@ function dedupeReflectionLines(lines = []) {
     });
 }
 
-function composeRootAwareReflection(baseReflection, root = selectedReflectionRoot, signals = buildSignals()) {
+function composeRootAwareReflection(baseReflection, root = selectedReflectionRoot, signals = buildSignals({ forReflection: true })) {
   const rootKey = getSelectedReflectionRootKey(root);
   const cleanBase = String(baseReflection || "").trim();
   if (rootKey === "auto") return cleanBase;
@@ -5904,16 +5853,18 @@ function getReflectionRootMetadata(root = selectedReflectionRoot, lang = current
     root: rootKey,
     label,
     source: "manual_picker",
-    declaration: rootKey === "auto"
-      ? getReflectionRootPreviewCopy(rootKey)
-      : getRootAwareReflectionOpening(rootKey)
+    declaration: translations[lang][rootKey === "auto" ? REFLECTION_ROOT_PREVIEW_KEYS.auto : REFLECTION_ROOT_OPENING_KEYS[rootKey]]
   };
 }
 
 function setSelectedReflectionRoot(root) {
   const nextRoot = isSupportedReflectionRoot(root) ? root : "auto";
+  const interrupted = selectedReflectionRoot !== nextRoot && pendingReflection;
+  if (interrupted) cancelPendingReflection();
   selectedReflectionRoot = nextRoot;
   renderReflectionRootPicker();
+  if (interrupted) updateReflectionPreview();
+  else updateReflectionStatus();
 }
 
 function renderReflectionRootPicker() {
@@ -6068,9 +6019,42 @@ function restoreDraftState(draft, date) {
   } else if (provenance.kind === "generated" && provenance.text === state.generatedReflection
     && typeof provenance.display === "string" && provenance.display.trim()
     && validReflectionSource(provenance.source, date)) {
-    state.reflectionProvenance = provenance;
+    // Older v1 records have no generation root. Keep their original display
+    // and invalidation behavior without assigning the current picker to them.
+    if (provenance.root === undefined && provenance.language === undefined && provenance.source.practice === undefined) {
+      state.reflectionProvenance = provenance;
+    } else if (validBoundReflection(provenance)) {
+      state.reflectionProvenance = freezeReflection(provenance);
+    }
   }
   return state;
+}
+
+function freezeReflection(reading) {
+  Object.freeze(reading.source.signals);
+  Object.freeze(reading.source);
+  Object.freeze(reading.root);
+  return Object.freeze(reading);
+}
+
+function validBoundReflection(reading) {
+  const { root, language, source } = reading;
+  if (!Object.hasOwn(translations, language) || !root || !Object.hasOwn(REFLECTION_ROOT_MATRIX, root.root)
+    || reading.display !== reading.text) return false;
+  const expected = getReflectionRootMetadata(root.root, language);
+  if (!Object.keys(expected).every(key => root[key] === expected[key])) return false;
+  if (!reflectionUsesPractice(root.root, source)) return source.practice === undefined;
+  try {
+    if (typeof source.practice !== "string") return false;
+    const values = JSON.parse(source.practice);
+    if (!Array.isArray(values) || values.length !== 4) return false;
+    const [group, type, minutes, note] = values;
+    return typeof group === "string" && typeof type === "string" && typeof note === "string"
+      && normalizePracticeRoot(group) === group && normalizePracticeType(type, group) === type
+      && normalizePracticeMinutes(minutes) === minutes;
+  } catch {
+    return false;
+  }
 }
 
 function validReflectionSource(source, date) {
@@ -6102,7 +6086,7 @@ function validReflectionSource(source, date) {
 function normalizeDraftState(state = {}) {
   const parsed = { ...structuredClone(defaultState), ...(state || {}), date: todayIso };
   parsed.drinkProfiles = Array.isArray(parsed.drinkProfiles) && parsed.drinkProfiles.length
-    ? parsed.drinkProfiles.map(normalizeDrinkProfile)
+    ? parsed.drinkProfiles.map(normalizeFormDrinkProfile)
     : legacyDrinksToProfiles(parsed.drinks || []);
   parsed.energyCauses = Array.isArray(parsed.energyCauses) ? parsed.energyCauses : [];
   parsed.activities = Array.isArray(parsed.activities) ? parsed.activities : [];
@@ -6164,14 +6148,45 @@ function dailyDraftSignature(state) {
   return JSON.stringify(fields.map((key) => normalized[key]));
 }
 
-function dailyReflectionSource() {
-  const normalized = normalizeDraftState(appState);
+function dailyReflectionSource(root, state = appState) {
+  const normalized = normalizeDraftState(state);
+  if (root) {
+    normalized.activities = normalized.activities.map(value => getActivityOptionByValue(value)?.key || value);
+    normalized.drinks = getDrinkSummaryLabels(normalized.drinkProfiles);
+    normalized.mindNoteText = normalized.mindNoteText.trim();
+    normalized.mindNoteFeeling = String(normalized.mindNoteFeeling || "").trim();
+    normalized.mindNoteSupport = String(normalized.mindNoteSupport || "").trim();
+    normalized.waterMl = Number(normalized.waterMl) || 0;
+    normalized.selectedState = {
+      energy: normalizeStateChoiceValue("energy", normalized.selectedState.energy),
+      mind: normalized.selectedState.mind,
+      sleep: normalizeStateChoiceValue("sleep", normalized.selectedState.sleep)
+    };
+  }
   const signature = keys => JSON.stringify(keys.map(key => normalized[key]));
-  return {
-    date: appState.date,
+  const source = {
+    date: state.date,
     signals: todaySignalMergeGroups.map(group => signature(group.sourceKeys)),
     mind: signature(dailyMindKeys)
   };
+  if (reflectionUsesPractice(root, source)) {
+    const practice = buildPracticeContextObject(normalized);
+    source.practice = JSON.stringify([practice?.root || "", practice?.type || "", practice?.minutes ?? "", practice?.note || ""]);
+  }
+  return source;
+}
+
+function reflectionUsesPractice(root, source) {
+  if (root === "practice_context") return true;
+  if (root !== "mind_state") return false;
+  // Mind only consults practice when a single primary anchor leaves space
+  // for supporting context. A support choice or activity can fill that slot.
+  const [text, feeling, support] = JSON.parse(source.mind);
+  const [state] = JSON.parse(source.signals[0]);
+  const [activities] = JSON.parse(source.signals[3]);
+  const primary = text || state.mind || feeling;
+  if (!primary) return Boolean(support);
+  return !support && !(activities.length && (text || feeling));
 }
 
 function getGeneratedPreview() {
@@ -6179,17 +6194,50 @@ function getGeneratedPreview() {
   return preview?.kind === "generated" && preview.text === appState.generatedReflection ? preview : null;
 }
 
-function reflectionSourceChanged(row, saveSource) {
-  const generatedPreview = getGeneratedPreview();
-  if (!generatedPreview) return false;
-  const current = dailyReflectionSource();
-  const original = generatedPreview.source;
+function reflectionSourceChanged(row, saveSource, reading = getGeneratedPreview()) {
+  if (!reading) return false;
+  const current = dailyReflectionSource(reading.root?.root);
+  const original = reading.source;
   if (current.date !== original.date) return true;
-  if (saveSource !== "today_signals" && current.mind !== original.mind) return true;
+  if (saveSource !== "today_signals" && (current.mind !== original.mind || current.practice !== original.practice)) return true;
   return todaySignalMergeGroups.some((group, index) =>
     current.signals[index] !== original.signals[index]
     && (saveSource !== "mind_note" || group.hasSignal(row))
   );
+}
+
+function invalidateReflectionFromOtherTab(event) {
+  const preview = getGeneratedPreview();
+  if (!preview && !pendingReflection) return;
+  let before, after;
+  try {
+    const selectedRow = raw => JSON.parse(raw || "[]").find(row => row.Date === appState.date);
+    before = selectedRow(event.oldValue);
+    after = selectedRow(event.newValue);
+    if (!after) return;
+  } catch {
+    return;
+  }
+
+  // A peer can save a different date or just the reflection. Compare only
+  // changed source groups and leave the other tab's draft untouched.
+  const changed = reading => {
+    if (!reading?.root) return false;
+    const signature = row => dailyReflectionSource(reading.root.root, buildStateFromDailyLogRow(row));
+    const previous = signature(before);
+    const current = signature(after);
+    const original = reading.source;
+    const differs = (oldValue, newValue, originalValue) => oldValue !== newValue && newValue !== originalValue;
+    return differs(previous.mind, current.mind, original.mind)
+      || (original.practice !== undefined && differs(previous.practice, current.practice, original.practice))
+      || current.signals.some((value, index) => differs(previous.signals[index], value, original.signals[index]));
+  };
+  if (changed(pendingReflection)) cancelPendingReflection();
+  if (changed(preview)) {
+    stopReflectionGeneration();
+    appState.generatedReflection = "";
+  }
+  updateReflectionPreview();
 }
 
 function hasUnsavedDailyDraft() {
@@ -6248,6 +6296,7 @@ function setRecordingDate(date, { explicit = true, preserveDraft = true } = {}) 
       }
       stopReflectionGeneration();
       appState = destination.state;
+      setSelectedReflectionRoot(getGeneratedPreview()?.root?.root || "auto");
       clearNumericEdits();
       mealComposerUI?.setDate(date, { preserveDraft });
       recordingDateFollowsToday = !explicit;
@@ -6273,6 +6322,7 @@ function setRecordingDate(date, { explicit = true, preserveDraft = true } = {}) 
       clearNumericEdits();
     } else appState.generatedReflection = "";
     appState.date = date;
+    setSelectedReflectionRoot(getGeneratedPreview()?.root?.root || "auto");
     mealComposerUI?.setDate(date, { preserveDraft });
     // Date selection itself never persists a destination draft, including blanks.
   }
@@ -6529,7 +6579,9 @@ function bindEvents() {
   });
 
   bindDecimalInput("#sleepHoursInput", () => appState.sleepHours, (event) => {
+    const hadHours = hasValidSleepHours(appState.sleepHours);
     appState.sleepHours = normalizeSleepHours(parseDecimalText(event.target.value));
+    if (hadHours && appState.sleepHours === "") appState.selectedState.sleep = "";
     applyDerivedSleepFromHours(appState);
     syncUIAndPersistDraft();
   });
@@ -6612,6 +6664,7 @@ function bindEvents() {
     appState.practiceRoot = appState.practiceRoot === nextRoot ? "" : nextRoot;
     if (appState.practiceType && practiceTypeToRoot[appState.practiceType] !== appState.practiceRoot) {
       appState.practiceType = "";
+      appState.practiceMinutes = "";
     }
     renderPracticeTypeOptions();
     markTodayMindNoteFlowActive();
@@ -6623,6 +6676,7 @@ function bindEvents() {
     if (!button) return;
     const nextType = button.dataset.practiceType;
     appState.practiceType = appState.practiceType === nextType ? "" : nextType;
+    if (appState.practiceType === "none") appState.practiceMinutes = 0;
     if (appState.practiceType && !appState.practiceRoot) {
       appState.practiceRoot = practiceTypeToRoot[appState.practiceType] || "";
     }
@@ -6877,6 +6931,7 @@ function hideWelcome({ remember = true, instant = false } = {}) {
 	  currentView = view;
 	  updateViewPanels();
     refreshYesterdaySurface();
+    if (view === "reflection") updateReflectionStatus();
     if (view === "overview") refreshPeriod();
 	  if (view === "intention-profile") {
 	    window.MHBAwarenessProfile?.refresh();
@@ -7714,12 +7769,11 @@ function goToTodayStep(step) {
 function updateReflectionPreview() {
   const reflectionText = appState.generatedReflection || "";
   const hasReflection = reflectionText.trim().length > 0;
+  const generated = getGeneratedPreview();
   const preview = document.querySelector("#reflectionPreview");
   const emptyState = document.querySelector("#reflectionEmptyState");
   const generationState = document.querySelector("#reflectionGenerationState");
   const previewText = document.querySelector("#reflectionPreviewText");
-  const previewStatus = document.querySelector("#reflectionPreviewStatus");
-  const generateButton = document.querySelector("#generateReflection");
   const clearButton = document.querySelector("#clearReflection");
 
   if (preview) {
@@ -7734,24 +7788,36 @@ function updateReflectionPreview() {
     generationState.setAttribute("aria-hidden", String(!isGeneratingReflection));
   }
   if (emptyState) emptyState.classList.toggle("is-hidden", hasReflection || isGeneratingReflection);
-  if (previewStatus) previewStatus.classList.toggle("is-hidden", !hasReflection || isGeneratingReflection);
+  updateReflectionStatus();
   if (previewText) {
-    const generated = getGeneratedPreview();
     if (generated) renderReflectionPreviewText(previewText, generated.display);
     else previewText.textContent = reflectionText;
     previewText.classList.toggle("is-hidden", !hasReflection || isGeneratingReflection);
     previewText.classList.toggle("is-revealed", hasReflection && !isGeneratingReflection);
   }
-  if (generateButton) {
-    generateButton.disabled = isGeneratingReflection;
-    generateButton.setAttribute("aria-disabled", String(isGeneratingReflection));
-    generateButton.classList.toggle("is-hidden", hasReflection && !isGeneratingReflection);
-    generateButton.textContent = t("reflectToday");
-  }
   if (clearButton) {
     clearButton.classList.toggle("is-hidden", !hasReflection || isGeneratingReflection);
   }
   renderMealDraftReflectionCue();
+}
+
+function updateReflectionStatus() {
+  const hasReflection = Boolean(appState.generatedReflection.trim());
+  const boundRoot = getGeneratedPreview()?.root?.root;
+  const previousReading = !boundRoot || boundRoot !== selectedReflectionRoot || reflectionSourceChanged();
+  const previewStatus = document.querySelector("#reflectionPreviewStatus");
+  const generateButton = document.querySelector("#generateReflection");
+  if (previewStatus) {
+    previewStatus.classList.toggle("is-hidden", !hasReflection || isGeneratingReflection);
+    const status = t(previousReading ? "reflectionPreviousReading" : "reflectionStateLabel");
+    previewStatus.textContent = boundRoot ? `${status} · ${getReflectionRootLabel(boundRoot, currentLanguage)}` : status;
+  }
+  if (generateButton) {
+    generateButton.disabled = isGeneratingReflection;
+    generateButton.setAttribute("aria-disabled", String(isGeneratingReflection));
+    generateButton.classList.toggle("is-hidden", hasReflection && !previousReading && !isGeneratingReflection);
+    generateButton.textContent = t("reflectToday");
+  }
 }
 
 function renderReflectionPreviewText(element, text) {
@@ -7788,7 +7854,7 @@ function updateStateButtons() {
 }
 
 function updateDrinkUI() {
-  appState.drinkProfiles = (appState.drinkProfiles || []).map(normalizeDrinkProfile);
+  appState.drinkProfiles = (appState.drinkProfiles || []).map(normalizeFormDrinkProfile);
   appState.drinks = getDrinkSummaryLabels(appState.drinkProfiles);
   const scores = getDrinkScores();
   document.querySelector("#sweetCount").textContent = t("sweetCount", { count: countSweetDrinks() });
@@ -8436,17 +8502,21 @@ function normalizeDrinkProfile(profile = {}) {
   };
 }
 
+// The form can show defaults for an older entry. Keep missing attributes
+// distinguishable in the draft so the reflection cannot treat them as recorded.
+function normalizeFormDrinkProfile(profile) {
+  const normalized = normalizeDrinkProfile(profile || {});
+  if (!drinkOptions.some(option => option.type === profile?.type)) normalized.type = "";
+  if (!caffeineOptions.includes(profile?.caffeine)) normalized.caffeine = "";
+  if (!sweetnessOptions.includes(profile?.sweetness)) normalized.sweetness = "";
+  return normalized;
+}
+
 function legacyDrinksToProfiles(drinks = []) {
   return drinks
-    .map((label) => getDrinkMetaByLegacyLabel(label))
+    .map(getDrinkMetaByLegacyLabel)
     .filter(Boolean)
-    .map((meta) => normalizeDrinkProfile({
-      type: meta.type,
-      sweetness: meta.defaultSweetness,
-      caffeine: meta.defaultCaffeine,
-      milk: meta.defaultMilk,
-      amount: "1 glass"
-    }));
+    .map(meta => normalizeFormDrinkProfile({ type: meta.type }));
 }
 
 function applyDrinkDefaults() {
@@ -8840,7 +8910,7 @@ function getLoadFeedback() {
   return t("loadLightWithNote");
 }
 
-function buildSignals() {
+function buildSignals({ forReflection = false } = {}) {
   const loadScore = calculateLoadScore();
   const drinkScores = getDrinkScores();
   const sleepDetail = getSleepDetailSignal();
@@ -8855,8 +8925,64 @@ function buildSignals() {
     mindNote: getMindNoteSignal(),
     dailyLogGap: getDailyLogGapContext(appState.date)
   };
-  signals.continuity = buildContinuitySignals(signals, getPreviousLogContext(appState.date));
+  if (forReflection) admitReflectionEvidence(signals);
+  const previous = getPreviousLogContext(appState.date);
+  // Multiple rows for one date cannot establish an independent recurrence
+  // or a unique total. Keep the existing window without pulling older rows in.
+  const earlier = forReflection ? previous.filter(row => previous.filter(item => item.Date === row.Date).length === 1) : previous;
+  signals.continuity = buildContinuitySignals(signals, earlier);
   return signals;
+}
+
+function admitReflectionEvidence(signals) {
+  const { hydration, sleepDetail, energySleep, drinkLoad, runDetail } = signals;
+  const water = Number(hydration.waterMl);
+  if (!Number.isFinite(water) || water <= 0) {
+    Object.assign(hydration, { waterMl: 0, low: false, rising: false, steady: false, enough: false, belowAdaptiveRange: false });
+  }
+
+  const activityKeys = getSelectedActivityKeys(appState.activities);
+  if (activityKeys.length !== appState.activities.length || new Set(activityKeys).size !== activityKeys.length) {
+    signals.recoveryLoad = getRecoveryLoadSignal(0, []);
+    hydration.strongActivityHydration = false;
+  }
+  const runs = activityKeys.filter(key => runningActivityKeys.includes(key));
+  const detail = normalizeRunDetail(appState.runDetail);
+  if (!signals.recoveryLoad.activities.length || runs.length !== 1 || (detail.type && detail.type !== runs[0])) {
+    Object.assign(runDetail, { hasRunActivity: false, isLongRun: false, isShortQualityRun: false, note: "" });
+  }
+  if (!signals.recoveryLoad.activities.length) signals.recoveryLoad.light = false;
+  const selectedSleep = normalizeStateChoiceValue("sleep", appState.selectedState.sleep);
+  const invalidHours = appState.sleepHours != null && appState.sleepHours !== "" && !sleepDetail.hasHours;
+  const mismatchedSleep = sleepDetail.hasHours && selectedSleep && selectedSleep !== sleepDetail.category;
+  if (invalidHours || mismatchedSleep || (!sleepDetail.hasHours && !Object.values(translations.th.options.sleep).includes(selectedSleep))) {
+    Object.assign(sleepDetail, { category: "", hours: "", hasHours: false, low: false, okay: false, good: false, note: "" });
+  } else if (!sleepDetail.hasHours) {
+    sleepDetail.category = selectedSleep;
+    sleepDetail.low = selectedSleep === "น้อย";
+    sleepDetail.okay = selectedSleep === "พอใช้";
+    sleepDetail.good = selectedSleep === "ดี";
+  }
+  // An energy attribution or a recovery chip cannot supply the missing sleep entry.
+  energySleep.sleepLow = sleepDetail.low;
+  energySleep.endorphinBlindSpot = energySleep.energyGood && (sleepDetail.low || signals.recoveryLoad.high);
+
+  const profiles = appState.drinkProfiles.filter(profile => drinkOptions.some(option => option.type === profile?.type));
+  const recorded = profiles.filter(profile => caffeineOptions.includes(profile.caffeine) && sweetnessOptions.includes(profile.sweetness));
+  if (recorded.length !== appState.drinkProfiles.length) {
+    Object.assign(drinkLoad, getDrinkLoadSignal(getDrinkScores(recorded), recorded), { profiles, noExtraDrinks: !profiles.length });
+  }
+  const mind = signals.mindNote;
+  if (!Object.values(translations.th.options.energy).includes(energySleep.energy)) energySleep.energy = "";
+  if (!Object.values(translations.th.options.mind).includes(mind.mind)) mind.mind = "";
+  if (!Object.hasOwn(translations.th.options.mindNote.feeling, mind.feeling)) mind.feeling = "";
+  if (!Object.hasOwn(translations.th.options.mindNote.support, mind.support)) mind.support = "";
+  signals.practice = buildTodayPracticeContext(appState);
+  if (signals.practice.practiceType === "none" && Number(appState.practiceMinutes) > 0) {
+    signals.practice.practiceType = "";
+  }
+  signals.hasReflectionInput = Boolean(hydration.waterMl || sleepDetail.category || signals.recoveryLoad.activities.length
+    || profiles.length || energySleep.energy || mind.mind || mind.feeling || mind.support || mind.text.trim());
 }
 
 function getPreviousLogContext(currentDate = todayIso, dailyLogs = getDailyLog(), limit = 3) {
@@ -9017,7 +9143,7 @@ function getAverageNumber(values = []) {
 function rowHasLowishSleepSignal(row) {
   const sleepHours = normalizeSleepHours(row?.Sleep_Hours);
   if (sleepHours !== "") return sleepHours < 6;
-  return rowHasLowSleepSignal(row);
+  return normalizeStateChoiceValue("sleep", row?.Sleep) === "น้อย";
 }
 
 function rowHasCognitiveContinuityLoad(row) {
@@ -9025,9 +9151,7 @@ function rowHasCognitiveContinuityLoad(row) {
 }
 
 function rowHasRunOrSportCarryover(row) {
-  const runDetail = normalizeRunDetail(row?.Run_Detail_JSON);
-  return Boolean(runDetail.type || hasMeaningfulRunDetail(runDetail))
-    || getRowActivityKeys(row).some((key) => ["easyRun", "shortQualityRun", "longRun", "badminton", "heavyPingPong"].includes(key));
+  return getRowActivityKeys(row).some((key) => ["easyRun", "shortQualityRun", "longRun", "badminton", "heavyPingPong"].includes(key));
 }
 
 function rowHasPressureMindSignal(row) {
@@ -9153,8 +9277,7 @@ function getHydrationSignal() {
   };
 }
 
-function getDrinkLoadSignal(scores = getDrinkScores()) {
-  const profiles = appState.drinkProfiles || [];
+function getDrinkLoadSignal(scores = getDrinkScores(), profiles = appState.drinkProfiles || []) {
   const sweetnessInsight = getDrinkSweetnessInsight({ profiles, scores });
   return {
     profiles,
@@ -9186,7 +9309,7 @@ function getDrinkReflectionNote(signals) {
   if (waterNeedsBase && hasCaffeineContext) return t("drinkReflection.hydrationCaffeine");
   if (drinkLoad.caffeineHigh && hasSweetnessContext) return t("drinkReflection.context");
   if (hasSweetnessContext && waterIsBase) return t("drinkReflection.balanced");
-  if (hasSweetnessContext) return t("drinkReflection.sweetSignal");
+  if (hasSweetnessContext && drinkLoad.sweetDrinksCount) return t("drinkReflection.sweetSignal");
   if (drinkLoad.caffeineHigh) return t("drinkReflection.caffeine");
   return "";
 }
@@ -9252,6 +9375,7 @@ function getDrinkInputAnchor(signals) {
   const waterNeedsBase = signals.hydration?.low || signals.hydration?.rising;
   const waterIsBase = signals.hydration?.steady || signals.hydration?.enough;
 
+  if (!hasSweetnessContext && !hasCaffeineContext) return null;
   let textKey = "inputGroundedComposer.drinkContext";
   if (hasSweetnessContext && !hasCaffeineContext) textKey = "inputGroundedComposer.drinkSweetness";
   if (hasCaffeineContext && !hasSweetnessContext) textKey = "inputGroundedComposer.drinkCaffeine";
@@ -9302,7 +9426,7 @@ function getActivityInputAnchor(signals) {
     key: `activity:${selectedActivityKey}`,
     type: "activity",
     priority: isHighLoad ? 76 : isRecovery ? 62 : 58,
-    text: t("inputGroundedComposer.activity", { activity: t(`options.activities.${option.key}`) }),
+    text: isRecovery ? t(`options.activities.${option.key}`) : t("inputGroundedComposer.activity", { activity: t(`options.activities.${option.key}`) }),
     intents: isHighLoad ? ["pause_not_push"] : isRecovery ? ["restore_baseline"] : ["notice_pattern"]
   };
 }
@@ -9423,18 +9547,12 @@ function getCurrentDayReflectionAnchors(signals) {
 }
 
 function isLowDataReflectionCase(signals, anchors = getCurrentDayReflectionAnchors(signals)) {
-  if (!hasMeaningfulTodayInput()) return true;
-  if (anchors.length <= 1) return true;
-  const onlyHydration = anchors.length === 1 && anchors[0]?.type === "hydration";
-  const onlyMindLite = anchors.length === 1
-    && anchors[0]?.type === "mind"
-    && !String(signals.mindNote?.text || "").trim();
-  return onlyHydration || onlyMindLite;
+  return !(signals.hasReflectionInput ?? hasMeaningfulTodayInput()) || anchors.length <= 1;
 }
 
 function buildLowDataNuTuenSaiReflection(signals) {
   const currentAnchors = getCurrentDayReflectionAnchors(signals);
-  if (!hasMeaningfulTodayInput()) {
+  if (!(signals.hasReflectionInput ?? hasMeaningfulTodayInput())) {
     const previousCue = getPreviousLogContinuityCue(signals.continuity?.rows || []);
     return signals.continuity?.hasPrevious
       ? t(`lowDataReflection.${previousCue.key}`)
@@ -9507,7 +9625,7 @@ function rowHasDrinkLoadCue(row) {
 }
 
 function getInputGroundedReflectionBlock(signals, options = {}) {
-  const context = getInputGroundedReflectionContext(signals, {
+  const context = options.context || getInputGroundedReflectionContext(signals, {
     omitReading: shouldOmitInputGroundedReadingForRecovery(signals)
   });
   if (!options.withMarkers) return context.text;
@@ -9611,31 +9729,6 @@ function applyNuTuenSaiOverviewVoice(text, context = {}) {
     .replace("วันนี้จึงอาจอ่านได้ว่า", replacement);
 }
 
-function applyNuTuenSaiReflectionVoice(blocks = [], context = {}) {
-  if (currentLanguage !== "th") return blocks;
-
-  const softenedBlocks = blocks.map((block) => ({
-    ...block,
-    text: softenNuTuenSaiReportLanguage(block.text, block.key)
-  }));
-  const voiceState = createNuTuenSaiVoiceState(softenedBlocks);
-  const maxPolite = softenedBlocks.filter((block) => String(block.text || "").trim()).length > 7 ? 3 : 2;
-  const targets = getNuTuenSaiVoiceTargets(context);
-  let voicedBlocks = softenedBlocks;
-
-  targets.forEach((targetKey) => {
-    if (voiceState.polite >= maxPolite) return;
-    voicedBlocks = voicedBlocks.map((block) => {
-      if (block.key !== targetKey || !canApplyNuTuenSaiLineVoice(block, voiceState)) return block;
-      const voicedText = addNuTuenSaiPoliteCadence(block.text, block.key, context);
-      updateNuTuenSaiVoiceState(voiceState, voicedText, block.text, block.key);
-      return { ...block, text: voicedText };
-    });
-  });
-
-  return voicedBlocks;
-}
-
 function shouldUseNuTuenSaiVoiceSlot(context = {}, slot = "overview") {
   if (currentLanguage !== "th") return false;
   if (slot === "overview" && context.signals?.mindNote?.uneasy) return false;
@@ -9647,81 +9740,6 @@ function getNuTuenSaiVoiceVariant(context = {}, modulo = 2) {
   const intentScore = String(context.intent?.primary || "").length;
   const dateScore = String(appState.date || todayIso).split("").reduce((sum, char) => sum + char.charCodeAt(0), 0);
   return Math.abs(anchorScore + intentScore + dateScore) % modulo;
-}
-
-function softenNuTuenSaiReportLanguage(text, role = "") {
-  if (currentLanguage !== "th" || !text) return text;
-  return String(text)
-    .replace(/ระบบอ่านเป็นจุดเริ่มต้นเบา ๆ/g, "ยังเป็นจุดเริ่มต้นเล็ก ๆ")
-    .replace(/ระบบอ่านเป็น/g, "วันนี้อ่านเป็น")
-    .replace(/ควรถูกอ่านผ่าน/g, "อาจเหมาะกับการมองผ่าน")
-    .replace(/support signal/g, "สิ่งเล็ก ๆ ที่ช่วยพยุงวันนี้")
-    .replace(/context ต่อเนื่อง/g, "สิ่งที่ต่อเนื่องจากวันก่อน")
-    .replace(/เพิ่ม output/g, "เร่งผลลัพธ์")
-    .replace(/การเพิ่ม output/g, "การเร่งผลลัพธ์")
-    .replace(/ output/g, " ผลลัพธ์");
-}
-
-function createNuTuenSaiVoiceState(blocks = []) {
-  const text = blocks.map((block) => block.text || "").join("\n");
-  return {
-    noo: countTextOccurrences(text, "หนู"),
-    polite: countThaiPoliteCadence(text),
-    lastVoiceTarget: ""
-  };
-}
-
-function countTextOccurrences(text, pattern) {
-  return (String(text || "").match(new RegExp(pattern, "g")) || []).length;
-}
-
-function countThaiPoliteCadence(text) {
-  return countTextOccurrences(text, "ค่ะ") + countTextOccurrences(text, "นะคะ");
-}
-
-function getNuTuenSaiVoiceTargets(context = {}) {
-  const targets = [];
-  const hasAnchorType = (type) => (context.anchors || []).some((anchor) => anchor.type === type);
-  if (context.signals?.hydration?.low || context.signals?.hydration?.rising || hasAnchorType("hydration")) {
-    targets.push("hydration");
-  }
-  if (context.signals?.recoveryLoad?.high || context.signals?.sleepDetail?.low || hasAnchorType("run") || hasAnchorType("activity")) {
-    targets.push("recovery");
-  }
-  if (String(context.signals?.mindNote?.text || "").trim() || context.signals?.mindNote?.pressured || hasAnchorType("mind")) {
-    targets.push("mindNote");
-  }
-  targets.push("adjustment", "closing2");
-  return unique(targets).slice(0, 4);
-}
-
-function canApplyNuTuenSaiLineVoice(block, voiceState) {
-  if (!block?.text || block.key === "overview" || block.key === "spacer") return false;
-  if (voiceState.lastVoiceTarget === block.key) return false;
-  return !/ค่ะ|นะคะ/.test(block.text);
-}
-
-function addNuTuenSaiPoliteCadence(text, role = "", context = {}) {
-  const cleanText = String(text || "").trim();
-  if (!cleanText || /ค่ะ|นะคะ/.test(cleanText)) return text;
-  if (/นะ$/.test(cleanText)) return `${cleanText}คะ`;
-  if (/ก็พอ$/.test(cleanText)) return `${cleanText}ค่ะ`;
-
-  if (role === "adjustment") {
-    if (/ลอง|ถ้าจะปรับ|จิบ|พักตา|ลด/.test(cleanText)) return `${cleanText}ก็พอค่ะ`;
-    return `${cleanText}${["pause_not_push", "reduce_guilt", "protect_agency"].includes(context.intent?.primary) ? "นะคะ" : "ค่ะ"}`;
-  }
-  if (role === "mindNote") return `${cleanText}นะคะ`;
-  if (role === "closing2") {
-    return `${cleanText}${["pause_not_push", "reduce_guilt", "protect_agency"].includes(context.intent?.primary) ? "นะคะ" : "ค่ะ"}`;
-  }
-  return `${cleanText}ค่ะ`;
-}
-
-function updateNuTuenSaiVoiceState(voiceState, nextText, previousText = "", role = "") {
-  voiceState.noo += Math.max(0, countTextOccurrences(nextText, "หนู") - countTextOccurrences(previousText, "หนู"));
-  voiceState.polite += Math.max(0, countThaiPoliteCadence(nextText) - countThaiPoliteCadence(previousText));
-  voiceState.lastVoiceTarget = role;
 }
 
 function joinReflectionAnchorsNaturally(anchors = [], lang = currentLanguage) {
@@ -9932,8 +9950,7 @@ function limitRepeatedReflectionTerms(text, lang = currentLanguage) {
   return output;
 }
 
-function getRecoveryLoadSignal(loadScore = calculateLoadScore()) {
-  const activities = appState.activities || [];
+function getRecoveryLoadSignal(loadScore = calculateLoadScore(), activities = appState.activities || []) {
   const loadTypes = getSelectedLoadTypes(activities);
   const activityLoadRoots = getActivityLoadRoots(activities);
   return {
@@ -10206,9 +10223,9 @@ function getMindNoteSignal() {
   };
 }
 
-function getMindfulReminder() {
-  if (!hasMeaningfulTodayInput()) return t("nuTuenSaiEmptyReminder");
-  return getReminderFromSignals(buildSignals());
+function getMindfulReminder(signals = buildSignals({ forReflection: true })) {
+  if (!signals.hasReflectionInput) return t("nuTuenSaiEmptyReminder");
+  return getReminderFromSignals(signals);
 }
 
 function hasMeaningfulTodayInput() {
@@ -10228,7 +10245,9 @@ function hasMeaningfulTodayInput() {
 function getReminderFromSignals(signals) {
   if (signals.energySleep.endorphinBlindSpot && signals.energySleep.sleepLow && signals.recoveryLoad.high) return t("signalReminder.endorphin");
   if (signals.energySleep.sleepLow && signals.recoveryLoad.high) return t("signalReminder.sleepLoadRecovery");
-  if (signals.drinkLoad.sweetnessInsight.reminderRelevant) return signals.drinkLoad.sweetnessInsight.text;
+  if (signals.drinkLoad.sweetnessInsight.reminderRelevant && signals.drinkLoad.sweetnessInsight.key === "sodaHigh") {
+    return signals.drinkLoad.sweetnessInsight.text;
+  }
   if (signals.hydration.low && signals.drinkLoad.caffeineHigh) return t("signalReminder.hydrationCaffeine");
   if (signals.hydration.belowAdaptiveRange) return t("signalReminder.hydrationLoad");
   if (signals.hydration.recoveryOnlyHydration && (signals.hydration.low || signals.hydration.rising)) return t("signalReminder.hydrationRecovery");
@@ -10236,13 +10255,13 @@ function getReminderFromSignals(signals) {
   if (signals.mindNote.doublePressure) return t("signalReminder.doublePressure");
   if (signals.drinkLoad.sugarHigh) return t("signalReminder.sugarHigh");
   if (signals.mindNote.restFirst) return t("signalReminder.restFirst");
-  if (signals.energySleep.energyCausePattern.hasLayeredSignal) return t("energyCauseReminder.layered");
+  if (signals.energySleep.energy && signals.energySleep.energyCausePattern.hasLayeredSignal) return t("energyCauseReminder.layered");
   if (signals.mindNote.noteFeelingGood && signals.recoveryLoad.high) return t("signalReminder.noteFeelingGoodWithLoad");
   if (signals.mindNote.noteFeelingGood && (signals.energySleep.sleepLow || signals.energySleep.energyLow)) return t("signalReminder.noteFeelingGoodRecovery");
   if (signals.mindNote.noteFeelingGood) return t("signalReminder.noteFeelingGood");
-  if (signals.mindNote.positive && signals.recoveryLoad.high) return t("signalReminder.positiveMindWithLoad");
-  if (signals.mindNote.positive && (signals.energySleep.sleepLow || signals.energySleep.energyLow)) return t("signalReminder.positiveMindRecovery");
-  if (signals.mindNote.positive) return t("signalReminder.positiveMind");
+  if (signals.mindNote.mind && signals.mindNote.positive && signals.recoveryLoad.high) return t("signalReminder.positiveMindWithLoad");
+  if (signals.mindNote.mind && signals.mindNote.positive && (signals.energySleep.sleepLow || signals.energySleep.energyLow)) return t("signalReminder.positiveMindRecovery");
+  if (signals.mindNote.mind && signals.mindNote.positive) return t("signalReminder.positiveMind");
   if (signals.hydration.steady && signals.recoveryLoad.light) return t("signalReminder.consistency");
   if (signals.energySleep.endorphinBlindSpot) return t("signalReminder.endorphin");
   if (signals.energySleep.energyLow && signals.energySleep.lowResource) return t("signalReminder.resourceLow");
@@ -10269,41 +10288,40 @@ function getMindNoteReminder() {
 function generateReflectionWithPulse() {
   if (isGeneratingReflection) return;
 
-  if (reflectionGenerationTimerId) {
-    clearTimeout(reflectionGenerationTimerId);
-  }
-
-  appState.generatedReflection = ensureReflectionSignature(buildReflection());
-  appState.reflectionProvenance = {
-    version: 1,
-    kind: "generated",
-    text: appState.generatedReflection,
-    source: dailyReflectionSource(),
-    display: ensureReflectionSignature(buildReflectionDisplay())
-  };
+  const root = getReflectionRootMetadata();
+  const source = dailyReflectionSource(root.root);
+  const text = ensureReflectionSignature(buildReflection());
+  const reading = freezeReflection({
+    version: 1, kind: "generated", root, language: currentLanguage, source, text, display: text
+  });
+  pendingReflection = reading;
   isGeneratingReflection = true;
   updateReflectionPreview();
-  persistCurrentFormDraft();
 
   reflectionGenerationTimerId = setTimeout(() => {
-    if (reflectionSourceChanged()) {
-      clearGeneratedReflection();
+    if (pendingReflection !== reading) return;
+    cancelPendingReflection();
+    if (selectedReflectionRoot !== root.root || reflectionSourceChanged(undefined, undefined, reading)) {
+      updateReflectionPreview();
       return;
     }
-    isGeneratingReflection = false;
-    reflectionGenerationTimerId = null;
+    appState.generatedReflection = reading.text;
+    appState.reflectionProvenance = reading;
     resolveMealReflectionContextAfterGeneration();
     updateReflectionPreview();
+    persistCurrentFormDraft();
   }, getReflectionGenerationDelay());
 }
 
-function stopReflectionGeneration() {
-  if (reflectionGenerationTimerId) {
-    clearTimeout(reflectionGenerationTimerId);
-    reflectionGenerationTimerId = null;
-  }
-
+function cancelPendingReflection() {
+  if (reflectionGenerationTimerId != null) clearTimeout(reflectionGenerationTimerId);
+  reflectionGenerationTimerId = null;
+  pendingReflection = null;
   isGeneratingReflection = false;
+}
+
+function stopReflectionGeneration() {
+  cancelPendingReflection();
   delete appState.reflectionProvenance;
 }
 
@@ -10347,9 +10365,9 @@ function getReflectionGenerationDelay() {
 }
 
 function buildReflection() {
-  const signals = buildSignals();
+  const signals = buildSignals({ forReflection: true });
   const reflection = composeRootAwareReflection(
-    buildReflectionFromSignals(signals),
+    selectedReflectionRoot === "auto" ? buildReflectionDisplayFromSignals(signals) : "",
     selectedReflectionRoot,
     signals
   );
@@ -10360,16 +10378,7 @@ function buildReflection() {
 }
 
 function buildReflectionDisplay() {
-  const signals = buildSignals();
-  const reflection = composeRootAwareReflection(
-    buildReflectionDisplayFromSignals(signals),
-    selectedReflectionRoot,
-    signals
-  );
-  return sanitizeReflectionOutputText(personalizeReflectionOutput(
-    applyReflectionRhythmOpening(reflection, signals),
-    { root: selectedReflectionRoot, rhythmApplied: true }
-  ));
+  return buildReflection();
 }
 
 function buildReflectionDisplayFromSignals(signals) {
@@ -10381,11 +10390,11 @@ function buildReflectionDisplayFromSignals(signals) {
   });
   const displayBlocks = normalizeReflectionBlocks([
     { key: "overview", text: getReflectionDisplayOverview(signals) },
-    { key: "inputGrounded", text: getInputGroundedReflectionBlock(signals, { withMarkers: true, compact: true }) },
+    { key: "inputGrounded", text: getInputGroundedReflectionBlock(signals, { context: inputGroundedContext, withMarkers: true, compact: true }) },
     { key: "continuity", text: getReflectionDisplayContinuity(signals) },
     { key: "adjustment", text: getReflectionDisplayAdjustment(signals) },
     { key: "tomorrow", text: getReflectionDisplayTomorrow(signals) },
-    { key: "mindNote", text: getReflectionDisplayMindNote() }
+    { key: "mindNote", text: getReflectionDisplayMindNote(signals) }
   ], {
     anchors: inputGroundedContext.anchors,
     intent: inputGroundedContext.intent,
@@ -10405,61 +10414,59 @@ function getReflectionDisplayOverview(signals) {
   const hasActivityLoad = signals.hydration.strongActivityHydration;
   const hasRecoveryOnly = isRecoveryOnlyReflection(signals);
 
-  if (signals.energySleep.energyCausePattern.hasLayeredSignal) return t("reflectionDisplay.overviewEnergyLayered");
+  if (signals.energySleep.energy && signals.energySleep.energyCausePattern.hasLayeredSignal) return t("reflectionDisplay.overviewEnergyLayered");
   if (signals.mindNote.noteFeelingGood && hasActivityLoad) return t("reflectionDisplay.overviewMindNoteFeelingGoodActivity");
   if (signals.mindNote.noteFeelingGood && hasRecoveryOnly) return t("reflectionDisplay.overviewMindNoteFeelingGoodRecovery");
   if (signals.mindNote.noteFeelingGood) return t("reflectionDisplay.overviewMindNoteFeelingGoodSupport");
-  if (signals.mindNote.positive && hasActivityLoad) return t("reflectionDisplay.overviewPositiveMindActivity");
+  if (signals.mindNote.mind && signals.mindNote.positive && hasActivityLoad) return t("reflectionDisplay.overviewPositiveMindActivity");
   const activityRootSummary = getActivitySpecificSummary(signals) || getActivityRootSummary(signals);
   if (activityRootSummary && hasActivityLoad) return activityRootSummary;
   if (hasActivityLoad && hydrationIsBase) return t("reflectionDisplay.overviewActivityHydrated");
   if (hasActivityLoad) return t("reflectionDisplay.overviewActivity");
-  if (signals.mindNote.positive && hasRecoveryOnly) return t("reflectionDisplay.overviewPositiveMindRecovery");
+  if (signals.mindNote.mind && signals.mindNote.positive && hasRecoveryOnly) return t("reflectionDisplay.overviewPositiveMindRecovery");
   if (hasRecoveryOnly && hydrationIsBase && signals.mindNote.restFirst) return t("reflectionDisplay.overviewRecoveryHydratedRest");
   if (hasRecoveryOnly && hydrationIsBase) return t("reflectionDisplay.overviewRecoveryHydrated");
-  if (hasRecoveryOnly) return t("reflectionDisplay.overviewRecovery");
-  if (signals.mindNote.positive) return t("reflectionDisplay.overviewPositiveMindSupport");
+  if (hasRecoveryOnly && signals.hydration.waterMl > 0) return t("reflectionDisplay.overviewRecovery");
+  if (signals.mindNote.mind && signals.mindNote.positive) return t("reflectionDisplay.overviewPositiveMindSupport");
   if (signals.drinkLoad.caffeineHigh) return t("reflectionDisplay.overviewCaffeine");
   if (hydrationIsBase) return t("reflectionDisplay.overviewSteadyHydration");
-  return t("reflectionDisplay.overviewBase");
+  return "";
 }
 
 function getReflectionDisplayAdjustment(signals) {
   const drinkReflectionNote = getDrinkReflectionNote(signals);
-  if (signals.energySleep.energyCausePattern.hasLayeredSignal) return t("reflectionDisplay.adjustEnergyLayered");
+  if (signals.energySleep.energy && signals.energySleep.energyCausePattern.hasLayeredSignal) return t("reflectionDisplay.adjustEnergyLayered");
   if (signals.sleepDetail.hasHours && signals.sleepDetail.low) return signals.sleepDetail.note;
   if (drinkReflectionNote) return drinkReflectionNote;
-  if (signals.drinkLoad.sweetnessInsight.previewRelevant) return signals.drinkLoad.sweetnessInsight.text;
+  if (signals.drinkLoad.sweetnessInsight.previewRelevant && signals.drinkLoad.sweetnessInsight.key === "sodaHigh") {
+    return signals.drinkLoad.sweetnessInsight.text;
+  }
   if (signals.runDetail.note && (signals.runDetail.isLongRun || signals.runDetail.isShortQualityRun)) return signals.runDetail.note;
-  if (signals.hydration.strongActivityHydration) return t("reflectionDisplay.adjustActivity");
-  if (isRecoveryOnlyReflection(signals)) return t("reflectionDisplay.adjustRecovery");
+  if (signals.hydration.strongActivityHydration && signals.hydration.waterMl > 0) return t("reflectionDisplay.adjustActivity");
+  if (isRecoveryOnlyReflection(signals) && signals.hydration.waterMl > 0) return t("reflectionDisplay.adjustRecovery");
   if (signals.drinkLoad.caffeineHigh) return t("reflectionDisplay.adjustCaffeine");
   if (signals.hydration.low || signals.hydration.rising) return t("reflectionDisplay.adjustWater");
-  return t("reflectionDisplay.adjustSteady");
+  return "";
 }
 
 function getReflectionDisplayTomorrow(signals) {
-  if (signals.energySleep.energyCausePattern.hasLayeredSignal) return t("reflectionDisplay.tomorrowEnergyLayered");
+  if (signals.energySleep.energy && signals.energySleep.energyCausePattern.hasLayeredSignal) return t("reflectionDisplay.tomorrowEnergyLayered");
   const activityRootFocus = getActivityRootTomorrowFocus(signals);
   if (activityRootFocus && signals.hydration.strongActivityHydration) return activityRootFocus;
-  if (signals.hydration.strongActivityHydration) return t("reflectionDisplay.tomorrowActivity");
+  if (signals.hydration.strongActivityHydration && signals.hydration.waterMl > 0) return t("reflectionDisplay.tomorrowActivity");
   if (isRecoveryOnlyReflection(signals)) return t("reflectionDisplay.tomorrowRecovery");
   if (signals.drinkLoad.caffeineHigh) return t("reflectionDisplay.tomorrowCaffeine");
-  if (signals.mindNote.positive) return t("reflectionDisplay.tomorrowPositiveMind");
-  return t("reflectionDisplay.tomorrowSteady");
+  if (signals.mindNote.mind && signals.mindNote.positive) return t("reflectionDisplay.tomorrowPositiveMind");
+  return "";
 }
 
-function getReflectionDisplayMindNote() {
-  const summary = getCompactMindNoteSummary();
-  return summary ? t("reflectionDisplay.mindNote", { note: summary }) : "";
-}
-
-function getCompactMindNoteSummary() {
+function getReflectionDisplayMindNote(signals) {
+  const { support, feeling, text } = signals.mindNote;
   const parts = [];
-  if (appState.mindNoteSupport) parts.push(localizeMindNoteValue("Mind_Note_Support", appState.mindNoteSupport));
-  if (appState.mindNoteFeeling) parts.push(localizeMindNoteValue("Mind_Note_Feeling", appState.mindNoteFeeling));
-  if (parts.length) return parts.join(" / ");
-  return truncateText(appState.mindNoteText || "", 80);
+  if (support) parts.push(localizeMindNoteValue("Mind_Note_Support", support));
+  if (feeling) parts.push(localizeMindNoteValue("Mind_Note_Feeling", feeling));
+  const note = parts.join(" / ") || truncateText(text, 80);
+  return note ? t("reflectionDisplay.mindNote", { note }) : "";
 }
 
 function isRecoveryOnlyReflection(signals) {
@@ -10659,203 +10666,15 @@ function getReflectionBlockThemes(block = {}, context = {}) {
   return [...themes];
 }
 
-function buildReflectionFromSignals(signals) {
-  const lowDataReflection = buildLowDataNuTuenSaiReflection(signals);
-  if (lowDataReflection) return lowDataReflection;
-
-  const goodThings = [];
-  const adjustments = [];
-  const activityRootSummary = getActivitySpecificReflections(signals, { limit: 1 }).join(" ")
-    || getActivityRootSummary(signals, { limit: 2 });
-  const loadTypeAdjustments = activityRootSummary
-    ? [activityRootSummary]
-    : getActivityRootReflections(signals, { limit: 2 });
-  const sweetnessInsight = signals.drinkLoad.sweetnessInsight;
-  const drinkReflectionNote = getDrinkReflectionNote(signals);
-  const inputGroundedContext = getInputGroundedReflectionContext(signals, {
-    omitReading: shouldOmitInputGroundedReadingForRecovery(signals)
-  });
-  const inputGroundedOverview = inputGroundedContext.text;
-
-  if (signals.hydration.steady && signals.recoveryLoad.light) {
-    goodThings.push(t("signalReflection.goodConsistency"));
-  } else if (signals.drinkLoad.noExtraDrinks) {
-    goodThings.push(t("signalReflection.noExtraDrinks"));
-  } else if (signals.hydration.waterMl > 0) {
-    goodThings.push(t("reflection.waterSeen", { water: signals.hydration.waterMl }));
-  }
-  if (appState.selectedState.energy || appState.selectedState.mind || appState.selectedState.sleep) {
-    goodThings.push(t("reflection.checkedState"));
-  }
-  if (signals.sleepDetail.hasHours && !signals.sleepDetail.low) {
-    goodThings.push(signals.sleepDetail.note);
-  }
-  const positiveMindNote = getPositiveMindReflectionNote(signals);
-  if (positiveMindNote) goodThings.push(positiveMindNote);
-  if (sweetnessInsight.hasDrinks && sweetnessInsight.key === "low") {
-    goodThings.push(sweetnessInsight.text);
-  }
-  if (!goodThings.length) goodThings.push(t("reflection.openedPattern"));
-
-  if (signals.energySleep.endorphinBlindSpot) {
-    adjustments.push(t("signalReflection.endorphin"));
-  } else if (signals.sleepDetail.hasHours && signals.sleepDetail.low) {
-    adjustments.push(signals.sleepDetail.note);
-  } else if (signals.energySleep.sleepLow && signals.recoveryLoad.high) {
-    adjustments.push(t("signalReflection.sleepLoadRecovery"));
-  } else if (signals.hydration.low && signals.drinkLoad.caffeineHigh) {
-    adjustments.push(t("signalReflection.hydrationCaffeine"));
-  } else if (signals.hydration.belowAdaptiveRange) {
-    adjustments.push(t("signalReflection.hydrationLoad"));
-  } else if (signals.hydration.recoveryOnlyHydration && (signals.hydration.low || signals.hydration.rising)) {
-    adjustments.push(t("signalReflection.hydrationRecovery"));
-  } else if (signals.mindNote.doublePressure) {
-    adjustments.push(t("signalReflection.pressure"));
-  } else if (signals.mindNote.uneasy) {
-    adjustments.push(t("signalReflection.uneasy"));
-  } else if (signals.energySleep.energyLow && signals.energySleep.lowResource) {
-    adjustments.push(t("signalReflection.resourceLow"));
-  } else if (sweetnessInsight.detailRelevant) {
-    adjustments.push(sweetnessInsight.text);
-  } else if (signals.drinkLoad.sugarHigh) {
-    adjustments.push(t("drinkReflection.sugar"));
-  } else if (signals.drinkLoad.caffeineHigh) {
-    adjustments.push(t("drinkReflection.caffeine"));
-  } else if (signals.hydration.low) {
-    adjustments.push(t("signalReflection.steadyHydration"));
-  } else if (signals.recoveryLoad.high) {
-    adjustments.push(t("reflection.stopPush"));
-  }
-  if (signals.continuity.note && !adjustments.includes(signals.continuity.note)) {
-    adjustments.push(signals.continuity.note);
-  }
-  if (drinkReflectionNote && !adjustments.includes(drinkReflectionNote)) {
-    adjustments.push(drinkReflectionNote);
-  }
-  [signals.runDetail.note, signals.runDetail.sweatNote].filter(Boolean).forEach((note) => {
-    if (!adjustments.includes(note)) adjustments.push(note);
-  });
-  loadTypeAdjustments.forEach((note) => {
-    if (!adjustments.includes(note)) adjustments.push(note);
-  });
-  if (sweetnessInsight.detailRelevant && !adjustments.includes(sweetnessInsight.text)) {
-    adjustments.push(sweetnessInsight.text);
-  }
-  if (!adjustments.length) adjustments.push(t("reflection.keepBalance"));
-
-  const energyCauseNote = getEnergyCauseReflectionNote();
-
-  const breathingMarkers = selectReflectionBreathingMarkers({
-    anchors: inputGroundedContext.anchors,
-    intent: inputGroundedContext.intent,
-    signals
-  });
-  const reflectionBlocks = [
-    { key: "overview", text: inputGroundedOverview },
-    { key: "good", text: `${t("reflection.good")} ${goodThings.join(" / ")}` },
-    { key: "adjustment", text: `${t("reflection.adjust")} ${adjustments.join(" / ")}` },
-    { key: "energyCause", text: energyCauseNote.trim() },
-    { key: "recovery", text: `${t("reflection.recovery")} ${getRecoveryNote(signals)}` },
-    { key: "hydration", text: `${t("reflection.hydration")} ${getHydrationNoteFromSignals(signals)}` },
-    { key: "tomorrow", text: `${t("reflection.tomorrow")} ${getTomorrowFocus(signals)}` },
-    { key: "mindNote", text: `${t("reflection.mindNote")} ${getMindNoteSummary()}` },
-    { key: "mindHolding", text: `${t("reflection.mindHolding")} ${appState.mindNoteText?.trim() || t("reflection.noMindNote")}` },
-    { key: "reminder", text: `${t("reflection.reminder")} ${getReminderFromSignals(signals)}` },
-    { key: "spacer", text: "" },
-    { key: "closing1", text: t("reflection.closing1") },
-    { key: "closing2", text: t("reflection.closing2") }
-  ];
-  const normalizedReflectionBlocks = normalizeReflectionBlocks(reflectionBlocks, {
-    anchors: inputGroundedContext.anchors,
-    intent: inputGroundedContext.intent,
-    signals
-  });
-  const voicedReflectionBlocks = applyNuTuenSaiReflectionVoice(normalizedReflectionBlocks, {
-    anchors: inputGroundedContext.anchors,
-    intent: inputGroundedContext.intent,
-    signals
-  });
-
-  return applyReflectionBreathingMarkers(voicedReflectionBlocks, breathingMarkers)
-    .filter((line) => line !== "")
-    .join("\n");
-}
-
 function getEnergyCauseSummary() {
   return (appState.energyCauses || [])
     .map((cause) => t(`options.energyCauses.${cause}`))
     .join(" / ");
 }
 
-function getPositiveMindReflectionNote(signals = buildSignals()) {
-  if (signals.mindNote.noteFeelingGood) return t("signalReflection.mindNoteFeelingGood");
-  if (signals.mindNote.overallFeelingGood) return t("signalReflection.positiveMindFeelingGood");
-  if (signals.mindNote.relaxed) return t("signalReflection.positiveMindRelaxed");
-  return "";
-}
-
-function getEnergyCauseReflectionNote() {
-  const causes = appState.energyCauses || [];
-  if (!causes.length) return "";
-  const pattern = getEnergyCausePattern();
-  const insight = getEnergyCauseInsight(pattern);
-
-  if (insight) return insight;
-
-  const positiveCauses = causes.filter(isSupportEnergyCause);
-  const otherCauses = causes.filter((cause) => !isSupportEnergyCause(cause));
-  const notes = [];
-
-  if (otherCauses.length) {
-    notes.push(t("drinkReflection.energyCauses", {
-      causes: otherCauses.map((cause) => t(`options.energyCauses.${cause}`)).join(" / ")
-    }));
-  }
-
-  positiveCauses.forEach((cause) => {
-    notes.push(t(`drinkReflection.energyCause.${cause}`));
-  });
-
-  return notes.join("\n");
-}
-
-function getMindNoteSummary() {
-  const parts = [];
-  if (appState.mindNoteFeeling) parts.push(localizeMindNoteValue("Mind_Note_Feeling", appState.mindNoteFeeling));
-  if (appState.mindNoteSupport) parts.push(localizeMindNoteValue("Mind_Note_Support", appState.mindNoteSupport));
-  return parts.length ? parts.join(" / ") : t("reflection.noMindNote");
-}
-
-function getRecoveryNote(signals = buildSignals()) {
-  if (signals.energySleep.endorphinBlindSpot) return t("recoveryNote.endorphin");
-  if (signals.energySleep.sleepLow && signals.recoveryLoad.high) return t("recoveryNote.sleepLoadHigh");
-  if (signals.runDetail.note && (signals.runDetail.isLongRun || signals.runDetail.isShortQualityRun)) return signals.runDetail.note;
-  const activityRootNote = getActivityRootReflection(signals);
-  if (activityRootNote) return activityRootNote;
-  const loadTypeNote = getLoadTypeReflection(signals);
-  if (loadTypeNote) return loadTypeNote;
-  if (signals.recoveryLoad.high) return t("recoveryNote.high");
-  if (signals.energySleep.sleepLow) return t("recoveryNote.lowSleep");
-  if (signals.recoveryLoad.medium) return t("recoveryNote.medium");
-  return t("recoveryNote.light");
-}
-
-function getHydrationNoteFromSignals(signals = buildSignals()) {
-  if (signals.hydration.low && signals.drinkLoad.caffeineHigh) return t("signalReflection.hydrationCaffeine");
-  if (signals.runDetail.hasRunActivity && signals.hydration.waterMl >= 3000 && (signals.runDetail.sweatHigh || signals.runDetail.isLongRun)) {
-    return t("reflectionInputIntegration.hydrationRunGoodZone");
-  }
-  if (!signals.hydration.strongActivityHydration && signals.hydration.waterMl >= 3000) {
-    return t("reflectionInputIntegration.hydrationHighRest");
-  }
-  if (signals.hydration.adaptiveRaised) return signals.hydration.adaptiveGuidance;
-  if (signals.hydration.recoveryOnlyHydration) return signals.hydration.adaptiveGuidance;
-  return signals.hydration.status;
-}
-
 function getTomorrowFocus(signals = buildSignals()) {
   if (signals.energySleep.sleepLow && signals.recoveryLoad.high) return t("tomorrowFocus.recovery");
-  if (signals.energySleep.energyCausePattern.hasLayeredSignal) return t("tomorrowFocus.energyLayered");
+  if (signals.energySleep.energy && signals.energySleep.energyCausePattern.hasLayeredSignal) return t("tomorrowFocus.energyLayered");
   if (signals.mindNote.restFirst) return t("tomorrowFocus.restNoGuilt");
   if (signals.hydration.low && signals.drinkLoad.caffeineHigh) return t("tomorrowFocus.water");
   if (signals.hydration.belowAdaptiveRange) return t("tomorrowFocus.hydrationLoad");
@@ -10873,11 +10692,12 @@ function getTomorrowFocus(signals = buildSignals()) {
 
 function buildDailyLogRow({ includeReflectionRoot = false } = {}) {
   const reflection = includeReflectionRoot ? appState.generatedReflection : "";
-  const reflectionRootMetadata = includeReflectionRoot ? getReflectionRootMetadata() : null;
-  const tomorrowFocus = getTomorrowFocus();
-  const reminder = getMindfulReminder();
+  const reflectionRootMetadata = includeReflectionRoot ? getGeneratedPreview()?.root : null;
+  const signals = buildSignals({ forReflection: true });
+  const tomorrowFocus = signals.hasReflectionInput ? getTomorrowFocus(signals) : "";
+  const reminder = getMindfulReminder(signals);
   const drinkScores = getDrinkScores();
-  const drinkProfiles = (appState.drinkProfiles || []).map(normalizeDrinkProfile);
+  const drinkProfiles = (appState.drinkProfiles || []).map(normalizeFormDrinkProfile);
   const sleepHours = normalizeSleepHours(appState.sleepHours);
   const sleepCategory = deriveSleepCategory(sleepHours) || appState.selectedState.sleep;
   const runDetailJson = buildRunDetailJson();
@@ -10954,11 +10774,15 @@ const mindNoteLogFields = [
   "Mind_Note_Support"
 ];
 
-const reflectionLogFields = [
+const reflectionRootFields = [
   "Reflection_Root",
   "Reflection_Root_Label",
   "Reflection_Root_Source",
-  "Reflection_Root_Declaration",
+  "Reflection_Root_Declaration"
+];
+
+const reflectionLogFields = [
+  ...reflectionRootFields,
   "Reflection_Text",
   "Tomorrow_Focus",
   "NuTuenSai_Reminder"
@@ -11189,7 +11013,7 @@ function getLatestSavedLogRow() {
 }
 
 function getDailyLogRowForRestore() {
-  const todayRow = getTodaySavedLogRow();
+  const todayRow = getTodayRawDailyLogRow(appState.date);
   if (todayRow) return todayRow;
 
   const latestRow = getLatestSavedLogRow();
@@ -11228,7 +11052,7 @@ function restoreCurrentFormFromDailyLog() {
 }
 
 function parseDrinkProfilesForRestore(row) {
-  const profiles = parseDrinkProfilesFromRow(row);
+  const profiles = parseDrinkProfilesFromRow(row, normalizeFormDrinkProfile);
   return profiles.length ? profiles : legacyDrinksToProfiles(splitLogValues(row.Drinks));
 }
 
@@ -11263,7 +11087,7 @@ function buildStateFromDailyLogRow(row) {
     },
     sleepHours: normalizeSleepHours(normalized.Sleep_Hours),
     runDetail: normalizeRunDetail(normalized.Run_Detail_JSON),
-    generatedReflection: cleanRestoreTextValue(normalized.Reflection_Text),
+    generatedReflection: "",
     practiceRoot,
     practiceType,
     practiceMinutes: normalized.Practice_Minutes === ""
@@ -11283,8 +11107,13 @@ function loadDailyLogRowIntoCurrentState(row) {
   // row must not independently change date ownership or the Meal Composer.
   stopReflectionGeneration();
   appState = { ...buildStateFromDailyLogRow(row), date: appState.date };
+  // Only an explicit same-date restore brings back the saved reading. The
+  // ordinary form fallback must never revive a cleared or invalidated preview.
+  if (normalizeExcelDate(row?.Date) === appState.date && typeof row.Reflection_Text === "string") {
+    appState.generatedReflection = row.Reflection_Text;
+  }
   clearNumericEdits();
-  selectedReflectionRoot = normalizeReflectionRootMetadataValue(row?.Reflection_Root) || "auto";
+  setSelectedReflectionRoot(normalizeReflectionRootMetadataValue(row?.Reflection_Root) || "auto");
 }
 
 function getDailyLog() {
@@ -11334,6 +11163,7 @@ function setDailyLog(rows, { allowMalformedRecovery = false, expectedRawValue, d
         if (dailySave && row !== dailySave.row) return row;
         const normalized = normalizeLogRow(row);
         if (typeof dailySave?.reflectionText === "string") normalized.Reflection_Text = dailySave.reflectionText;
+        if (dailySave) copyDailyLogFields(normalized, row, reflectionRootFields);
         return normalized;
       })
       .sort((a, b) => String(a.Date).localeCompare(String(b.Date)));
@@ -11675,7 +11505,7 @@ function saveCurrentDailyLog({ saveSource = "reflection" } = {}) {
     return;
   }
 
-  if (saveSource === "reflection" && !appState.generatedReflection.trim()) {
+  if (saveSource === "reflection" && (isGeneratingReflection || !appState.generatedReflection.trim())) {
     document.querySelector("#saveStatus").textContent = t("reflectionPlaceholder");
     return;
   }
@@ -11683,11 +11513,17 @@ function saveCurrentDailyLog({ saveSource = "reflection" } = {}) {
   const row = buildDailyLogRow({ includeReflectionRoot: saveSource === "reflection" });
   const rows = storageState.records;
   const existingIndex = rows.findIndex((item) => item.Date === row.Date);
-  const invalidate = reflectionSourceChanged(row, existingIndex >= 0 ? saveSource : "reflection");
+  const affectedLayer = existingIndex >= 0 ? saveSource : "reflection";
+  const invalidate = reflectionSourceChanged(row, affectedLayer);
+  const cancelPending = pendingReflection && reflectionSourceChanged(row, affectedLayer, pendingReflection);
   const previous = rows[existingIndex];
   const reflectionText = saveSource === "reflection" && !invalidate ? row.Reflection_Text : previous?.Reflection_Text;
   if (invalidate && saveSource === "reflection") {
     copyDailyLogFields(row, previous || {}, reflectionLogFields);
+  } else if (saveSource === "reflection" && !getGeneratedPreview()?.root && previous?.Reflection_Text === reflectionText) {
+    // A restored or unclassified reading can retain an existing association
+    // only when its exact words already belong to this saved date.
+    copyDailyLogFields(row, previous, reflectionRootFields);
   }
 
   if (existingIndex >= 0) {
@@ -11697,6 +11533,7 @@ function saveCurrentDailyLog({ saveSource = "reflection" } = {}) {
       return;
     }
     rows[existingIndex] = mergeDailyLogRow(previous, row, saveSource);
+    if (saveSource !== "reflection" || invalidate) copyDailyLogFields(rows[existingIndex], previous, reflectionRootFields);
   } else {
     rows.push(row);
   }
@@ -11709,10 +11546,12 @@ function saveCurrentDailyLog({ saveSource = "reflection" } = {}) {
     if (invalidate) saveCurrentForm({ expectedRawValue: serializeCurrentForm(true) });
     return;
   }
+  if (cancelPending) cancelPendingReflection();
   if (invalidate) {
     stopReflectionGeneration();
     appState.generatedReflection = "";
   }
+  if (invalidate || cancelPending) updateReflectionPreview();
   resetTodayInputStep();
   document.querySelector("#saveStatus").textContent = t("savedDailyLog");
   syncUI();
@@ -13025,10 +12864,10 @@ function rowHasSodaDrink(row) {
     });
 }
 
-function parseDrinkProfilesFromRow(row) {
+function parseDrinkProfilesFromRow(row, normalize = normalizeDrinkProfile) {
   try {
     const parsed = JSON.parse(row.Drink_Profile_JSON || "[]");
-    return Array.isArray(parsed) ? parsed.map(normalizeDrinkProfile) : [];
+    return Array.isArray(parsed) ? parsed.map(normalize) : [];
   } catch {
     return [];
   }
