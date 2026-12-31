@@ -1,5 +1,6 @@
 # Mindful Health Balance Design Notes
 
+- [MHB_TEMPORAL_CONTEXT_ARCHITECTURE_V0_1.md](MHB_TEMPORAL_CONTEXT_ARCHITECTURE_V0_1.md) — R3-A design only. Observation time, selected-date ownership, four-period Daily framing, Living Orb invitations, 28 examples, lifecycle checks and decisions for R3-B. Pending human review.
 - [MHB_SEMANTIC_REFLECTION_ENGINE_V0_1.md](MHB_SEMANTIC_REFLECTION_ENGINE_V0_1.md) — R2-B shared Daily plan, six manual contracts, deterministic Auto attention, synthetic comparisons, integrity and offline upgrade evidence. Pending human review.
 - [MHB_REFLECTION_INTEGRITY_FOUNDATION_V0_1.md](MHB_REFLECTION_INTEGRITY_FOUNDATION_V0_1.md) — R2-A generation-bound root metadata, practice invalidation, evidence admission, shared display and saved text, synthetic regression and offline upgrade verification. Pending human review.
 - [MHB_CONTEXTUAL_REFLECTION_INTELLIGENCE_ARCHITECTURE_V0_1.md](MHB_CONTEXTUAL_REFLECTION_INTELLIGENCE_ARCHITECTURE_V0_1.md) — R1 discovery and proposal for seven Daily roots, time-aware framing, evidence and language rules, synthetic evaluation and saved-root provenance. Pending human review.
