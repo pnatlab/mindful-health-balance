@@ -669,7 +669,7 @@ const translations = {
     endReflection: "End-of-Day Reflection",
     reflectionEmptyTitle: "ยังไม่มี Reflection",
     reflectionEmptyText: "กดสรุปวันนี้ เพื่อค่อย ๆ อ่านสิ่งที่บันทึกไว้",
-    reflectionGenerating: "กำลังค่อย ๆ อ่านวันนี้…",
+    reflectionGenerating: "กำลังค่อย ๆ อ่านบันทึก…",
     reflectionRhythmFirstRecord: "สวัสดีค่ะ{address} วันนี้เราค่อย ๆ เริ่มอ่านจากสิ่งที่บันทึกไว้วันนี้ก่อนนะคะ",
     reflectionRhythmContinuous: "สวัสดีค่ะ{address} วันนี้เรากลับมาอ่านต่อจากเมื่อวานได้เลยค่ะ",
     reflectionRhythmShortReturn: "กลับมาแล้วนะคะ{address} 🩵 ครั้งล่าสุดที่บันทึกไว้คือ {days} วันก่อนค่ะ วันนี้ค่อย ๆ เริ่มจากสิ่งที่มีอยู่ตอนนี้ได้เลย",
@@ -678,6 +678,15 @@ const translations = {
     reflectionStateLabel: "Reflection",
     reflectionPreviousReading: "ข้อความเดิม",
     reflectToday: "สรุปวันนี้",
+    dailyOrb: {
+      morning: "สำรวจวันนี้", daytime: "มองจังหวะวันนี้", evening: "ทบทวนวันนี้", night: "ค่อย ๆ ทบทวน",
+      historical: "ทบทวนวันที่เลือก", paused: "พักการทบทวน",
+      future: "วันที่เลือกอยู่ในอนาคต กรุณาตรวจสอบวันที่ก่อนทบทวน",
+      unavailable: "ยังยืนยันวันที่ของบันทึกไม่ได้ กรุณาตรวจสอบวันที่ก่อนทบทวน",
+      description: "สร้างข้อความสะท้อนใหม่ · {root} · {date}",
+      datedHelp: "อ่านจากข้อมูลวันที่เลือก โดยความหมายยังเป็นของผู้บันทึกค่ะ",
+      save: "บันทึกข้อความสะท้อน"
+    },
     reflectAgain: "สรุปใหม่",
     clearReflection: "ล้าง Reflection",
     mealReflectionCueTitle: "กำลังมองวันนี้พร้อมกับมื้อนี้",
@@ -722,7 +731,7 @@ const translations = {
     mindNoteSupportHelper: "เลือกได้ถ้ามีสิ่งเล็ก ๆ ที่น่าจะช่วยวันนี้ หรือเว้นไว้ก็ได้",
     mindNoteSupportAria: "สิ่งที่น่าจะช่วยวันนี้",
     generateReflection: "Generate End-of-Day Reflection",
-    reflectionPlaceholder: "กดสรุปวันนี้ เพื่อสร้าง reflection จากข้อมูลวันนี้",
+    reflectionPlaceholder: "กดปุ่มวงกลมเพื่อทบทวนบันทึกนี้",
     localOnly: "Local only",
     dailyLogControls: "Daily Log Controls",
     controlsHelp: "บันทึกเป็นตารางใน browser/localStorage ของเครื่องนี้ แล้ว export เป็น Master Excel เมื่อคุณต้องการ",
@@ -1839,7 +1848,7 @@ const translations = {
     endReflection: "End-of-Day Reflection",
     reflectionEmptyTitle: "No reflection yet",
     reflectionEmptyText: "Reflect today to gently read what you recorded.",
-    reflectionGenerating: "Gently reading today…",
+    reflectionGenerating: "Gently reading your entry…",
     reflectionRhythmFirstRecord: "Hello. We can begin gently with what you recorded today.",
     reflectionRhythmContinuous: "Welcome back. We can continue from yesterday and begin with what is here today.",
     reflectionRhythmShortReturn: "Welcome back 🩵 The last saved entry was {days} days ago. We can begin gently with what is here today.",
@@ -1848,6 +1857,15 @@ const translations = {
     reflectionStateLabel: "Reflection",
     reflectionPreviousReading: "Previous reading",
     reflectToday: "Reflect",
+    dailyOrb: {
+      morning: "Reflect so far", daytime: "Check in today", evening: "Look back on today", night: "Reflect gently",
+      historical: "Reflect on this date", paused: "Reflection paused",
+      future: "The selected date is in the future. Check the date before reflecting.",
+      unavailable: "The entry date could not be confirmed. Check the date before reflecting.",
+      description: "Create a new reading · {root} · {date}",
+      datedHelp: "This reading uses the selected entry. Its meaning is yours to decide.",
+      save: "Save reflection"
+    },
     reflectAgain: "Reflect Again",
     clearReflection: "Clear Reflection",
     mealReflectionCueTitle: "Viewing today alongside this meal",
@@ -1892,7 +1910,7 @@ const translations = {
     mindNoteSupportHelper: "Choose a small support if one fits, or leave this blank.",
     mindNoteSupportAria: "Support that might help today",
     generateReflection: "Generate End-of-Day Reflection",
-    reflectionPlaceholder: "Click Reflect to create a reflection from today’s signals.",
+    reflectionPlaceholder: "Use the Orb to reflect on this entry.",
     localOnly: "Local only",
     dailyLogControls: "Daily Log Controls",
     controlsHelp: "Save today into a local browser table, then export a Master Excel file when you need it.",
@@ -3009,7 +3027,7 @@ const translations = {
     endReflection: "每日结束反思",
     reflectionEmptyTitle: "还没有回顾",
     reflectionEmptyText: "点击今日回顾，轻轻读一读今天记录的内容。",
-    reflectionGenerating: "正在轻轻阅读今天…",
+    reflectionGenerating: "正在轻轻阅读记录…",
     reflectionRhythmFirstRecord: "你好。今天可以先从现在记录的内容慢慢读起。",
     reflectionRhythmContinuous: "欢迎回来。我们可以接着昨天，从今天记录的内容继续读。",
     reflectionRhythmShortReturn: "欢迎回来 🩵 上一次保存记录是在 {days} 天前。今天可以从现在已有的内容慢慢读起。",
@@ -3018,6 +3036,15 @@ const translations = {
     reflectionStateLabel: "回顾",
     reflectionPreviousReading: "之前的回顾",
     reflectToday: "今日回顾",
+    dailyOrb: {
+      morning: "看看目前的记录", daytime: "看看今天的节奏", evening: "回顾今天", night: "轻轻回顾",
+      historical: "回顾所选日期", paused: "暂停回顾",
+      future: "所选日期在未来，请先核对日期。",
+      unavailable: "暂时无法确认记录日期，请先核对日期。",
+      description: "生成新的回顾 · {root} · {date}",
+      datedHelp: "从所选日期的记录开始，意义由你自己决定。",
+      save: "保存回顾"
+    },
     reflectAgain: "重新回顾",
     clearReflection: "清除回顾",
     mealReflectionCueTitle: "正把今天和这一餐放在一起看",
@@ -3062,7 +3089,7 @@ const translations = {
     mindNoteSupportHelper: "如果有合适的小支持，可以选择；也可以留空。",
     mindNoteSupportAria: "今天可能有帮助的支持",
     generateReflection: "生成每日结束反思",
-    reflectionPlaceholder: "点击今日回顾，根据今天的信号生成回顾。",
+    reflectionPlaceholder: "点击圆形按钮回顾这条记录。",
     localOnly: "仅本机",
     dailyLogControls: "Daily Log 控制",
     controlsHelp: "把今天保存到本机浏览器表格，需要时再导出 Master Excel。",
@@ -3818,6 +3845,41 @@ function localCalendarDate(now = new Date()) {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 }
 
+// Wall minutes classify a request, never an event or a recording date.
+function reflectionPeriod(minutes) {
+  if (!Number.isInteger(minutes) || minutes < 0 || minutes >= 1440) return null;
+  if (minutes < 300 || minutes >= 1260) return "night";
+  if (minutes < 720) return "morning";
+  return minutes < 1020 ? "daytime" : "evening";
+}
+
+function reflectionTemporalContext(selectedDate, now = new Date()) {
+  const valid = now instanceof Date && Number.isFinite(now.getTime());
+  const localDate = valid ? localCalendarDate(now) : null;
+  let scope = "unavailable";
+  let period = null;
+  if (isValidRecordingDate(localDate) && isValidRecordingDate(selectedDate)) {
+    if (selectedDate === localDate) {
+      period = reflectionPeriod(now.getHours() * 60 + now.getMinutes());
+      if (period) scope = "current";
+    } else scope = selectedDate < localDate ? "historical" : "future";
+  }
+  return Object.freeze({ selectedDate, localDate, scope, period });
+}
+
+function retainedReflectionDraft() {
+  return recordingDateDecisionPending ? readRecordingDraft(appState.date) : null;
+}
+
+function reflectionOwnerReady(context, retained) {
+  if (context.selectedDate !== appState.date) return false;
+  if (context.scope === "current") return !recordingDateDecisionPending;
+  if (context.scope !== "historical") return false;
+  // Explicitly pinned history or a retained draft awaiting the existing Save decision.
+  if (!recordingDateFollowsToday) return !recordingDateDecisionPending;
+  return recordingDateDecisionPending && todayIso === context.localDate && retained?.ok === true;
+}
+
 let todayIso = localCalendarDate();
 
 const defaultState = {
@@ -3971,6 +4033,7 @@ let appState = loadState();
 // second date value; an explicitly kept/backdated draft never follows Today.
 let recordingDateFollowsToday = appState.date === todayIso;
 let recordingDateDecisionPending = false;
+let reflectionGesture = null;
 let themeIntervalId;
 let visionVocabularyAuditPanel;
 let stateOrbIntervalId;
@@ -4033,6 +4096,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const resume = () => {
     if (document.hidden) return;
     refreshRecordingDate();
+    updateReflectionInvitation();
     refreshYesterdaySurface();
     refreshPeriod();
   };
@@ -4051,8 +4115,9 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.addEventListener("focusin", () => refreshRecordingDate());
   // Resolve a clean overnight form before the first control mutates its draft.
-  document.addEventListener("pointerdown", () => refreshRecordingDate(), true);
-  document.addEventListener("keydown", () => refreshRecordingDate(), true);
+  document.addEventListener("pointerdown", reconcileRecordingGesture, true);
+  document.addEventListener("keydown", reconcileRecordingGesture, true);
+  document.addEventListener("pointercancel", () => { reflectionGesture = null; });
 });
 
 function storageKey(date = todayIso) {
@@ -4681,6 +4746,11 @@ function buildReflectionRhythmOpening(signals = {}) {
     const address = addressContext.hasDisplayName ? addressContext.fullAddress : "พี่";
     replacements.address = addressContext.usesNeutralBody ? ` ${address}` : address;
   }
+  if (signals.frame?.perspective === "open") {
+    const date = signals.recordDate;
+    return dailyCopy(`สวัสดีค่ะ${replacements.address} ค่อย ๆ ดูบันทึกวันที่ ${date} กันนะคะ`,
+      `Here’s a quiet look at your entry for ${date}.`, `轻轻回顾一下 ${date} 的记录。`);
+  }
   if (signals.recordDate && !signals.current) {
     const date = signals.recordDate;
     return dailyCopy(`สวัสดีค่ะ${replacements.address} ลองดูบันทึกวันที่ ${date} กันนะคะ`,
@@ -5237,7 +5307,44 @@ function dailyCopy(th, en, zh) {
   return currentLanguage === "th" ? th : currentLanguage === "zh" ? zh : en;
 }
 
-function expressDailyObservation(item) {
+// Only the admitted plan is visible here. Never re-rank Auto or consult the form.
+function frameDailyReflection(plan, temporal) {
+  const perspective = temporal.scope === "historical" ? "dated"
+    : { morning: "soFar", daytime: "alongside", evening: "review", night: "open" }[temporal.period];
+  const pairedEnergy = plan.focus === "sleep_recovery" && plan.support[0]?.kind === "energy";
+  const protectedDetail = [...plan.primary, ...plan.support].some(item =>
+    item.uncertain || ["need", "mindNote", "practiceNote"].includes(item.kind));
+  let invitation = null;
+  if (plan.status === "supported" && plan.requested !== "auto" && !protectedDetail
+    && (perspective === "alongside" || perspective === "review")) {
+    if (plan.focus === "hydration" && plan.relation === "separateEntries") invitation = "separateDrink";
+    if (plan.relation === "restAndActivity") invitation = "rest";
+    if (plan.focus === "drinks_caffeine_sweetness" && plan.primary[0].caffeine && plan.primary[0].sweetness
+      && perspective === "alongside") invitation = "attributes";
+    if (plan.focus === "practice_context" && plan.primary[0].minutes && plan.primary[0].type !== "none"
+      && perspective === "review") invitation = "practice";
+  }
+  return { ...plan, frame: { temporal, perspective, pairedEnergy, invitation } };
+}
+
+function expressDailyInvitation({ invitation, perspective }) {
+  const review = perspective === "review";
+  switch (invitation) {
+    case "separateDrink": return review
+      ? dailyCopy("เมื่อมองย้อนดู สองรายการนี้มีอะไรที่สะดุดใจบ้างไหมคะ", "What stands out about those two entries?", "回看这两条记录，什么让你印象较深？")
+      : dailyCopy("ตอนนี้อยากมองรายการไหนเป็นพิเศษไหมคะ", "Which entry catches your attention now?", "现在你更留意哪一条记录？");
+    case "rest": return review
+      ? dailyCopy("เมื่อมองย้อนดู กิจกรรมเหล่านี้อยู่ในวันพักอย่างไรบ้างคะ", "How did those activities fit into a rest day?", "回头看，这些活动在休息日里是什么样的体验？")
+      : dailyCopy("คำว่าวันพักในบันทึกนี้มีความหมายอย่างไรบ้างคะ", "What does a rest day mean to you in this entry?", "在这条记录里，休息日对你意味着什么？");
+    case "attributes": return dailyCopy("ตอนนี้สนใจรายละเอียดไหนของเครื่องดื่มเป็นพิเศษไหมคะ", "Which drink detail interests you now?", "此刻你对饮品的哪个细节感兴趣？");
+    case "practice": return dailyCopy("เมื่อมองย้อนดูการภาวนา มีอะไรที่สังเกตเห็นบ้างไหมคะ", "Looking back on the practice, what, if anything, stood out?", "回顾这次练习，有什么是你留意到的吗？");
+    default: return "";
+  }
+}
+
+function expressDailyObservation(item, perspective) {
+  const soFar = perspective === "soFar";
+  const review = perspective === "review";
   const say = dailyCopy;
   const number = formatNumberForLocale;
   const quote = value => "“" + value + "”";
@@ -5250,11 +5357,16 @@ function expressDailyObservation(item) {
   switch (item.kind) {
     case "water": {
       const ml = number(item.ml);
+      if (soFar) return say(`จนถึงตอนนี้บันทึกน้ำไว้ ${ml} มล. ค่ะ`, `So far, you’ve logged ${ml} ml of water.`, `目前记录了 ${ml} 毫升水。`);
+      if (review) return say(`มองย้อนดูบันทึกน้ำ มีอยู่ ${ml} มล. ค่ะ`, `Looking back at the water record, the counter shows ${ml} ml.`, `回看饮水记录，计数为 ${ml} 毫升。`);
       return say(`บันทึกน้ำไว้ ${ml} มล. ค่ะ`, `You logged ${ml} ml of water.`, `记录了 ${ml} 毫升水。`);
     }
     case "hours": {
       const hours = number(item.hours);
-      return say(`บันทึกว่านอน ${hours} ชั่วโมงค่ะ`, `You logged ${hours} ${item.hours === 1 ? "hour" : "hours"} of sleep.`, `记录的睡眠时长是 ${hours} 小时。`);
+      const duration = hours + (item.hours === 1 ? " hour" : " hours");
+      if (soFar) return say(`ในบันทึกตอนนี้ มีเวลานอน ${hours} ชั่วโมงค่ะ`, `Your entry so far includes ${duration} of sleep.`, `目前记录的睡眠时长是 ${hours} 小时。`);
+      if (review) return say(`เมื่อย้อนดูบันทึกการนอน มีระยะเวลา ${hours} ชั่วโมงค่ะ`, `Looking back at the entry, you logged ${duration} of sleep.`, `回看记录，睡眠时长是 ${hours} 小时。`);
+      return say(`บันทึกว่านอน ${hours} ชั่วโมงค่ะ`, `You logged ${duration} of sleep.`, `记录的睡眠时长是 ${hours} 小时。`);
     }
     case "sleepChoice": {
       const label = quote(localizeStateValue("Sleep", item.category));
@@ -5262,7 +5374,9 @@ function expressDailyObservation(item) {
     }
     case "energy": {
       const label = quote(localizeStateValue("Energy", item.rating));
-      const parts = [say(`ระดับพลังงานที่เลือกไว้คือ ${label}`, `You rated your energy ${label}.`, `你给自己的精力选了${label}。`)];
+      const parts = [perspective === "alongside"
+        ? say(`เมื่อวางคู่กับการนอน ระดับพลังงานที่เลือกไว้คือ ${label}`, `Alongside that sleep entry, you rated your energy ${label}.`, `和这条睡眠记录放在一起看，你给精力选了${label}。`)
+        : say(`ระดับพลังงานที่เลือกไว้คือ ${label}`, `You rated your energy ${label}.`, `你给自己的精力选了${label}。`)];
       if (item.attributed.length) {
         const choices = joinListNaturally(item.attributed.map(key => option("energyCauses", key)));
         parts.push(say(`สิ่งที่เลือกไว้ว่าอาจเกี่ยวกับพลังงานคือ ${choices}`, `You listed ${choices} as possible context for your energy.`, `你选了${choices}作为精力的可能相关因素。`));
@@ -5275,6 +5389,8 @@ function expressDailyObservation(item) {
     }
     case "activities": {
       const labels = joinListNaturally(item.keys.map(key => option("activities", key)));
+      if (soFar) return say(`ในบันทึกกิจกรรมตอนนี้ มี ${labels} ค่ะ`, `Your activity entries so far include ${labels}.`, `目前的活动记录里有${labels}。`);
+      if (review) return say(`เมื่อมองย้อนดู มีบันทึกกิจกรรม ${labels} ค่ะ`, `Looking back at your activity record, you chose ${labels}.`, `回看活动记录，你选了${labels}。`);
       return say(`ในส่วนกิจกรรม มีบันทึก ${labels} ไว้ค่ะ`, `Your activity choices include ${labels}.`, `活动记录中有${labels}。`);
     }
     case "sweat": return sweat(item.value);
@@ -5301,6 +5417,8 @@ function expressDailyObservation(item) {
       if (item.sweetness) details.push(say("ความหวาน ", "sweetness ", "甜度") + option("sweetness", item.sweetness));
       if (!details.length) return say(`มีบันทึกเครื่องดื่ม ${name} ค่ะ`, `You logged ${name} as a drink.`, `饮品记录里有${name}。`);
       const labels = joinListNaturally(details);
+      if (soFar) return say(`ในบันทึกตอนนี้ ${name} ระบุ${labels} ค่ะ`, `So far, your ${name} entry lists ${labels}.`, `目前${name}这条记录标了${labels}。`);
+      if (review) return say(`ย้อนดูรายการ ${name} มีรายละเอียดคือ${labels} ค่ะ`, `Looking back at the ${name} entry, you marked ${labels}.`, `回看${name}这条记录，你标了${labels}。`);
       return say(`${name} ระบุ${labels} ค่ะ`, `The ${name} entry lists ${labels}.`, `${name}这条记录标了${labels}。`);
     }
     case "overallMind": {
@@ -5309,6 +5427,7 @@ function expressDailyObservation(item) {
     }
     case "feeling": {
       const label = option("mindNote.feeling", item.value);
+      if (soFar) return say(`ในบันทึกใจตอนนี้ เลือกความรู้สึกไว้ว่า ${label}`, `In your Mind Note so far, you’ve marked the feeling ${label}.`, `目前你在心情笔记里选的感受是${label}。`);
       return say(`ความรู้สึกในบันทึกใจคือ ${label}`, `For the feeling in your Mind Note, you chose ${label}.`, `心情笔记里的感受选了${label}。`);
     }
     case "need": {
@@ -5325,6 +5444,7 @@ function expressDailyObservation(item) {
       const name = item.type ? option("practiceTypes", item.type) : say("การภาวนา", "practice", "练习");
       if (item.type === "none") return say(`เลือกไว้ว่า ${name} ค่ะ`, `You selected ${name}.`, `你选了${name}。`);
       const time = item.minutes && minutes(item.minutes);
+      if (time && soFar) return say(`ในบันทึกตอนนี้ มี${name} ${time} ค่ะ`, `Your entry so far includes ${time} of ${name}.`, `目前记录了${name}，共 ${time}。`);
       if (time) return say(`บันทึก ${name} ไว้ ${time} ค่ะ`, `You recorded ${name} for ${time}.`, `你记录了${name}，共 ${time}。`);
       return say(`บันทึกการภาวนาแบบ ${name} ไว้ค่ะ`, `You recorded ${name} as your practice.`, `练习方式选了${name}。`);
     }
@@ -5333,17 +5453,30 @@ function expressDailyObservation(item) {
 
 function expressDailyPlan(plan) {
   const say = dailyCopy;
+  const { perspective, pairedEnergy } = plan.frame;
   const parts = [getRootAwareReflectionOpening(plan.requested)];
   if (!plan.focus && !plan.current) return say("บันทึกนี้ยังมีข้อมูลไม่พอที่จะสะท้อนค่ะ",
     "There’s little here for an automatic reading.", "这条记录中可供自动回顾的信息还很少。");
+  if (!plan.focus && perspective === "open") {
+    const topic = {
+      previousLoad: dailyCopy("กิจกรรม", "activity", "活动"),
+      previousSleep: dailyCopy("การนอน", "sleep", "睡眠"),
+      previousWater: dailyCopy("น้ำ", "water", "饮水"),
+      previousMind: dailyCopy("ใจ", "mind", "心情"),
+      previousDrink: dailyCopy("เครื่องดื่ม", "drink", "饮品")
+    }[plan.earlier];
+    return dailyCopy("บันทึกนี้ยังมีข้อมูลไม่มากค่ะ", "There’s little recorded here.", "这条记录的内容还很少。")
+      + (plan.earlier ? dailyCopy(` บันทึก${topic || ""}ก่อนหน้าเป็นเพียงบริบทค่ะ`,
+        ` Earlier ${topic ? topic + " " : ""}entries offer context.`, `之前的${topic || ""}记录仅供参考。`) : "");
+  }
   if (!plan.focus) return t("lowDataReflection." + (plan.earlier || "noData"));
   if (plan.status !== "supported") {
     if (plan.status === "conflict") parts.push(say("ข้อมูลในส่วนนี้ไม่ตรงกันค่ะ", "These entries disagree.", "这部分记录不一致。"));
     parts.push(t("reflectionRootHintThin"));
   } else {
-    parts.push(...plan.primary.map(expressDailyObservation));
+    parts.push(...plan.primary.map((item, index) => expressDailyObservation(item, index === 0 ? perspective : null)));
     // Keep the sleep–energy qualifier next to that pair, before a secondary activity.
-    if (plan.support.length) parts.push(expressDailyObservation(plan.support[0]));
+    if (plan.support.length) parts.push(expressDailyObservation(plan.support[0], pairedEnergy ? perspective : null));
     if (plan.relation === "twoPerspectives") {
       parts.push(say("ภาพรวมของใจกับความรู้สึกในบันทึกใจเป็นคนละมุมกันได้ค่ะ",
         "Your overall mood and the feeling in your note can each have their place.",
@@ -5356,7 +5489,7 @@ function expressDailyPlan(plan) {
     if (plan.relation === "restAndActivity") {
       parts.push(say("วันพักก็มีพื้นที่ให้กิจกรรมที่บันทึกไว้ได้ค่ะ", "A rest day can still include the activities you recorded.", "休息日也可以有这些活动。"));
     }
-    parts.push(...plan.support.slice(1).map(expressDailyObservation));
+    parts.push(...plan.support.slice(1).map(item => expressDailyObservation(item)));
     const limits = {
       mindOwnership: say("ความหมายของบันทึกนี้ยังเป็นของพี่เองค่ะ", "What this means is yours to say.", "这份记录的意义由你自己来理解。"),
       practiceOwnership: say("ความหมายของการภาวนายังเป็นของพี่เองค่ะ", "The meaning of this practice remains yours.", "练习的意义仍然属于你。"),
@@ -5364,7 +5497,14 @@ function expressDailyPlan(plan) {
       durationOnly: say("เวลาที่บันทึกไว้บอกเพียงระยะเวลาที่ภาวนาค่ะ", "The minutes describe only how long you practiced.", "分钟数只说明练习的时长。"),
       noWaterTarget: say("ระดับเหงื่อเพียงอย่างเดียวบอกไม่ได้ว่าต้องดื่มน้ำเท่าไรค่ะ", "That sweat rating alone can’t tell us how much water you need.", "仅凭出汗量的选择无法判断你需要喝多少水。")
     };
-    parts.push(...plan.boundaries.map(key => limits[key]));
+    if (perspective === "review") {
+      limits.mindOwnership = say("เมื่อย้อนดูบันทึกใจ ความหมายยังเป็นของพี่เองค่ะ", "Looking back on this entry, only you can say what it meant to you.", "回看这条心情记录，只有你能说出它对你的意义。");
+    }
+    if (perspective === "open") {
+      limits.mindOwnership = say("ความหมายยังเป็นของพี่เอง จะเว้นไว้ก่อนก็ได้ค่ะ", "Its meaning is yours to leave open.", "意义由你来决定，也可以先留白。");
+      limits.practiceOwnership = say("ความหมายของการภาวนายังเป็นของพี่ ไม่ต้องรีบสรุปค่ะ", "The practice is yours to interpret, with no need for a conclusion.", "练习的意义由你来理解，不必急着下结论。");
+    }
+    parts.push(...plan.boundaries.map(key => limits[key]), expressDailyInvitation(plan.frame));
   }
   return parts.filter(Boolean).join("\n\n");
 }
@@ -5491,7 +5631,12 @@ function startTodayStateOrbRefresh() {
   stateOrbIntervalId = setInterval(() => {
     updateTodayStateOrb();
     if (currentView === "overview" && localCalendarDate() !== periodDate) refreshPeriod();
-    if (currentView === "reflection" && localCalendarDate() !== todayIso) refreshRecordingDate();
+    if (currentView === "reflection" && !document.hidden) {
+      const now = new Date();
+      const currentIso = localCalendarDate(now);
+      if (currentIso !== todayIso) refreshRecordingDate({ currentIso });
+      else if (appState.date === currentIso) updateReflectionInvitation(reflectionTemporalContext(appState.date, now));
+    }
   }, 60 * 1000);
 }
 
@@ -5860,12 +6005,27 @@ function setRecordingDate(date, { explicit = true, preserveDraft = true } = {}) 
   recordingDateFollowsToday = !explicit;
   recordingDateDecisionPending = false;
   renderDate();
+  updateReflectionInvitation();
   refreshYesterdaySurface();
   return true;
 }
 
-function refreshRecordingDate({ beforeSave = false, editingMeal = false } = {}) {
-  const currentIso = localCalendarDate();
+function reconcileRecordingGesture(event = {}) {
+  const orb = event.target === document.querySelector("#generateReflection");
+  if (!event.repeat) {
+    reflectionGesture = orb && (event.type === "pointerdown" || ["Enter", " "].includes(event.key))
+      ? { date: appState.date, root: selectedReflectionRoot } : null;
+  }
+  refreshRecordingDate();
+}
+
+function refreshRecordingDate({ beforeSave = false, editingMeal = false, currentIso = localCalendarDate() } = {}) {
+  if (!isValidRecordingDate(currentIso)) {
+    updateReflectionInvitation();
+    return false;
+  }
+  // A clock correction can return a retained draft to Today without a Save.
+  if (recordingDateFollowsToday && appState.date === currentIso) recordingDateDecisionPending = false;
   if (currentIso !== todayIso) {
     if (currentView === "reflection") window.MHBYesterdaySurface?.clear(document.querySelector("#yesterdayContext"));
     const priorToday = todayIso;
@@ -5873,18 +6033,28 @@ function refreshRecordingDate({ beforeSave = false, editingMeal = false } = {}) 
     todayInputStep = 1;
     todayInputStepResetAfterSave = true;
     activeTodaySignal = "hydration";
-    if (recordingDateFollowsToday && (appState.date === priorToday || recordingDateDecisionPending)) {
+    if (recordingDateFollowsToday && appState.date !== currentIso && (appState.date === priorToday || recordingDateDecisionPending)) {
       if (hasUnsavedRecordingDraft()) recordingDateDecisionPending = true;
       else {
-        if (!setRecordingDate(currentIso, { explicit: false, preserveDraft: false })) return false;
+        if (!setRecordingDate(currentIso, { explicit: false, preserveDraft: false })) {
+          updateReflectionInvitation();
+          return false;
+        }
         syncUI();
       }
-    } else recordingDateFollowsToday = false;
+    } else if (appState.date !== currentIso) recordingDateFollowsToday = false;
+    updateReflectionInvitation();
     refreshYesterdaySurface();
   }
-  if (recordingDateFollowsToday && appState.date !== todayIso && !hasUnsavedRecordingDraft()) {
-    if (!setRecordingDate(todayIso, { explicit: false, preserveDraft: false })) return false;
-    syncUI();
+  if (recordingDateFollowsToday && appState.date !== todayIso) {
+    if (!hasUnsavedRecordingDraft()) {
+      if (!setRecordingDate(todayIso, { explicit: false, preserveDraft: false })) return false;
+      syncUI();
+    } else if (beforeSave && !recordingDateDecisionPending) {
+      // An earlier clean transition failed and the form was subsequently edited.
+      // Keep generation paused until the existing Save decision resolves ownership.
+      recordingDateDecisionPending = true;
+    }
   }
   if (beforeSave && (editingMeal || mealComposerUI?.getDraft?.().mealId)) {
     recordingDateFollowsToday = false;
@@ -7344,11 +7514,44 @@ function updateReflectionStatus() {
     previewStatus.textContent = boundRoot ? `${status} · ${getReflectionRootLabel(boundRoot, currentLanguage)}` : status;
   }
   if (generateButton) {
-    generateButton.disabled = isGeneratingReflection;
-    generateButton.setAttribute("aria-disabled", String(isGeneratingReflection));
     generateButton.classList.toggle("is-hidden", hasReflection && !previousReading && !isGeneratingReflection);
-    generateButton.textContent = t("reflectToday");
+    if (isGeneratingReflection) {
+      generateButton.disabled = true;
+      generateButton.setAttribute("aria-disabled", "true");
+    } else updateReflectionInvitation();
   }
+}
+
+// The available invitation is independent of the signed reading and its provenance.
+function updateReflectionInvitation(context = reflectionTemporalContext(appState.date), retained) {
+  const button = document.querySelector("#generateReflection");
+  if (!button || isGeneratingReflection) return;
+  const ready = reflectionOwnerReady(context, retained ?? retainedReflectionDraft());
+  const current = context.scope === "current" && ready;
+  const date = isValidRecordingDate(context.selectedDate) ? context.selectedDate : "";
+  const label = ready ? context.period || "historical" : "paused";
+  const issue = ready ? "" : t(context.scope === "future" ? "dailyOrb.future" : "dailyOrb.unavailable");
+  const caption = document.querySelector("#reflectionDateContext");
+  const setText = (node, value) => {
+    if (node && node.textContent !== value) node.textContent = value;
+  };
+  setText(document.querySelector("#saveDailyLog"), t(current ? "saveDailyLog" : "dailyOrb.save"));
+  setText(document.querySelector("#reflectionRootPreviewCopy"), !current && ["auto", "hydration", "load_activity"].includes(selectedReflectionRoot)
+    ? t("dailyOrb.datedHelp") : getReflectionRootPreviewCopy(selectedReflectionRoot));
+  if (caption) {
+    const hide = current && (context.period !== "night" || button.classList.contains?.("is-hidden"));
+    if (caption.hidden !== hide) caption.hidden = hide;
+    setText(caption, [date, issue].filter(Boolean).join(" · "));
+  }
+  if (button.classList.contains?.("is-hidden")) return;
+  const disabled = !ready;
+  if (button.disabled !== disabled) {
+    button.disabled = disabled;
+    button.setAttribute("aria-disabled", String(disabled));
+  }
+  setText(button, t("dailyOrb." + label));
+  const root = getReflectionRootLabel(selectedReflectionRoot, currentLanguage);
+  setText(document.querySelector("#reflectionRequestDescription"), issue || t("dailyOrb.description", { root, date }));
 }
 
 function renderReflectionPreviewText(element, text) {
@@ -8441,7 +8644,7 @@ function getLoadFeedback() {
   return t("loadLightWithNote");
 }
 
-function buildSignals({ forReflection = false } = {}) {
+function buildSignals({ forReflection = false, temporal } = {}) {
   const loadScore = calculateLoadScore();
   const drinkScores = getDrinkScores();
   const sleepDetail = getSleepDetailSignal();
@@ -8456,7 +8659,7 @@ function buildSignals({ forReflection = false } = {}) {
     mindNote: getMindNoteSignal(),
     dailyLogGap: getDailyLogGapContext(appState.date)
   };
-  if (forReflection) admitReflectionEvidence(signals);
+  if (forReflection) admitReflectionEvidence(signals, temporal);
   const previous = getPreviousLogContext(appState.date);
   // Multiple rows for one date cannot establish an independent recurrence
   // or a unique total. Keep the existing window without pulling older rows in.
@@ -8465,11 +8668,11 @@ function buildSignals({ forReflection = false } = {}) {
   return signals;
 }
 
-function admitReflectionEvidence(signals) {
+function admitReflectionEvidence(signals, temporal) {
   const { hydration, sleepDetail, energySleep, drinkLoad, runDetail } = signals;
   const water = Number(hydration.waterMl);
   signals.recordDate = appState.date;
-  signals.current = appState.date === todayIso;
+  signals.current = temporal ? temporal.scope === "current" : appState.date === todayIso;
   signals.limits = {};
   // Match the v1 dependency decision even when malformed inputs are withheld.
   signals.allowPracticeInMind = mindAllowsPractice({
@@ -9090,11 +9293,27 @@ function getMindNoteReminder() {
 }
 
 function generateReflectionWithPulse() {
+  const gesture = reflectionGesture;
+  reflectionGesture = null;
   if (isGeneratingReflection) return;
 
+  const temporal = reflectionTemporalContext(appState.date);
+  if (temporal.scope === "unavailable" || !refreshRecordingDate({ currentIso: temporal.localDate })
+    || (gesture && (gesture.date !== appState.date || gesture.root !== selectedReflectionRoot))) {
+    updateReflectionStatus();
+    return;
+  }
+  const retained = retainedReflectionDraft();
+  if (!reflectionOwnerReady(temporal, retained)) {
+    updateReflectionStatus();
+    return;
+  }
   const root = getReflectionRootMetadata();
   const source = dailyReflectionSource(root.root);
-  const text = ensureReflectionSignature(buildReflection());
+  if (source.date !== temporal.selectedDate) return;
+  updateReflectionInvitation(temporal, retained);
+  const transferFocus = document.activeElement === document.querySelector("#generateReflection");
+  const text = ensureReflectionSignature(buildReflection(temporal));
   const reading = freezeReflection({
     version: 1, kind: "generated", root, language: currentLanguage, source, text, display: text
   });
@@ -9105,7 +9324,9 @@ function generateReflectionWithPulse() {
   reflectionGenerationTimerId = setTimeout(() => {
     if (pendingReflection !== reading) return;
     cancelPendingReflection();
-    if (selectedReflectionRoot !== root.root || reflectionSourceChanged(undefined, undefined, reading)) {
+    if (selectedReflectionRoot !== root.root || appState.date !== temporal.selectedDate
+      || (retained && readRecordingDraft(temporal.selectedDate).rawValue !== retained.rawValue)
+      || reflectionSourceChanged(undefined, undefined, reading)) {
       updateReflectionPreview();
       return;
     }
@@ -9113,6 +9334,9 @@ function generateReflectionWithPulse() {
     appState.reflectionProvenance = reading;
     resolveMealReflectionContextAfterGeneration();
     updateReflectionPreview();
+    if (transferFocus && currentView === "reflection" && document.activeElement === document.body) {
+      document.querySelector("#reflectionPreviewStatus")?.focus({ preventScroll: true });
+    }
     persistCurrentFormDraft();
   }, getReflectionGenerationDelay());
 }
@@ -9152,11 +9376,12 @@ function getReflectionGenerationDelay() {
   return prefersReducedMotion ? 120 : REFLECTION_GENERATION_DELAY_MS;
 }
 
-function buildReflection() {
-  const signals = buildSignals({ forReflection: true });
-  const plan = planDailyReflection(selectedReflectionRoot, signals);
+function buildReflection(temporal = reflectionTemporalContext(appState.date)) {
+  if (temporal.selectedDate !== appState.date || !["current", "historical"].includes(temporal.scope)) return "";
+  const signals = buildSignals({ forReflection: true, temporal });
+  const plan = frameDailyReflection(planDailyReflection(selectedReflectionRoot, signals), temporal);
   const reflection = expressDailyPlan(plan);
-  return personalizeReflectionOutput(applyReflectionRhythmOpening(reflection, signals),
+  return personalizeReflectionOutput(applyReflectionRhythmOpening(reflection, { ...signals, frame: plan.frame }),
     { root: plan.requested, rhythmApplied: true, current: plan.current });
 }
 

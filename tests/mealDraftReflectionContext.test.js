@@ -104,7 +104,7 @@ const script = read("script.js");
 const html = read("index.html");
 const uiSource = read("js/mealCompositionUI.js");
 const rootConfig = read("js/config/reflectionRootMatrix.js");
-const buildSignalsBlock = script.match(/function buildSignals\(\) \{[\s\S]*?\n\}/)?.[0] || "";
+const buildSignalsBlock = script.match(/function buildSignals\(.*\) \{[\s\S]*?\n\}/)[0];
 const buildDailyLogRowBlock = script.match(/function buildDailyLogRow\([^]*?\n\}/)?.[0] || "";
 
 assert.doesNotMatch(helperSource, /localStorage|sessionStorage|Daily_Log|Reflection_Text|setItem\(/, "bridge helper introduces no persistence");
@@ -121,7 +121,7 @@ assert.match(html, /id="mealReflectionContextCue"[^>]*hidden/);
 assert.doesNotMatch(buildSignalsBlock, /meal|snapshot|Meal/i, "main signal graph remains meal-free");
 assert.doesNotMatch(buildDailyLogRowBlock, /mealDraftReflection|mealReflectionContext|snapshot/i, "Daily Log row remains bridge-free");
 assert.doesNotMatch(rootConfig, /meal_draft|meal_context|meal_composition/i, "no Meal Reflection Root is added");
-assert.doesNotMatch(script.match(/function buildReflection\(\)[^]*?\n\}/)?.[0] || "", /mealDraftReflection|mealReflectionContext|snapshot/i, "main generator remains bridge-free");
+assert.doesNotMatch(script.match(/function buildReflection\(.*\)[^]*?\n\}/)[0], /mealDraftReflection|mealReflectionContext|snapshot/i, "main generator remains bridge-free");
 
 for (const language of ["th", "en", "zh"]) {
   assert.ok(mealUI.TEXT[language].reflectMealDraft);

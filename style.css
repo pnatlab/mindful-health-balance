@@ -8879,7 +8879,8 @@ body[data-theme="dark"] #yesterdayContext { background: var(--reminder-bg); }
 .reflection-focus-help p { margin: 6px 0; line-height: 1.55; }
 .reflection-card .reflection-preview { margin: 6px 0 0; padding: 22px 8px; min-height: 0; border: 0; background: none; }
 .reflection-card .reflection-preview.is-reflection-empty, .reflection-card .reflection-preview.is-reflection-generating { padding: 28px 10px; }
-.reflection-card #generateReflection { display: inline-grid; width: clamp(155px, 43vw, 210px); max-width: 100%; min-height: 0; aspect-ratio: 1; padding: 20px; place-items: center; font-size: 1.05rem; border: 1px solid rgba(115, 160, 210, .36); color: #152a50; text-shadow: 0 1px 1px #ffffff80; box-shadow: 0 14px 38px rgba(111, 167, 232, .23), 0 0 0 9px rgba(111, 167, 232, .10); }
+#reflectionDateContext { order: 2; text-align: center; margin: 0 0 1rem; }
+.reflection-card #generateReflection { text-wrap: balance; display: inline-grid; width: clamp(155px, 43vw, 210px); max-width: 100%; min-height: 0; aspect-ratio: 1; padding: 20px; place-items: center; font-size: 1.05rem; border: 1px solid rgba(115, 160, 210, .36); color: #152a50; text-shadow: 0 1px 1px #ffffff80; box-shadow: 0 14px 38px rgba(111, 167, 232, .23), 0 0 0 9px rgba(111, 167, 232, .10); }
 .reflection-card .reflection-preview.has-reflection { padding: 12px 0; }
 .reflection-card .reflection-preview-status { margin-bottom: 6px; }
 .reflection-card .reflection-preview-text { padding: 0; }

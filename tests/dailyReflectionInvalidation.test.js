@@ -20,7 +20,7 @@ function setup(options = {}) {
   run(`bindEvents();
     let fullCalls = 0, displayCalls = 0;
     const full = buildReflection, display = buildReflectionDisplay;
-    buildReflection = () => { fullCalls++; return full(); };
+    buildReflection = (...args) => { fullCalls++; return full(...args); };
     buildReflectionDisplay = () => { displayCalls++; return display(); };
     if (!getGeneratedPreview()?.root) setSelectedReflectionRoot("hydration");`);
   const hidden = new Set();
@@ -49,7 +49,7 @@ test('sparse-day continuity preserves the earlier topic without inferring a curr
   for (const language of ["th", "en", "zh"]) {
     for (const [fields, cue] of cues) {
       const history = [{ Date: "2026-10-27", ...fields }];
-      const app = setup({ language, daily: JSON.stringify(history) });
+      const app = setup({ language, daily: JSON.stringify(history), now: date + 'T12:00' });
       app.run('setSelectedReflectionRoot("auto")');
       assert.equal(app.run("getPreviousLogContinuityCue(buildSignals().continuity.rows).key"), cue);
       app.generate();
@@ -105,7 +105,7 @@ test('only the Orb composes once per request, with a frozen display until a chan
     app.render();
     assert.equal(app.preview(), '');
     assert.equal(app.text(), '');
-    assert.equal(node('#generateReflection').textContent, run('t("reflectToday")'));
+    assert.equal(node('#generateReflection').textContent, run('t("dailyOrb." + reflectionTemporalContext(appState.date).period)'));
     assert.equal(run('selectedReflectionRoot'), 'hydration');
     assert.equal(run('fullCalls + displayCalls'), 1);
     assert.equal(app.daily()[0].Water_ml, 750);
@@ -316,7 +316,7 @@ test('generated provenance survives reload and a changed save clears only the cu
   restored.render();
   assert.equal(restored.text(), '');
   assert.equal(restored.preview(), '');
-  assert.equal(restored.node('#generateReflection').textContent, 'Reflect');
+  assert.equal(restored.node('#generateReflection').textContent, restored.run('t("dailyOrb." + reflectionTemporalContext(appState.date).period)'));
   assert.equal(restored.draft().reflectionProvenance, undefined);
   assert.equal(restored.reload().text(), '');
   assert.equal(restored.daily()[1].Water_ml, 750);
@@ -986,4 +986,241 @@ test('R2-B changing Auto attention needs an explicit new generation and leaves o
   }
   assert.equal(sheets.Reflections.rows[0].Reflection_Text, reopened.text());
   assert.equal(reopened.draft().reflectionProvenance.focus, undefined);
+});
+
+test('R3-B direct activation after midnight reconciles the retained draft before composing', () => {
+  const app = setup({ daily: '[]', confirm: () => false });
+  app.run('appState.waterMl = 500');
+  app.setNow('2026-11-02T00:30:00');
+  app.generate();
+  assert.match(app.text(), /2026-11-01/);
+  assert.doesNotMatch(app.text(), /today/i);
+  assert.match(app.text(), /500 ml/);
+  assert.equal(app.run('recordingDateDecisionPending'), true);
+  assert.equal(app.confirmations.length, 0);
+  assert.deepEqual(app.daily(), []);
+  app.press('saveDailyLog');
+  assert.equal(app.confirmations.length, 1);
+  assert.equal(app.daily()[0].Date, date);
+  assert.equal(app.daily()[0].Reflection_Text, app.text());
+});
+
+test('R3-B reversing a clock jump retires only the obsolete rollover decision', () => {
+  const app = setup({ daily: '[]', confirm: () => false });
+  app.run('appState.waterMl = 500');
+  app.setNow('2026-11-02T00:30:00');
+  app.run('refreshRecordingDate()');
+  assert.equal(app.run('recordingDateDecisionPending'), true);
+  app.setNow('2026-11-01T23:30:00');
+  app.run('refreshRecordingDate(); prepareRecordingDateForSave()');
+  assert.deepEqual(app.confirmations, []);
+  assert.equal(app.run('recordingDateDecisionPending'), false);
+  assert.equal(app.run('recordingDateFollowsToday'), true);
+  assert.equal(app.run('appState.waterMl'), 500);
+  assert.deepEqual(app.writes, []);
+});
+
+test('R3-B clean rollover cannot redirect direct, pointer or keyboard requests to the next form', () => {
+  for (const type of ['direct', 'pointerdown', 'keydown']) {
+    const app = setup({ daily: '[]' });
+    app.render();
+    app.setNow('2026-11-02T00:30:00');
+    if (type !== 'direct') {
+      app.context.gesture = { type, key: 'Enter', target: app.node('#generateReflection') };
+      app.run('reconcileRecordingGesture(gesture)');
+    }
+    app.press('generateReflection');
+    assert.equal(app.run('appState.date'), '2026-11-02');
+    assert.equal(app.run('isGeneratingReflection || fullCalls > 0'), false);
+    assert.deepEqual(app.writes, []);
+    app.generate();
+    assert.match(app.text(), /2026-11-02/);
+    assert.equal(app.run('appState.reflectionProvenance.source.date'), '2026-11-02');
+  }
+});
+
+test('R3-B unavailable, ambiguous and future owners pause without losing a previous reading', () => {
+  for (const problem of ['unreadable', 'mismatched', 'future', 'invalidClock', 'invalidOwner']) {
+    const app = setup({ daily: '[]' });
+    app.run('appState.waterMl = 500');
+    app.generate();
+    const original = app.text();
+    select(app, 'sleep_recovery');
+    app.writes.length = 0;
+    app.setNow(problem === 'future' ? '2026-10-31T23:30' : problem === 'invalidClock' ? 'bad' : '2026-11-02T00:30');
+    if (problem === 'mismatched') app.values.set(draftKey, JSON.stringify({date:'2026-11-02'}));
+    if (problem === 'unreadable') app.failures.read = draftKey;
+    if (problem === 'invalidOwner') app.run('appState.date = "2026-02-30"');
+    app.press('generateReflection');
+    assert.equal(app.run('isGeneratingReflection'), false, problem);
+    assert.equal(app.text(), original);
+    assert.equal(app.run('fullCalls'), 1);
+    assert.deepEqual(app.writes, []);
+    assert.deepEqual(app.confirmations, []);
+    assert.equal(app.node('#generateReflection').disabled, true, problem);
+  }
+});
+
+test('R3-B failed clean transition and a peer replacement of a retained draft stop publication', () => {
+  const clean = setup({ daily: '[]' });
+  clean.setNow('2026-11-02T00:30');
+  clean.failures.read = 'mindfulHealthBalance:2026-11-02';
+  clean.press('generateReflection');
+  assert.equal(clean.run('appState.date'), date);
+  assert.equal(clean.run('isGeneratingReflection'), false);
+  assert.deepEqual(clean.writes, []);
+  clean.run('appState.waterMl=250');
+  clean.press('generateReflection');
+  assert.equal(clean.run('isGeneratingReflection'), false);
+  assert.equal(clean.node('#generateReflection').disabled, true);
+  assert.equal(clean.run('appState.waterMl'), 250);
+  const dirty = setup({ daily:'[]' });
+  dirty.run('appState.waterMl=500; persistCurrentFormDraft()');
+  dirty.setNow('2026-11-02T00:30');
+  dirty.press('generateReflection');
+  const replacement = JSON.stringify({ date, waterMl:250 });
+  dirty.values.set(draftKey, replacement);
+  dirty.finish();
+  assert.equal(dirty.text(), '');
+  assert.equal(dirty.values.get(draftKey), replacement);
+});
+
+test('R3-B activation wins over stale invitation, pulse, subsequent periods, profile, locale and save', async () => {
+  const app = setup({ daily: '[]', now: date + 'T11:59:59' });
+  app.run('appState.waterMl=500; appState.drinkProfiles=[{type:"black_coffee"}]');
+  app.render();
+  const button = app.node('#generateReflection');
+  assert.equal(button.textContent,'Reflect so far');
+  app.setNow(date + 'T12:00:00');
+  app.press('generateReflection');
+  const pending = app.run('pendingReflection.text');
+  assert.match(pending, /Which entry catches your attention now/);
+  assert.equal(button.textContent,'Check in today');
+  app.setNow(date + 'T17:00:00');
+  app.run('updateReflectionInvitation()');
+  assert.equal(button.textContent,'Check in today');
+  app.finish();
+  app.render();
+  assert.equal(app.preview(), pending);
+  const bound = app.draft().reflectionProvenance;
+  assert.deepEqual(Object.keys(bound).sort(), ['display','kind','language','root','source','text','version']);
+  assert.equal(button.classList.contains('is-hidden'), true);
+  app.writes.length = 0;
+  app.setNow(date + 'T21:00:00');
+  app.values.set('mhb_user_intention_profile_v1', JSON.stringify({schemaVersion:'1.0',displayName:'Synthetic',preferredTone:'gentle'}));
+  app.run('currentLanguage="zh"; refreshRecordingDate(); updateReflectionInvitation()');
+  select(app, 'sleep_recovery');
+  assert.equal(button.textContent,'轻轻回顾');
+  assert.ok(app.node('#reflectionPreviewStatus').textContent.includes('饮水'));
+  assert.deepEqual(app.writes, []);
+  assert.equal(app.text(), pending);
+  app.failures.write = 'mindfulHealthDailyLog';
+  app.press('saveDailyLog');
+  assert.deepEqual(app.daily(), []);
+  assert.equal(app.text(), pending);
+  app.failures.write = null;
+  app.press('saveDailyLog');
+  const sheets = await exportSheets(app);
+  for (const row of [app.daily()[0], sheets.Daily_Log.rows[0], sheets.Reflections.rows[0]]) {
+    assert.equal(row.Reflection_Root, 'hydration');
+    assert.equal(row.Reflection_Root_Declaration, bound.root.declaration);
+    assert.doesNotMatch(Object.keys(row).join(' '), /observation.time|timezone|reflection.period/i);
+  }
+  assert.equal(sheets.Reflections.rows[0].Reflection_Text, pending);
+  assert.equal(app.daily()[0].Reflection_Text, pending);
+  assert.deepEqual(app.reload().draft().reflectionProvenance, bound);
+});
+
+test('R3-B midnight in the pulse keeps the original request and both Save choices intact', () => {
+  for (const move of [true, false]) {
+    const app = setup({ daily:'[]', now:date+'T23:59:59', confirm: () => move });
+    app.run('appState.waterMl=500');
+    app.press('generateReflection');
+    const original = app.run('pendingReflection.text');
+    app.setNow('2026-11-02T00:30');
+    app.run('refreshRecordingDate(); updateReflectionInvitation()');
+    app.finish();
+    assert.equal(app.text(), original);
+    assert.match(original, /quiet look.*2026-11-01/);
+    assert.deepEqual(app.daily(), []);
+    app.press('saveDailyLog');
+    assert.equal(app.confirmations.length, 1);
+    assert.equal(app.draft().generatedReflection, original);
+    if (move) {
+      assert.equal(app.run('appState.date'),'2026-11-02');
+      assert.equal(app.text(), '');
+      assert.deepEqual(app.daily(), []);
+    } else {
+      assert.equal(app.daily()[0].Date,date);
+      assert.equal(app.daily()[0].Reflection_Text,original);
+    }
+  }
+});
+
+test('R3-B December 31 synthetic Auto readings retain facts, focus, provenance and date', () => {
+  const owner = '2026-12-31';
+  const next = '2027-01-01';
+  for (const [date, day, time, expected] of [
+    [owner,owner,'09:30',/so far/], [owner,owner,'14:30',/Alongside/],
+    [owner,owner,'19:19',/Looking back/], [owner,owner,'23:30',/quiet look.*2026-12-31/],
+    [owner,next,'00:30',/Let’s look.*2026-12-31/], [next,next,'00:30',/quiet look.*2027-01-01/],
+    [owner,'2027-05-10','19:19',/Let’s look.*2026-12-31/]
+  ]) {
+    const app = setup({daily:'[]',now:date+'T09:30'});
+    select(app,'auto');
+    app.run('Object.assign(appState, { waterMl:2000, sleepHours:4.5, energyCauses:["unknown"], activities:["lightCodingAiAssist","rest"], drinkProfiles:[{type:"black_coffee",caffeine:"medium",sweetness:"none"}] }); appState.selectedState.energy="ดี"');
+    if (day === '2027-05-10') app.run('setRecordingDate(appState.date)');
+    app.setNow(day+'T'+time);
+    app.generate();
+    const reading = app.text();
+    assert.equal(app.preview(),reading);
+    assert.match(reading,expected);
+    for (const fact of ['4.5 hours','Good','Not sure yet','Light coding','Rest day']) assert.ok(reading.includes(fact));
+    assert.doesNotMatch(reading,/coffee|2,000|foundation|nervous|[?]/i);
+    assert.equal(app.run('planDailyReflection("auto",buildSignals({forReflection:true})).focus'),'sleep_recovery');
+    assert.equal(app.run('appState.reflectionProvenance.root.root'),'auto');
+    assert.equal(app.run('appState.reflectionProvenance.source.date'),date);
+  }
+});
+
+test('R3-B minute and resume updates change only the available invitation and leave pending GYC suppressed', () => {
+  const app = setup({ now:date+'T04:59', daily:'[]' });
+  let tick, gyc;
+  app.context.setInterval = (callback, delay) => { assert.equal(delay,60000); tick = callback; return 1; };
+  app.context.window.MHBYesterdaySurface = { clear() {}, refresh(_panel, options) { gyc = options; } };
+  app.run('appState.waterMl=500; setActiveView("reflection"); startTodayStateOrbRefresh()');
+  const button = app.node('#generateReflection');
+  assert.equal(button.textContent, 'Reflect gently');
+  for (const [time,label] of [['05:00','Reflect so far'], ['12:00','Check in today'], ['17:00','Look back on today'], ['21:00','Reflect gently']]) {
+    app.setNow(date+'T'+time);
+    tick();
+    assert.equal(button.textContent, label);
+  }
+  app.setNow('2026-11-02T00:30');
+  tick();
+  assert.equal(button.textContent, 'Reflect on this date');
+  assert.equal(gyc.rolloverPending, true);
+  assert.equal(gyc.selectedDate, date);
+  app.failures.read = draftKey;
+  app.run('updateReflectionInvitation()');
+  assert.equal(button.disabled,true);
+  app.failures.read = null;
+  app.run('refreshRecordingDate(); updateReflectionInvitation()');
+  assert.equal(button.disabled,false);
+  assert.equal(app.run('fullCalls'),0);
+  assert.deepEqual(app.writes,[]);
+  app.generate();
+  assert.equal(gyc.rolloverPending,true);
+  assert.equal(app.run('recordingDateDecisionPending'),true);
+});
+
+test('R3-B sparse Night Auto keeps earlier topics without requests for more logging', () => {
+  for (const language of ['th','en','zh']) {
+    const app = setup({ language, now:date+'T23:30', daily:JSON.stringify([{Date:'2026-10-31', Water_ml:750}]) });
+    select(app,'auto');
+    app.generate();
+    assert.match(app.text(), /water|น้ำ|饮水/);
+    assert.doesNotMatch(app.text(), /750|add one|ลองเติม|ถ้าอยากเติม|写下/i);
+    assert.ok(app.text().includes(date));
+  }
 });

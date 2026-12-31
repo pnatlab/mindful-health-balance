@@ -91,8 +91,8 @@ const script = read("script.js");
 const html = read("index.html");
 const helper = read("js/mealDraftReflectionContext.js");
 const styles = read("style.css");
-const buildSignalsBlock = script.match(/function buildSignals\(\) \{[\s\S]*?\n\}/)?.[0] || "";
-const buildReflectionBlock = script.match(/function buildReflection\(\)[^]*?\n\}/)?.[0] || "";
+const buildSignalsBlock = script.match(/function buildSignals\(.*\) \{[\s\S]*?\n\}/)[0];
+const buildReflectionBlock = script.match(/function buildReflection\(.*\)[^]*?\n\}/)[0];
 const buildDailyLogRowBlock = script.match(/function buildDailyLogRow\([^]*?\n\}/)?.[0] || "";
 
 assert.match(script, /buildSavedMealReflectionContext/);

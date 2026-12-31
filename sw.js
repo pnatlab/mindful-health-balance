@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "mhb-app-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v0.1.28`;
+const CACHE_NAME = `${CACHE_PREFIX}v0.1.29`;
 const SHELL_ASSETS = [
   "./",
   "./index.html",

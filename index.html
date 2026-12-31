@@ -751,16 +751,18 @@
             <p id="reflectionRootBoundary"></p>
           </details>
         </div>
-        <div class="reflection-preview" id="reflectionPreview" aria-live="polite">
-          <div class="reflection-generation-state is-hidden" id="reflectionGenerationState" aria-hidden="true">
-            <span data-i18n="reflectionGenerating">กำลังฟัง pattern ของวันนี้…</span>
+        <div class="reflection-preview" id="reflectionPreview">
+          <div class="reflection-generation-state is-hidden" id="reflectionGenerationState" role="status" aria-hidden="true">
+            <span data-i18n="reflectionGenerating">กำลังค่อย ๆ อ่านบันทึก…</span>
           </div>
           <div class="reflection-empty-state" id="reflectionEmptyState">
           </div>
-          <p class="reflection-preview-status is-hidden" id="reflectionPreviewStatus" data-i18n="reflectionStateLabel">Reflection</p>
+          <p class="reflection-preview-status is-hidden" id="reflectionPreviewStatus" tabindex="-1">Reflection</p>
           <pre class="reflection-preview-text" id="reflectionPreviewText"></pre>
+          <p id="reflectionDateContext" hidden></p>
+          <span id="reflectionRequestDescription" hidden></span>
           <div class="reflection-preview-actions">
-            <button type="button" class="primary-button reflection-zen-button" id="generateReflection" data-i18n="reflectToday">สรุปวันนี้</button>
+            <button type="button" class="primary-button reflection-zen-button" id="generateReflection" aria-describedby="reflectionRequestDescription">สรุปวันนี้</button>
             <button type="button" class="subtle-link-button is-hidden" id="clearReflection" data-i18n="clearReflection">ล้าง Reflection</button>
           </div>
           <template id="mealReflectionContextTemplate">
