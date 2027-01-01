@@ -14,7 +14,7 @@ The app helps you record honest daily signals as structured local data across:
 
 This app is not a medical tool, not a diagnosis system, and not a replacement for professional care or medical follow-up.
 
-This guide describes **v2.6 — In Tune with Life**. Meal recording is suspended. Earlier Meal records remain separate from `Daily_Log` and eligible for Excel export to `Meal_Log`; the app does not migrate historical data or modify the protected Master workbook.
+This guide describes **v2.6.1 — In Tune with Life**. Meal recording is suspended. Earlier Meal records remain separate from `Daily_Log` and eligible for Excel export to `Meal_Log`; the app does not migrate historical data or modify the protected Master workbook.
 
 **MHB-led AI Alignment · Your Life · Your Context · Your AI**
 
@@ -66,7 +66,7 @@ This welcome screen is a soft threshold before tracking. It is not a test, not a
 
 Click `Begin Today` to enter the dashboard. After that, the app remembers that the welcome screen has been seen for the current day/session.
 
-You can open it again from About by clicking `Open Welcome`. The New Year greeting is separate from the update. You can begin immediately.
+You can open it again from About by clicking `Open Welcome`. The New Year greeting appears during January 2027 by local date. It is separate from the update. You can begin immediately.
 
 ## 5. Light / Dark / Auto Theme
 
@@ -103,7 +103,7 @@ After Welcome, the app is organized into five main views:
 - Open **Overview** and choose the latest 7, 14 or 30 saved records, or all eligible records. The date range shows when you recorded them. Several entries can share a date. Choose a focus and press **Reflect**. Auto starts with topics supported on more dates. Open **What shaped this reflection?** for the counts and limits behind the reading. A change to the selection or saved data clears the reading. You can generate it again.
 - Press **Close reflection** to fold the evidence and return to the orb. Press **Reflect** again to reopen the same reading if its context still matches. The color follows your chosen topic. At the end of **What shaped this reflection?**, choose **Explore your data** for Local Field Review, Guided Field Rooms and Signal Engine. **Log & Excel** remains available from Overview.
 - `Profile` for optional name, form of address, Thai Reflection tone and previous-day awareness
-- `About` for the Record, Reflect and Understand introduction, system disclosures, language, theme and Open Welcome The New Year greeting is separate from the update. You can begin immediately.
+- `About` for the Record, Reflect and Understand introduction, system disclosures, language, theme and Open Welcome.
 
 Living Balance shows the selected date’s current form: water, drinks, sleep, activities, energy, mind and practice. Each entered dimension has its own visual layer and readable value. Blank dimensions remain unentered, and the Daily Log line reports previously saved layers for that date. Mind Note previews your own words, identifies text that matches the saved note, and opens the existing editor. Save explicitly when ready. Record, Reflect and Understand may be used independently.
 
@@ -355,7 +355,7 @@ Use it lightly:
 
 Choose Auto, Hydration, Rest, Activity, Drinks, Mind or Meditation / practice.
 
-Choose a perspective and press the Daily Orb. Its invitation changes with local time. An earlier entry uses the selected date. Auto selects a focus from recorded evidence and remains Auto when saved. Choose Practice directly to read about practice.
+Choose a perspective and press the Daily Orb. Its invitation and color change with local time. An earlier entry uses a neutral color and the selected date. Auto selects a focus from recorded evidence and remains Auto when saved. Choose Practice directly to read about practice.
 
 Daily Reflection is read-only. To edit observations, return to **Today** or **Mind Note** and save the changes. A relevant change retires the current generated preview. Press the Orb again to read the updated entry. A new reading ends with one 🩵. **Clear Reflection** clears the preview and leaves the saved entry available.
 

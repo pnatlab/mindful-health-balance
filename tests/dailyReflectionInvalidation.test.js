@@ -1111,9 +1111,11 @@ test('R3-B activation wins over stale invitation, pulse, subsequent periods, pro
   const pending = app.run('pendingReflection.text');
   assert.match(pending, /which entry catches your attention\?/i);
   assert.equal(button.textContent,'Check in today');
+  assert.equal(button.dataset.period, 'daytime');
   app.setNow(date + 'T17:00:00');
   app.run('updateReflectionInvitation()');
   assert.equal(button.textContent,'Check in today');
+  assert.equal(button.dataset.period, 'daytime');
   app.finish();
   app.render();
   assert.equal(app.preview(), pending);
@@ -1126,6 +1128,7 @@ test('R3-B activation wins over stale invitation, pulse, subsequent periods, pro
   app.run('currentLanguage="zh"; refreshRecordingDate(); updateReflectionInvitation()');
   select(app, 'sleep_recovery');
   assert.equal(button.textContent,'轻轻回顾');
+  assert.equal(button.dataset.period, 'night');
   assert.ok(app.node('#reflectionPreviewStatus').textContent.includes('饮水'));
   assert.deepEqual(app.writes, []);
   assert.equal(app.text(), pending);
@@ -1198,6 +1201,39 @@ test('R3-B December 31 synthetic Auto readings retain facts, focus, provenance a
   }
 });
 
+test('The seven Daily roots share the localized invitation palette across every boundary', () => {
+  const samples = [
+    ['04:59', 'night'], ['05:00', 'morning'], ['11:59', 'morning'], ['12:00', 'daytime'],
+    ['16:59', 'daytime'], ['17:00', 'evening'], ['20:59', 'evening'], ['21:00', 'night'],
+    ['23:59', 'night']
+  ];
+  for (const language of ['th','en','zh']) {
+    const app = setup({ language, daily: '[]', now: date + 'T04:59' });
+    const button = app.node('#generateReflection');
+    const roots = app.run('REFLECTION_ROOT_OPTIONS');
+    assert.equal(roots.length, 7);
+    for (const [time, period] of samples) {
+      app.setNow(date + 'T' + time);
+      for (const root of roots) {
+        select(app, root);
+        assert.equal(button.dataset.period, period);
+        assert.equal(button.textContent, app.run('t("dailyOrb.' + period + '")'));
+      }
+    }
+    app.setNow('2026-11-02T00:00');
+    app.run('refreshRecordingDate(); updateReflectionInvitation()');
+    assert.equal(button.dataset.period, 'night');
+    app.run('setRecordingDate("2026-11-01", {preserveDraft:false})');
+    assert.equal(button.dataset.period, 'historical');
+    assert.equal(button.textContent, app.run('t("dailyOrb.historical")'));
+    app.run('setRecordingDate("2026-11-03", {preserveDraft:false})');
+    assert.equal(button.dataset.period, 'paused');
+    assert.equal(button.disabled, true);
+    assert.equal(app.run('fullCalls'), 0);
+    assert.deepEqual(app.writes, []);
+  }
+});
+
 test('R3-B minute and resume updates change only the available invitation and leave pending GYC suppressed', () => {
   const app = setup({ now:date+'T04:59', daily:'[]' });
   let tick, gyc;
@@ -1214,11 +1250,13 @@ test('R3-B minute and resume updates change only the available invitation and le
   app.setNow('2026-11-02T00:30');
   tick();
   assert.equal(button.textContent, 'Reflect on this date');
+  assert.equal(button.dataset.period, 'historical');
   assert.equal(gyc.rolloverPending, true);
   assert.equal(gyc.selectedDate, date);
   app.failures.read = draftKey;
   app.run('updateReflectionInvitation()');
   assert.equal(button.disabled,true);
+  assert.equal(button.dataset.period, 'paused');
   app.failures.read = null;
   app.run('refreshRecordingDate(); updateReflectionInvitation()');
   assert.equal(button.disabled,false);

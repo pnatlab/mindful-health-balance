@@ -8576,6 +8576,7 @@ td:nth-child(10) {
   line-height: 1.65;
   overflow-wrap: anywhere;
 }
+.new-year-card[hidden] { display: none; }
 body[data-theme="dark"] .new-year-card {
   background: linear-gradient(145deg, #183657, #39315c);
   color: #f2f5ff;
@@ -8899,7 +8900,37 @@ body[data-theme="dark"] #yesterdayContext { background: var(--reminder-bg); }
 .reflection-card .reflection-preview { margin: 6px 0 0; padding: 22px 8px; min-height: 0; border: 0; background: none; }
 .reflection-card .reflection-preview.is-reflection-empty, .reflection-card .reflection-preview.is-reflection-generating { padding: 28px 10px; }
 #reflectionDateContext { order: 2; text-align: center; margin: 0 0 1rem; }
-.reflection-card #generateReflection { text-wrap: balance; display: inline-grid; width: clamp(155px, 43vw, 210px); max-width: 100%; min-height: 0; aspect-ratio: 1; padding: 20px; place-items: center; font-size: 1.05rem; border: 1px solid rgba(115, 160, 210, .36); color: #152a50; text-shadow: 0 1px 1px #ffffff80; box-shadow: 0 14px 38px rgba(111, 167, 232, .23), 0 0 0 9px rgba(111, 167, 232, .10); }
+/* Daily invitation only. Overview owns its separate focus palette. */
+.reflection-card #generateReflection {
+  --orb-light: #eef3fb;
+  --orb-tone: #b9c6dc;
+  text-wrap: balance;
+  display: inline-grid;
+  width: clamp(155px, 43vw, 210px);
+  max-width: 100%;
+  min-height: 0;
+  aspect-ratio: 1;
+  padding: 20px;
+  place-items: center;
+  font-size: 1.05rem;
+  border: 1px solid color-mix(in srgb, var(--orb-tone) 55%, transparent);
+  color: #101b34;
+  text-shadow: 0 1px 1px #ffffff80;
+  background:
+    radial-gradient(circle at 36% 26%, #ffffff66, transparent 35%),
+    radial-gradient(circle closest-side, var(--orb-light), var(--orb-mid, var(--orb-tone)) 80%, var(--orb-tone));
+  box-shadow: 0 14px 38px color-mix(in srgb, var(--orb-tone) 28%, transparent),
+              0 0 0 9px color-mix(in srgb, var(--orb-tone) 12%, transparent);
+  transition: box-shadow 220ms ease, border-color 220ms ease;
+}
+#generateReflection[data-period="morning"] { --orb-light: #fff3cf; --orb-tone: #e9b66d; }
+#generateReflection[data-period="daytime"] { --orb-light: #ddf5ff; --orb-tone: #75b8dd; }
+#generateReflection[data-period="evening"] { --orb-light: #ffe4cf; --orb-tone: #b99acf; }
+#generateReflection[data-period="night"] {
+  --orb-light: #c6c4f4;
+  --orb-mid: #939bd6;
+  --orb-tone: #626faf;
+}
 .reflection-card .reflection-preview.has-reflection { padding: 12px 0; }
 .reflection-card .reflection-preview-status { margin-bottom: 6px; }
 .reflection-card .reflection-preview-text { padding: 0; }

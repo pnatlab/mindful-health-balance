@@ -113,7 +113,38 @@ test('New Year greeting stays independent of the announcement and has no acknowl
   const card = html.match(/<section class="new-year-card"[\s\S]*?<\/section>/)[0];
   assert.match(card, /Happy New Year 2027/);
   assert.match(card, /pnat &amp; NuTuenSai/);
-  assert.doesNotMatch(card, /hidden|button|data-release-note/);
+  assert.match(card, /aria-labelledby="newYearTitle" hidden>/);
+  assert.doesNotMatch(card, /button|data-release-note/);
   assert.ok(html.indexOf('id="beginWelcome"') < html.indexOf(card));
   assert.ok(html.indexOf(card) < html.indexOf('id="welcomeRelease"'));
+});
+
+test('January greeting follows the local date on Welcome entry and the existing minute refresh', () => {
+  for (const acknowledgment of ['earlier-notice', noticeId]) {
+    const f = openWelcome({ ...returning, [key]: acknowledgment, [awarenessKey]: 'synthetic-consent' });
+    const card = f.node('.new-year-card');
+    const before = [...f.values];
+    let tick;
+    f.context.setInterval = (callback, delay) => {
+      assert.equal(delay, 60000);
+      tick = callback;
+      return 1;
+    };
+    f.run('startTodayStateOrbRefresh()');
+    f.writes.length = 0;
+    for (const [time, hidden] of [
+      ['2026-12-31T23:59:59', true], ['2027-01-01T00:00:00', false],
+      ['2027-01-31T23:59:59', false], ['2027-02-01T00:00:00', true],
+      ['2028-01-01T12:00:00', true]
+    ]) {
+      f.setNow(time);
+      tick();
+      assert.equal(card.hidden, hidden, time);
+      f.run('showWelcome()');
+      assert.equal(card.hidden, hidden, time);
+      assert.equal(f.node('#welcomeRelease').hidden, acknowledgment === noticeId);
+    }
+    assert.deepEqual([...f.values], before);
+    assert.deepEqual(f.writes, []);
+  }
 });

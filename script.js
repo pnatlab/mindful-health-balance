@@ -123,7 +123,7 @@ const translations = {
     eyebrow: "Personal mindful dashboard",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6 — In Tune with Life",
+    version: "v2.6.1 — In Tune with Life",
     tabOverview: "ภาพรวม",
     tabAbout: "เกี่ยวกับ",
     period: {
@@ -1314,7 +1314,7 @@ const translations = {
     eyebrow: "Personal mindful dashboard",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6 — In Tune with Life",
+    version: "v2.6.1 — In Tune with Life",
     tabOverview: "Overview",
     tabAbout: "About",
     period: {
@@ -2505,7 +2505,7 @@ const translations = {
     eyebrow: "个人正念健康仪表板",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6 — In Tune with Life",
+    version: "v2.6.1 — In Tune with Life",
     tabOverview: "概览",
     tabAbout: "关于",
     period: {
@@ -4131,6 +4131,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderDailyLogTable();
   const resume = () => {
     if (document.hidden) return;
+    updateNewYearGreeting();
     refreshRecordingDate();
     updateReflectionInvitation();
     refreshYesterdaySurface();
@@ -5605,10 +5606,12 @@ function updateTodayStateOrb(date = new Date()) {
 function startTodayStateOrbRefresh() {
   if (stateOrbIntervalId) clearInterval(stateOrbIntervalId);
   stateOrbIntervalId = setInterval(() => {
-    updateTodayStateOrb();
-    if (currentView === "overview" && localCalendarDate() !== periodDate) refreshPeriod();
-    if (currentView === "reflection" && !document.hidden) {
-      const now = new Date();
+    const now = new Date();
+    updateTodayStateOrb(now);
+    if (currentView === "overview" && localCalendarDate(now) !== periodDate) refreshPeriod();
+    if (document.hidden) return;
+    updateNewYearGreeting(now);
+    if (currentView === "reflection") {
       const currentIso = localCalendarDate(now);
       if (currentIso !== todayIso) refreshRecordingDate({ currentIso });
       else if (appState.date === currentIso) updateReflectionInvitation(reflectionTemporalContext(appState.date, now));
@@ -6556,9 +6559,18 @@ function initWelcome() {
   showWelcome({ remember: false });
 }
 
+function updateNewYearGreeting(now = new Date()) {
+  const card = document.querySelector(".new-year-card");
+  if (!card) return;
+  const date = localCalendarDate(now);
+  const hidden = !(date >= "2027-01-01" && date < "2027-02-01");
+  if (card.hidden !== hidden) card.hidden = hidden;
+}
+
 function showWelcome() {
   const overlay = document.querySelector("#welcomeOverlay");
   if (!overlay) return;
+  updateNewYearGreeting();
   const notice = document.querySelector("#welcomeRelease");
   try {
     notice.hidden = releaseDismissedThisPage || localStorage.getItem(RELEASE_NOTICE_KEY) === releaseNotice.id;
@@ -7525,6 +7537,8 @@ function updateReflectionInvitation(context = reflectionTemporalContext(appState
     button.disabled = disabled;
     button.setAttribute("aria-disabled", String(disabled));
   }
+  // The invitation and its palette share one resolved, ownership-checked key.
+  if (button.dataset.period !== label) button.dataset.period = label;
   setText(button, t("dailyOrb." + label));
   const root = getReflectionRootLabel(selectedReflectionRoot, currentLanguage);
   setText(document.querySelector("#reflectionRequestDescription"), issue || t("dailyOrb.description", { root, date }));

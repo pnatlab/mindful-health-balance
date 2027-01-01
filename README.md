@@ -1,4 +1,4 @@
-# Mindful Health Balance v2.6 — In Tune with Life
+# Mindful Health Balance v2.6.1 — In Tune with Life
 
 **A lightweight, local-first application for everyday self-care and reflection.**
 
@@ -54,13 +54,13 @@ Use `Overview → Log & Excel → Export Master Excel` periodically. A workbook 
 
 ## Current Version
 
-**v2.6 — In Tune with Life** · Release candidate for 1 January 2027 · PWA shell v0.1.33
+**v2.6.1 — In Tune with Life** · Experience patch candidate · PWA shell v0.1.34
 
 Latest refinements include:
 
 - lightweight daily self-care on Desktop and mobile: hydration, drinks, load/recovery, sleep, energy, mind state, Reflection and Daily Log
 - Meal recording, history as a routine view, and post-generation meal cues are suspended; historical records remain eligible for `Meal_Log` export and explicitly requested management from Log
-- Daily Reflection uses the local time at the Orb press for current-day framing and the selected date for historical readings.
+- The Daily Orb changes color and invitation with local time. Earlier dates use a neutral palette. The selected perspective guides the reading. Living Overview retains its focus colors.
 - Gentle Mind Note with an Observe → Keep → Release writing invitation, balanced feeling groups, and softer support/practice wording without changing stored columns or historical compatibility
 - Mindful Practice Context before Mind Note using four simple bases: Body, Feeling tone, Mind / Thought, and Dhamma
 - five main views: Today, Reflection, Overview, Profile, and About
@@ -348,7 +348,9 @@ Thai documentation, field notes, and original design context remain available in
 
 ## Version History / Design Trace
 
-- **v2.6 candidate — In Tune with Life** brings together contextual Daily Reflection, saved perspectives in Excel, safer import and optional AI-assisted review. Welcome includes a separate New Year greeting. Publication awaits owner approval.
+- **v2.6.1 candidate** gives the Daily Orb a local-time palette and limits the New Year 2027 greeting to January 2027. The v2.6 notice remains available.
+
+- **v2.6 — In Tune with Life · Published 1 January 2027** brings together contextual Daily Reflection, saved perspectives in Excel, safer import and optional AI-assisted review. Welcome includes a separate New Year greeting. The owner authorized publication with physical-device, native Excel and fluent-language checks pending.
 
 - **Gentle Yesterday Context** adds optional previous-day water and activity context above Daily Reflection and a dedicated Profile Save. The original notice was available in Thai, English and Simplified Chinese. PWA shell `v0.1.24`.
 - **Gentle Update Notice v0.1** gives returning users a brief update on Welcome. Choose Got it or Dismiss to hide it on this browser, or start recording immediately. About keeps the current note available. The original notice used PWA shell `v0.1.12`.
