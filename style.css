@@ -8886,7 +8886,9 @@ body[data-theme="dark"] #yesterdayContext { background: var(--reminder-bg); }
 .reflection-card .reflection-preview-text { padding: 0; }
 .reflection-card .reflection-reminder { border-top: 1px solid var(--border-soft); margin-top: 10px; }
 .reflection-save-controls .reflection-shortcuts { flex: 1; }
-.reflection-actions .btn-save-log { flex: 1; }
+.reflection-save-action { flex: 1; min-width: 0; display: grid; gap: 8px; }
+.reflection-save-action .section-helper { margin: 0; font-size: .9rem; white-space: pre-line; }
+.reflection-save-action #saveDailyLog { width: 100%; white-space: normal; }
 #clearReflection { min-height: 44px; }
 
 .about-view { max-width: 770px; margin: 0 auto; }

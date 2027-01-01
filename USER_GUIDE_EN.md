@@ -32,7 +32,7 @@ You can use the app lightly at three natural moments:
 
 - Morning / start of day: choose Energy and Mind, then add Sleep Hours or a rough Sleep category
 - During the day: log water, drinks, and the main activities that used energy
-- End of day: click `Reflect` to create a Reflection and save it to the Daily Log
+- When ready, press the Daily Orb to read a reflection and choose whether to save it.
 
 You do not need to keep the app open all day. It is meant to be a gentle mirror at the beginning, middle, and end of the day.
 
@@ -95,10 +95,10 @@ After Welcome, the app is organized into five main views:
 
 - `Today` for current-day signals in two steps: `Today’s Signals 1/2` is Energy, Mind, Sleep Hours/Sleep, Hydration, Drink Profile, Load & Recovery; `Mind Note 2/2` is Practice Context, Mind Note, and the shortcut to Reflection/NuTuenSai
 - `Reflection` for the Reflection orb, compact focus selector, read-only review and optional `Save Today’s Reflection`
-- After you save changed daily signals or Mind Note, the generated reading returns to the **Reflect** orb. Press it to read the updated information. Saving the same information keeps the reading. Source saves preserve previously edited drafts and the reflection already in Daily Log. This also works after reopening the app. Older drafts with an uncertain origin stay in place. To start again, choose **Clear Reflection**, then **Reflect**.
+- After you save changed daily signals or Mind Note, the generated reading returns to the Daily Orb. Press it to read the updated information. Saving the same information keeps the reading. Source saves preserve previously edited drafts and the reflection already in Daily Log. This also works after reopening the app. Older drafts with an uncertain origin stay in place. To start again, choose **Clear Reflection**, then **Reflect**.
 - Open **Overview** and choose the latest 7, 14 or 30 saved records, or all eligible records. The date range shows when you recorded them. Several entries can share a date. Choose a focus and press **Reflect**. Auto starts with topics supported on more dates. Open **What shaped this reflection?** for the counts and limits behind the reading. A change to the selection or saved data clears the reading. You can generate it again.
 - Press **Close reflection** to fold the evidence and return to the orb. Press **Reflect** again to reopen the same reading if its context still matches. The color follows your chosen topic. At the end of **What shaped this reflection?**, choose **Explore your data** for Local Field Review, Guided Field Rooms and Signal Engine. **Log & Excel** remains available from Overview.
-- `Profile` for optional name, form of address, Thai Reflection closing style and previous-day awareness
+- `Profile` for optional name, form of address, Thai Reflection tone and previous-day awareness
 - `About` for the Record, Reflect and Understand introduction, system disclosures, language, theme and Open Welcome
 
 Living Balance shows the selected date’s current form: water, drinks, sleep, activities, energy, mind and practice. Each entered dimension has its own visual layer and readable value. Blank dimensions remain unentered, and the Daily Log line reports previously saved layers for that date. Mind Note previews your own words, identifies text that matches the saved note, and opens the existing editor. Save explicitly when ready. Record, Reflect and Understand may be used independently.
@@ -107,7 +107,7 @@ Switching views does not reset current inputs and does not delete saved Daily Lo
 
 ### Profile (Intention Profile)
 
-Choose a preferred name, Thai form of address (`senior_name`, `polite_name`, `name_only`) and optional closing tone. The greeting preview uses your name and form of address. Switch to Thai to compare the Daily Reflection and Living Overview endings before saving. Default adds no ending. Concise adds a short ending and keeps the full reading. After Save, the next Thai reading you create uses your choice. English and Chinese readings keep their usual wording.
+Choose a preferred name, Thai address style (`senior_name`, `polite_name`, `name_only`) and optional Thai tone. The greeting uses the selected address. In Thai, Profile previews a synthetic 500 ml Daily reading and the applicable Living Overview ending. Default uses NuTuenSai’s voice. Concise keeps the facts and uncertainty in fewer words. Saved preferences apply to new Thai readings.
 
 Earlier birth date/year, context and boundary notes remain in browser storage and may be included in `User_Intention_Profile` when exporting a workbook. They are not collected in the current form or interpreted by the app. Save and Clear name, address and tone preserve these older fields. Delete entire saved profile removes the local profile after confirmation; prior Daily Logs, Meals, Reflection text and exported workbooks remain. Optional external AI review requires the user to share the workbook separately.
 
@@ -147,10 +147,6 @@ The Daily Log status bar near the top shows which of the three layers have alrea
 
 Starting in v1.9.3 — Structured Sleep & Run Detail, the app adds optional `Sleep_Hours` and `Run_Detail_JSON` while keeping the existing `Sleep` and `Activities` fields for Daily Log and old Excel compatibility.
 
-Starting in v1.9.4 — Reflection Input Integration Pass, Reflection/NuTuenSai reads today's `Sleep_Hours`, running detail, running subtype, light coding / AI-assisted work, and hydration context more clearly. It still uses only today's current input, does not read previous Daily Log rows, and does not provide training or medical advice.
-
-Starting in v1.9.5 — LLI Continuity Reflection Layer, Reflection/NuTuenSai reads the latest 1-3 previous Daily Log rows as gentle supporting context. It may notice sleep debt, load continuity, run recovery carryover, hydration shifts, or cognitive-load continuity. Today's input remains primary, and the app does not create chatbot memory, weekly/monthly analytics, diagnosis, or coaching.
-
 Starting in v1.9.6 — Compact Signal Cockpit Layout, Today’s Signals 1/2 uses two main cards: `Daily Signal Cockpit` for the status of all four signals, and `Active Signal Detail` for the selected signal. The cockpit signals are `Inner State`, `Water`, `Drinks`, and `Work / Activity`.
 
 Cockpit statuses such as `Empty`, `Started`, and `Readable` are visual feedback only. They are not scores, judgments, or saved data changes.
@@ -160,14 +156,6 @@ Starting in v1.9.7 — Symbolic Signal Cockpit Polish, the cockpit becomes more 
 Starting in v1.9.9 — Mindful Practice Context, Mind Note 2/2 includes an optional Practice Context card. In MHB 2.1 it uses the invitation `What could the mind rest with today?` while retaining the same optional practice root/type, rough duration, and `Practice_Note` across four simple bases: Body, Feeling tone, Mind / Thought, and Dhamma, plus No practice / Other. This data is stored in Daily Log/Excel for Field Review context and may be read in Reflection only when the `practice_context` root is selected. It is gentle context, not a practice score or judgment of practice quality.
 
 In MHB 2.0 — Field Review, Signal Engine & User Intention Profile, `Local Field Review` under Overview reads `Daily_Log` in localStorage through Guided Field Rooms and Signal Engine. It has no free-form ask and no LLM call. The Signal Engine shows bounded numeric-to-numeric Pearson relationship rows with a NuTuenSai Meaning Dictionary, raw column audit lines, pair-specific deterministic `MHB · NuTuenSai` meaning detail, and Gentle Next Observation prompts, without charts, matrices, or category mapping.
-
-Starting in v1.9.8 — Input-grounded Natural Reflection Composer, Reflection/NuTuenSai selects 2-4 meaningful anchors from today's input, such as water, sleep hours, drink context, activity/load, run detail, Mind Note, or light continuity context. It uses those anchors to write one more natural overview sentence while staying rule-based, local-first, non-medical, and non-chatbot.
-
-The latest Reflection layer also includes NuTuenSai voice cadence in Thai, low-data micro-continuity using previous logs as background only, and a rule-based anti-repetition layer so overlapping recovery/load/sleep/support cues do not repeat the same meaning several times.
-
-Starting in v1.9.8b — Reflection Breathing Markers, Reflection/NuTuenSai may add a very small number of emoji pause markers, such as 🩵 or 💧, to make longer sentences easier to read. These markers are not headings, scores, diagnoses, or hidden categories.
-
-Starting in v1.9.8c — Reflection Sentence Smoothing, the input-grounded overview avoids repeating connector words such as `with` across every anchor. Rich input may be split into short breathing paragraphs before the gentle reading sentence, while the same anchors and rule-based intent remain intact.
 
 The Reflection/NuTuenSai page also includes small secondary shortcuts, `Back to Today 1/2` and `Back to Mind Note 2/2`, so you can add or adjust current input before saving. These shortcuts only navigate; they do not save, clear, or generate a new reflection.
 
@@ -337,29 +325,11 @@ Activity roots refine reflection wording only. They do not change Load Score, Da
 
 ## 13. Mindful Reminder
 
-The Mindful Reminder shows a short NuTuenSai note based on today’s key signals, such as low water, high caffeine, low sleep, high load, or a pressured mind state.
-
-NuTuenSai is a gentle reflection layer for noticing patterns. It is not a doctor, therapist, diagnosis tool, or medical advice.
-
-The goal is to help you return to consistency, not to scare you or make you fix everything in one day.
+The independent NuTuenSai note explains who owns the meaning of the entry. New rows leave Reminder and Tomorrow Focus empty. Earlier values remain visible as earlier text.
 
 ## 14. Signal-Based Reflection
 
-From v1.6 onward, Mindful Reminder and End-of-Day Reflection are generated from relationships between signals rather than single numbers alone.
-
-From v1.9.8 onward, the Reflection preview and detailed Reflection include an input-grounded overview. This overview names a few relevant anchors from the current day so the user can see the relationship between what was entered and what NuTuenSai reflects.
-
-The main signals are:
-
-- Hydration Signal
-- Drink Load Signal
-- Recovery Load Signal
-- Energy & Sleep Signal
-- Mind Note Signal
-
-The app does not use these signals to diagnose or judge health. It uses them to reflect patterns gently. For example, low sleep with high load may point toward recovery first, while low water with high caffeine may invite steadier water and rest.
-
-When the day has very little data, the app should greet gently or invite a little Today’s Signals before deeper reflection. It should not over-analyze low-data states or assume fear unless the user selected or wrote worry/pressure directly.
+The reading can bring recorded observations together, such as sleep duration and perceived energy. An uncertain cause stays explicit. Sparse entries can receive a short explanation of the evidence limit.
 
 ## 15. Mind Note
 
@@ -377,48 +347,17 @@ Use it lightly:
 - Keep it short if that feels right
 - Use it to notice patterns between mind state, hydration, load, recovery, and sleep
 
-MHB 2.1 changed only Mind Note wording, grouping, and visual breathing room. MHB 2.2 adds runtime-only awareness of time between saved `Daily_Log` dates and uses it only to shape the Reflection opening. Existing values remain compatible, and Excel, Reflection interpretation, Field Review, and Signal Engine contracts are unchanged.
-
 ## 16. Reflection Generator
 
-Click `Reflect` to create a NuTuenSai-style reflection for the day.
+Choose a perspective and press the Daily Orb. Its invitation changes with local time. An earlier entry uses the selected date. Auto selects a focus from recorded evidence and remains Auto when saved. Choose Practice directly to read about practice.
 
-The reflection includes:
-
-- What the day seems to show
-- One gentle adjustment
-- A short Tomorrow Focus
-- A compact Mind Note line when available
-
-The opening gently distinguishes a first record, a return from yesterday, or a return after some time without a saved entry. It mentions this at most once, then returns attention to what is recorded today. Time without a saved entry is not failure, does not require backfilling, and does not change facts or the selected Reflection Root.
-
-The preview intentionally shows a synthesis instead of every detected field. This keeps it distinct from the NuTuenSai note strip above it and avoids a raw data dump. Details such as Recovery Note, Hydration Note, NuTuenSai Reminder, Mind Note, and Tomorrow Focus still remain in Daily Log / Reflections / Excel.
-
-Daily Reflection is read-only. To change what you recorded, return to **Today** or **Mind Note**, update your observations and save them. Press **Reflect** when you want a new reading. Older edited drafts remain available in their original wording.
-
-During generation, a short zen listening moment appears. After a reflection exists, the preview shows the `Reflection` label and generated text. `Clear Reflection` is the only reset action; it clears only the current preview and does not delete Today’s Signals, Daily Log rows, or saved data.
-
-Newly generated reflections end with one blue heart, `🩵`, as a light NuTuenSai signature. It is not a score or assessment.
-
-Reflection Root lets you choose the gentle focus for that Reflection, such as hydration, sleep/recovery, load/activity, drinks, mind state, or practice context. When a non-auto root is selected, the generated Reflection uses concise root-specific NuTuenSai segments; Auto stays close to the existing rule-based composer. It is not a score, medical advice, or diagnosis.
-
-Each root shapes the reflection slightly differently. For example, the hydration root gives more space to water and relevant context, while the mind root gives more space to Mind Note and user-owned meaning. Other data remains supporting context instead of being narrated equally.
-
-Reflection brings back only 1-2 concrete details that fit the selected root, such as water amount, sleep hours, activity labels, drink names, Mind Note, or practice note. This keeps the reading grounded in the real day without returning to a data dump.
-
-When you click `Save Today’s Reflection`, the app stores Reflection Root metadata such as `Reflection_Root`, `Reflection_Root_Label`, `Reflection_Root_Source`, and `Reflection_Root_Declaration`, so export/Excel can show the user-selected intention for that Reflection. These fields are reading context, not an AI-selected conclusion or importance score.
+Daily Reflection is read-only. To edit observations, return to **Today** or **Mind Note** and save the changes. A relevant change retires the current generated preview. Press the Orb again to read the updated entry. A new reading ends with one 🩵. **Clear Reflection** clears the preview and leaves the saved entry available.
 
 ## 17. Save To Daily Log
 
-Click `Save to Daily Log` from Today’s Signals 1/2 when you only want to record water, drinks, sleep, activity, and load signals without going to Reflection.
+Use **Save to Daily Log** in Today or Mind Note to save observations while keeping any earlier saved reflection. To retain a reading, use **Save Today’s Reflection** or the dated Save action. The displayed text and the four root fields belong to the same request.
 
-Click `Save to Daily Log` from Mind Note 2/2 when you want to save the current day with Mind Note fields while leaving Reflection empty.
-
-Click `Save Today’s Reflection` from Reflection/NuTuenSai when you want to save today’s data with the full reflection text. The preview is a shorter reading. Saving preserves the system’s original result or the original wording of an older draft.
-
-The saved row comes from the current app state, including Energy, Mind, Sleep, Sleep Hours, water, drinks, activities, Run Detail, load, Tomorrow Focus, NuTuenSai Reminder, Practice Context, Mind Note, Reflection, and Reflection Root metadata when saved from the Reflection page.
-
-If the same date already exists, the app asks before updating this section and keeps other saved sections.
+You can read several perspectives. A normal Daily Log retains one reflection per date. Only the latest successful explicit Reflection Save for that date replaces the earlier choice. Generating, changing the picker and clearing the preview leave the saved choice intact. Confirm before replacing an existing entry. Older duplicate dates remain separate rows and a same-date Save updates the first match.
 
 ## 18. Daily Log Table
 
@@ -486,11 +425,15 @@ Export works when you have saved Daily Log rows, saved Meals, or both. Meal-only
 
 If any Meal record is unreadable, unsupported, malformed or has a duplicate ID, export pauses without altering local data or skipping records. Success means the download has started, not that the file has been retained.
 
+In `Field_Context`, look for `Saved_Reflection_Known_Dates` and the seven `Saved_Reflection_Root_` entries. Each eligible date counts once. Auto counts separately from manual perspectives. Unknown metadata, ambiguous dates and dates without a reading have separate totals. The counts describe saved choices at export time.
+
 ### Import Master Excel
 
 Meal_Log is export-only. The preview explicitly says whether it is present and excluded. Browser Meals stay unchanged either way; this sheet cannot restore full Meal records. A Meal-only workbook's empty Daily_Log cannot replace an existing populated Daily Log. No override is offered.
 
 Click `Import Master Excel` to load a saved master file back into the app.
+
+If reflection associations are ambiguous, import stops before changing the log or Profile and shows the affected dates. Check `Daily_Log` and `Reflections` against the original records. Duplicate dates with no reflections or identical complete associations can be retained. Keep the original file.
 
 The app parses and validates `Daily_Log` before consent. The preview shows existing and incoming row counts and asks whether to replace the entire Daily Log, rather than merge it. Cancelling this preview writes nothing; a malformed workbook fails before replacement. Empty local plus empty incoming data remains empty and reports zero rows. Persistence must be verified before Daily Log import success is shown.
 

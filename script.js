@@ -330,6 +330,10 @@ const translations = {
     cockpitBalanceReadable: "วันนี้พออ่าน pattern ได้",
     cockpitBalanceReady: "พร้อมพาไป Reflection",
     reflectionViewTitle: "Reflection",
+    reflectionSaveMeaning: "เลือกมุมมองที่อยากทบทวนในวันนี้ เมื่อบันทึกสะสม คุณจะเห็นว่าตัวเองมักเลือกใส่ใจเรื่องใดในชีวิต",
+    reflectionSaveMeaningDated: "เลือกมุมมองที่อยากทบทวนสำหรับวันที่เลือก เมื่อบันทึกสะสม คุณจะเห็นว่าตัวเองมักเลือกใส่ใจเรื่องใดในชีวิต",
+    reflectionSaveBehavior: "สะท้อนได้หลายครั้ง เก็บไว้วันละหนึ่งมุมมอง\nระบบจะเก็บเฉพาะ Reflection ที่คุณกดบันทึกสำเร็จล่าสุดของวันที่เลือก",
+    savedRootHistoryGuide: "จำนวนวันที่บันทึกข้อความสะท้อน แยกตามมุมมองที่เก็บไว้ อัตโนมัติคือ Auto วันที่ไม่ทราบแกนหรือกำกวมแยกนับต่างหาก",
     reflectionViewHelper: "หากอยากปรับข้อมูล ให้กลับไปที่วันนี้หรือบันทึกใจ กดบันทึก Reflection เมื่อพร้อม",
     reflectionActionsKicker: "Ready to save",
     reflectionRootPickerKicker: "มุมอ่านวันนี้",
@@ -815,6 +819,7 @@ const translations = {
     importProfileRejected: "ข้าม Intention Profile เพราะข้อมูลไม่ผ่าน validation: {reason}",
     importProfileSaveFailed: "ยังยืนยันการบันทึก Intention Profile ไม่ได้ โปรดตรวจพื้นที่จัดเก็บและ profile ก่อนลองใหม่ Daily Log ที่นำเข้าแล้วไม่ได้ถูกย้อนกลับ",
     importPartialFailure: "นำเข้า Daily Log แล้ว ({count} แถว) แต่ขั้นตอนถัดไปไม่สำเร็จ โปรดตรวจ Intention Profile ไม่มีการย้อนข้อมูลที่นำเข้าแล้ว",
+    importAmbiguousReflection: "ยังไม่ได้นำเข้า เพราะจับคู่ข้อความสะท้อนกับบันทึกของวันที่ {dates} ได้ไม่ชัดเจน กรุณาตรวจสอบ Daily_Log และ Reflections ข้อมูลเดิมยังอยู่ค่ะ",
     importInvalidNumeric: "ยังไม่ได้นำเข้า: {sheet} แถว {row} คอลัมน์ {column} ต้องเป็นตัวเลขที่รองรับหรือช่องว่าง โปรดตรวจไฟล์ ข้อมูลเดิมยังอยู่",
     importWorkbookName: "ไฟล์: {name}",
     importUnnamedWorkbook: "ไฟล์ที่เลือก",
@@ -1511,6 +1516,10 @@ const translations = {
     cockpitBalanceReadable: "Today is readable enough",
     cockpitBalanceReady: "Ready for Reflection",
     reflectionViewTitle: "Reflection",
+    reflectionSaveMeaning: "Choose a perspective to reflect on today. Over time, your saved reflections can help you notice what you tend to focus on.",
+    reflectionSaveMeaningDated: "Choose a perspective for this date. Over time, your saved reflections can help you notice what you tend to focus on.",
+    reflectionSaveBehavior: "Reflect as often as you like. Keep one reflection per date.\nOnly the last reflection you successfully saved for that date is kept.",
+    savedRootHistoryGuide: "Saved reflection dates by retained perspective. Auto counts separately. Unknown and ambiguous dates are excluded from known counts.",
     reflectionViewHelper: "To change what you recorded, return to Today or Mind Note. Save the reflection when you’re ready.",
     reflectionActionsKicker: "Ready to save",
     reflectionRootPickerKicker: "Today’s reading focus",
@@ -1996,6 +2005,7 @@ const translations = {
     importProfileRejected: "Intention Profile skipped because it did not pass validation: {reason}",
     importProfileSaveFailed: "Intention Profile save could not be confirmed. Check browser storage and review the profile before retrying. The imported Daily Log was not rolled back.",
     importPartialFailure: "Daily Log imported ({count} rows), but a later import step did not complete. Review the optional Intention Profile. No rollback was performed.",
+    importAmbiguousReflection: "Import paused. The reflection for {dates} cannot be matched safely to a daily record. Check Daily_Log and Reflections. Your existing data is unchanged.",
     importInvalidNumeric: "Import paused: {sheet}, row {row}, column {column} requires a supported number or a blank cell. Check the workbook. Existing data is unchanged.",
     importWorkbookName: "Workbook: {name}",
     importUnnamedWorkbook: "Selected workbook",
@@ -2692,6 +2702,10 @@ const translations = {
     cockpitBalanceReadable: "今天已经可以阅读",
     cockpitBalanceReady: "可以前往 Reflection",
     reflectionViewTitle: "反思",
+    reflectionSaveMeaning: "选择今天想回顾的角度。随着记录积累，你可以逐渐看见自己常关注生活中的哪些方面。",
+    reflectionSaveMeaningDated: "选择想回顾这一天的角度。随着记录积累，你可以逐渐看见自己常关注生活中的哪些方面。",
+    reflectionSaveBehavior: "可以多次回顾，每个日期保留一份。\n系统只保留你为该日期最后一次成功保存的回顾。",
+    savedRootHistoryGuide: "按保留的回顾角度统计日期。自动模式单独计算，角度未知或有歧义的日期另计。",
     reflectionViewHelper: "如需修改记录，请返回今日或心情记录。准备好后再保存回顾。",
     reflectionActionsKicker: "准备保存",
     reflectionRootPickerKicker: "今天的阅读角度",
@@ -3177,6 +3191,7 @@ const translations = {
     importProfileRejected: "已跳过 Intention Profile，因为资料未通过 validation：{reason}",
     importProfileSaveFailed: "无法确认 Intention Profile 已保存。请检查浏览器存储和 profile 后重试，已导入的 Daily Log 未被回滚。",
     importPartialFailure: "Daily Log 已导入（{count} 条），但后续步骤未完成。请检查可选的 Intention Profile，已导入的数据未被回滚。",
+    importAmbiguousReflection: "导入已暂停。无法确认 {dates} 的回顾与哪条日常记录对应。请检查 Daily_Log 和 Reflections。原有数据未变更。",
     importInvalidNumeric: "导入已暂停：{sheet} 第 {row} 行的 {column} 列需要支持的数字或空白单元格。请检查工作簿，原有数据未变更。",
     importWorkbookName: "工作簿：{name}",
     importUnnamedWorkbook: "所选工作簿",
@@ -7480,6 +7495,7 @@ function updateReflectionInvitation(context = reflectionTemporalContext(appState
   const setText = (node, value) => {
     if (node && node.textContent !== value) node.textContent = value;
   };
+  setText(document.querySelector("#reflectionSaveMeaning"), t(current ? "reflectionSaveMeaning" : "reflectionSaveMeaningDated"));
   setText(document.querySelector("#saveDailyLog"), t(current ? "saveDailyLog" : "dailyOrb.save"));
   setText(document.querySelector("#reflectionRootPreviewCopy"), !current && ["auto", "hydration", "load_activity"].includes(selectedReflectionRoot)
     ? t("dailyOrb.datedHelp") : getReflectionRootPreviewCopy(selectedReflectionRoot));
@@ -10299,7 +10315,7 @@ async function exportMasterExcel() {
         "Reflection_Text"
       ]
     });
-    const fieldContextSheet = XLSX.utils.json_to_sheet(buildFieldContextRows(), {
+    const fieldContextSheet = XLSX.utils.json_to_sheet(buildFieldContextRows(rows), {
       header: ["Section", "Value"]
     });
     const fieldReviewSheet = XLSX.utils.json_to_sheet([buildFieldReview(rows)]);
@@ -10385,7 +10401,59 @@ function applySheetReadability(sheet, widths = []) {
   }
 }
 
-function buildFieldContextRows() {
+// Count saved dates only. A picker choice or draft is never a history event.
+function savedReflectionRootHistory(rows) {
+  const counts = Object.fromEntries(REFLECTION_ROOT_OPTIONS.map(key => [key, 0]));
+  const history = { known: 0, unknown: 0, ambiguous: 0, withoutReflection: 0, counts };
+  const dates = new Map();
+  for (const row of rows) {
+    const date = normalizeExcelDate(row.Date);
+    if (!isValidRecordingDate(date)) continue;
+    if (!dates.has(date)) dates.set(date, []);
+    dates.get(date).push(row);
+  }
+  for (const records of dates.values()) {
+    const readings = records.filter(row => String(row.Reflection_Text ?? "").trim());
+    if (!readings.length) {
+      history.withoutReflection++;
+      continue;
+    }
+    if (records.length > 1) {
+      history.ambiguous++;
+      continue;
+    }
+    const row = readings[0];
+    const key = row.Reflection_Root;
+    // The canonical key selects the bucket. The other fields corroborate
+    // the saved tuple in its original language, independent of today's UI.
+    const known = Object.hasOwn(counts, key) && Object.keys(translations).some(lang => {
+      const meta = getReflectionRootMetadata(key, lang);
+      return row.Reflection_Root_Source === meta.source && row.Reflection_Root_Label === meta.label
+        && row.Reflection_Root_Declaration === meta.declaration;
+    });
+    if (!known) {
+      history.unknown++;
+      continue;
+    }
+    history.known++;
+    counts[key]++;
+  }
+  return history;
+}
+
+function savedReflectionHistoryRows(rows) {
+  const history = savedReflectionRootHistory(rows);
+  return [
+    { Section: "Saved_Reflection_History", Value: t("savedRootHistoryGuide") },
+    { Section: "Saved_Reflection_Known_Dates", Value: history.known },
+    ...REFLECTION_ROOT_OPTIONS.map(key => ({ Section: "Saved_Reflection_Root_" + key, Value: history.counts[key] })),
+    { Section: "Saved_Reflection_Unknown_Dates", Value: history.unknown },
+    { Section: "Saved_Reflection_Ambiguous_Dates", Value: history.ambiguous },
+    { Section: "Dates_Without_Reflection", Value: history.withoutReflection }
+  ];
+}
+
+function buildFieldContextRows(rows = []) {
   return [
     {
       Section: "File_Purpose",
@@ -10422,7 +10490,8 @@ function buildFieldContextRows() {
     {
       Section: "App_Concept",
       Value: "Portable Field Memory / LLI Field Dataset / Personal Rhythm Dataset."
-    }
+    },
+    ...savedReflectionHistoryRows(rows)
   ];
 }
 
@@ -13257,20 +13326,16 @@ function importMasterExcel(event) {
         document.querySelector("#saveStatus").textContent = t("importInvalidNumeric", { sheet: "Daily_Log", row: numericValidation.row, column: numericValidation.column });
         return;
       }
-      const importedRows = numericValidation.rows.map(normalizeLogRow);
-      const reflectionMap = readReflectionMap(workbook);
-      const profileImport = parseUserIntentionProfileSheet(workbook);
-      const rowsWithReflections = importedRows.map((row) => {
-        const reflectionRecord = reflectionMap[row.Date] || {};
-        return normalizeLogRow({
-          ...row,
-          Reflection_Root: reflectionRecord.Reflection_Root || row.Reflection_Root || "",
-          Reflection_Root_Label: reflectionRecord.Reflection_Root_Label || row.Reflection_Root_Label || "",
-          Reflection_Root_Source: reflectionRecord.Reflection_Root_Source || row.Reflection_Root_Source || "",
-          Reflection_Root_Declaration: reflectionRecord.Reflection_Root_Declaration || row.Reflection_Root_Declaration || "",
-          Reflection_Text: cleanLegacyTextValue(reflectionRecord.Reflection_Text || row.Reflection_Text || "", "Reflection_Text")
+      const plan = planReflectionImport(numericValidation.rows, workbook.Sheets.Reflections);
+      if (!isCurrent()) return;
+      if (plan.ambiguousDates.length) {
+        document.querySelector("#saveStatus").textContent = t("importAmbiguousReflection", {
+          dates: plan.ambiguousDates.join(", ")
         });
-      });
+        return;
+      }
+      const rowsWithReflections = plan.rows;
+      const profileImport = parseUserIntentionProfileSheet(workbook);
 
       const existingState = getDailyLogStorageState();
       if (!isCurrent()) return;
@@ -13330,23 +13395,81 @@ function importMasterExcel(event) {
   catch { if (isCurrent() && !readHandled) { readHandled = true; document.querySelector("#saveStatus").textContent = t("importFailed"); } }
 }
 
-function readReflectionMap(workbook) {
-  const sheet = workbook.Sheets.Reflections;
-  if (!sheet) return {};
+function uniformReflectionPayload(records) {
+  return records.every(row => reflectionLogFields.every(key =>
+    (row[key] || "") === (records[0][key] || "")
+  ));
+}
 
-  return XLSX.utils.sheet_to_json(sheet, { defval: "" }).reduce((acc, row) => {
-    const date = normalizeExcelDate(row.Date);
-    if (date) {
-      acc[date] = {
-        Reflection_Root: normalizeReflectionRootMetadataValue(row.Reflection_Root),
-        Reflection_Root_Label: cleanLegacyTextValue(row.Reflection_Root_Label || "", "Reflection_Root_Label"),
-        Reflection_Root_Source: cleanLegacyTextValue(row.Reflection_Root_Source || "", "Reflection_Root_Source"),
-        Reflection_Root_Declaration: cleanLegacyTextValue(row.Reflection_Root_Declaration || "", "Reflection_Root_Declaration"),
-        Reflection_Text: cleanLegacyTextValue(row.Reflection_Text || "", "Reflection_Text")
-      };
+function planReflectionImport(rows, sheet) {
+  const groups = new Map();
+  const groupFor = date => {
+    if (!groups.has(date)) groups.set(date, { daily: [], reflections: [] });
+    return groups.get(date);
+  };
+  const payloadFor = row => {
+    const payload = {};
+    for (const key of reflectionLogFields) {
+      payload[key] = cleanLegacyTextValue(row[key] ?? "", key);
     }
-    return acc;
-  }, {});
+    return payload;
+  };
+  // Compare before normalizeLogRow drops unfamiliar root identifiers.
+  const dailyRows = rows.map(row => ({ ...row, Date: normalizeExcelDate(row.Date),
+    ...payloadFor({ ...row, Reflection_Text: row.Reflection_Text ?? row.Reflection })
+  }));
+  for (const row of dailyRows) {
+    groupFor(row.Date).daily.push(row);
+  }
+  if (sheet) {
+    const header = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" })[0] || [];
+    if (["Date", ...reflectionLogFields].some(key => header.indexOf(key) !== header.lastIndexOf(key))) {
+      throw new Error("Duplicate Reflections column");
+    }
+  }
+  const entries = sheet ? XLSX.utils.sheet_to_json(sheet, { defval: "" }) : [];
+  for (const entry of entries) {
+    const date = normalizeExcelDate(entry.Date);
+    const payload = payloadFor(entry);
+    if (!isValidRecordingDate(date)) {
+      if (Object.values(payload).some(Boolean)) throw new Error("Invalid reflection date");
+      continue;
+    }
+    groupFor(date).reflections.push(payload);
+  }
+
+  const ambiguousDates = [];
+  const associations = new Map();
+  for (const [date, { daily, reflections }] of groups) {
+    const hasSheetReading = reflections.some(row => reflectionLogFields.some(key => row[key]));
+    // A repeated date is safe only when the complete payload is invariant
+    // under every pairing. A single reading cannot be broadcast across rows.
+    if (!uniformReflectionPayload(daily) || (hasSheetReading &&
+      (daily.length !== reflections.length || !uniformReflectionPayload(reflections)))) {
+      ambiguousDates.push(date);
+      continue;
+    }
+    if (!hasSheetReading) continue;
+    const reading = reflections[0];
+    if (reflectionLogFields.some(key => daily[0][key] && reading[key] && daily[0][key] !== reading[key])) {
+      ambiguousDates.push(date);
+      continue;
+    }
+    associations.set(date, reading);
+  }
+  if (ambiguousDates.length) return { ambiguousDates: ambiguousDates.sort() };
+  return {
+    ambiguousDates,
+    rows: dailyRows.map(row => {
+      const reading = associations.get(row.Date);
+      if (!reading) return normalizeLogRow(row);
+      const merged = { ...row };
+      for (const key of reflectionLogFields) {
+        if (reading[key]) merged[key] = reading[key];
+      }
+      return normalizeLogRow(merged);
+    })
+  };
 }
 
 function localizeLogCell(column, value) {

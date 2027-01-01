@@ -187,3 +187,11 @@ This audit is an **Internal Patch** for documentation. It has no user-facing cha
 ## 19. Decision
 
 **BLOCKED — material historical attribution defect.** Request pnat's decision on the import guard, then rerun the byte round trip, preservation checks and complete suite. NuTuenSai reviews the localized explanation and communication. Physical iPhone, VoiceOver, fluent review and native Excel remain separate acceptance requirements. Public Release Preparation and deployment require separate authorization.
+
+## 20. Requalification addendum · 1 January 2027 (UTC+07)
+
+**PASS WITH CONDITIONS** for the working candidate based on `3c9b107`. The BLOCKED finding above belongs to the original candidate. [Excel Integrity & Reflection Preference Foundation](MHB_EXCEL_INTEGRITY_AND_REFLECTION_PREFERENCE_FOUNDATION_V0_1.md) records the separate A1 gate, association rules and the subsequent A2/A3 checks.
+
+The same serialized two-row workbook now stops before confirmation, with zero writes and the affected date shown in TH/EN/ZH. Unique dates, blank duplicate dates and identical complete associations passed. The export adds saved-choice counts to Field_Context. The localized Reflection page explains exploration and explicit Save. Final verification passed 184 focused tests and 328/328 in both full runs. Chrome verified natural v0.1.31 → v0.1.32 upgrade, preserved storage and offline use.
+
+The original P1 is resolved for new imports. Existing records of uncertain origin still require human review. Owner approval for Public Release Preparation, native Excel, fluent review, physical iPhone Safari, installed PWA, VoiceOver and a direct upgrade from the public baseline to the final release remain open.

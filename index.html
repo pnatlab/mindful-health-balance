@@ -736,6 +736,7 @@
       <div class="view-heading">
         <p class="section-kicker" data-i18n="tabReflection">Reflection/NuTuenSai</p>
         <h2 id="reflectionViewTitle" data-i18n="reflectionViewTitle" tabindex="-1">Reflection</h2>
+        <p id="reflectionSaveMeaning" class="section-helper" data-i18n="reflectionSaveMeaning">เลือกมุมมองที่อยากทบทวนในวันนี้ เมื่อบันทึกสะสม คุณจะเห็นว่าตัวเองมักเลือกใส่ใจเรื่องใดในชีวิต</p>
         <p class="section-helper" data-i18n="reflectionViewHelper">หากอยากปรับข้อมูล ให้กลับไปที่วันนี้หรือบันทึกใจ กดบันทึก Reflection เมื่อพร้อม</p>
       </div>
 
@@ -791,7 +792,11 @@
           <button type="button" class="ghost-button compact-button" id="backToTodayStepOne" data-i18n="backToTodayStepOne">กลับ Today 1/2</button>
           <button type="button" class="ghost-button compact-button" id="backToTodayStepTwo" data-i18n="backToTodayStepTwo">กลับ Mind Note 2/2</button>
         </div>
-        <button type="button" class="primary-button btn-save-log" id="saveDailyLog" data-i18n="saveDailyLog">Save Today’s Reflection</button>
+        <div class="reflection-save-action">
+          <p id="reflectionSaveBehavior" class="section-helper" data-i18n="reflectionSaveBehavior">สะท้อนได้หลายครั้ง เก็บไว้วันละหนึ่งมุมมอง
+ระบบจะเก็บเฉพาะ Reflection ที่คุณกดบันทึกสำเร็จล่าสุดของวันที่เลือก</p>
+          <button type="button" class="primary-button btn-save-log" id="saveDailyLog" aria-describedby="reflectionSaveBehavior" data-i18n="saveDailyLog">Save Today’s Reflection</button>
+        </div>
       </div>
     </section>
     </section>

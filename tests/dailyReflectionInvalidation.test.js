@@ -1412,3 +1412,100 @@ test('R4.1 unknown legacy words survive restore, peer changes and failed writes 
     assert.equal(app.run('displayDailyLogCell("Tomorrow_Focus","")'),'');
   }
 });
+
+test('Saved root history follows successful Reflection Save, including replacement and Excel replay', async () => {
+  const app = setup({daily:'[]', now:date+'T09:30'});
+  const counts = () => JSON.parse(app.run('JSON.stringify(savedReflectionRootHistory(getDailyLog()))'));
+  app.run('appState.waterMl=500; appState.sleepHours=4.5; appState.selectedState.energy="ดี"; appState.energyCauses=["unknown"]');
+  app.generate();
+  assert.equal(counts().known,0);
+  app.press('saveDailyLog');
+  assert.equal(counts().counts.hydration,1);
+  const first = app.daily()[0];
+  select(app,'sleep_recovery');
+  app.generate();
+  assert.deepEqual(app.daily()[0],first);
+  const unsaved = app.text();
+  app.setNow(date+'T21:30');
+  app.run('currentLanguage="zh"; updateReflectionInvitation()');
+  assert.equal(app.text(),unsaved);
+  const accept = app.context.confirm;
+  app.context.confirm = () => false;
+  app.press('saveDailyLog');
+  assert.deepEqual(app.daily()[0],first);
+  app.context.confirm = accept;
+  app.failures.write = 'mindfulHealthDailyLog';
+  app.press('saveDailyLog');
+  assert.deepEqual(app.daily()[0],first);
+  app.failures.write = null;
+  app.press('saveDailyLog');
+  app.press('saveDailyLog');
+  assert.equal(counts().counts.hydration,0);
+  assert.equal(counts().counts.sleep_recovery,1);
+  assert.equal(counts().known,1);
+  assert.equal(app.daily()[0].Reflection_Text,unsaved);
+  app.run('appState.sleepHours=8;appState.selectedState.sleep="ดี";persistCurrentFormDraft()');
+  app.press('saveTodayFromStepOne');
+  assert.equal(app.text(),'');
+  assert.equal(counts().counts.sleep_recovery,1);
+  app.setNow('2026-11-02T09:30');
+  app.run('setRecordingDate("2026-11-02",{preserveDraft:false});appState.sleepHours=4.5;appState.selectedState.energy="ดี";appState.energyCauses=["unknown"]');
+  select(app,'auto');
+  app.generate();
+  app.press('saveDailyLog');
+  assert.equal(counts().counts.auto,1);
+  assert.equal(counts().known,2);
+  assert.equal(app.daily()[1].Reflection_Root,'auto');
+  const reload = app.reload();
+  assert.deepEqual(reload.daily(),app.daily());
+  const sheets = await exportSheets(reload);
+  const sections = Object.fromEntries(sheets.Field_Context.rows.map(row=>[row.Section,row.Value]));
+  assert.equal(sections.Saved_Reflection_Known_Dates,2);
+  assert.equal(sections.Saved_Reflection_Root_auto,1);
+  assert.equal(sections.Saved_Reflection_Root_sleep_recovery,1);
+  assert.equal(sections.Saved_Reflection_Root_hydration,0);
+  const imported = syntheticApp({book:{Sheets:sheets}});
+  imported.import();
+  assert.deepEqual(JSON.parse(imported.run('JSON.stringify(savedReflectionRootHistory(getDailyLog()))')),counts());
+});
+
+test('Saved root history excludes unknown, incomplete and duplicate associations without changing rows', () => {
+  const app = setup({daily:'[]'});
+  app.run(`const rows = REFLECTION_ROOT_OPTIONS.map((root,i) => {
+    const meta = getReflectionRootMetadata(root, ["th","en","zh"][i%3]);
+    return {Date:"2026-11-0"+(i+1), Reflection_Text:"Synthetic", Reflection_Root:root,
+      Reflection_Root_Label:meta.label,Reflection_Root_Source:meta.source,Reflection_Root_Declaration:meta.declaration};
+  });
+  rows.push({...rows[0],Date:"2026-11-08",Reflection_Text:" "},
+    {Date:"2026-11-09",Reflection_Text:"Unknown"},
+    {...rows[1],Date:"2026-11-10",Reflection_Root:"auto"},
+    {...rows[2],Date:"2026-11-11",Reflection_Root_Source:""},
+    {...rows[1],Date:"2026-11-12"},{...rows[2],Date:"2026-11-12"},
+    {...rows[3],Date:"2026-11-13"},{...rows[3],Date:"2026-11-13"},
+    {...rows[0],Date:"2026-02-30"});
+  const before = JSON.stringify(rows)`);
+  const history = JSON.parse(app.run('JSON.stringify(savedReflectionRootHistory(rows))'));
+  assert.equal(history.known,7);
+  assert.equal(history.unknown,3);
+  assert.equal(history.ambiguous,2);
+  assert.equal(history.withoutReflection,1);
+  assert.deepEqual(Object.values(history.counts),[1,1,1,1,1,1,1]);
+  assert.equal(app.run('JSON.stringify(rows)===before'),true);
+  assert.deepEqual(app.writes,[]);
+});
+
+test('Reflection Save copy is localized, dated and separate from the independent note', () => {
+  const html = fs.readFileSync(require.resolve('../index.html'),'utf8');
+  assert.match(html,/id="reflectionViewTitle"[^]*?id="reflectionSaveMeaning"[^]*?data-i18n="reflectionViewHelper"/);
+  assert.match(html,/id="reflectionSaveBehavior"[^]*?<\/p>\s*<button[^>]*id="saveDailyLog" aria-describedby="reflectionSaveBehavior"/);
+  for(const language of ['th','en','zh']){
+    const app = setup({language,now:date+'T09:30'});
+    app.render();
+    assert.equal(app.node('#reflectionSaveMeaning').textContent,app.run('t("reflectionSaveMeaning")'));
+    assert.match(app.run('t("reflectionSaveBehavior")'),/สำเร็จ|successfully|成功/);
+    app.run('setRecordingDate("2026-10-30");updateReflectionInvitation()');
+    assert.equal(app.node('#reflectionSaveMeaning').textContent,app.run('t("reflectionSaveMeaningDated")'));
+    assert.doesNotMatch(app.node('#reflectionSaveMeaning').textContent,/today|วันนี้|今天/);
+    assert.equal(app.run('fullCalls'),0);
+  }
+});

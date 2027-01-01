@@ -52,7 +52,7 @@ Latest refinements include:
 
 - lightweight daily self-care on Desktop and mobile: hydration, drinks, load/recovery, sleep, energy, mind state, Reflection and Daily Log
 - Meal recording, history as a routine view, and post-generation meal cues are suspended; historical records remain eligible for `Meal_Log` export and explicitly requested management from Log
-- runtime-only awareness of the time since the latest earlier `Daily_Log` date, used once in the Reflection opening without schema changes, saved counters, streaks, rewards, or penalties
+- Daily Reflection uses the local time at the Orb press for current-day framing and the selected date for historical readings.
 - Gentle Mind Note with an Observe → Keep → Release writing invitation, balanced feeling groups, and softer support/practice wording without changing stored columns or historical compatibility
 - Mindful Practice Context before Mind Note using four simple bases: Body, Feeling tone, Mind / Thought, and Dhamma
 - five main views: Today, Reflection, Overview, Profile, and About
@@ -64,7 +64,7 @@ Latest refinements include:
 - current-reading indicator, light read progress, left/right navigation grammar, and related-room transition cards for Guided Field Rooms
 - Field Review remains local-first, read-only, non-medical, non-chatbot, and non-LLM
 - Signal Engine for bounded numeric-to-numeric relationship review from `Daily_Log`, now shown as top relationship rows with semantic pair accents, a deterministic NuTuenSai Meaning Dictionary, raw column audit lines, pair-specific `MHB · NuTuenSai` meaning details, and a Gentle Next Observation layer, with no LLM, chart, matrix, or category mapping
-- Profile for optional name, Thai form of address, Thai Reflection closing style and previous-day awareness
+- Profile for optional name, Thai form of address, Thai Reflection tone and previous-day awareness
 - profile-aware Today/Hydration welcome text that uses only saved display name and address style
 - optional `User_Intention_Profile` workbook sheet, exported only when a saved profile exists and imported only after preview + human confirmation
 - `Practice_Note` for a short practice note, good action, or wholesome context, stored in `Daily_Log` and duplicated in `Practice_Context_JSON.note`
@@ -74,11 +74,11 @@ Latest refinements include:
 - Ordered Overall Mind scale from very heavy to relaxed, with Neutral as the middle point
 - Reflection anti-repetition layer that reduces repeated recovery/load/sleep/support statements
 - NuTuenSai voice cadence in Thai Reflection without turning the app into a chatbot
-- Low-data micro-continuity that may use one previous-log cue as background only
+- Optional Gentle Yesterday Context appears separately from the reading and requires your saved Profile choice.
 - Input-grounded Reflection composer that remains deterministic, rule-based, and local-first
 - Practice Context and Practice Note stored for Field Review context and bounded `practice_context` Reflection, never as spiritual scoring
 
-MHB P1.4 returns to the original daily self-care experience while retaining the MHB 2.2 Reflection rhythm and the MHB 2.0 foundation. Previously recorded Meal data remains separate from `Daily_Log`. The earlier Meal composition and nutrition research is preserved internally.
+MHB P1.4 returns to the original daily self-care experience while retaining the Daily Reflection workflow and the MHB 2.0 foundation. Previously recorded Meal data remains separate from `Daily_Log`. The earlier Meal composition and nutrition research is preserved internally.
 
 ## Main Navigation
 
@@ -87,7 +87,7 @@ The app currently has five main views:
 - `Today`: signals for the displayed recording date, hydration, drinks, load/recovery, sleep, energy, mind state, Practice Context and Mind Note
 - `Reflection/NuTuenSai`: explicit generation, read-only review and optional save
 - `Overview` offers a transient reading of saved Daily Log records. Explore your data appears at the end of the supporting evidence.
-- `Profile`: optional local name, address, Thai Reflection closing style and Gentle Yesterday Context
+- `Profile`: optional local name, address, Thai Reflection tone and Gentle Yesterday Context
 - `About`: Record, Reflect and Understand, system disclosure, local data ownership, language, theme and Open Welcome. Language and theme can also be changed directly from Welcome.
 
 The three experiences Record, Reflect and Understand can each be used independently. Today’s Living Balance uses the currently displayed form, while the status line reports existing saved Daily Log layers. Each of seven visual layers appears only when its own input exists. There is no combined score. The four Daily Signal cards show the existing three-dot availability state and concise current-form values; their empty, partial and complete states describe input presence only. Mind Note shows your own text, and the existing edit and explicit Save actions remain authoritative.
@@ -109,7 +109,7 @@ Workbook layers include:
 - JSON fields such as `Drink_Profile_JSON`, `Run_Detail_JSON`, and `Practice_Context_JSON`: portable context bundles
 - `Reflections`: generated companion text plus user-selected Reflection Root metadata, separate from raw input
 - `Summary`: static export summary, not Excel formulas and not AI analysis
-- `Field_Context`: guardrails for human/AI readers
+- `Field_Context` includes reading guidance and the saved reflection history by date. Its counts come from saved text and corroborated root metadata. Auto has its own count. Unknown roots, ambiguous dates and dates without a reading are reported separately. The export is a snapshot of retained choices.
 - `Field_Review`: lightweight pattern review
 - `Column_Guide`: AI-readable explanation of workbook columns, units, allowed interpretation, and forbidden interpretation
 - `AI_Context`: workbook-level semantic guardrails, including that this is self-care data and not finance/expense data
@@ -125,13 +125,13 @@ Daily logging is organized into three save layers:
 
 1. **Today’s Signals**: water, drinks, sleep, energy, ordered mind state, load/recovery, activity, and run detail
 2. **Mind Note**: Practice Context, `Practice_Note`, Mind Note text, feeling, and support need
-3. **Reflection**: system-generated Reflection/NuTuenSai text, reminder and tomorrow focus. Older edited drafts remain readable
+3. **Reflection** includes the saved NuTuenSai text and its root metadata. Earlier guidance remains readable as historical text.
 
 Each layer can be saved separately. Same-day save uses a source-aware safe merge:
 
 - Saving Today’s Signals updates only Today’s Signals and preserves Mind Note, Practice Context, Practice Note, and Reflection.
 - Saving Mind Note updates Practice Context, Practice Note, and Mind Note while preserving existing Reflection.
-- Saving from Reflection uses `Save Today’s Reflection` and stores the current day with the full reflection text. Change observations in Today or Mind Note, then press the orb again to generate an updated reading.
+- Saving from Reflection stores the displayed signed reading for the selected date. Return to Today or Mind Note to edit observations. A changed source can retire the preview while preserving the saved reading.
 
 The Daily Save Status Bar shows which of the three layers have already been saved today. It is orientation only, not a completion score.
 
@@ -175,26 +175,15 @@ The unchanged `Meal_Log` sheet remains export-only, including when only historic
 
 ## Reflection/NuTuenSai
 
-Reflection/NuTuenSai is deterministic and rule-based. It may reference current-day signals such as water, sleep hours, drink context, load/activity, run detail, Mind Note, and light continuity context from previous logs.
+Choose a perspective and press the Daily Orb. The reading uses the recorded evidence and the time of the request. Earlier entries use the selected date. Auto chooses an eligible focus using a fixed priority and keeps Auto as its saved identity. Practice is available as a manual choice.
 
-Current reflection behavior:
+You can read several perspectives. A normal Daily Log retains one reflection per date. Only a successful explicit Reflection Save replaces the earlier reading. The picker alone, generation, clearing the preview and source-only saves leave the saved choice intact. A changed source requires a fresh press for a new reading. The display and saved text share the same wording and root metadata.
 
-- selects 2-4 meaningful input anchors for an input-grounded overview
-- keeps previous logs as background only, never as a replacement for today’s truth
-- uses a short low-data branch when today has little new input
-- applies NuTuenSai voice cadence in Thai with sparse `หนู`, `ค่ะ`, and `นะคะ`
-- reduces repeated themes through an anti-repetition layer
-- supports a manual Reflection Root picker so the user can choose a gentle reading focus, such as hydration, sleep/recovery, load/activity, drinks, mind state, or practice context
-- when a non-auto root is selected, generated Reflection uses concise root-specific NuTuenSai segments; `auto` stays close to the existing rule-based composer
-- each non-auto root restores 1-2 relevant concrete detail anchors, such as water amount, sleep hours, activity labels, drink names, Mind Note, or practice note, without returning to a data dump
-- saves `Reflection_Root` metadata as user-selected intention context for export/audit; it is not a score, diagnosis, or AI recommendation
-- keeps medical, therapy, diet, training, spiritual, and productivity claims out of scope
-
-Reflection output is companion text, not raw evidence. It is optional and is saved only when the user chooses to save today’s Reflection.
+The independent NuTuenSai note explains ownership of meaning. New rows leave `NuTuenSai_Reminder` and `Tomorrow_Focus` empty. Older values remain labeled as earlier text. A saved perspective describes a choice in the record.
 
 ## Profile (User Intention Profile)
 
-The optional profile in this browser contains a preferred name, Thai form of address (`senior_name`, `polite_name`, `name_only`) and a Thai closing tone. Profile previews the Today greeting and, in Thai, the distinct endings for Daily Reflection and Living Overview before Save. Default adds no closing. Concise adds a short ending without shortening the main text. Saved preferences apply to new readings. English and Chinese readings retain their usual wording. Local rules and recorded signals generate Reflection without LLM interaction.
+The optional Profile stores a preferred name, Thai address style and Thai tone. Thai previews show a synthetic 500 ml Daily example and the applicable Living Overview ending. Default uses NuTuenSai’s voice. Concise keeps the facts and uncertainty in fewer words. Saved preferences apply to new Thai readings. English and Chinese use their own wording.
 
 Previously recorded birth date/year, User Context Note and Do Not Assume Note remain stored and may be included in the existing `User_Intention_Profile` workbook sheet. The current interface does not collect these fields or use them to interpret the user's context. A compact explanation preserves the underlying MSxAI principle. Save and Clear personalization preserve older fields. Delete entire saved profile explicitly removes the local profile, including earlier context; previously saved logs, meals, reflections and exported files remain. Workbook profile import continues to require separate confirmation for whole-profile replacement.
 
@@ -230,7 +219,7 @@ To pause, save **Off**. To remove the preference and remembered choices, choose 
 - Optional Gentle Mind Note, balanced feeling choices, and softly worded support options
 - Rule-based NuTuenSai Reflection
 - Rule-based Field Review from saved `Daily_Log`
-- Profile for optional name, address and Thai Reflection closing style
+- Profile for optional name, address and Thai Reflection tone
 - Excel export/import for a user-owned portable workbook
 - Thai / English / Chinese UI
 - Light / dark / auto theme
@@ -272,7 +261,7 @@ Each Daily Log save clears prior success and verifies the current write before r
 5. Optionally open Reflection/NuTuenSai, press the orb, read the reflection and choose whether to click `Save Today’s Reflection`.
 6. If the current form is cleared by mistake, use `Restore Today’s Log` to load today’s saved row back into the form. If there is no row for today, the app asks before loading the latest saved row.
 7. Open Overview, choose a record count and focus, then press Reflect. Press Close reflection to return to the orb. Open What shaped this reflection? and choose Explore your data at the end for the analytical tools.
-8. Optionally open Profile to save local addressing and Thai Reflection closing preferences.
+8. Optionally open Profile to save local addressing and Thai Reflection tone preferences.
 9. Export or import the Excel workbook when needed.
 
 No backend, server, build step, or framework is required for normal use.
@@ -301,7 +290,7 @@ Export is available with saved Daily Log rows, saved Meals, or both. Meal-only e
 
 Unreadable, unsupported, malformed or duplicate Meal records pause the entire export without changing storage or silently skipping meals. Import ignores Meal_Log and explicitly reports its exclusion; browser Meals remain unchanged with or without that sheet. Meal_Log cannot restore full Meal records and is not a complete Meal backup.
 
-Import parses and validates the workbook before asking for consent. The preview gives existing and incoming Daily Log row counts, explains whole-array replacement and states whether Meal_Log is present/excluded. A populated local Daily Log cannot be replaced by an incoming zero-row Daily_Log; there is no override. Empty-to-empty import remains empty and reports zero rows. Cancelling the main preview writes nothing. Required Daily Log persistence is verified before its success message; the optional profile keeps its own confirmation and separately reported outcome, so a profile failure does not imply that an already imported Daily Log was rolled back. Browser multi-key/cross-tab operations are not atomic.
+Import checks the workbook before asking for consent. If a date cannot be matched safely between Daily_Log and Reflections, the app lists the affected dates and stops before changing the log or Profile. Check both sheets against the original records. Blank duplicate dates and identical, unambiguous associations can be retained. The preview gives existing and incoming Daily Log row counts, explains whole-array replacement and states whether Meal_Log is present/excluded. A populated local Daily Log cannot be replaced by an incoming zero-row Daily_Log; there is no override. Empty-to-empty import remains empty and reports zero rows. Cancelling the main preview writes nothing. Required Daily Log persistence is verified before its success message; the optional profile keeps its own confirmation and separately reported outcome, so a profile failure does not imply that an already imported Daily Log was rolled back. Browser multi-key/cross-tab operations are not atomic.
 
 Numeric import validation follows the existing Column_Guide types before consent. Numbers, supported finite numeric text and optional blanks remain accepted; malformed/nonfinite values are rejected with worksheet/row/column context without echoing cell contents. Existing sleep/practice duration limits and normalization remain in force. Each new file selection supersedes older pending reads; the preview includes a bounded, sanitized filename. Stale completion/errors cannot prompt, write or replace current feedback, and a later cancellation does not undo an authorized completed import.
 

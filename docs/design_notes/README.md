@@ -1,6 +1,7 @@
 # Mindful Health Balance Design Notes
 
-- [MHB_V2_6_RELEASE_QUALIFICATION_V0_1.md](MHB_V2_6_RELEASE_QUALIFICATION_V0_1.md) — v2.6 qualification at 03fa6d9. Direct public-shell upgrade and synthetic XLSX verification. P1 duplicate-date reflection attribution blocks progression pending owner review.
+- [MHB_EXCEL_INTEGRITY_AND_REFLECTION_PREFERENCE_FOUNDATION_V0_1.md](MHB_EXCEL_INTEGRITY_AND_REFLECTION_PREFERENCE_FOUNDATION_V0_1.md) — Duplicate-date import guard, saved root counts in Field_Context, localized Save guidance and targeted requalification. PASS WITH CONDITIONS pending owner review.
+- [MHB_V2_6_RELEASE_QUALIFICATION_V0_1.md](MHB_V2_6_RELEASE_QUALIFICATION_V0_1.md) — v2.6 qualification at 03fa6d9. Direct public-shell upgrade and synthetic XLSX verification. Original BLOCKED decision and linked requalification addendum.
 - [MHB_NUTUENSAI_VOICE_AND_RELEASE_ALIGNMENT_V0_1.md](MHB_NUTUENSAI_VOICE_AND_RELEASE_ALIGNMENT_V0_1.md) — R4.1 NuTuenSai Default voice, six Thai tone comparisons, legacy guidance preservation, regression results and release qualification. Pending human review.
 - [MHB_CONTEXTUAL_COMMUNICATION_INTELLIGENCE_V0_1.md](MHB_CONTEXTUAL_COMMUNICATION_INTELLIGENCE_V0_1.md) — R4 Daily communication, Thai voice and Profile preview, signed reading comparisons, legacy Excel guidance audit, regression reliability and release gates. Pending human review.
 - [MHB_TEMPORAL_REFLECTION_INTELLIGENCE_V0_1.md](MHB_TEMPORAL_REFLECTION_INTELLIGENCE_V0_1.md) — R3-B local candidate. Press-time Daily framing, date integrity, Living Orb labels, seven-root comparisons, regressions and natural offline upgrade. Pending physical and human review.

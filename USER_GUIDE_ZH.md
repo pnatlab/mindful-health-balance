@@ -32,7 +32,7 @@ Mindful Health Balance by MSxAI 是一款轻量、本地优先的日常自我照
 
 - 早晨 / 一天开始时：选择 Energy 与 Mind，并填写 Sleep Hours，或选择大致的 Sleep 类别
 - 白天：记录饮水、饮料，以及当天主要活动
-- 一天结束时：点击 `今日回顾` 生成 Reflection，再点击 `保存今日 Reflection`
+- 准备好时，点击回顾页的圆形按钮，阅读后自行决定是否保存。
 
 不需要整天开着应用。把它当作一天开始、进行中与结束前的一面温和镜子即可。
 
@@ -81,10 +81,10 @@ TH | EN | 中文
 
 - `今天`：分两步填写当天信息。`今日信号 1/2` 包含 Energy、Mind、Sleep Hours/Sleep、饮水、Drink Profile、Load & Recovery；`Mind Note 2/2` 包含观照练习情境、Mind Note 与前往 Reflection/NuTuenSai 的入口
 - `反思`：通过圆形按钮生成 Reflection，使用紧凑的重点选择器，只读查看并自行决定是否保存
-- 保存有变化的今日信号或心情记录后，刚生成的回顾会收起，显示**今日回顾**圆形按钮。再次点击才会根据新信息生成回顾。重复保存相同内容会保留当前回顾。保存今日数据会保留你在旧版本中编辑的文字和 Daily Log 中已保存的回顾。重新打开应用后，仍会按这些规则处理。来源不明的旧草稿会保留。若想重新开始，请先点击**清除回顾**，再点击**今日回顾**。
+- 保存有变化的今日信号或心情记录后，刚生成的回顾会收起，显示圆形按钮。再次点击才会根据新信息生成回顾。重复保存相同内容会保留当前回顾。保存今日数据会保留你在旧版本中编辑的文字和 Daily Log 中已保存的回顾。重新打开应用后，仍会按这些规则处理。来源不明的旧草稿会保留。若想重新开始，请先点击**清除回顾**，再点击**今日回顾**。
 - 打开**概览**，选择最近 7、14、30 条已保存记录或全部可用记录。页面会显示实际日期范围和记录天数。选择主题后，点击**回顾一下**。自动模式优先查看可用记录天数较多的主题。展开**这段回顾依据了什么？**即可查看依据和限制。选择或已保存数据变化后，可再次生成回顾。
 - 圆球的颜色随所选主题变化。点击**收起回顾**可折叠依据并返回圆球。若数据和选择未变，再点**回顾一下**即可继续阅读原来的内容。展开**这段回顾依据了什么？**，在末尾点击**进一步查看数据**，进入本地回顾、引导式数据房间和 Signal Engine。**记录与 Excel**仍在概览中。
-- `个人设置`：可选名字、称呼、泰语反思结束语风格和前一天的关注设置
+- `个人设置`：可选名字、称呼、泰语回顾语气和前一天的关注设置
 - `关于`：Record、Reflect、Understand 的介绍、系统说明、语言、主题和欢迎页
 
 Living Balance 显示所选日期的当前表单：饮水、饮品、睡眠、活动、精力、心境与观照练习。每项已填写的信号有独立图层和文字值，空白代表未填写。Daily Log 状态单独显示该日期已保存的各部分。Mind Note 保留您的原文、显示保存状态，并可打开原有编辑器；准备好后再明确保存。记录、反思与了解全貌可以独立使用。
@@ -93,7 +93,7 @@ Living Balance 显示所选日期的当前表单：饮水、饮品、睡眠、�
 
 ### 个人设置（Intention Profile）
 
-可选择名字、泰语称呼方式（`senior_name`、`polite_name`、`name_only`）和结束语风格。问候预览会使用所选名字和称呼。切换到泰语后，保存前即可查看每日反思和生活概览各自的结束语。默认不添加结束语。“简洁”只添加一句简短的结束语，不会缩短正文。保存后，新生成的泰语反思会使用所选风格。英语和中文反思仍使用原有表述。
+可选择名字、泰语称呼方式（`senior_name`、`polite_name`、`name_only`）和泰语回顾语气。问候预览使用所选称呼。切换到泰语后，个人设置会展示以 500 毫升饮水为例的模拟每日回顾，以及生活概览对应的结束语。默认使用 NuTuenSai 的语气。“简洁”会精简文字，保留事实和不确定之处。保存后应用于新的泰语回顾。
 
 此前保存的出生日期/年份、情境及边界备注仍保存在浏览器中，可能包含在 Excel 导出的 `User_Intention_Profile` 中。当前表单不再收集这些资料，应用也不会据此进行解读。保存或清除名字、称呼和语气时保留旧资料。确认删除全部个人资料可以删除整个本地 profile，已保存的 Daily Log、餐食、反思文本及已导出的文件仍保留。用户可以自行选择向外部 AI 分享工作簿。
 
@@ -127,21 +127,11 @@ Today 页面顶部有小型 step switcher，可在 `今日信号 1/2` 与 `Mind 
 
 从 v1.9.3 起，应用加入可选的 `Sleep_Hours` 与 `Run_Detail_JSON`，同时保留原有 `Sleep` 与 `Activities`，兼容旧 Daily Log 与 Excel。
 
-从 v1.9.4 起，Reflection/NuTuenSai 能更具体地读取当天的睡眠小时、跑步细节、跑步类型、轻量 coding / AI-assisted work 与饮水背景，但不会提供训练或医疗建议。
-
-从 v1.9.5 起，Reflection 可把最近 1–3 行 Daily Log 作为很轻的连续背景，例如睡眠不足的延续、持续负荷、跑步后的恢复、饮水变化或认知负荷。当天输入始终优先；这不是 chatbot memory、周期分析、诊断或 coaching。
-
 从 v1.9.6 起，`今日信号 1/2` 使用两个主要 card：`Daily Signal Cockpit` 显示四个信号的状态，`Active Signal Detail` 每次展开一个类别。四个信号是心境、饮水、饮料与工作/活动。
 
 Cockpit 中的 `尚未填写`、`已有一些信息`、`已可轻读` 仅是视觉反馈，不是评分、成功状态或判断。
 
 从 v1.9.7 起，Cockpit 以 signal constellation 呈现，四个 node 围绕中央 `Daily Balance Orb`。Orb 与 signal dots 只帮助观察今天的信息是否开始成形，不是 KPI。
-
-从 v1.9.8 起，Reflection/NuTuenSai 会从当天输入中选择 2–4 个有意义的 anchor，例如饮水、睡眠小时、饮料背景、activity/load、run detail、Mind Note 或轻量 continuity，再形成自然但仍然 rule-based、local-first、non-medical 的 overview。
-
-v1.9.8b 的少量 emoji pause marker（如 🩵 或 💧）只帮助长句呼吸，不是标题、分数、诊断或隐藏类别。
-
-v1.9.8c 会减少重复连接词，并在信息丰富时使用较短段落，但不会增加新的意义。
 
 从 v1.9.9 起，`Mind Note 2/2` 包含可选的观照练习情境 card。MHB 2.1 使用邀请式文字“今天，心可以轻轻安住在哪里？”，通过身体、感受基调、心/念头、可观照的原则四类，以及没有练习/其他，记录可选的 practice root/type、时长与 `Practice_Note`。这些信息只作为 Field Review 与明确选择 `practice_context` root 时的有边界 Reflection 情境，不评分，也不判断练习质量。
 
@@ -295,17 +285,11 @@ Activity roots 不改变 Load Score、Daily Log、Excel export/import 或 schema
 
 ### Mindful Reminder
 
-这里会根据当天主要信号显示简短 NuTuenSai 提醒，例如饮水少、咖啡因高、睡眠少、load 高或心境有压力。
-
-目标是帮助回到较稳定的节律，不是制造恐惧，也不是要求一天内解决所有事情。
+NuTuenSai 说明会提醒你，记录的意义由你自己决定。新记录的 Reminder 和 Tomorrow Focus 留空，旧内容以原有文字显示。
 
 ### 基于信号的反思
 
-从 v1.6 起，Reminder 与 Reflection 会读取应用已有信号之间的关系，包括饮水、饮料、恢复、能量、睡眠与 Mind Note。
-
-从 v1.9.8 起，Reflection preview 与详细 Reflection 使用 input-grounded overview，列出少量当天 anchor，让用户看见 NuTuenSai 是从实际输入出发，而不是凭空解释情绪。
-
-系统不会用这些信号诊断或评判健康。数据很少时，只会温和邀请补充少量真实信息，不会过度分析，也不会在用户未选择或写下担忧/压力时自行推断恐惧。
+回顾可以把睡眠时长和自评精力等记录放在一起。选择了不确定的原因时，回顾会保留这种不确定性。信息不足时会简要说明。
 
 ### Mind Note — 留下今天想留住的一件事
 
@@ -323,40 +307,19 @@ Mind Note 之前的邀请“今天，心可以轻轻安住在哪里？”用于�
 - 一句话就够了，也可以留空
 - 用它观察心境与 hydration、recovery、load、sleep 之间的节律，而不是评价人格
 
-MHB 2.1 只改变了 Mind Note 的措辞、分组与视觉呼吸空间。MHB 2.2 在运行时感知 `Daily_Log` 已保存日期之间的时间，并只用它调整 Reflection 的开场节奏。既有值仍兼容；Excel、Reflection 的解释、Field Review 与 Signal Engine contract 不变。
-
 ### Reflection Generator
 
-点击 `今日回顾`，应用会生成 NuTuenSai 风格的当天 Reflection，包括：
+选择回顾角度后，点击圆形按钮。邀请语随当地时间变化。回顾以前的记录时会显示所选日期。自动模式根据已有记录选择重点，保存时保留 Auto。想看练习内容时，请直接选择练习角度。
 
-- 系统看到的当天概览
-- 一个可轻轻调整的方向
-- 简短 Tomorrow Focus
-- 有数据时的 compact Mind Note
-
-开场会温和区分第一次记录、接着昨天继续，或在一段没有保存记录的时间后再次回来。它默认只提到一次，然后把注意力放回今天记录的内容。没有保存记录的日子不是失败，不需要补写，也不会改变事实或用户选择的 Reflection Root。
-
-Preview 是 synthesis，不会列出系统检查到的所有字段，以免与上方 NuTuenSai note 重复或变成 raw data dump。Recovery Note、Hydration Note、NuTuenSai Reminder、Mind Note 与 Tomorrow Focus 仍会保存在 Daily Log / Reflections / Excel。
-
-每日回顾为只读。如需修改记录，请返回**今日**或**心情记录**，修改并保存后，再点击**今日回顾**生成新的内容。旧版本中编辑过的草稿仍保留原文。`清除回顾` 只清除当前预览，不删除今日信号、Daily Log 或已保存数据。
-
-新生成的 Reflection 结尾会有一个蓝心 `🩵`，作为轻量 NuTuenSai 标记，不是评分。
-
-Reflection Root 由用户选择本次观察轴，例如饮水、休息、活动、饮料、心境或观照练习。非 Auto root 使用对应的简短 deterministic wording；Auto 接近原有 composer。Root 只调整注意力与措辞，不是 AI 替用户决定什么最重要。
-
-保存 Reflection 时，应用会记录 `Reflection_Root`、`Reflection_Root_Label`、`Reflection_Root_Source` 与 `Reflection_Root_Declaration`，让 export/Excel 保留本次阅读意图。这些字段不是分数、诊断或人生意义判断。
+每日回顾为只读。修改记录时请返回**今日**或**心情记录**并保存。相关内容发生变化后，当前生成的回顾会收起。再次点击圆形按钮即可阅读更新后的内容。新回顾末尾有一个 🩵。**清除回顾**只清除当前预览。
 
 ## 4. 保存数据
 
 ### Save to Daily Log
 
-在 `今日信号 1/2` 点击 `保存到 Daily Log`，可以先保存当天饮水、饮料、睡眠、活动与 load，不必先进入 Reflection。
+从今日或心情记录选择**保存到 Daily Log**可保留原有回顾。要保留这次回顾，请选择**保存今日 Reflection**或所选日期的保存按钮。显示的文字和四项角度信息来自同一次回顾。
 
-在 `Mind Note 2/2` 保存时，可以写入 Practice Context 与 Mind Note，同时让 Reflection 保持空白。
-
-在 Reflection/NuTuenSai 页面点击 `保存今日 Reflection`，才会保存完整的回顾文字。预览显示的是简要内容，保存时会保留系统生成的完整原文或旧草稿的原文。
-
-同一天已有数据时，应用会先询问是否更新，并保留不属于当前保存层的既有内容。
+可以多次回顾，通常每个日期保留一份。系统只保留你为该日期最后一次成功保存的回顾。生成、切换角度或清除预览均不会替换已保存的内容。更新已有记录前会请你确认。同一日期已有多行时，系统保留各行并更新第一条匹配记录。
 
 ### Daily Log Table
 
@@ -414,11 +377,15 @@ Summary 的平均饮水量以全部导出行计算，Field_Review 使用所有�
 
 如有无法读取、不支持、格式有误或 ID 重复的餐食，整个导出会暂停，不修改本机数据，也不静默跳过记录。成功提示只表示已开始下载，不保证文件已被保留。
 
+`Field_Context` 中的 `Saved_Reflection_Known_Dates` 显示角度明确的日期数。以 `Saved_Reflection_Root_` 开头的七行分别统计各角度。每个符合条件的日期只计一次，Auto 单独统计。角度未知、有歧义和没有回顾的日期另计。统计反映导出时保留的选择。
+
 ### Import Master Excel
 
 Meal_Log 仅供导出。确认预览会说明是否含此表及其不导入的边界。浏览器中的餐食均不变，此表无法恢复完整餐食记录。只有餐食的工作簿含空白 Daily_Log，不能替换已有记录的本地 Daily Log，也没有绕过此保护的选项。
 
 点击 `Import Master Excel` 把 master 文件载回应用。
+
+若无法确认回顾与日常记录的对应关系，应用会列出相关日期，在更改 Daily Log 或个人设置前停止导入。请对照原始记录检查 `Daily_Log` 和 `Reflections`。同一日期的多行均无回顾，或完整的对应信息一致时，仍可导入。请保留原文件。
 
 应用先读取并验证 `Daily_Log`，再显示本地与文件中的行数，请用户确认是否替换全部 Daily Log，而不是合并。取消此预览不会写入任何主要记录；格式有误的文件不会进入替换步骤。本地和文件均为空时仍为零行，不会补造记录。只有确认持久化成功后，才提示 Daily Log 导入完成。
 
