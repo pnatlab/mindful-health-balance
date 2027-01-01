@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const test = require('node:test');
+const { execFileSync } = require('node:child_process');
 const { syntheticApp } = require('./helpers/syntheticApp');
 const { createStore, key: awarenessKey } = require('../js/awarenessPreferences');
 const html = require('node:fs').readFileSync(require.resolve('../index.html'), 'utf8');
@@ -119,7 +120,7 @@ test('New Year greeting stays independent of the announcement and has no acknowl
   assert.ok(html.indexOf(card) < html.indexOf('id="welcomeRelease"'));
 });
 
-test('January greeting follows the local date on Welcome entry and the existing minute refresh', () => {
+test('21-day greeting follows local dates on Welcome entry and the existing foreground minute refresh', () => {
   for (const acknowledgment of ['earlier-notice', noticeId]) {
     const f = openWelcome({ ...returning, [key]: acknowledgment, [awarenessKey]: 'synthetic-consent' });
     const card = f.node('.new-year-card');
@@ -134,7 +135,8 @@ test('January greeting follows the local date on Welcome entry and the existing 
     f.writes.length = 0;
     for (const [time, hidden] of [
       ['2026-12-31T23:59:59', true], ['2027-01-01T00:00:00', false],
-      ['2027-01-31T23:59:59', false], ['2027-02-01T00:00:00', true],
+      ['2027-01-21T23:59:59', false], ['2027-01-22T00:00:00', true],
+      ['2027-02-01T00:00:00', true],
       ['2028-01-01T12:00:00', true]
     ]) {
       f.setNow(time);
@@ -147,4 +149,52 @@ test('January greeting follows the local date on Welcome entry and the existing 
     assert.deepEqual([...f.values], before);
     assert.deepEqual(f.writes, []);
   }
+});
+
+test('local calendar date controls both inclusive boundaries across time zones', () => {
+  const check = (timeZone, instant) => {
+    const script = `const {syntheticApp}=require('./tests/helpers/syntheticApp');\n` +
+      `const f=syntheticApp();f.setNow(${JSON.stringify(instant)});f.run('updateNewYearGreeting()');\n` +
+      `process.stdout.write(f.node('.new-year-card').hidden?'hidden':'visible');`;
+    return execFileSync(process.execPath, ['-e', script], {
+      cwd: require('node:path').resolve(__dirname, '..'),
+      env: { ...process.env, TZ: timeZone },
+      encoding: 'utf8'
+    });
+  };
+
+  assert.equal(check('America/Los_Angeles', '2027-01-01T00:30:00Z'), 'hidden');
+  assert.equal(check('Asia/Bangkok', '2027-01-01T00:30:00Z'), 'visible');
+  assert.equal(check('America/Los_Angeles', '2027-01-22T07:30:00Z'), 'visible');
+  assert.equal(check('Asia/Bangkok', '2027-01-22T07:30:00Z'), 'hidden');
+});
+
+test('a visible-page resume expires the greeting without storage or notice changes', () => {
+  const f = openWelcome({ ...returning, [key]: noticeId, [awarenessKey]: 'synthetic-consent' });
+  const card = f.node('.new-year-card');
+  f.context.document.body = f.node('body');
+  for (const name of [
+    'initializeReleaseNotice', 'applyThemePreference', 'applyTranslations', 'renderDate',
+    'renderDrinkOptions', 'renderActivityOptions', 'renderEnergyCauseOptions', 'renderPracticeOptions',
+    'bindEvents', 'loadUserIntentionProfileIntoForm', 'initWelcome', 'startThemeAutoRefresh',
+    'updateTodayStateOrb', 'startTodayStateOrbRefresh', 'syncUI', 'renderDailyLogTable',
+    'refreshRecordingDate', 'updateReflectionInvitation', 'refreshYesterdaySurface', 'refreshPeriod'
+  ]) f.context[name] = () => {};
+  f.listeners.DOMContentLoaded();
+  assert.equal(typeof f.listeners.visibilitychange, 'function');
+  f.writes.length = 0;
+
+  f.setNow('2027-01-21T23:59:00');
+  f.run('updateNewYearGreeting()');
+  assert.equal(card.hidden, false);
+  f.context.document.hidden = true;
+  f.setNow('2027-01-22T00:01:00');
+  f.listeners.visibilitychange();
+  assert.equal(card.hidden, false, 'hidden pages defer refresh');
+  f.context.document.hidden = false;
+  f.listeners.visibilitychange();
+  assert.equal(card.hidden, true, 'visible resume applies the local-date boundary');
+  assert.equal(f.node('#welcomeRelease').hidden, true);
+  assert.equal(f.values.get(awarenessKey), 'synthetic-consent');
+  assert.deepEqual(f.writes, []);
 });

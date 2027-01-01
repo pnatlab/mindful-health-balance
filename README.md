@@ -348,7 +348,7 @@ Thai documentation, field notes, and original design context remain available in
 
 ## Version History / Design Trace
 
-- **v2.6.1 candidate** gives the Daily Orb a local-time palette and limits the New Year 2027 greeting to January 2027. The v2.6 notice remains available.
+- **v2.6.1 candidate** gives the Daily Orb a local-time palette and shows the New Year 2027 greeting from January 1 through 21 by local date. The v2.6 notice remains available.
 
 - **v2.6 — In Tune with Life · Published 1 January 2027** brings together contextual Daily Reflection, saved perspectives in Excel, safer import and optional AI-assisted review. Welcome includes a separate New Year greeting. The owner authorized publication with physical-device, native Excel and fluent-language checks pending.
 

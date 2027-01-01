@@ -24,7 +24,9 @@ Both themes use the same opaque gradient and #101B34 foreground. A soft highligh
 
 ## Seasonal display
 
-The existing greeting starts hidden in markup. Welcome entry checks the local calendar label using `localCalendarDate`. The inclusive start is 2027-01-01 and the exclusive end is 2027-02-01. The selected record date is independent. The card uses the native hidden state and display none when outside the window. The existing visible resume and minute callback recheck the date offline. An open foreground page can take up to one minute to reflect a boundary under normal scheduling. Resuming or reopening Welcome checks immediately. No additional timer, network request, acknowledgment, storage or recurring campaign is involved.
+The first v2.6.1 design used a 31-day January window: 2027-01-01 inclusive through 2027-02-01 exclusive. On 1 January 2027 the Human Owner approved a shorter 21-day window to express **21 Days of Mindful Living** as a symbolic invitation. It does not claim that habits form within 21 days, and it adds no user-facing challenge, tracking, streak, reminder or goal.
+
+The current window is local calendar date `2027-01-01` inclusive through `2027-01-22` exclusive. January 1–21 show the existing greeting. December 31, January 22 onward and later years hide it. The selected record date is independent. `localCalendarDate` provides the date; no UTC date parsing is used. The card uses the native hidden state and display none outside the window. Welcome entry and the existing visible resume check immediately. The existing minute callback handles an open foreground page, so normal scheduled refresh can lag the boundary by up to one minute. A hidden page defers the check until resume. This remains deterministic and offline, with no extra timer, network request, acknowledgment, storage or recurring campaign.
 
 ## Verification
 
@@ -38,3 +40,16 @@ The existing greeting starts hidden in markup. Welcome entry checks the local ca
 Experience Patch candidate under the [release protocol](../MHB_RELEASE_COMMUNICATION_PROTOCOL.md). Keep the existing TH/EN/ZH Product Update `v2-6-in-tune-with-life` and prior acknowledgments. No additional announcement is recommended. Product v2.6.1 — In Tune with Life uses shell v0.1.34. The v2.6 publication history remains intact.
 
 No changes to reflection reasoning, root priority, evidence, signatures, provenance, storage, Excel schema, preference counting, GYC or Living Overview behavior. No new analytics, AI integration, activity taxonomy or seasonal framework. The Human Owner and NuTuenSai should review color recognition and readability on physical iPhone. Installed PWA, VoiceOver, native Excel and fluent-language acceptance remain pending. The earlier R3-B process exit remains unexplained.
+
+## Seasonal final adjustment · 1 January 2027
+
+The greeting policy update retains product v2.6.1, the unreleased candidate shell `v0.1.34`, all greeting copy and visual design, and the active notice `v2-6-in-tune-with-life`. The original 31-day policy remains recorded above as the first candidate decision. The current implementation and localized user guidance use January 1–21 by local device date. The 21-day rationale is design context only.
+
+### Requalification evidence
+
+- Focused `node --test tests/gentleUpdateNotice.test.js tests/pwaFoundation.test.js tests/temporalReflection.test.js`: 24/24 passed. Coverage includes Dec 31, Jan 1, Jan 21, Jan 22, Feb 1 and Jan 1, 2028; Los Angeles and Bangkok local-date boundaries; the existing foreground minute refresh; a visibility resume; and no notice, consent or storage change from expiry.
+- Full `node --test tests/*.test.js tests/*.test.mjs`: 335/335 passed, with zero failures, cancellations, skips or todos. `node --check` passed for the runtime and changed test file. `git diff --check` passed.
+- Repeated the isolated direct upgrade from commit `244af72` / shell `v0.1.33` to the working candidate / shell `v0.1.34`. The new worker waited while the old client remained open, activated naturally after clients closed, and cleaned up the old cache. The synthetic storage snapshot and reflection provenance stayed intact. Two offline reloads and offline reflection generation passed; the greeting was visible in January and hidden at the local January 22 boundary while offline.
+- Shell remains `v0.1.34`: public `origin/main` is still `244af72` with shell `v0.1.33`, while local HEAD `8213f2c` is the one unreleased candidate commit ahead. A read-only request to the production `sw.js` also returned `v0.1.33`. This adjustment updates the candidate before publication and does not add a cache revision on top of the not-yet-deployed `v0.1.34` candidate.
+
+These are automated synthetic results. They do not complete the previously pending physical iPhone, installed-PWA, VoiceOver, native Excel or fluent-language acceptance.

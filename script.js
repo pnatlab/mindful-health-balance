@@ -6563,7 +6563,7 @@ function updateNewYearGreeting(now = new Date()) {
   const card = document.querySelector(".new-year-card");
   if (!card) return;
   const date = localCalendarDate(now);
-  const hidden = !(date >= "2027-01-01" && date < "2027-02-01");
+  const hidden = !(date >= "2027-01-01" && date < "2027-01-22");
   if (card.hidden !== hidden) card.hidden = hidden;
 }
 

@@ -66,7 +66,7 @@ This welcome screen is a soft threshold before tracking. It is not a test, not a
 
 Click `Begin Today` to enter the dashboard. After that, the app remembers that the welcome screen has been seen for the current day/session.
 
-You can open it again from About by clicking `Open Welcome`. The New Year greeting appears during January 2027 by local date. It is separate from the update. You can begin immediately.
+You can open it again from About by clicking `Open Welcome`. The New Year greeting appears from January 1 through 21, 2027 by local date. It is separate from the update. You can begin immediately.
 
 ## 5. Light / Dark / Auto Theme
 
