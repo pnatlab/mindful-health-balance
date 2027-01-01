@@ -1,5 +1,6 @@
 # Mindful Health Balance Design Notes
 
+- [MHB_HYDRATION_FOUNDATION_AND_AUTO_REFLECTION_REBALANCING_V0_1.md](MHB_HYDRATION_FOUNDATION_AND_AUTO_REFLECTION_REBALANCING_V0_1.md) — v2.6.2 candidate. Recorded water and separate drink counts alongside the existing Auto focus.
 - [MHB_TEMPORAL_AND_SEASONAL_UX_ALIGNMENT_V0_1.md](MHB_TEMPORAL_AND_SEASONAL_UX_ALIGNMENT_V0_1.md) — v2.6.1 candidate. Daily Orb period colors, neutral historical dates and the Jan 1–21 local-date greeting window. Pending human review.
 - [MHB_V2_6_PUBLIC_RELEASE_PREPARATION_V0_1.md](MHB_V2_6_PUBLIC_RELEASE_PREPARATION_V0_1.md) — v2.6 candidate, MHB-led AI Alignment, onboarding, New Year greeting, localized notice, workbook guidance and release checks. Pending owner approval.
 - [MHB_EXCEL_INTEGRITY_AND_REFLECTION_PREFERENCE_FOUNDATION_V0_1.md](MHB_EXCEL_INTEGRITY_AND_REFLECTION_PREFERENCE_FOUNDATION_V0_1.md) — Duplicate-date import guard, saved root counts in Field_Context, localized Save guidance and targeted requalification. PASS WITH CONDITIONS pending owner review.

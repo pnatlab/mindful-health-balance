@@ -166,6 +166,42 @@ test('Auto uses stable relationship priority and can move between domains withou
   }
 });
 
+test('Auto uses one water observation across standalone, activity, sleep and beverage focuses', () => {
+  const tea = {type:'tea'};
+  for (const [fields,focus,count] of [
+    [{},'hydration',null],
+    [{activities:['officeWork','rest']},'load_activity',null],
+    [{...evening},'sleep_recovery',1],
+    [{drinkProfiles:[tea,tea]},'hydration',2],
+    [{...run,drinkProfiles:[coffee]},'hydration',1],
+    [{drinkProfiles:[coffee]},'drinks_caffeine_sweetness',1],
+    [{drinkProfiles:[tea,coffee]},'drinks_caffeine_sweetness',2]
+  ]) {
+    const {plan,text} = fixture({...fields,waterMl:850}).read();
+    assert.equal(plan.focus,focus);
+    assert.equal(plan.requested,'auto');
+    const facts = [plan.foundation,...plan.primary,...plan.support].filter(Boolean);
+    assert.deepEqual(facts.filter(x=>x.kind==='water'),[{kind:'water',ml:850,drinkCount:count}]);
+    assert.equal(text.split('850 ml').length,2);
+    assert.equal(text.match(/separate drink entr/g)?.length || 0,count ? 1 : 0);
+    if (focus==='sleep_recovery') assert.match(text,/4\.5.*Good.*Not sure/);
+    if (focus==='load_activity') assert.match(text,/Rest day/);
+    if (focus==='drinks_caffeine_sweetness') assert.match(text,/coffee/i);
+  }
+});
+
+test('Auto skips ambiguous water and keeps independent beverage evidence', () => {
+  for (const waterMl of [undefined,null,0,'0',false,true,-1,'many','', '1,000']) {
+    const sparse = fixture({waterMl}).read();
+    assert.equal(sparse.plan.focus,null);
+    const {plan,text} = fixture({waterMl,drinkProfiles:[coffee]}).read();
+    assert.equal(plan.foundation,null);
+    assert.equal(plan.focus,'drinks_caffeine_sweetness');
+    assert.match(text,/coffee/i);
+    assert.doesNotMatch(text,/water| ml|dehydrat/i);
+  }
+});
+
 test('attribution belongs to the user and cannot create measured sleep, activity or water', () => {
   const app = fixture({ selectedState: { energy: 'Good' }, energyCauses: ['unknown','low_water','sleep_low','low_water','deep_work','bad'] });
   const { plan, text } = app.read();

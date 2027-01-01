@@ -14,7 +14,7 @@ The app helps you record honest daily signals as structured local data across:
 
 This app is not a medical tool, not a diagnosis system, and not a replacement for professional care or medical follow-up.
 
-This guide describes **v2.6.1 — In Tune with Life**. Meal recording is suspended. Earlier Meal records remain separate from `Daily_Log` and eligible for Excel export to `Meal_Log`; the app does not migrate historical data or modify the protected Master workbook.
+This guide describes **v2.6.2 — In Tune with Life**. Meal recording is suspended. Earlier Meal records remain separate from `Daily_Log` and eligible for Excel export to `Meal_Log`; the app does not migrate historical data or modify the protected Master workbook.
 
 **MHB-led AI Alignment · Your Life · Your Context · Your AI**
 
@@ -356,6 +356,8 @@ Use it lightly:
 Choose Auto, Hydration, Rest, Activity, Drinks, Mind or Meditation / practice.
 
 Choose a perspective and press the Daily Orb. Its invitation and color change with local time. An earlier entry uses a neutral color and the selected date. Auto selects a focus from recorded evidence and remains Auto when saved. Choose Practice directly to read about practice.
+
+When you generate Auto, it includes a positive recorded water amount and counts recognized drink entries separately, even when the focus is elsewhere.
 
 Daily Reflection is read-only. To edit observations, return to **Today** or **Mind Note** and save the changes. A relevant change retires the current generated preview. Press the Orb again to read the updated entry. A new reading ends with one 🩵. **Clear Reflection** clears the preview and leaves the saved entry available.
 

@@ -162,9 +162,31 @@ test('R4 Auto attention stays stable when another topic is rich, even if variety
     const b = fixture({...rich,practiceMinutes:18,waterMl:500,mindNoteText:'Synthetic detail'}).read('auto',time);
     assert.equal(a.plan.reason,'unexplainedEnergy');
     assert.equal(a.plan.focus,'sleep_recovery');
-    assert.equal(a.text,b.text);
+    assert.equal(b.plan.reason,a.plan.reason);
+    assert.match(a.text,/2,000/);
+    assert.equal(a.text.replace('2,000','500'),b.text);
     assert.equal(fixture({...rich,energyCauses:[]}).read('auto',time).plan.reason,'expressedNeed');
     assert.equal(fixture({practiceType:'breath_awareness',practiceMinutes:8}).read('auto',time).plan.focus,null);
+  }
+});
+
+test('Auto keeps the expressed need after one localized water and drink observation', () => {
+  const fields = { ...rich, energyCauses: [], waterMl: 1750,
+    drinkProfiles: [...rich.drinkProfiles, {type:'tea'}, {type:'invalid'}] };
+  for (const language of languages) {
+    const app = fixture(fields,language);
+    for (const time of times) {
+      const {plan,text} = app.read('auto',time);
+      assert.equal(plan.reason,'expressedNeed');
+      assert.deepEqual(plan.foundation,{kind:'water',ml:1750,drinkCount:2});
+      const need = app.run('t("options.mindNote.support.thank_self")');
+      assert.equal(text.split('1,750').length,2);
+      assert.ok(text.indexOf(need) > text.indexOf('1,750'));
+      assert.equal(text.match(/เครื่องดื่มไว้ 2 รายการ|2 separate drink entries|2 条饮品记录/g)?.length,1);
+      assert.doesNotMatch(text,/coffee|กาแฟ|咖啡|4\.5|dehydrat|target|because|เนื่องจาก|导致|[?？]/i);
+      if (time === 'historical') assert.doesNotMatch(text,/today|วันนี้|今天/i);
+      assert.doesNotMatch(app.read('mind_state',time).text,/1,750/);
+    }
   }
 });
 

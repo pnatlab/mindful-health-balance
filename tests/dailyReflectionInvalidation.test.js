@@ -1194,7 +1194,8 @@ test('R3-B December 31 synthetic Auto readings retain facts, focus, provenance a
     assert.equal(app.preview(),reading);
     assert.match(reading,expected);
     for (const fact of ['4.5 hours','Good','Not sure yet','Light coding','Rest day']) assert.ok(reading.includes(fact));
-    assert.doesNotMatch(reading,/coffee|2,000|foundation|nervous|[?]/i);
+    assert.match(reading,/2,000 ml of water and 1 separate drink entry/);
+    assert.doesNotMatch(reading,/coffee|foundation|nervous|[?]/i);
     assert.equal(app.run('planDailyReflection("auto",buildSignals({forReflection:true})).focus'),'sleep_recovery');
     assert.equal(app.run('appState.reflectionProvenance.root.root'),'auto');
     assert.equal(app.run('appState.reflectionProvenance.source.date'),date);

@@ -1,4 +1,4 @@
-# Mindful Health Balance v2.6.1 — In Tune with Life
+# Mindful Health Balance v2.6.2 — In Tune with Life
 
 **A lightweight, local-first application for everyday self-care and reflection.**
 
@@ -54,7 +54,7 @@ Use `Overview → Log & Excel → Export Master Excel` periodically. A workbook 
 
 ## Current Version
 
-**v2.6.1 — In Tune with Life** · Experience patch candidate · PWA shell v0.1.34
+**v2.6.2 — In Tune with Life** · Reflection Intention Alignment Patch candidate · PWA shell v0.1.35
 
 Latest refinements include:
 
@@ -184,6 +184,8 @@ The unchanged `Meal_Log` sheet remains export-only, including when only historic
 ## Reflection/NuTuenSai
 
 Choose Auto, Hydration, Rest, Activity, Drinks, Mind or Meditation / practice and press the Daily Orb. The reading uses the recorded evidence and the time of the request. Earlier entries use the selected date. Auto chooses an eligible focus using a fixed priority and keeps Auto as its saved identity. Practice is available as a manual choice.
+
+New Auto readings lead with the recorded water amount when positive and show the count of recognized drink entries separately when available. This describes the record without assessing hydration.
 
 You can read several perspectives. A normal Daily Log retains one reflection per date. Only a successful explicit Reflection Save replaces the earlier reading. The picker alone, generation, clearing the preview and source-only saves leave the saved choice intact. A changed source requires a fresh press for a new reading. The display and saved text share the same wording and root metadata.
 
@@ -348,7 +350,9 @@ Thai documentation, field notes, and original design context remain available in
 
 ## Version History / Design Trace
 
-- **v2.6.1 candidate** gives the Daily Orb a local-time palette and shows the New Year 2027 greeting from January 1 through 21 by local date. The v2.6 notice remains available.
+- **v2.6.2 candidate** adds recorded water and drink counts to new Auto readings while retaining the selected focus.
+
+- **v2.6.1** gives the Daily Orb a local-time palette and shows the New Year 2027 greeting from January 1 through 21 by local date. The v2.6 notice remains available.
 
 - **v2.6 — In Tune with Life · Published 1 January 2027** brings together contextual Daily Reflection, saved perspectives in Excel, safer import and optional AI-assisted review. Welcome includes a separate New Year greeting. The owner authorized publication with physical-device, native Excel and fluent-language checks pending.
 

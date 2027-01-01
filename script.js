@@ -123,7 +123,7 @@ const translations = {
     eyebrow: "Personal mindful dashboard",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6.1 — In Tune with Life",
+    version: "v2.6.2 — In Tune with Life",
     tabOverview: "ภาพรวม",
     tabAbout: "เกี่ยวกับ",
     period: {
@@ -1314,7 +1314,7 @@ const translations = {
     eyebrow: "Personal mindful dashboard",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6.1 — In Tune with Life",
+    version: "v2.6.2 — In Tune with Life",
     tabOverview: "Overview",
     tabAbout: "About",
     period: {
@@ -2505,7 +2505,7 @@ const translations = {
     eyebrow: "个人正念健康仪表板",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6.1 — In Tune with Life",
+    version: "v2.6.2 — In Tune with Life",
     tabOverview: "概览",
     tabAbout: "关于",
     period: {
@@ -5084,6 +5084,10 @@ function planDailyReflection(requested, signals) {
   const boundaries = [];
   const auto = requested === "auto";
   const { focus, reason } = auto ? chooseDailyAttention(facts) : { focus: requested, reason: "manual" };
+  // Auto can carry water alongside any focus. Count only admitted entries,
+  // independently of their attributes or volume.
+  const foundation = auto && water
+    ? { ...water, drinkCount: drinks.length || null } : null;
   const primary = [];
   const support = [];
   let relation = "single";
@@ -5091,13 +5095,13 @@ function planDailyReflection(requested, signals) {
   switch (focus) {
     case "hydration": {
       if (!water) break;
-      primary.push(water);
+      primary.push(foundation || water);
       const key = run?.type || waterActivity;
       if (key) {
         support.push({ kind: "activities", keys: [key] });
         if (run?.sweat) support.push({ kind: "sweat", value: run.sweat });
         relation = "activityContext";
-      } else if (drinks.length) {
+      } else if (!auto && drinks.length) {
         support.push({ kind: "drink", type: drinks[0].type });
         relation = "separateEntries";
       }
@@ -5142,7 +5146,7 @@ function planDailyReflection(requested, signals) {
         || item.sweetness !== first.sweetness);
       const items = auto ? [described || first] : [first, different].filter(Boolean);
       primary.push(...items.map(item => ({ kind: "drink", ...item })));
-      if (water && drinks.length === 1 && drinks[0].type !== "water") {
+      if (!auto && water && drinks.length === 1 && drinks[0].type !== "water") {
         support.push(water);
         relation = "separateEntries";
       } else if (items.length > 1) relation = "separateEntries";
@@ -5180,6 +5184,7 @@ function planDailyReflection(requested, signals) {
   const earlier = !focus && signals.current && signals.continuity.rows.length
     ? getPreviousLogContinuityCue(signals.continuity.rows).key : null;
   return { requested, focus, reason, status, relation, primary, support, earlier,
+    foundation: focus === "hydration" ? null : foundation,
     boundaries, date: signals.recordDate, current: signals.current };
 }
 
@@ -5290,6 +5295,16 @@ function expressDailyObservation(item, perspective, tone) {
   switch (item.kind) {
     case "water": {
       const ml = number(item.ml);
+      if (item.drinkCount) {
+        const n = number(item.drinkCount);
+        const entries = item.drinkCount === 1 ? "drink entry" : "drink entries";
+        const en = soFar ? "So far, you’ve logged" : review ? "Looking back, you logged" : "You logged";
+        const zh = soFar ? "目前" : review ? "回看记录，" : "";
+        return say(brief ? `น้ำ ${ml} มล. · เครื่องดื่ม ${n} รายการ`
+          : `บันทึกน้ำไว้ ${ml} มล. และแยกบันทึกเครื่องดื่มไว้ ${n} รายการค่ะ`,
+          `${en} ${ml} ml of water and ${n} separate ${entries}.`,
+          `${zh}记录了 ${ml} 毫升水，另有 ${n} 条饮品记录。`);
+      }
       if (soFar) return currentLanguage === "zh" ? `目前记录了 ${ml} 毫升水。` : `So far, you’ve logged ${ml} ml of water.`;
       if (review) return currentLanguage === "zh" ? `回看记录，饮水量为 ${ml} 毫升。` : `Looking back, you logged ${ml} ml of water.`;
       return say(brief ? `น้ำ ${ml} มล.` : `บันทึกน้ำไว้ ${ml} มล.${tone === "gentle" || !tone ? " นะคะ" : " ค่ะ"}`, `You logged ${ml} ml of water.`, `记录了 ${ml} 毫升水。`);
@@ -5461,8 +5476,11 @@ function expressDailyPlan(plan, voice) {
   if (!supported) return [anchor, lead + expressDailyLimit(plan, tone)].filter(Boolean).join("\n\n");
 
   // Consume a pair once. The remaining items keep their semantic order and ownership.
-  const main = pairedEnergy ? [expressSleepPair(primary[0], support[0], frame, tone)]
-    : expressPrimaryObservations(primary, perspective, tone, relation);
+  const opening = plan.foundation && expressDailyObservation(plan.foundation, perspective, tone);
+  // Scope the passage once, retaining the daytime sleep/energy pairing.
+  const focusPerspective = opening && ["soFar", "review"].includes(perspective) ? null : perspective;
+  const main = pairedEnergy ? [expressSleepPair(primary[0], support[0], { perspective: focusPerspective }, tone)]
+    : expressPrimaryObservations(primary, focusPerspective, tone, relation);
   const companions = pairedEnergy ? support.slice(1) : support;
   const context = companions.map(item => {
     if (relation !== "separateEntries" || !["drink", "water"].includes(item.kind)) return expressDailyObservation(item, null, tone);
@@ -5483,7 +5501,8 @@ function expressDailyPlan(plan, voice) {
   const closing = dailySentences(...boundaries.map(key => expressDailyBoundary(key, frame, tone)), expressDailyInvitation(frame, tone));
   const separate = pairedEnergy || plan.focus === "practice_context" || plan.focus === "mind_state";
   const body = separate ? dailySentences(...main) : dailySentences(...main, ...context);
-  return [anchor, lead + body, separate && dailySentences(...context), closing].filter(Boolean).join("\n\n");
+  return [anchor, opening && lead + opening, opening ? body : lead + body,
+    separate && dailySentences(...context), closing].filter(Boolean).join("\n\n");
 }
 
 function getReflectionRootMetadata(root = selectedReflectionRoot, lang = currentLanguage) {
