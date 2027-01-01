@@ -2,10 +2,10 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 const { syntheticApp } = require('./helpers/syntheticApp');
 const { createStore, key: awarenessKey } = require('../js/awarenessPreferences');
-const { copy } = require('../js/awarenessProfile');
+const html = require('node:fs').readFileSync(require.resolve('../index.html'), 'utf8');
 
 const key = 'mindfulHealthReleaseNotice';
-const noticeId = 'gentle-yesterday-context-introduction';
+const noticeId = 'v2-6-in-tune-with-life';
 const returning = {
   mindfulHealthTheme: 'light',
   mindfulHealthDailyLog: JSON.stringify([{ Date: '2026-10-31', Water_ml: 500 }]),
@@ -54,19 +54,19 @@ for (const action of ['acknowledgeRelease', 'dismissRelease']) {
 test('all locales provide concise release content for Welcome and About', () => {
   const f = syntheticApp();
   assert.equal(f.run('releaseNotice.id'), noticeId);
-  const titles = { th: 'การใส่ใจจากวันก่อน', en: 'Gentle Yesterday Context', zh: '轻轻回看前一天' };
+  const titles = { th: 'มีอะไรใหม่ใน v2.6', en: 'What’s new in v2.6', zh: 'v2.6 新变化' };
   for (const language of ['th', 'en', 'zh']) {
     f.run(`currentLanguage = '${language}'`);
     const note = f.run('releaseNotice[currentLanguage]');
     assert.ok(note.description && note.highlights.length === 3);
     assert.equal(f.run('translations[currentLanguage].releaseTitle'), titles[language]);
-    const labels = copy[language];
-    for (const field of ['off', 'auto', 'custom', 'save']) {
-      assert.ok(note.highlights[0].includes(labels[field]));
+    assert.match(note.description, /NuTuenSai/);
+    assert.match(note.highlights[0], /Excel/);
+    assert.match(note.highlights[1], /วันที่|dates|日期/);
+    assert.match(note.highlights[2], /AI/);
+    for (const field of ['purpose','aboutAlignment','logContext','yearWish','yearCare','yearSpace','yearClosing']) {
+      assert.ok(f.run('t("' + field + '")'));
     }
-    assert.match(note.highlights[1], /MHB/);
-    assert.match(note.highlights[1], /water target|เป้าหมายน้ำ|饮水目标/);
-    assert.match(note.highlights[2], /day before your selected date|วันก่อนวันที่เลือก|所选日期前一天/);
     for (const label of ['firstWelcomeTitle', 'releaseTitle', 'releaseAcknowledge', 'releaseDismiss']) {
       assert.ok(f.run(`translations[currentLanguage].${label}`));
     }
@@ -87,13 +87,14 @@ test('the new notice replaces an earlier ID locally without changing personal re
   assert.deepEqual(f.writes, [key]);
 });
 
-test('Living Overview acknowledgment allows the new notice without altering confirmed awareness', () => {
+test('Previous acknowledgments allow the new notice without altering confirmed awareness', () => {
   const confirmed = JSON.stringify({
     schemaVersion: 1, policyVersion: '0.1', mode: 'custom', revision: 2, reflectionConsent: true,
     custom: { water: { choice: 'target', targetMl: 2000 } }
   });
   for (const action of ['acknowledgeRelease', 'dismissRelease']) {
-    const f = openWelcome({ ...returning, [key]: 'living-overview-introduction', [awarenessKey]: confirmed });
+    const previous = action === 'dismissRelease' ? 'living-overview-introduction' : 'gentle-yesterday-context-introduction';
+    const f = openWelcome({ ...returning, [key]: previous, [awarenessKey]: confirmed });
     const store = createStore(() => f.storage);
     assert.equal(f.node('#welcomeRelease').hidden, false);
     const before = store.read().effective;
@@ -106,4 +107,13 @@ test('Living Overview acknowledgment allows the new notice without altering conf
     assert.deepEqual(store.read().effective, before);
     assert.equal(openWelcome(Object.fromEntries(f.values)).node('#welcomeRelease').hidden, true);
   }
+});
+
+test('New Year greeting stays independent of the announcement and has no acknowledgment', () => {
+  const card = html.match(/<section class="new-year-card"[\s\S]*?<\/section>/)[0];
+  assert.match(card, /Happy New Year 2027/);
+  assert.match(card, /pnat &amp; NuTuenSai/);
+  assert.doesNotMatch(card, /hidden|button|data-release-note/);
+  assert.ok(html.indexOf('id="beginWelcome"') < html.indexOf(card));
+  assert.ok(html.indexOf(card) < html.indexOf('id="welcomeRelease"'));
 });

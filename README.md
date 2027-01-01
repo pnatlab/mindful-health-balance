@@ -1,10 +1,18 @@
-# Mindful Health Balance by MSxAI
+# Mindful Health Balance v2.6 — In Tune with Life
 
 **A lightweight, local-first application for everyday self-care and reflection.**
 
 MHB shares selected experiences and principles developed within the MindfulSystem × AI (MSxAI) ecosystem in a simple, accessible form. It focuses on daily awareness, human-controlled recording and personal data ownership. The core experience requires no AI runtime, account or centralized health-data backend. Reflections express part of NuTuenSai’s communication style through recorded information, predefined local rules and language patterns, including the supported personalized wording, without a live large language model (LLM). The app explains this in **About NuTuenSai’s Reflections**, in the About view. Users can review their local records and optionally share an exported workbook with AI. MHB supports mindful daily awareness and reflection; it is not a medical tool.
 
-> Self-care begins from seeing, not forcing.
+## MHB-led AI Alignment
+
+**Your Life · Your Context · Your AI**
+
+Record your daily life with meaning, revisit your experiences, and bring your own context to an AI of your choice whenever you wish.
+
+MHB organizes your observations, derived indicators and reflections by date. You can review them without external AI. If you choose to share, inspect the workbook for sensitive details and check the receiving service’s privacy practices. MHB cannot control an external AI or guarantee its interpretation. You own the data, meaning and decisions.
+
+Save updates throughout the day. Confirming a same-date Save updates the selected layer. Saving another date keeps yesterday’s record. In **Overview → Log & Excel**, export the supported history and keep dated backups. Open and check the new file before replacing an older backup. Replacing the file leaves the app’s records untouched. Transfer is manual. Import replaces the destination Daily Log after confirmation. Excel omits drafts, awareness settings and full meal details.
 
 ## What This App Is
 
@@ -46,7 +54,7 @@ Use `Overview → Log & Excel → Export Master Excel` periodically. A workbook 
 
 ## Current Version
 
-**v2.5 — Back to Balance** (P1.5 Living Balance)
+**v2.6 — In Tune with Life** · Release candidate for 1 January 2027 · PWA shell v0.1.33
 
 Latest refinements include:
 
@@ -112,7 +120,7 @@ Workbook layers include:
 - `Field_Context` includes reading guidance and the saved reflection history by date. Its counts come from saved text and corroborated root metadata. Auto has its own count. Unknown roots, ambiguous dates and dates without a reading are reported separately. The export is a snapshot of retained choices.
 - `Field_Review`: lightweight pattern review
 - `Column_Guide`: AI-readable explanation of workbook columns, units, allowed interpretation, and forbidden interpretation
-- `AI_Context`: workbook-level semantic guardrails, including that this is self-care data and not finance/expense data
+- `AI_Context`: workbook guide to MHB-led AI Alignment, evidence, uncertainty, interpretation limits and optional sharing
 - `User_Intention_Profile`: optional single-row profile sheet when the user has saved an Intention Profile
 
 AI can only read the workbook when the user intentionally exports and shares it. There is no backend, account system, automatic upload, or hidden sync.
@@ -175,7 +183,7 @@ The unchanged `Meal_Log` sheet remains export-only, including when only historic
 
 ## Reflection/NuTuenSai
 
-Choose a perspective and press the Daily Orb. The reading uses the recorded evidence and the time of the request. Earlier entries use the selected date. Auto chooses an eligible focus using a fixed priority and keeps Auto as its saved identity. Practice is available as a manual choice.
+Choose Auto, Hydration, Rest, Activity, Drinks, Mind or Meditation / practice and press the Daily Orb. The reading uses the recorded evidence and the time of the request. Earlier entries use the selected date. Auto chooses an eligible focus using a fixed priority and keeps Auto as its saved identity. Practice is available as a manual choice.
 
 You can read several perspectives. A normal Daily Log retains one reflection per date. Only a successful explicit Reflection Save replaces the earlier reading. The picker alone, generation, clearing the preview and source-only saves leave the saved choice intact. A changed source requires a fresh press for a new reading. The display and saved text share the same wording and root metadata.
 
@@ -183,7 +191,7 @@ The independent NuTuenSai note explains ownership of meaning. New rows leave `Nu
 
 ## Profile (User Intention Profile)
 
-The optional Profile stores a preferred name, Thai address style and Thai tone. Thai previews show a synthetic 500 ml Daily example and the applicable Living Overview ending. Default uses NuTuenSai’s voice. Concise keeps the facts and uncertainty in fewer words. Saved preferences apply to new Thai readings. English and Chinese use their own wording.
+The optional Profile stores a preferred name, Thai address style and Thai tone. Thai tone shapes the wording of new Daily readings and the ending of Living Overview. Profile previews both with a synthetic 500 ml Daily example. Default uses NuTuenSai’s voice. Concise keeps the facts and uncertainty in fewer words. Saved preferences apply to new Thai readings. English and Chinese use their own wording.
 
 Previously recorded birth date/year, User Context Note and Do Not Assume Note remain stored and may be included in the existing `User_Intention_Profile` workbook sheet. The current interface does not collect these fields or use them to interpret the user's context. A compact explanation preserves the underlying MSxAI principle. Save and Clear personalization preserve older fields. Delete entire saved profile explicitly removes the local profile, including earlier context; previously saved logs, meals, reflections and exported files remain. Workbook profile import continues to require separate confirmation for whole-profile replacement.
 
@@ -191,7 +199,7 @@ See [Capability & UX Alignment](docs/design_notes/MHB_CAPABILITY_AND_UX_ALIGNMEN
 
 ### Gentle Yesterday Context
 
-In **Profile → Awareness from the previous day**, choose what you want to see above Daily Reflection. The default is **Off**. The Welcome notice is informational. **Got it** and **Dismiss** close it, and **About → Gentle Yesterday Context** keeps it available.
+In **Profile → Awareness from the previous day**, choose what you want to see above Daily Reflection. The default is **Off**. The Welcome notice is informational. **Got it** and **Dismiss** close it, and **About → What’s new in v2.6** keeps it available.
 
 - **Auto** highlights positive recorded water up to 1,500 ml and activity load of 6 or more MHB points.
 - **Custom** lets you choose one or both topics. Keep the MHB water rule or choose **My target**. A positive recorded amount must be strictly below your target to appear. Targets range from 500 to 4,000 ml in 250 ml steps. Activity load uses the same fixed rule.
@@ -244,7 +252,7 @@ Browser records belong to the origin. Switching between `file://`, `localhost`, 
 
 MHB includes a project-relative manifest and Service Worker for Home Screen use and an offline application shell. Open the deployed HTTPS site online once and allow its app shell to finish caching before trying offline use. The shell caches public application files only. Excel Import/Export still requires the SheetJS browser library to load online. Manual recording and rule-based Reflection are the same on Desktop and mobile and do not require AI.
 
-On iPhone, open the stable MHB HTTPS address in Safari, choose **Share**, then **Add to Home Screen**. Use the Home Screen app for ongoing recording because Safari and an installed Home Screen app may keep separate browser storage. Browser records remain tied to that app's origin and device. Export the workbook periodically for a human-owned copy. The owner has confirmed GitHub Pages at [the MHB web app](https://pnatlab.github.io/mindful-health-balance/). P1.5 physical-device verification and P2 Excel continuity are required before migrating real records.
+On iPhone, open the stable MHB HTTPS address in Safari, choose **Share**, then **Add to Home Screen**. Use the Home Screen app for ongoing recording because Safari and an installed Home Screen app may keep separate browser storage. Browser records remain tied to that app's origin and device. Export the workbook periodically for a human-owned copy. The owner has confirmed GitHub Pages at [the MHB web app](https://pnatlab.github.io/mindful-health-balance/). Verify the exported workbook and back up the destination before transferring records.
 
 The header's **Recording date** selects the Daily form. Clean forms follow the local day at focus/visibility/control/save boundaries; overnight unsaved Daily forms retain their selected date and contents. A deliberately kept historical date is respected.
 
@@ -340,7 +348,9 @@ Thai documentation, field notes, and original design context remain available in
 
 ## Version History / Design Trace
 
-- **Gentle Yesterday Context** adds optional previous-day water and activity context above Daily Reflection and a dedicated Profile Save. The current notice is available in Thai, English and Simplified Chinese. PWA shell `v0.1.24`.
+- **v2.6 candidate — In Tune with Life** brings together contextual Daily Reflection, saved perspectives in Excel, safer import and optional AI-assisted review. Welcome includes a separate New Year greeting. Publication awaits owner approval.
+
+- **Gentle Yesterday Context** adds optional previous-day water and activity context above Daily Reflection and a dedicated Profile Save. The original notice was available in Thai, English and Simplified Chinese. PWA shell `v0.1.24`.
 - **Gentle Update Notice v0.1** gives returning users a brief update on Welcome. Choose Got it or Dismiss to hide it on this browser, or start recording immediately. About keeps the current note available. The original notice used PWA shell `v0.1.12`.
 - **P1.8-lite — Cross-device Continuity Guidance**: clarifies that after importing a workbook, users can use Restore Today’s Log to continue the selected day in Current Form. Restore and import behavior are unchanged; PWA shell advances to `v0.1.11`.
 - **P1.6.1 — Human-readable Data Guidance**: simplifies the privacy explanation and daily data guide while preserving expanded technical and Excel limitations. Product v2.5 is unchanged; the PWA shell is `v0.1.9`.

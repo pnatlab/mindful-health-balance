@@ -14,9 +14,13 @@ The app helps you record honest daily signals as structured local data across:
 
 This app is not a medical tool, not a diagnosis system, and not a replacement for professional care or medical follow-up.
 
-This guide describes **v2.5 — Back to Balance** (P1.5 Living Balance). Meal recording is suspended. Earlier Meal records remain separate from `Daily_Log` and eligible for Excel export to `Meal_Log`; the app does not migrate historical data or modify the protected Master workbook.
+This guide describes **v2.6 — In Tune with Life**. Meal recording is suspended. Earlier Meal records remain separate from `Daily_Log` and eligible for Excel export to `Meal_Log`; the app does not migrate historical data or modify the protected Master workbook.
 
-You can review your records yourself or intentionally share an exported workbook with AI. You retain authority over the meaning of your data.
+**MHB-led AI Alignment · Your Life · Your Context · Your AI**
+
+MHB organizes your observations and reflections by date. Review them on your own or choose what to share with an AI. Check the service’s privacy practices first. The workbook can contain sensitive details. MHB cannot guarantee the AI’s response. You own the meaning, data and decisions.
+
+Update the same date throughout the day. A new date keeps yesterday’s entry. Export the supported history from Overview → Log & Excel. Keep dated backups and check the new file before replacing an older one. Replacing the file leaves Daily Log intact. Transfer is manual. Confirming import replaces the destination log. Excel excludes drafts, awareness settings and full meal details.
 
 ### Privacy, storage, and continuity
 
@@ -62,7 +66,7 @@ This welcome screen is a soft threshold before tracking. It is not a test, not a
 
 Click `Begin Today` to enter the dashboard. After that, the app remembers that the welcome screen has been seen for the current day/session.
 
-You can open it again from About by clicking `Open Welcome`.
+You can open it again from About by clicking `Open Welcome`. The New Year greeting is separate from the update. You can begin immediately.
 
 ## 5. Light / Dark / Auto Theme
 
@@ -99,7 +103,7 @@ After Welcome, the app is organized into five main views:
 - Open **Overview** and choose the latest 7, 14 or 30 saved records, or all eligible records. The date range shows when you recorded them. Several entries can share a date. Choose a focus and press **Reflect**. Auto starts with topics supported on more dates. Open **What shaped this reflection?** for the counts and limits behind the reading. A change to the selection or saved data clears the reading. You can generate it again.
 - Press **Close reflection** to fold the evidence and return to the orb. Press **Reflect** again to reopen the same reading if its context still matches. The color follows your chosen topic. At the end of **What shaped this reflection?**, choose **Explore your data** for Local Field Review, Guided Field Rooms and Signal Engine. **Log & Excel** remains available from Overview.
 - `Profile` for optional name, form of address, Thai Reflection tone and previous-day awareness
-- `About` for the Record, Reflect and Understand introduction, system disclosures, language, theme and Open Welcome
+- `About` for the Record, Reflect and Understand introduction, system disclosures, language, theme and Open Welcome The New Year greeting is separate from the update. You can begin immediately.
 
 Living Balance shows the selected date’s current form: water, drinks, sleep, activities, energy, mind and practice. Each entered dimension has its own visual layer and readable value. Blank dimensions remain unentered, and the Daily Log line reports previously saved layers for that date. Mind Note previews your own words, identifies text that matches the saved note, and opens the existing editor. Save explicitly when ready. Record, Reflect and Understand may be used independently.
 
@@ -107,13 +111,13 @@ Switching views does not reset current inputs and does not delete saved Daily Lo
 
 ### Profile (Intention Profile)
 
-Choose a preferred name, Thai address style (`senior_name`, `polite_name`, `name_only`) and optional Thai tone. The greeting uses the selected address. In Thai, Profile previews a synthetic 500 ml Daily reading and the applicable Living Overview ending. Default uses NuTuenSai’s voice. Concise keeps the facts and uncertainty in fewer words. Saved preferences apply to new Thai readings.
+Choose a preferred name, Thai address style (`senior_name`, `polite_name`, `name_only`) and optional Thai tone. The greeting uses the selected address. In Thai, Profile previews a synthetic 500 ml Daily reading and the applicable Living Overview ending. Default uses NuTuenSai’s voice. Concise keeps the facts and uncertainty in fewer words. Saved preferences apply to new Thai readings. Tone shapes the wording of new Thai Daily readings and the ending of Thai Living Overview.
 
 Earlier birth date/year, context and boundary notes remain in browser storage and may be included in `User_Intention_Profile` when exporting a workbook. They are not collected in the current form or interpreted by the app. Save and Clear name, address and tone preserve these older fields. Delete entire saved profile removes the local profile after confirmation; prior Daily Logs, Meals, Reflection text and exported workbooks remain. Optional external AI review requires the user to share the workbook separately.
 
 ### Gentle Yesterday Context
 
-**Profile → Awareness from the previous day** lets you choose what to notice before Daily Reflection. It starts **Off**. Choosing **Got it** or **Dismiss** on Welcome only closes the update notice. You can read it again in **About → Gentle Yesterday Context**.
+**Profile → Awareness from the previous day** lets you choose what to notice before Daily Reflection. It starts **Off**. Choosing **Got it** or **Dismiss** on Welcome only closes the update notice. You can read it again in **About → What’s new in v2.6**.
 
 - **Auto** uses both MHB rules. It highlights recorded water above zero and up to 1,500 ml, or activity load of at least 6 MHB points.
 - **Custom** lets you choose water, activity load, or both. For water, use the MHB rule or choose **My target**. The app highlights positive recorded amounts strictly below your target. For example, 1,800 ml appears with a 2,000 ml target, while 2,000 ml does not. You can select 500–4,000 ml in 250 ml steps. Load keeps the same rule.
@@ -349,6 +353,8 @@ Use it lightly:
 
 ## 16. Reflection Generator
 
+Choose Auto, Hydration, Rest, Activity, Drinks, Mind or Meditation / practice.
+
 Choose a perspective and press the Daily Orb. Its invitation changes with local time. An earlier entry uses the selected date. Auto selects a focus from recorded evidence and remains Auto when saved. Choose Practice directly to read about practice.
 
 Daily Reflection is read-only. To edit observations, return to **Today** or **Mind Note** and save the changes. A relevant change retires the current generated preview. Press the Orb again to read the updated entry. A new reading ends with one 🩵. **Clear Reflection** clears the preview and leaves the saved entry available.
@@ -405,7 +411,7 @@ Use this file as a portable copy of supported Daily Log and optional profile dat
 
 `Column_Guide` is a column dictionary sheet. It explains canonical column names with meaning, unit, data type, allowed interpretation, forbidden interpretation, AI reading notes, labels, examples, and canonical status without changing the original `Daily_Log` headers, so import and future v2.0 parsers can keep using stable keys.
 
-`AI_Context` is a workbook-level guide for AI/LLM readers. It states that this is a self-care reflection workbook, not a finance, expense, accounting, trading, or spending workbook. For example, `Water_ml` means milliliters of water, not money or expenses.
+`AI_Context` is a workbook-level guide for AI/LLM readers. It states that this is a self-care reflection workbook, not a finance, expense, accounting, trading, or spending workbook. For example, `Water_ml` means milliliters of water, not money or expenses. It also explains MHB-led AI Alignment, date ownership, missing values, saved roots and optional sharing.
 
 `Daily_Log` includes optional columns added over time, such as `Sleep_Hours`, `Run_Detail_JSON`, and Reflection Root metadata (`Reflection_Root`, `Reflection_Root_Label`, `Reflection_Root_Source`, `Reflection_Root_Declaration`). Existing fields remain, and older workbooks without these columns still import normally.
 
@@ -471,7 +477,7 @@ Opening `index.html` directly uses a separate, browser-dependent file storage co
 
 If `Export Master Excel` does not work, check that the browser can load the SheetJS CDN, because Excel export/import uses a browser-side library.
 
-On iPhone, open the [MHB web app](https://pnatlab.github.io/mindful-health-balance/) online, use Safari’s Share → Add to Home Screen, and let the app shell cache before recording offline. Desktop and mobile share the same manual experience. Excel still needs SheetJS online. Browser and Home Screen storage may differ, so use one consistent address and app. Test P1.5 with synthetic records until P2 establishes Excel continuity.
+On iPhone, open the [MHB web app](https://pnatlab.github.io/mindful-health-balance/) online, use Safari’s Share → Add to Home Screen, and let the app shell cache before recording offline. Desktop and mobile share the same manual experience. Excel still needs SheetJS online. Browser and Home Screen storage may differ, so use one consistent address and app. Check your backup before transferring records.
 
 ## 22. Important Reminders
 

@@ -54,29 +54,29 @@ let excelImportGeneration = 0;
 
 // Change the ID only when publishing a meaningful announcement.
 const releaseNotice = {
-  id: "gentle-yesterday-context-introduction",
-  th: {
-    description: "บันทึกวันก่อนอาจช่วยให้เราสังเกตจังหวะของวันนี้ได้มากขึ้น",
-    highlights: [
-      "ค่าเริ่มต้นคือปิด หากต้องการเปิด ให้เลือกอัตโนมัติหรือกำหนดเองในโปรไฟล์ แล้วกดบันทึกการตั้งค่าการใส่ใจ",
-      "โหมดกำหนดเองให้คุณเลือกดูน้ำที่บันทึก คะแนนโหลดกิจกรรมของ MHB หรือทั้งสองอย่าง และตั้งเป้าหมายน้ำได้",
-      "เหนือคำสะท้อนรายวัน คุณจะเห็นบันทึกที่ตรงเกณฑ์จากวันก่อนวันที่เลือก กด “ทำไมจึงแสดงข้อความนี้?” เพื่อดูที่มา"
+  "id": "v2-6-in-tune-with-life",
+  "th": {
+    "description": "เลือกทบทวนได้ 7 มุมมอง NuTuenSai สะท้อนจากสิ่งที่บันทึกและช่วงเวลาที่คุณกดอ่าน ด้วยภาษาที่เป็นธรรมชาติและบอกความไม่แน่ใจไว้อย่างชัดเจน",
+    "highlights": [
+      "อ่านได้หลายครั้ง เก็บคำสะท้อนที่บันทึกสำเร็จล่าสุดของวันที่เลือกไว้หนึ่งมุมมอง Excel สรุปวันที่เก็บไว้ แยก Auto จากมุมมองที่เลือกเองเมื่อมีข้อมูลยืนยัน",
+      "หากจับคู่คำสะท้อนย้อนหลังไม่ได้ชัดเจน ระบบจะหยุดนำเข้าและบอกวันที่ที่ต้องตรวจสอบ ไฟล์เดิมที่รองรับยังใช้ได้",
+      "ทบทวนได้เองโดยไม่ต้องใช้ AI หากอยากให้ AI ช่วยอ่านบริบท คุณเลือกได้ว่าจะแชร์อะไร"
     ]
   },
-  en: {
-    description: "Yesterday’s notes can help you notice your pace today.",
-    highlights: [
-      "Off by default. In Profile, choose Auto or Custom, then select Save awareness settings.",
-      "In Custom, choose recorded water, MHB activity load points, or both. Set your own water target if you like.",
-      "Above Daily Reflection, see matches from the saved log for the day before your selected date. Open “Why am I seeing this?” for details."
+  "en": {
+    "description": "Choose from seven perspectives. NuTuenSai now reflects on what you recorded in the context of when you ask, with more natural language and room for uncertainty.",
+    "highlights": [
+      "Read as often as you like. Keep the last reflection you successfully saved for each date. Excel counts saved perspectives, separating Auto from manual choices when the record supports it.",
+      "MHB stops an import and shows the dates to check when earlier reflections can’t be matched safely. Supported older workbooks still work.",
+      "Review your history on your own. If you want help from an AI, you decide what to share."
     ]
   },
-  zh: {
-    description: "回看昨天的记录，也许能帮你留意今天的节奏。",
-    highlights: [
-      "默认关闭。想开启时，在个人设置中选择自动或自定义，再点击“保存关注设置”。",
-      "自定义模式下，可选择饮水记录、MHB 活动负荷评分或两者，也可以自己设定饮水目标。",
-      "每日反思上方会显示所选日期前一天已保存且符合条件的记录。展开“为什么显示这些内容？”即可查看依据。"
+  "zh": {
+    "description": "你可以从七个角度回顾生活。NuTuenSai 会结合记录和你发起回顾的时间，用更自然的语言表达，也会保留不确定之处。",
+    "highlights": [
+      "可以多次阅读，每个日期保留最后一次成功保存的回顾。Excel 统计保留的角度，有明确记录时会区分自动模式和手动选择。",
+      "无法安全匹配历史回顾时，MHB 会停止导入并列出需要核对的日期。原先支持的旧工作簿仍可使用。",
+      "无需 AI 也能自己回顾。想请 AI 帮忙时，由你决定分享什么。"
     ]
   }
 };
@@ -123,7 +123,7 @@ const translations = {
     eyebrow: "Personal mindful dashboard",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.5 — Back to Balance",
+    version: "v2.6 — In Tune with Life",
     tabOverview: "ภาพรวม",
     tabAbout: "เกี่ยวกับ",
     period: {
@@ -258,11 +258,11 @@ const translations = {
     dataGuideRecordTitle: "บันทึกตามจังหวะชีวิต",
     dataGuideRecordText: "ระหว่างวัน คุณสามารถบันทึกน้ำ เครื่องดื่ม การพักผ่อน กิจกรรม และภาวะใจได้ตามสะดวก ไม่จำเป็นต้องกรอกข้อมูลให้ครบทุกช่อง",
     dataGuideSaveTitle: "บันทึกลง Daily Log",
-    dataGuideSaveText: "คุณสามารถกดบันทึกหลายครั้งระหว่างวัน หรือเลือกบันทึกเพียงครั้งเดียวก็ได้\n\nเมื่อบันทึกซ้ำ ระบบจะขอให้ยืนยันและอัปเดตเฉพาะข้อมูลส่วนที่กำลังบันทึกของวันนี้ โดยไม่กระทบส่วนอื่นที่บันทึกไว้หรือข้อมูลวันก่อนหน้า เมื่อกลับมาใช้แอปในวันใหม่ ระบบจะใช้วันที่ใหม่โดยอัตโนมัติ\n\nอย่าลืมกดบันทึกเข้า Daily Log เพื่อเก็บข้อมูลลงในประวัติด้วยนะครับ",
+    dataGuideSaveText: "บันทึกได้หลายครั้งระหว่างวัน เมื่อบันทึกซ้ำ ระบบจะขอยืนยันและอัปเดตเฉพาะส่วนที่เลือกของวันนั้น วันอื่นยังอยู่เหมือนเดิม กดบันทึกลง Daily Log เพื่อเก็บข้อมูล อย่าพึ่งพาฉบับร่างเพียงอย่างเดียว",
     dataGuideExportTitle: "ส่งออก Excel เพื่อเก็บสำรอง",
-    dataGuideExportText: "ไปที่ ภาพรวม → Log & Excel → Export Master Excel\n\nคุณสามารถเก็บไฟล์ไว้เป็นข้อมูลส่วนตัว เปิดดูย้อนหลัง หรือนำไปใช้ต่อบนอุปกรณ์อื่นได้ แนะนำให้สำรองข้อมูลเป็นระยะ",
+    dataGuideExportText: "ไปที่ ภาพรวม → Log & Excel → Export Master Excel เพื่อส่งออกประวัติที่รองรับในเครื่องนี้ เก็บไฟล์พร้อมวันที่เป็นระยะ เปิดตรวจสอบไฟล์ใหม่ก่อนแทนที่ไฟล์สำรองเดิม การแทนที่ไฟล์ไม่เปลี่ยนบันทึกใน MHB\n\nExcel ไม่ได้สำรองทุกอย่าง เช่น ฉบับร่าง การตั้งค่าการใส่ใจ และข้อมูลมื้ออาหารทั้งหมด",
     dataGuideImportTitle: "นำข้อมูลไปใช้อีกอุปกรณ์",
-    dataGuideImportText: "เปิด Mindful Health Balance บนอุปกรณ์ที่ต้องการ แล้วนำเข้าไฟล์ Excel ผ่านหน้า Log & Excel\n\nระบบจะแสดงตัวอย่างข้อมูลก่อนให้คุณยืนยัน การนำเข้าจะแทนที่ประวัติ Daily Log เดิม ไม่ใช่การรวมข้อมูลเข้าด้วยกัน หากอุปกรณ์ปลายทางมีข้อมูลอยู่แล้ว ควรส่งออกเก็บสำรองก่อน",
+    dataGuideImportText: "ย้ายข้อมูลเองผ่าน Log & Excel บนอุปกรณ์ปลายทาง ไม่มีการซิงก์อัตโนมัติ สำรองข้อมูลปลายทางก่อน เมื่อตรวจสอบตัวอย่างและยืนยัน การนำเข้าจะแทนที่ Daily Log ทั้งชุดโดยไม่รวมกับของเดิม โปรไฟล์ขอยืนยันแยกต่างหาก หากจับคู่คำสะท้อนไม่ชัดเจน ระบบจะระบุวันที่และหยุดก่อนเปลี่ยนข้อมูล",
     dataGuideRestoreSameDay: "หากต้องการบันทึกต่อในวันเดียวกัน ให้กลับไปหน้า “วันนี้” แล้วกด “เรียกข้อมูลวันนี้กลับมา”",
     logRestoreSameDayHint: "ย้ายมาจากเครื่องอื่นและอยากบันทึกต่อวันนี้? ไปที่หน้า “วันนี้” แล้วกด “เรียกข้อมูลวันนี้กลับมา”",
     restoreCurrentFormHint: "นำข้อมูลวันนี้ที่เคยบันทึกไว้กลับมาใช้ต่อได้ รวมถึงข้อมูลจาก Excel ที่เพิ่งนำเข้า หากฟอร์มปัจจุบันมีข้อมูล ระบบจะขอยืนยันก่อนแทนที่",
@@ -376,7 +376,7 @@ const translations = {
     backToTodayStepOne: "กลับ Today 1/2",
     backToTodayStepTwo: "กลับ Mind Note 2/2",
     logViewTitle: "Log & Export",
-    logViewHelper: "ดูบันทึกย้อนหลังและแลกเปลี่ยนข้อมูล Excel (ยังนำเข้ามื้ออาหารจาก Meal_Log ไม่ได้)",
+    logViewHelper: "เติมข้อมูลได้ตลอดวัน บันทึกซ้ำจะอัปเดตเฉพาะส่วนที่บันทึกของวันที่เลือก บันทึกวันใหม่แล้วข้อมูลเมื่อวานยังอยู่",
     logControlsTitle: "Excel Import / Export",
     fieldReviewViewTitle: "ประมวลจังหวะจาก Daily_Log",
     fieldReviewViewHelper: "สรุปข้อมูลที่บันทึกไว้ในช่วงที่เลือกด้วยกฎและสถิติภายในแอป",
@@ -572,11 +572,16 @@ const translations = {
     welcomeKicker: "PNAT2026 HEALTH BALANCE",
     welcomeTitle: "ยินดีต้อนรับกลับมา",
     firstWelcomeTitle: "ยินดีต้อนรับ",
-    releaseTitle: "การใส่ใจจากวันก่อน",
+    releaseTitle: "มีอะไรใหม่ใน v2.6",
     releaseAcknowledge: "รับทราบ",
     releaseDismiss: "ปิดประกาศ",
-    welcomeSubtitle: "ดูแลคนอื่นมาเยอะแล้ว\nอย่าลืมดูแลตัวเองด้วยน๊าา",
-    welcomeQuote: "สมดุลเริ่มจากการเห็น ไม่ใช่การฝืน",
+    purpose: "บันทึกชีวิตประจำวันอย่างมีความหมาย เพื่อกลับมาทบทวนตัวเอง และนำบริบทของคุณไปทำงานร่วมกับ AI ได้เมื่อคุณต้องการ",
+    aboutAlignment: "MHB จัดข้อมูลที่คุณบันทึกและคำสะท้อนให้อยู่ในบริบทของแต่ละวัน คุณทบทวนได้ด้วยตัวเองโดยไม่ต้องใช้ AI หากอยากให้ AI ช่วยมองอีกมุม คุณเลือกได้ว่าจะส่งอะไรให้บริการใด ตรวจสอบความเป็นส่วนตัวก่อนแชร์ เพราะไฟล์อาจมีข้อมูลส่วนตัว MHB ไม่ควบคุมหรือรับประกันคำตอบของ AI ความหมาย ข้อมูล และการตัดสินใจเป็นของคุณ",
+    logContext: "ส่งออกประวัติที่เก็บไว้เป็น Excel เพื่อทบทวนเอง หรือเลือกแบ่งปันกับ AI ที่คุณไว้ใจ ตรวจสอบไฟล์ก่อนแชร์",
+    yearWish: "ขอให้ปีนี้เป็นปีที่คุณได้ใช้ชีวิตในจังหวะของตัวเอง",
+    yearCare: "มีสุขภาพที่ดี มีเวลาพักผ่อน มีพื้นที่ให้ความรู้สึก และมีความสุขกับเรื่องธรรมดาระหว่างทาง",
+    yearSpace: "ไม่จำเป็นต้องเป็นตัวเองที่ดีขึ้นทุกวัน เพียงไม่ลืมดูแลตัวเองในแต่ละวันก็เพียงพอแล้ว",
+    yearClosing: "อย่าลืมดูแลตัวเองด้วยน๊าา ☀️🍵📘",
     welcomeBegin: "เริ่มวันนี้",
     openWelcome: "Open Welcome",
     languageControlLabel: "ภาษา",
@@ -1309,7 +1314,7 @@ const translations = {
     eyebrow: "Personal mindful dashboard",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.5 — Back to Balance",
+    version: "v2.6 — In Tune with Life",
     tabOverview: "Overview",
     tabAbout: "About",
     period: {
@@ -1444,11 +1449,11 @@ const translations = {
     dataGuideRecordTitle: "Record at your own pace",
     dataGuideRecordText: "Record water, drinks, rest, activity, and mind state when it suits you. You do not need to fill every field.",
     dataGuideSaveTitle: "Save to Daily Log",
-    dataGuideSaveText: "You can save once or several times during the day.\n\nWhen you save again, MHB asks you to confirm and updates the information you are saving for today. Other saved sections and previous days remain unchanged. When you return to the app on a new day, it switches to the new date automatically.\n\nChoose Save to Daily Log to keep your information in your history.",
+    dataGuideSaveText: "Save as often as you like. When you save again, MHB asks you to confirm and updates only the part you’re saving for that date. Other dates stay intact. Use Save to Daily Log to keep your entries. Drafts can be lost.",
     dataGuideExportTitle: "Export Excel for safekeeping",
-    dataGuideExportText: "Go to Overview → Log & Excel → Export Master Excel.\n\nKeep the file for yourself, look back through it, or use supported records on another device. Export a copy regularly.",
+    dataGuideExportText: "Go to Overview → Log & Excel → Export Master Excel to export the supported history stored here. Keep dated backups regularly. Open and check the new file before replacing an older backup. Replacing a file leaves your MHB records untouched.\n\nExcel leaves out some local data, including drafts, awareness settings and full meal details.",
     dataGuideImportTitle: "Use your records on another device",
-    dataGuideImportText: "Open Mindful Health Balance on the device you want to use, then import the Excel file from Log & Excel.\n\nMHB shows a preview before you confirm. Import replaces the Daily Log already on that device; it does not combine records. Export the destination’s records first if it already has data.",
+    dataGuideImportText: "Transfer manually through Log & Excel on the other device. Devices do not sync automatically. Back up the destination first. Review the preview before confirming. Import replaces the entire destination Daily Log without merging. Profile has its own confirmation. If a reflection cannot be matched safely, MHB shows the affected dates and stops before changing your data.",
     dataGuideRestoreSameDay: "If you want to continue recording on the same day, return to “Today” and choose “Restore Today’s Log.”",
     logRestoreSameDayHint: "Moved here from another device and want to continue today? Go to “Today” and choose “Restore Today’s Log.”",
     restoreCurrentFormHint: "Bring today’s saved information back into use, including information just imported from Excel. If the current form has information, MHB asks before replacing it.",
@@ -1562,7 +1567,7 @@ const translations = {
     backToTodayStepOne: "Back to Today 1/2",
     backToTodayStepTwo: "Back to Mind Note 2/2",
     logViewTitle: "Log & Export",
-    logViewHelper: "Review saved records and exchange Excel workbooks. Meal_Log cannot restore saved meals.",
+    logViewHelper: "Update your entries throughout the day. Saving again updates that part of the selected date. Saving a new date keeps yesterday’s record.",
     logControlsTitle: "Excel Import / Export",
     fieldReviewViewTitle: "Read rhythm from Daily_Log",
     fieldReviewViewHelper: "Local rules and descriptive statistics summarize saved data for the selected period.",
@@ -1758,11 +1763,16 @@ const translations = {
     welcomeKicker: "PNAT2026 HEALTH BALANCE",
     welcomeTitle: "Welcome back,",
     firstWelcomeTitle: "Welcome",
-    releaseTitle: "Gentle Yesterday Context",
+    releaseTitle: "What’s new in v2.6",
     releaseAcknowledge: "Got it",
     releaseDismiss: "Dismiss",
-    welcomeSubtitle: "You have cared for many things today.\nDon't forget to care for yourself too.",
-    welcomeQuote: "Balance begins with noticing, not forcing.",
+    purpose: "Record your daily life with meaning, revisit your experiences, and bring your own context to an AI of your choice whenever you wish.",
+    aboutAlignment: "MHB organizes your observations and reflections by date. You can review them on your own, with no AI required. If you’d like another perspective, you choose what to share and with whom. Check the service’s privacy practices first. Your workbook may contain sensitive details. MHB cannot control or guarantee an AI’s answers. The meaning, data and decisions are yours.",
+    logContext: "Export your saved history to Excel for personal review. If you’d like an AI to help, check the file first and choose what to share.",
+    yearWish: "May this be a year you get to live at your own pace.",
+    yearCare: "Wishing you good health, time to rest, room for your feelings and joy in the ordinary things along the way.",
+    yearSpace: "You don’t have to become a better version of yourself every day. Taking a little care of yourself each day is enough.",
+    yearClosing: "Remember to take good care of yourself, too ☀️🍵📘",
     welcomeBegin: "Begin Today",
     openWelcome: "Open Welcome",
     languageControlLabel: "Language",
@@ -2495,7 +2505,7 @@ const translations = {
     eyebrow: "个人正念健康仪表板",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.5 — Back to Balance",
+    version: "v2.6 — In Tune with Life",
     tabOverview: "概览",
     tabAbout: "关于",
     period: {
@@ -2630,11 +2640,11 @@ const translations = {
     dataGuideRecordTitle: "按自己的节奏记录",
     dataGuideRecordText: "按方便的时间记录饮水、饮品、休息、活动和心境，不必填写所有项目。",
     dataGuideSaveTitle: "保存到 Daily Log",
-    dataGuideSaveText: "您可以一天保存一次，也可以保存多次。\n\n再次保存时，MHB 会先请您确认，然后只更新今天正在保存的信息。其他已保存部分和之前日期的记录保持不变。新的一天，您下次打开应用时会自动切换到新日期。\n\n选择“保存到 Daily Log”即可将信息保留在历史记录中。",
+    dataGuideSaveText: "一天中可以多次保存。再次保存时，MHB 会请你确认，只更新所选日期本次保存的部分，其他日期保持不变。请用“保存到 Daily Log”保留记录，草稿可能丢失。",
     dataGuideExportTitle: "导出 Excel 以便保存",
-    dataGuideExportText: "前往 概览 → 记录与 Excel → 导出 Master Excel。\n\n您可以自行保存文件、回顾记录，或在另一台设备上使用支持恢复的数据。建议定期导出备份。",
+    dataGuideExportText: "前往 概览 → 记录与 Excel → 导出 Master Excel，导出本机保存的受支持记录。建议定期保存带日期的备份。先打开并核对新文件，再替换旧备份。替换文件不会改变 MHB 中的记录。\n\nExcel 无法备份所有本地数据，例如草稿、关注设置和完整的餐食详情。",
     dataGuideImportTitle: "在另一台设备使用记录",
-    dataGuideImportText: "在要使用的设备上打开 Mindful Health Balance，再从“记录与 Excel”导入 Excel 文件。\n\n确认前会先显示预览。导入会替换该设备现有的 Daily Log，不会合并记录。如果目标设备已有数据，请先导出保存。",
+    dataGuideImportText: "在另一台设备的“记录与 Excel”中手动导入，设备之间不会自动同步。请先备份目标设备的记录。查看预览并确认后，导入会替换目标设备的整个 Daily Log，不会合并。个人资料单独确认。若无法安全匹配回顾，MHB 会列出相关日期并在更改数据前停止导入。",
     dataGuideRestoreSameDay: "如需在同一天继续记录，请返回“今天”，然后点击“恢复今日记录”。",
     logRestoreSameDayHint: "刚从另一台设备导入，想继续记录今天的内容？请前往“今天”，点击“恢复今日记录”。",
     restoreCurrentFormHint: "可恢复今天已保存的信息继续使用，也包括刚从 Excel 导入的数据。如果当前表单已有内容，MHB 会先询问是否替换。",
@@ -2748,7 +2758,7 @@ const translations = {
     backToTodayStepOne: "返回 Today 1/2",
     backToTodayStepTwo: "返回 Mind Note 2/2",
     logViewTitle: "记录与导出",
-    logViewHelper: "查看已保存记录并交换 Excel 工作簿。Meal_Log 无法恢复已保存餐食。",
+    logViewHelper: "一天中可以随时补充记录。再次保存只更新所选日期的相应部分。保存新一天的记录会保留昨天的内容。",
     logControlsTitle: "Excel 导入 / 导出",
     fieldReviewViewTitle: "从 Daily_Log 读取节奏",
     fieldReviewViewHelper: "通过本地规则和描述性统计汇总所选期间的已保存数据。",
@@ -2944,11 +2954,16 @@ const translations = {
     welcomeKicker: "PNAT2026 HEALTH BALANCE",
     welcomeTitle: "欢迎回来",
     firstWelcomeTitle: "欢迎",
-    releaseTitle: "轻轻回看前一天",
+    releaseTitle: "v2.6 新变化",
     releaseAcknowledge: "知道了",
     releaseDismiss: "关闭通知",
-    welcomeSubtitle: "今天你已经照顾了很多事情。\n也别忘了温柔地照顾自己。",
-    welcomeQuote: "平衡始于看见，而不是强迫。",
+    purpose: "用心记录日常，回顾自己的经历。需要时，你可以把自己的生活背景分享给你选择的 AI。",
+    aboutAlignment: "MHB 按日期整理你的观察和回顾。你可以自己翻阅，无需使用 AI。想听听另一种看法时，由你决定分享什么、分享给谁。工作簿可能包含敏感信息，请先了解对方的隐私政策。MHB 无法控制或保证 AI 的回答。记录的意义、数据和决定权都属于你。",
+    logContext: "将已保存的历史记录导出到 Excel，方便自己回顾。想请 AI 帮忙时，先检查文件，再决定分享哪些内容。",
+    yearWish: "愿新的一年，你能按自己的节奏生活。",
+    yearCare: "愿你身体健康，有时间休息，有空间安放自己的感受，也能在一路走来的平凡小事中找到快乐。",
+    yearSpace: "你不必每天都成为更好的自己。每天记得照顾好自己，就已经足够了。",
+    yearClosing: "别忘了好好照顾自己呀 ☀️🍵📘",
     welcomeBegin: "开始今天",
     openWelcome: "打开欢迎页",
     languageControlLabel: "语言",
@@ -10457,7 +10472,7 @@ function buildFieldContextRows(rows = []) {
   return [
     {
       Section: "File_Purpose",
-      Value: "Local-first self-care log for pattern reflection."
+      Value: "MHB-led AI Alignment · User-owned self-care observations and reflections organized by date."
     },
     {
       Section: "Data_Ownership",
@@ -10477,7 +10492,7 @@ function buildFieldContextRows(rows = []) {
     },
     {
       Section: "Suggested_AI_Reading_Style",
-      Value: "Look for relationships across hydration, drinks, sleep, load, activities, mind state, support need, mind note, reflection, and tomorrow focus."
+      Value: "Separate observations from derived indicators and generated reflections. Keep uncertainty explicit. Earlier guidance may have unknown origins."
     },
     {
       Section: "Avoid",
@@ -10489,7 +10504,7 @@ function buildFieldContextRows(rows = []) {
     },
     {
       Section: "App_Concept",
-      Value: "Portable Field Memory / LLI Field Dataset / Personal Rhythm Dataset."
+      Value: "Saved reflection counts describe retained perspectives by date. Auto stays Auto. Exclude unknown and ambiguous dates from known counts."
     },
     ...savedReflectionHistoryRows(rows)
   ];
@@ -10500,6 +10515,22 @@ function buildAIContextRows() {
     {
       Key: "Workbook_Type",
       Value: "Mindful Health Balance self-care reflection log"
+    },
+    {
+      Key: "MHB-led AI Alignment",
+      Value: "Mindful Health Balance (MHB) is a local-first, user-owned self-care and contextual reflection app. Its built-in readings use deterministic rules, without an embedded generative LLM or clinical diagnosis. Users can review their records independently."
+    },
+    {
+      Key: "Evidence_and_Date",
+      Value: "Keep each observation and reflection with its selected record date. Separate user entries from app-derived indicators, generated NuTuenSai readings and earlier text of uncertain origin. Preserve uncertainty. A blank means missing, not zero. A default zero may not prove an observation. Never guess a match for duplicate dates."
+    },
+    {
+      Key: "Interpretation_Limits",
+      Value: "Load scores and signals are descriptive. Exploratory correlations do not establish causation. Do not infer illness, physiological readiness, emotional causes or psychological traits from insufficient evidence."
+    },
+    {
+      Key: "Optional_Sharing",
+      Value: "External AI use is optional and initiated by the user. This workbook may contain sensitive data. Decide what to share and check the receiving service’s privacy practices. These guidelines cannot guarantee an external AI’s response."
     },
     {
       Key: "Workbook_Purpose",
@@ -10531,7 +10562,7 @@ function buildAIContextRows() {
     },
     {
       Key: "Reflection_Root",
-      Value: "Reflection_Root is a user-selected reflection focus/intention from the manual picker. It is not diagnosis, medical advice, an AI recommendation, an importance score, or a causal claim."
+      Value: "A saved root is the perspective retained for a date. Auto remains Auto even when the app focuses on sleep or another topic. Do not assign a root to unknown or ambiguous records. Counts cannot reveal clicks, interaction frequency or psychological traits."
     },
     {
       Key: "Medical_Boundary",
@@ -10544,6 +10575,10 @@ function buildAIContextRows() {
     {
       Key: "Forbidden_Global_Inference",
       Value: "Do not infer money, expenses, cost, price, THB, revenue, financial behavior, diagnosis, personality, or self-worth from numeric or text fields."
+    },
+    {
+      Key: "Human_Agency",
+      Value: "MHB provides structured context. AI supports interpretation. The human remains the owner of meaning, data and decisions."
     }
   ];
 }
@@ -10619,7 +10654,7 @@ const COLUMN_SEMANTIC_GUIDE = {
   "Daily_Log.Reflection_Root": {
     unit: "none",
     dataType: "categorical key",
-    allowed: "User-selected root/focus for the generated Reflection",
+    allowed: "Saved perspective including Auto, when known",
     forbidden: "diagnosis, medical advice, AI recommendation, importance score"
   },
   "Daily_Log.Reflection_Root_Label": {
@@ -10745,7 +10780,7 @@ const COLUMN_SEMANTIC_GUIDE = {
   "Reflections.Reflection_Root": {
     unit: "none",
     dataType: "categorical key",
-    allowed: "User-selected root/focus for the generated Reflection",
+    allowed: "Saved perspective including Auto, when known",
     forbidden: "diagnosis, medical advice, AI recommendation, importance score"
   },
   "Reflections.Reflection_Root_Label": {
@@ -11121,8 +11156,8 @@ function buildColumnGuideRows() {
       column: "Reflection_Root",
       thai: "แกน Reflection",
       english: "Reflection root",
-      meaning: "คีย์ของแกนที่ผู้ใช้เลือกให้ NuTuenSai ใช้เป็นจุดตั้งต้นของ Reflection รอบนั้น",
-      aiNote: "User-selected reflection intention only. Not an AI recommendation, diagnosis, or importance score.",
+      meaning: "รหัสมุมมองที่เก็บไว้สำหรับวันที่เลือก รวมถึง Auto",
+      aiNote: "Retained perspective for the selected date. Keep Auto separate from manual roots and leave unknown roots unassigned.",
       example: "hydration"
     }),
     row({
@@ -11139,8 +11174,8 @@ function buildColumnGuideRows() {
       column: "Reflection_Root_Source",
       thai: "แหล่งที่มาของแกน Reflection",
       english: "Reflection root source",
-      meaning: "บอกว่าแกน Reflection มาจาก manual picker ของผู้ใช้",
-      aiNote: "manual_picker means user-selected. Do not treat as auto-selected conclusion.",
+      meaning: "ระบุที่มาจากตัวเลือกมุมมอง รวมถึง Auto ที่เป็นค่าเริ่มต้น",
+      aiNote: "manual_picker identifies the picker, including default Auto. It does not prove a click or identify Auto’s internal focus.",
       example: "manual_picker"
     }),
     row({
@@ -11238,8 +11273,8 @@ function buildColumnGuideRows() {
       column: "Reflection_Root",
       thai: "แกน Reflection",
       english: "Reflection root",
-      meaning: "คีย์ของแกนที่ผู้ใช้เลือกให้ NuTuenSai ใช้เป็นจุดตั้งต้นของ Reflection รอบนั้น",
-      aiNote: "User-selected reflection intention only. Not an AI recommendation, diagnosis, or importance score.",
+      meaning: "รหัสมุมมองที่เก็บไว้สำหรับวันที่เลือก รวมถึง Auto",
+      aiNote: "Retained perspective for the selected date. Keep Auto separate from manual roots and leave unknown roots unassigned.",
       example: "sleep_recovery"
     }),
     row({
@@ -11256,8 +11291,8 @@ function buildColumnGuideRows() {
       column: "Reflection_Root_Source",
       thai: "แหล่งที่มาของแกน Reflection",
       english: "Reflection root source",
-      meaning: "บอกว่าแกน Reflection มาจาก manual picker ของผู้ใช้",
-      aiNote: "manual_picker means user-selected. Do not treat as auto-selected conclusion.",
+      meaning: "ระบุที่มาจากตัวเลือกมุมมอง รวมถึง Auto ที่เป็นค่าเริ่มต้น",
+      aiNote: "manual_picker identifies the picker, including default Auto. It does not prove a click or identify Auto’s internal focus.",
       example: "manual_picker"
     }),
     row({

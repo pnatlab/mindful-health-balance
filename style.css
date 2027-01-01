@@ -8565,7 +8565,26 @@ td:nth-child(10) {
 }
 .welcome-card h2 { margin: 0 auto 12px; font-size: clamp(1.6rem, 5vw, 2.4rem); }
 .welcome-card .welcome-subtitle { margin: 0 auto 18px; font-size: 1rem; }
-.welcome-card blockquote { padding: 0; margin: 0 0 24px; border: 0; background: none; font-size: .94rem; }
+.welcome-version { font-weight: 700; margin: 0 0 10px; }
+.new-year-card {
+  margin-top: 20px;
+  padding: clamp(16px, 4vw, 26px);
+  border-radius: 22px;
+  background: radial-gradient(circle at 90% 0%, #fff8df, transparent 35%),
+    linear-gradient(145deg, #e0f4ff, #eee8ff);
+  color: #28365a;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+body[data-theme="dark"] .new-year-card {
+  background: linear-gradient(145deg, #183657, #39315c);
+  color: #f2f5ff;
+}
+.new-year-card h3 { font-size: 1.35rem; color: inherit; margin: 6px 0 0; }
+.new-year-card p { margin: 12px 0 0; color: inherit; }
+.new-year-card .year-brand { font-size: .75rem; font-weight: 700; letter-spacing: .1em; margin: 0; }
+.new-year-card .year-theme { margin: 0 0 18px; font-style: italic; }
+.new-year-card .year-signature { font-weight: 600; }
 .release-notice {
   margin-top: 16px;
   text-align: start;
@@ -8586,7 +8605,7 @@ td:nth-child(10) {
 .release-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .release-actions button { min-height: 44px; min-width: 44px; max-width: 100%; }
 .welcome-card:has(#welcomeRelease:not([hidden])) .welcome-brand { width: 96px; margin-bottom: 10px; }
-.welcome-card:has(#welcomeRelease:not([hidden])) :is(.welcome-subtitle, blockquote) { margin-bottom: 10px; }
+.welcome-card:has(#welcomeRelease:not([hidden])) .welcome-subtitle { margin-bottom: 10px; }
 .app-shell { min-width: 0; padding-bottom: max(32px, env(safe-area-inset-bottom)); }
 .view-tabs {
   display: grid;

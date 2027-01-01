@@ -128,7 +128,7 @@ test('Excel guide matches export sheets, import replacement, and excluded data',
 test('PWA shell version advances without adding external or personal file cache entries', () => {
   const worker = read('sw.js');
   assert.match(worker, /CACHE_PREFIX = "mhb-app-shell-"/);
-  assert.match(worker, /v0\.1\.32/);
+  assert.match(worker, /v0\.1\.33/);
   assert.doesNotMatch(worker, /sheetjs\.com|\.xlsx|Mindful_Health_Balance_Master/);
   assert.match(worker, /startsWith\(CACHE_PREFIX\)/);
   assert.match(worker, /await cache\.addAll\(requests\)/);
@@ -136,4 +136,30 @@ test('PWA shell version advances without adding external or personal file cache 
   const readme = read('README.md');
   assert.match(readme, /P1\.6 — Responsible Sharing & Data Transparency/);
   assert.match(read('docs/design_notes/README.md'), /MHB_RESPONSIBLE_SHARING_AND_DATA_TRANSPARENCY_V0_1\.md/);
+});
+
+test('AI context distinguishes saved choices, evidence and optional sharing', () => {
+  const app = syntheticApp();
+  const rows = app.run('Object.fromEntries(buildAIContextRows().map(({Key, Value}) => [Key, Value]))');
+  assert.match(rows['MHB-led AI Alignment'], /local-first.*deterministic/);
+  assert.match(rows.Evidence_and_Date, /selected record date.*missing, not zero/);
+  assert.match(rows.Reflection_Root, /Auto remains Auto.*unknown or ambiguous/);
+  assert.match(rows.Interpretation_Limits, /causation.*physiological readiness/);
+  assert.match(rows.Optional_Sharing, /optional.*privacy/);
+  assert.match(rows.Human_Agency, /owner of meaning, data and decisions/);
+  assert.deepEqual(app.writes, []);
+});
+
+test('Saving a new date retains yesterday and a same-date update preserves the other layers', () => {
+  const prior = { Date: '2026-12-31', Water_ml: 1000, Reflection_Text: 'Prior reading' };
+  const app = syntheticApp({ now: '2027-01-01T10:00', values: { mindfulHealthDailyLog: JSON.stringify([prior]) } });
+  app.run('appState.waterMl = 250; saveCurrentDailyLog({saveSource:"today"})');
+  const saved = app.daily();
+  assert.equal(saved.length, 2);
+  assert.equal(saved[0].Reflection_Text, prior.Reflection_Text);
+  assert.equal(saved[1].Water_ml, 250);
+  app.run('appState.waterMl = 750; saveCurrentDailyLog({saveSource:"today"})');
+  assert.deepEqual(app.daily()[0], saved[0]);
+  assert.equal(app.daily().length, 2);
+  assert.equal(app.daily()[1].Water_ml, 750);
 });

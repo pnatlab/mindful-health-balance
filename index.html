@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="MHB">
-  <title>Mindful Health Balance by MSxAI</title>
+  <title>Mindful Health Balance v2.6 — In Tune with Life</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/pwa/mhb-app-icon-180.png">
   <link rel="stylesheet" href="style.css">
@@ -43,8 +43,8 @@
     <div class="welcome-card">
       <img class="welcome-brand" src="assets/brand/mhb-header-mark.png" alt="Mindful Health Balance">
       <h2 id="welcomeTitle" data-i18n="welcomeTitle">ยินดีต้อนรับ</h2>
-      <p class="welcome-subtitle" data-i18n="welcomeSubtitle">ดูแลคนอื่นมาเยอะแล้ว<br>อย่าลืมดูแลตัวเองด้วยน๊าา</p>
-      <blockquote data-i18n="welcomeQuote">สมดุลเริ่มจากการเห็น ไม่ใช่การฝืน</blockquote>
+      <p class="welcome-version" data-i18n="version">v2.6 — In Tune with Life</p>
+      <p class="welcome-subtitle" data-i18n="purpose"></p>
       <div class="welcome-preferences">
         <div class="language-toggle" role="group" data-i18n-aria-label="languageControlLabel" aria-label="Language">
           <button type="button" data-lang="th" aria-pressed="false">TH</button>
@@ -61,8 +61,18 @@
         <button type="button" class="primary-button" id="beginWelcome" data-i18n="welcomeBegin">เริ่มวันนี้</button>
         <button type="button" class="ghost-button welcome-intention-button" id="openIntentionProfile" data-i18n="profileTitle">ชื่อและคำเรียกของคุณ</button>
       </div>
+      <section class="new-year-card" aria-labelledby="newYearTitle">
+        <p class="year-brand">MINDFUL HEALTH BALANCE</p>
+        <h3 id="newYearTitle" lang="en">Happy New Year 2027</h3>
+        <p class="year-theme" lang="en">In Tune with Life</p>
+        <p data-i18n="yearWish"></p>
+        <p data-i18n="yearCare"></p>
+        <p data-i18n="yearSpace"></p>
+        <p data-i18n="yearClosing"></p>
+        <p class="year-signature" lang="en">With care,<br>pnat &amp; NuTuenSai 🩵</p>
+      </section>
       <section id="welcomeRelease" class="release-notice" aria-labelledby="releaseTitle" hidden>
-        <h3 id="releaseTitle"><span aria-hidden="true">↻</span> <span data-i18n="releaseTitle">มีอะไรใหม่ใน MHB</span></h3>
+        <h3 id="releaseTitle"><span aria-hidden="true">↻</span> <span data-i18n="releaseTitle">มีอะไรใหม่ใน v2.6</span></h3>
         <div data-release-note><p></p><ul></ul></div>
         <div class="release-actions">
           <button type="button" class="action-button" id="acknowledgeRelease" data-i18n="releaseAcknowledge">รับทราบ</button>
@@ -892,6 +902,7 @@
         <p class="section-kicker" data-i18n="tabLog">Log</p>
         <h2 id="logViewTitle" data-i18n="logViewTitle">Log & Export</h2>
         <p class="section-helper" data-i18n="logViewHelper">ดูบันทึกย้อนหลังและแลกเปลี่ยนข้อมูล Excel (ยังนำเข้ามื้ออาหารจาก Meal_Log ไม่ได้)</p>
+        <p class="section-helper" data-i18n="logContext"></p>
         <button type="button" class="subtle-link-button data-guide-link" id="openDataContinuityGuide" data-i18n="dataGuideLink">Record &amp; Keep Your Data</button>
       </div>
 
@@ -980,13 +991,15 @@
           <div><span aria-hidden="true">🌱</span><div><h3 data-i18n="aboutUnderstand"></h3><p data-i18n="aboutUnderstandText"></p></div></div>
         </div>
         <p class="about-choice" data-i18n="aboutChoice"></p>
-        <p class="about-motto">Your life. Your reflection. Your data.</p>
+        <p class="about-motto">Your Life · Your Context · Your AI</p>
+        <h3 lang="en">MHB-led AI Alignment</h3>
+        <p class="about-copy-block" data-i18n="aboutAlignment"></p>
         <p data-i18n="title">Mindful Health Balance by MSxAI</p>
         <p data-i18n="aboutFree"></p>
         <p class="about-signature">— pnat2026</p>
-        <p class="version" data-i18n="version">v2.5 — Back to Balance</p>
+        <p class="version" data-i18n="version">v2.6 — In Tune with Life</p>
         <details class="about-technical-details release-notice" id="aboutRelease">
-          <summary data-i18n="releaseTitle">มีอะไรใหม่ใน MHB</summary>
+          <summary data-i18n="releaseTitle">มีอะไรใหม่ใน v2.6</summary>
           <div data-release-note><p></p><ul></ul></div>
         </details>
         <section class="about-responsibility-section" aria-labelledby="developerMessageTitle">
