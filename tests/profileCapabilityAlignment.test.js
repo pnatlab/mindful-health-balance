@@ -59,12 +59,12 @@ test('live tone samples use a fixed Thai Daily example and the actual Overview e
           listeners['#intentionPreferredTone:change']();
           const sample = node('#intentionTonePreview').textContent;
           assert.equal(node('#intentionAddressPreview').textContent, greeting);
-          if (!tone) assert.equal(sample, run('t("profileToneNone")'));
-          else if (language !== 'th') assert.equal(sample, run('t("profileToneUnavailable")'));
+          if (language !== 'th') assert.equal(sample, run('t("profileToneUnavailable")'));
           else {
             const daily = run('ensureReflectionSignature(expressDailyPlan({focus:"hydration",status:"supported",primary:[{kind:"water",ml:500}],support:[],boundaries:[],frame:{perspective:"alongside"}}, {address:"",tone:"' + tone + '"}))');
             const overview = f.context.window.MHBLivingOverviewReflection.thaiStyle({ preferredTone: tone }).closing;
-            assert.equal(sample, 'รายวัน (ตัวอย่างสมมติ) · ' + daily + '\nภาพรวมช่วงเวลา · ' + overview);
+            assert.equal(sample, 'รายวัน (ตัวอย่างสมมติ) · ' + daily + (overview ? '\nภาพรวมช่วงเวลา · ' + overview : ''));
+            if (!tone) assert.match(sample, /หนูเห็นว่า/);
             assert.match(sample,/500 มล/);
             assert.doesNotMatch(sample,/250|Synthetic|เมฆ/);
           }
@@ -77,7 +77,8 @@ test('live tone samples use a fixed Thai Daily example and the actual Overview e
     run('loadUserIntentionProfileIntoForm()');
     assert.equal(node('#intentionPreferredTone').value, 'concise');
     run('clearSavedUserIntentionProfileFromForm()');
-    assert.equal(node('#intentionTonePreview').textContent, run('t("profileToneNone")'));
+    if (language === 'th') assert.match(node('#intentionTonePreview').textContent,/ตัวอย่างสมมติ.*หนูเห็นว่า.*500/);
+    else assert.equal(node('#intentionTonePreview').textContent, run('t("profileToneUnavailable")'));
   }
 });
 

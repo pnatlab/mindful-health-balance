@@ -1,5 +1,6 @@
 # Mindful Health Balance Design Notes
 
+- [MHB_NUTUENSAI_VOICE_AND_RELEASE_ALIGNMENT_V0_1.md](MHB_NUTUENSAI_VOICE_AND_RELEASE_ALIGNMENT_V0_1.md) — R4.1 NuTuenSai Default voice, six Thai tone comparisons, legacy guidance preservation, regression results and release qualification. Pending human review.
 - [MHB_CONTEXTUAL_COMMUNICATION_INTELLIGENCE_V0_1.md](MHB_CONTEXTUAL_COMMUNICATION_INTELLIGENCE_V0_1.md) — R4 Daily communication, Thai voice and Profile preview, signed reading comparisons, legacy Excel guidance audit, regression reliability and release gates. Pending human review.
 - [MHB_TEMPORAL_REFLECTION_INTELLIGENCE_V0_1.md](MHB_TEMPORAL_REFLECTION_INTELLIGENCE_V0_1.md) — R3-B local candidate. Press-time Daily framing, date integrity, Living Orb labels, seven-root comparisons, regressions and natural offline upgrade. Pending physical and human review.
 - [MHB_TEMPORAL_CONTEXT_ARCHITECTURE_V0_1.md](MHB_TEMPORAL_CONTEXT_ARCHITECTURE_V0_1.md) — R3-A design only. Observation time, selected-date ownership, four-period Daily framing, Living Orb invitations, 28 examples, lifecycle checks and decisions for R3-B. See the implementation record above for the approved direction.

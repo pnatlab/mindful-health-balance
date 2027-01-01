@@ -177,3 +177,53 @@ test('R4 the renderer relies only on the framed plan and explicit voice', () => 
   assert.equal(app.run('expressDailyPlan(frozenPlan, {tone:"",address:""})'),text);
   assert.deepEqual(app.writes,[]);
 });
+
+test('R4.1 Default speaks from the entry, with one address and no invented explanation', () => {
+  for (const [style, name, address] of [
+    ['senior_name','เมฆ','พี่ เมฆ'], ['polite_name','เมฆ','คุณ เมฆ'],
+    ['name_only','เมฆ','เมฆ'], ['custom','เมฆ','พี่ เมฆ'], ['name_only','','พี่']
+  ]) {
+    const app = fixture(rich,'th',{displayName:name,addressStyle:style,preferredTone:'default'});
+    for (const time of times) {
+      const { text, plan } = app.read('sleep_recovery',time);
+      assert.equal(text.split(address).length,2);
+      assert.match(text,/4\.5.*ดี.*ยังไม่แน่ใจ.*อยู่ด้วยกันได้/);
+      assert.doesNotMatch(text,/แต่|แม้ว่า|พร้อมแล้ว|ฟื้นตัว|ควร|ต้องดื่ม/);
+      assert.equal(plan.support[0].uncertain,true);
+      if (time === 'historical' || time === '23:30') {
+        assert.doesNotMatch(text,/วันนี้|พรุ่งนี้|หนูเห็นว่า|ไหมคะ/);
+        assert.ok(text.includes(date));
+      } else {
+        assert.match(text,/หนูเห็นว่า/);
+      }
+    }
+  }
+});
+
+test('R4.1 sparse Thai requests preserve the topic across every voice without a fabricated lead', () => {
+  for (const preferredTone of tones) {
+    const app = fixture({}, 'th', {displayName:'เมฆ',addressStyle:'polite_name',preferredTone});
+    for (const time of times) for (const root of roots) {
+      const { text,plan } = app.read(root,time);
+      assert.equal(plan.status,'missing');
+      assert.match(text,/คุณ เมฆ.*ข้อมูล.*ไม่พอ/);
+      assert.doesNotMatch(text,/หนูเห็นว่า|วันพัก|คำแนะนำ|พรุ่งนี้|ไหมคะ|พี่/);
+      if (root !== 'auto') assert.ok(text.includes(app.run('getReflectionRootOptionLabel(selectedReflectionRoot)')));
+    }
+  }
+});
+
+test('R4.1 uncertainty and authorship stay intact across all voices including protected quotations', () => {
+  const note = 'พี่  คุณ หนู ยังไม่แน่ใจ $& 🧵';
+  for (const preferredTone of tones) for (const addressStyle of addresses) {
+    const app = fixture({...rich,mindNoteText:note},'th',{displayName:'เมฆ',preferredTone,addressStyle});
+    const mind = app.read('mind_state');
+    assert.equal(mind.text.split('“'+note+'”').length,2);
+    assert.doesNotMatch(mind.text,/ไหมคะ|บ้างคะ/);
+    const auto = app.read('auto');
+    assert.doesNotMatch(auto.text,/🧵|ไหมคะ|บ้างคะ/);
+    assert.match(auto.text,/ยังไม่แน่ใจ/);
+    assert.equal(auto.plan.focus,'sleep_recovery');
+    assert.equal(app.run('appState.mindNoteText'),note);
+  }
+});

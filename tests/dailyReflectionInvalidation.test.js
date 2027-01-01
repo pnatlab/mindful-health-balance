@@ -1267,8 +1267,12 @@ test('R4 identical one-fact text still changes generation identity only on expli
   assert.deepEqual(app.reload().draft().reflectionProvenance,next);
 });
 
-test('R4 legacy workbook fields remain distinct from signed text across partial saves', async () => {
-  const app = setup({ daily:'[]' });
+test('R4.1 imported guidance stays distinct from signed text across full and partial saves', async () => {
+  const legacy = {Date:date, Sleep_Hours:4.5, Tomorrow_Focus:'  Earlier focus  ', NuTuenSai_Reminder:'My own words'};
+  const app = setup({ daily:'[]', book:{Sheets:{Daily_Log:{rows:[legacy]}}} });
+  app.import();
+  assert.equal(app.daily()[0].NuTuenSai_Reminder,legacy.NuTuenSai_Reminder);
+  assert.equal(app.daily()[0].Tomorrow_Focus,legacy.Tomorrow_Focus);
   app.run('appState.sleepHours=4.5;appState.selectedState.energy="ดี";appState.energyCauses=["unknown"]');
   select(app,'sleep_recovery');
   app.generate();
@@ -1276,7 +1280,10 @@ test('R4 legacy workbook fields remain distinct from signed text across partial 
   const first = app.daily()[0];
   assert.match(first.Reflection_Text,/Not sure yet/);
   assert.doesNotMatch(first.Reflection_Text,/recovery first/i);
-  assert.ok(first.Tomorrow_Focus && first.NuTuenSai_Reminder);
+  assert.equal(first.Tomorrow_Focus,legacy.Tomorrow_Focus);
+  assert.equal(first.NuTuenSai_Reminder,legacy.NuTuenSai_Reminder);
+  assert.match(app.confirmations.at(-1),/earlier reminder/);
+  assert.match(app.run('displayDailyLogCell("Tomorrow_Focus",getDailyLog()[0].Tomorrow_Focus)'),/Earlier text/);
   app.run('appState.sleepHours=8; appState.selectedState.sleep="ดี"; persistCurrentFormDraft()');
   app.press('saveTodayFromStepOne');
   assert.equal(app.text(),'');
@@ -1288,5 +1295,120 @@ test('R4 legacy workbook fields remain distinct from signed text across partial 
     assert.equal(saved[field],first[field]);
     assert.equal(sheets.Daily_Log.rows[0][field],first[field]);
     assert.equal(Object.hasOwn(sheets.Reflections.rows[0],field),false);
+  }
+});
+
+test('R4.1 work and rest with the R4 hydration fixture leave guidance empty', () => {
+  const app = setup({daily:'[]'});
+  app.run('Object.assign(appState,{waterMl:2000,sleepHours:4.5,energyCauses:["unknown"],activities:["lightCodingAiAssist","rest"],drinkProfiles:[{type:"black_coffee",caffeine:"medium",sweetness:"none"}]});appState.selectedState.energy="ดี"');
+  select(app,'auto');
+  app.generate();
+  app.press('saveDailyLog');
+  const row = app.daily()[0];
+  assert.deepEqual([row.NuTuenSai_Reminder, row.Tomorrow_Focus], ['', '']);
+});
+
+test('R4.1 sleep duration alone cannot supply readiness or recovery guidance', () => {
+  const app = setup({daily:'[]'});
+  app.run('appState.sleepHours=4.5');
+  app.press('saveTodayFromStepOne');
+  assert.deepEqual([app.daily()[0].Tomorrow_Focus, app.daily()[0].NuTuenSai_Reminder], ['', '']);
+});
+
+test('R4.1 a partial sleep correction retires the preview without retaining generated guidance', () => {
+  const app = setup({daily:'[]'});
+  app.run('appState.sleepHours=4.5;appState.selectedState.energy="ดี";appState.energyCauses=["unknown"]');
+  select(app,'sleep_recovery');
+  app.generate();
+  app.press('saveDailyLog');
+  const first = app.daily()[0];
+  app.run('appState.sleepHours=8;appState.selectedState.sleep="ดี";persistCurrentFormDraft()');
+  app.press('saveTodayFromStepOne');
+  assert.equal(app.text(),'');
+  const row = app.daily()[0];
+  assert.equal(Number(row.Sleep_Hours),8);
+  assert.equal(row.Reflection_Text,first.Reflection_Text);
+  assert.deepEqual([row.NuTuenSai_Reminder, row.Tomorrow_Focus], ['', '']);
+});
+
+test('R4.1 all new rows keep guidance empty across saves, changes of voice and explicit regeneration', async () => {
+  for (const language of ['th','en','zh']) {
+    const app = setup({daily:'[]', language, now:date+'T09:30'});
+    const check = () => {
+      const row = app.daily()[0];
+      assert.deepEqual([row.Tomorrow_Focus, row.NuTuenSai_Reminder],['','']);
+    };
+    app.press('saveTodayFromStepOne');
+    check();
+    app.run('appState.sleepHours=4.5;appState.selectedState.energy="ดี";appState.energyCauses=["unknown"]');
+    select(app,'auto');
+    app.generate();
+    const original = app.text();
+    app.press('saveDailyLog');
+    check();
+    app.setNow(date+'T23:30');
+    app.values.set('mhb_user_intention_profile_v1',JSON.stringify({preferredTone:'concise',displayName:'เมฆ'}));
+    select(app,'sleep_recovery');
+    app.press('saveTodayFromStepOne');
+    check();
+    assert.equal(app.text(),original);
+    assert.equal(app.daily()[0].Reflection_Root,'auto');
+    app.run('appState.sleepHours=8;appState.selectedState.sleep="ดี";persistCurrentFormDraft()');
+    const savedLog = app.values.get('mindfulHealthDailyLog');
+    app.failures.write = 'mindfulHealthDailyLog';
+    app.press('saveTodayFromStepOne');
+    assert.equal(app.values.get('mindfulHealthDailyLog'),savedLog);
+    assert.equal(app.text(),original);
+    app.failures.write = null;
+    app.press('saveTodayFromStepOne');
+    check();
+    assert.equal(app.text(),'');
+    assert.equal(app.daily()[0].Reflection_Text,original);
+    app.generate();
+    assert.ok(app.text().includes(date));
+    assert.ok(app.text().includes('8'));
+    app.press('saveDailyLog');
+    check();
+    const sheets = await exportSheets(app);
+    assert.equal(sheets.Reflections.rows[0].Reflection_Text,app.preview());
+    assert.equal(sheets.Daily_Log.rows[0].Tomorrow_Focus,'');
+    assert.equal(sheets.Daily_Log.rows[0].NuTuenSai_Reminder,'');
+    const imported = setup({daily:'[]',book:{Sheets:sheets}});
+    imported.import();
+    assert.equal(imported.daily()[0].Reflection_Text,app.text());
+    assert.equal(imported.daily()[0].Tomorrow_Focus,'');
+    assert.equal(imported.daily()[0].NuTuenSai_Reminder,'');
+  }
+});
+
+test('R4.1 unknown legacy words survive restore, peer changes and failed writes with a visible history label', async () => {
+  const old = {...saved, NuTuenSai_Reminder:'My own note', Tomorrow_Focus:'Earlier thought'};
+  const app = setup({daily:JSON.stringify([old])});
+  app.run('restoreCurrentFormFromDailyLog()');
+  assert.equal(app.text(),old.Reflection_Text);
+  const before = app.values.get('mindfulHealthDailyLog');
+  app.failures.write = 'mindfulHealthDailyLog';
+  app.press('saveDailyLog');
+  assert.equal(app.values.get('mindfulHealthDailyLog'),before);
+  app.failures.write = null;
+  app.generate();
+  app.press('saveDailyLog');
+  const peer = app.reload();
+  const base = app.values.get('mindfulHealthDailyLog');
+  peer.run('appState.waterMl=750;persistCurrentFormDraft()');
+  peer.press('saveTodayFromStepOne');
+  const after = peer.values.get('mindfulHealthDailyLog');
+  app.values.set('mindfulHealthDailyLog',after);
+  app.run('invalidateReflectionFromOtherTab('+JSON.stringify({oldValue:base,newValue:after})+')');
+  assert.equal(app.text(),'');
+  assert.equal(app.daily()[0].NuTuenSai_Reminder,old.NuTuenSai_Reminder);
+  assert.equal(app.daily()[0].Tomorrow_Focus,old.Tomorrow_Focus);
+  const sheets = await exportSheets(app);
+  assert.equal(sheets.Daily_Log.rows[0].NuTuenSai_Reminder,old.NuTuenSai_Reminder);
+  for (const language of ['th','en','zh']) {
+    app.run('currentLanguage="'+language+'"');
+    const label = app.run('t("earlierGuidance")');
+    assert.ok(app.run('displayDailyLogCell("NuTuenSai_Reminder","My own note")').startsWith(label));
+    assert.equal(app.run('displayDailyLogCell("Tomorrow_Focus","")'),'');
   }
 });

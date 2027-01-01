@@ -94,10 +94,9 @@ const translations = {
     profileAddressName: "ชื่ออย่างเดียว",
     profileTone: "โทนคำสะท้อนภาษาไทย (ไม่บังคับ)",
     profileToneHelp: "หลังบันทึก โทนนี้จะปรับสำนวนรายวันและคำลงท้ายของภาพรวมช่วงเวลาในภาษาไทยครั้งถัดไป แบบกระชับใช้คำน้อยลงโดยคงข้อมูลและความไม่แน่ใจไว้",
-    profileToneNone: "ค่าเริ่มต้นใช้ถ้อยคำตามบันทึก โดยไม่เพิ่มคำลงท้าย",
     profileToneDaily: "รายวัน (ตัวอย่างสมมติ) · {sample}",
     profileToneOverview: "ภาพรวมช่วงเวลา · {closing}",
-    profileToneDefault: "ค่าเริ่มต้น",
+    profileToneDefault: "ค่าเริ่มต้น · NuTuenSai",
     profileToneGentle: "อ่อนโยน",
     profileToneConcise: "กระชับ",
     profileToneData: "เชิงข้อมูล",
@@ -663,6 +662,9 @@ const translations = {
     runPaceBadge: "Pace เฉลี่ย {pace}",
     mindfulReminder: "Mindful Reminder",
     nuTuenSaiNote: "NuTuenSai note",
+    reflectionMeaning: "หนูช่วยอ่านสิ่งที่บันทึกไว้ค่ะ ส่วนความหมายของบันทึกนี้เป็นของผู้บันทึกเอง",
+    earlierGuidance: "ข้อความเดิม",
+    keepEarlierGuidance: "ข้อความเตือนใจและโฟกัสพรุ่งนี้ที่บันทึกไว้ก่อนหน้าจะคงเดิม และอาจไม่ตรงกับข้อมูลที่แก้ไข",
     nuTuenSaiRole: "NuTuenSai ช่วยทบทวนสิ่งที่คุณบันทึกผ่านกฎในแอปอย่างอ่อนโยน ข้อความนี้ไม่ใช่คำแนะนำทางการแพทย์",
     nuTuenSaiEmptyReminder: "สวัสดีค่ะ วันนี้ยังมีข้อมูลไม่มาก ลองบันทึกสิ่งที่เกิดขึ้นจริงสักเล็กน้อย แล้วค่อยกลับมาอ่านวันนี้ด้วยกันนะคะ",
     reflectionGenerator: "Reflection Generator",
@@ -1274,9 +1276,8 @@ const translations = {
     profileAddressName: "Name only",
     profileTone: "Thai reflection tone (optional)",
     profileToneHelp: "After saving, this shapes the wording of new Thai Daily readings and the closing of Thai Living Overview readings. Concise keeps the facts and uncertainty in fewer words.",
-    profileToneNone: "Default adds no closing message.",
     profileToneUnavailable: "Tone previews are available in Thai. English and Chinese readings keep their usual wording.",
-    profileToneDefault: "Default",
+    profileToneDefault: "Default · NuTuenSai",
     profileToneGentle: "Gentle",
     profileToneConcise: "Concise",
     profileToneData: "Data-focused",
@@ -1842,6 +1843,9 @@ const translations = {
     runPaceBadge: "Avg pace {pace}",
     mindfulReminder: "Mindful Reminder",
     nuTuenSaiNote: "NuTuenSai note",
+    reflectionMeaning: "NuTuenSai helps you look at what you recorded. What it means is yours to decide.",
+    earlierGuidance: "Earlier text",
+    keepEarlierGuidance: "Any earlier reminder or Tomorrow Focus will be kept as written. It may reflect the entry before your edits.",
     nuTuenSaiRole: "NuTuenSai uses local rules to help you gently reflect on what you recorded. This is not medical advice.",
     nuTuenSaiEmptyReminder: "Welcome back. There is not much recorded for today yet. Add only what feels true enough, then return when ready.",
     reflectionGenerator: "Reflection Generator",
@@ -2453,9 +2457,8 @@ const translations = {
     profileAddressName: "仅名字",
     profileTone: "泰语回顾语气（可选）",
     profileToneHelp: "保存后，所选语气用于新的泰语每日回顾正文及生活概览的结束语。“简洁”会精简文字，保留事实和不确定之处。",
-    profileToneNone: "默认不添加结束语。",
     profileToneUnavailable: "切换到泰语即可预览语气。英语和中文反思仍使用原有表述。",
-    profileToneDefault: "默认",
+    profileToneDefault: "默认 · NuTuenSai",
     profileToneGentle: "温和",
     profileToneConcise: "简洁",
     profileToneData: "注重数据",
@@ -3021,6 +3024,9 @@ const translations = {
     runPaceBadge: "平均配速 {pace}",
     mindfulReminder: "正念提醒",
     nuTuenSaiNote: "NuTuenSai 提醒",
+    reflectionMeaning: "NuTuenSai 陪你看看写下的内容。它对你意味着什么，由你自己决定。",
+    earlierGuidance: "原有文字",
+    keepEarlierGuidance: "原有的提醒和明日关注内容会保留，可能对应修改前的记录。",
     nuTuenSaiRole: "NuTuenSai 通过本地规则帮助您温和地回顾自己的记录。这并非医疗建议。",
     nuTuenSaiEmptyReminder: "欢迎回来。今天记录的内容还不多，可以先写下一点真实确定的事情，准备好时再回来看看。",
     reflectionGenerator: "反思生成器",
@@ -4642,18 +4648,23 @@ function dailyVoice(profile) {
   return { tone, address: formatUserAddress(profile) };
 }
 
-function thaiDailyLead({ tone, address }, perspective, supported) {
-  const name = address ? address + (tone === "gentle" ? "คะ " : " ") : "";
+function thaiDailyLead({ tone, address }, perspective, supported, pairedEnergy) {
+  const name = address ? address + (!tone || tone === "gentle" ? "คะ " : " ") : "";
   if (!supported) return name;
   const scope = { soFar: "จนถึงตอนนี้", review: "เมื่อมองย้อนกลับไป" }[perspective];
+  if (!tone) {
+    if (perspective === "open" || perspective === "dated") return name;
+    if (pairedEnergy && perspective === "review") return name + "เมื่อมองบันทึกวันนี้ หนูเห็นว่า ";
+    return name + (scope ? scope + " " : "") + "หนูเห็นว่า ";
+  }
   const prefix = {
-    gentle: scope,
+    gentle: scope ? scope + " หนูขอชวนมองเบา ๆ นะคะ" : "",
     concise: { soFar: "ตอนนี้", review: "ย้อนดูวันนี้" }[perspective],
     data_first: { soFar: "ข้อมูลที่บันทึกถึงตอนนี้", review: "สรุปจากบันทึก" }[perspective] || "ตามบันทึก",
     friendly: scope ? scope + " เราเห็นว่า" : "ในบันทึกนี้เราเห็นว่า",
     mindful: scope ? scope + " สิ่งที่สังเกตได้คือ" : "สิ่งที่สังเกตได้จากบันทึกนี้คือ"
   };
-  const lead = tone ? prefix[tone] : scope;
+  const lead = prefix[tone];
   return name + (lead ? lead + " " : "");
 }
 
@@ -4892,7 +4903,6 @@ function renderIntentionBirthPickerOptions() {
 
 function getIntentionTonePreview() {
   const preferredTone = normalizeUserIntentionTone(document.querySelector("#intentionPreferredTone")?.value);
-  if (!preferredTone) return t("profileToneNone");
   if (currentLanguage !== "th") return t("profileToneUnavailable");
 
   // Use the same renderer with a fixed example. Preview never reads the form or creates a reading.
@@ -4902,6 +4912,7 @@ function getIntentionTonePreview() {
   };
   const daily = ensureReflectionSignature(expressDailyPlan(sample, { tone: preferredTone, address: "" }));
   const overview = window.MHBLivingOverviewReflection.thaiStyle({ preferredTone }).closing;
+  if (!overview) return t("profileToneDaily", { sample: daily });
   return [t("profileToneDaily", { sample: daily }), t("profileToneOverview", { closing: overview })].join("\n");
 }
 
@@ -5204,8 +5215,8 @@ function expressEnergyContext(item, tone) {
   }
   if (item.uncertain) {
     const reason = dailyOption("energyCauses", "unknown");
-    parts.push(dailyCopy(tone === "concise" ? `· สาเหตุ ${reason}` : `ส่วนสาเหตุ เลือกไว้ว่า ${reason}`,
-      `You marked the reason for that energy as ${reason}.`, `至于原因，你选了${reason}。`));
+    parts.push(dailyCopy(tone === "concise" ? `· สาเหตุ ${reason}` : `ส่วนเหตุผลที่รู้สึกแบบนั้น เลือกไว้ว่า ${reason}`,
+      `As for why, you chose ${reason}.`, `至于原因，你选了${reason}。`));
   }
   return dailySentences(...parts);
 }
@@ -5215,17 +5226,17 @@ function expressSleepPair(sleep, energy, { perspective }, tone) {
   const count = hours && formatNumberForLocale(sleep.hours);
   const value = hours ? count + (sleep.hours === 1 ? " hour" : " hours") : `“${localizeStateValue("Sleep", sleep.category)}”`;
   const rating = `“${localizeStateValue("Energy", energy.rating)}”`;
-  const rest = hours ? `${value} of sleep` : `sleep as ${value}`;
+  const rest = hours ? `${value} of sleep` : `a sleep rating of ${value}`;
   const english = {
     soFar: `So far, you’ve logged ${rest} and rated your energy ${rating}.`,
-    alongside: `Alongside ${hours ? rest : "a sleep rating of " + value}, you rated your energy ${rating}.`,
+    alongside: `Alongside ${rest}, you rated your energy ${rating}.`,
     review: `Looking back, you recorded ${rest} and rated your energy ${rating}.`
   };
   const zhLead = { soFar: "目前的记录里，", review: "回看记录，" }[perspective] || "";
   const thaiSleep = hours ? `นอน ${count} ชั่วโมง` : `การนอน ${value}`;
   const compact = tone === "concise" || tone === "data_first";
   const pair = dailyCopy(compact ? `${thaiSleep} · พลังงาน ${rating}`
-    : `${thaiSleep} และเลือกระดับพลังงานว่า ${rating}${tone === "gentle" ? " นะคะ" : ""}`,
+    : `${thaiSleep} และบันทึกว่ารู้สึกมีพลังงานระดับ ${rating}${tone === "gentle" ? " นะคะ" : ""}`,
     english[perspective] || `You recorded ${rest} and rated your energy ${rating}.`,
     zhLead + (hours ? `睡眠时长为 ${count} 小时` : `睡眠评价是${value}`) + `，精力评价是${rating}。`);
   return dailySentences(pair, expressEnergyContext(energy, tone));
@@ -5250,7 +5261,7 @@ function expressDailyObservation(item, perspective, tone) {
       const ml = number(item.ml);
       if (soFar) return currentLanguage === "zh" ? `目前记录了 ${ml} 毫升水。` : `So far, you’ve logged ${ml} ml of water.`;
       if (review) return currentLanguage === "zh" ? `回看记录，饮水量为 ${ml} 毫升。` : `Looking back, you logged ${ml} ml of water.`;
-      return say(brief ? `น้ำ ${ml} มล.` : `บันทึกน้ำไว้ ${ml} มล.${tone === "gentle" ? " นะคะ" : " ค่ะ"}`, `You logged ${ml} ml of water.`, `记录了 ${ml} 毫升水。`);
+      return say(brief ? `น้ำ ${ml} มล.` : `บันทึกน้ำไว้ ${ml} มล.${tone === "gentle" || !tone ? " นะคะ" : " ค่ะ"}`, `You logged ${ml} ml of water.`, `记录了 ${ml} 毫升水。`);
     }
     case "hours": {
       const hours = number(item.hours);
@@ -5415,7 +5426,7 @@ function expressDailyPlan(plan, voice) {
   const date = plan.date;
   const anchor = perspective === "dated" ? dailyCopy(`บันทึกวันที่ ${date}`, `Your entry for ${date}`, `${date} 的记录`)
     : perspective === "open" ? dailyCopy(`ค่อย ๆ มองบันทึกวันที่ ${date}`, `A quiet look at ${date}`, `轻轻回顾 ${date} 的记录`) : "";
-  const lead = currentLanguage === "th" ? thaiDailyLead(voice, perspective, supported) : "";
+  const lead = currentLanguage === "th" ? thaiDailyLead(voice, perspective, supported, pairedEnergy) : "";
   if (!supported) return [anchor, lead + expressDailyLimit(plan, tone)].filter(Boolean).join("\n\n");
 
   // Consume a pair once. The remaining items keep their semantic order and ownership.
@@ -5432,8 +5443,8 @@ function expressDailyPlan(plan, voice) {
     return dailyCopy(`บันทึกน้ำแยกไว้ ${ml} มล. ค่ะ`, `Water was logged separately at ${ml} ml.`, `另记饮水 ${ml} 毫升。`);
   });
   if (relation === "differentPerspectives") {
-    main.push(dailyCopy(tone === "concise" ? "ทั้งสองอย่างอยู่ด้วยกันได้ค่ะ" : "ทั้งสองอย่างอยู่ด้วยกันได้ โดยไม่ต้องรีบหาคำอธิบายค่ะ",
-      "The two can go together without needing an explanation.", "两项记录可以并存，不必急着解释。"));
+    main.push(dailyCopy(tone === "concise" ? "ทั้งสองอย่างอยู่ด้วยกันได้ค่ะ" : "ทั้งสองอย่างอยู่ด้วยกันได้นะคะ โดยไม่ต้องรีบหาคำอธิบาย",
+      "There’s room for both observations without having to explain them.", "这两项记录可以并存，不必急着解释。"));
   } else if (relation === "twoPerspectives") {
     main.push(dailyCopy("ภาพรวมของใจกับความรู้สึกในบันทึกเป็นคนละมุมกันได้ค่ะ",
       "Your overall mood and the feeling in your note can each have their place.", "整体心情和笔记里的感受可以各有自己的位置。"));
@@ -6832,7 +6843,6 @@ function syncUI() {
   document.querySelector("#loadScore").textContent = appState.loadScore;
   document.querySelector("#loadLevel").textContent = appState.loadLevel;
   document.querySelector("#loadFeedback").textContent = getLoadFeedback();
-  document.querySelector("#mindfulReminder").textContent = getMindfulReminder();
   document.querySelector("#mindNoteText").value = appState.mindNoteText || "";
   document.querySelector("#practiceNoteInput").value = appState.practiceNote || "";
 
@@ -8665,8 +8675,6 @@ function admitReflectionEvidence(signals, temporal) {
     signals.limits.practice_context = "conflict";
     signals.practice.practiceType = "";
   }
-  signals.hasReflectionInput = Boolean(hydration.waterMl || sleepDetail.category || signals.recoveryLoad.activities.length
-    || profiles.length || energySleep.energy || mind.mind || mind.feeling || mind.support || mind.text.trim());
 }
 
 function getPreviousLogContext(currentDate = todayIso, dailyLogs = getDailyLog(), limit = 3) {
@@ -9039,19 +9047,6 @@ function getActivityRootReflection(signals = buildSignals()) {
     || "";
 }
 
-function getLoadTypeTomorrowFocus(signals = buildSignals()) {
-  const type = getOrderedLoadTypes(signals.recoveryLoad.loadTypes)[0];
-  return type ? t(`tomorrowFocusByLoadType.${type}`) : "";
-}
-
-function getActivityRootTomorrowFocus(signals = buildSignals()) {
-  const activityKey = getSelectedActivityKeys(signals.recoveryLoad.activities)
-    .find((key) => activitySpecificReflectionKeys.includes(key));
-  if (activityKey) return t(`tomorrowFocusByActivity.${activityKey}`);
-  const root = getOrderedActivityLoadRoots(signals.recoveryLoad.activityLoadRoots)[0];
-  return root ? t(`tomorrowFocusByActivityRoot.${root}`) : "";
-}
-
 function getEnergySleepSignal(loadScore = calculateLoadScore(), sleepDetail = getSleepDetailSignal()) {
   const energy = normalizeStateChoiceValue("energy", appState.selectedState.energy);
   const sleep = sleepDetail.category || appState.selectedState.sleep;
@@ -9166,11 +9161,6 @@ function getMindNoteSignal() {
   };
 }
 
-function getMindfulReminder(signals = buildSignals({ forReflection: true })) {
-  if (!signals.hasReflectionInput) return t("nuTuenSaiEmptyReminder");
-  return getReminderFromSignals(signals);
-}
-
 function hasMeaningfulTodayInput() {
   const state = appState.selectedState || {};
   return (appState.waterMl || 0) > 0
@@ -9183,48 +9173,6 @@ function hasMeaningfulTodayInput() {
     || Boolean(state.energy || state.mind || state.sleep)
     || Boolean((appState.mindNoteText || "").trim())
     || Boolean(appState.mindNoteFeeling || appState.mindNoteSupport);
-}
-
-function getReminderFromSignals(signals) {
-  if (signals.energySleep.endorphinBlindSpot && signals.energySleep.sleepLow && signals.recoveryLoad.high) return t("signalReminder.endorphin");
-  if (signals.energySleep.sleepLow && signals.recoveryLoad.high) return t("signalReminder.sleepLoadRecovery");
-  if (signals.drinkLoad.sweetnessInsight.reminderRelevant && signals.drinkLoad.sweetnessInsight.key === "sodaHigh") {
-    return signals.drinkLoad.sweetnessInsight.text;
-  }
-  if (signals.hydration.low && signals.drinkLoad.caffeineHigh) return t("signalReminder.hydrationCaffeine");
-  if (signals.hydration.belowAdaptiveRange) return t("signalReminder.hydrationLoad");
-  if (signals.hydration.recoveryOnlyHydration && (signals.hydration.low || signals.hydration.rising)) return t("signalReminder.hydrationRecovery");
-  if (signals.drinkLoad.caffeineHigh) return t("signalReminder.caffeineBase");
-  if (signals.mindNote.doublePressure) return t("signalReminder.doublePressure");
-  if (signals.drinkLoad.sugarHigh) return t("signalReminder.sugarHigh");
-  if (signals.mindNote.restFirst) return t("signalReminder.restFirst");
-  if (signals.energySleep.energy && signals.energySleep.energyCausePattern.hasLayeredSignal) return t("energyCauseReminder.layered");
-  if (signals.mindNote.noteFeelingGood && signals.recoveryLoad.high) return t("signalReminder.noteFeelingGoodWithLoad");
-  if (signals.mindNote.noteFeelingGood && (signals.energySleep.sleepLow || signals.energySleep.energyLow)) return t("signalReminder.noteFeelingGoodRecovery");
-  if (signals.mindNote.noteFeelingGood) return t("signalReminder.noteFeelingGood");
-  if (signals.mindNote.mind && signals.mindNote.positive && signals.recoveryLoad.high) return t("signalReminder.positiveMindWithLoad");
-  if (signals.mindNote.mind && signals.mindNote.positive && (signals.energySleep.sleepLow || signals.energySleep.energyLow)) return t("signalReminder.positiveMindRecovery");
-  if (signals.mindNote.mind && signals.mindNote.positive) return t("signalReminder.positiveMind");
-  if (signals.hydration.steady && signals.recoveryLoad.light) return t("signalReminder.consistency");
-  if (signals.energySleep.endorphinBlindSpot) return t("signalReminder.endorphin");
-  if (signals.energySleep.energyLow && signals.energySleep.lowResource) return t("signalReminder.resourceLow");
-  if (signals.mindNote.pressured) return t("mindNoteReminder.pressured");
-  if (signals.mindNote.worried) return t("mindNoteReminder.worried");
-  if (signals.mindNote.uneasy) return t("mindNoteReminder.uneasy");
-  if (signals.mindNote.hydrateGently) return t("mindNoteReminder.hydrate_gently");
-  const activityRootSummary = getActivitySpecificSummary(signals) || getActivityRootSummary(signals);
-  if (activityRootSummary) return activityRootSummary;
-  if (signals.energySleep.sleepLow) return t("reminder.lowSleep");
-  if (signals.recoveryLoad.high) return t("reminder.highLoad");
-  return t("reminder.steady");
-}
-
-function getMindNoteReminder() {
-  if (appState.mindNoteFeeling === "pressured") return t("mindNoteReminder.pressured");
-  if (appState.mindNoteFeeling === "worried") return t("mindNoteReminder.worried");
-  if (appState.mindNoteFeeling === "uneasy") return t("mindNoteReminder.uneasy");
-  if (appState.mindNoteSupport === "hydrate_gently") return t("mindNoteReminder.hydrate_gently");
-  return "";
 }
 
 function generateReflectionWithPulse() {
@@ -9343,30 +9291,9 @@ function getEnergyCauseSummary() {
     .join(" / ");
 }
 
-function getTomorrowFocus(signals = buildSignals()) {
-  if (signals.energySleep.sleepLow && signals.recoveryLoad.high) return t("tomorrowFocus.recovery");
-  if (signals.energySleep.energy && signals.energySleep.energyCausePattern.hasLayeredSignal) return t("tomorrowFocus.energyLayered");
-  if (signals.mindNote.restFirst) return t("tomorrowFocus.restNoGuilt");
-  if (signals.hydration.low && signals.drinkLoad.caffeineHigh) return t("tomorrowFocus.water");
-  if (signals.hydration.belowAdaptiveRange) return t("tomorrowFocus.hydrationLoad");
-  if (signals.hydration.recoveryOnlyHydration && (signals.hydration.low || signals.hydration.rising)) return t("tomorrowFocus.hydrationRecovery");
-  const activityRootFocus = getActivityRootTomorrowFocus(signals);
-  if (activityRootFocus) return activityRootFocus;
-  const loadTypeFocus = getLoadTypeTomorrowFocus(signals);
-  if (loadTypeFocus) return loadTypeFocus;
-  if (signals.drinkLoad.caffeineHigh) return t("tomorrowFocus.caffeine");
-  if (signals.recoveryLoad.high || signals.energySleep.sleepLow) return t("tomorrowFocus.recovery");
-  if (signals.hydration.low || signals.hydration.rising) return t("tomorrowFocus.water");
-  if (signals.drinkLoad.sugarHigh || signals.drinkLoad.sweetDrinksCount >= 1) return t("tomorrowFocus.sweet");
-  return t("tomorrowFocus.steady");
-}
-
 function buildDailyLogRow({ includeReflectionRoot = false } = {}) {
   const reflection = includeReflectionRoot ? appState.generatedReflection : "";
   const reflectionRootMetadata = includeReflectionRoot ? getGeneratedPreview()?.root : null;
-  const signals = buildSignals({ forReflection: true });
-  const tomorrowFocus = signals.hasReflectionInput ? getTomorrowFocus(signals) : "";
-  const reminder = getMindfulReminder(signals);
   const drinkScores = getDrinkScores();
   const drinkProfiles = (appState.drinkProfiles || []).map(normalizeFormDrinkProfile);
   const sleepHours = normalizeSleepHours(appState.sleepHours);
@@ -9394,8 +9321,9 @@ function buildDailyLogRow({ includeReflectionRoot = false } = {}) {
     Load_Score: appState.loadScore,
     Load_Level: appState.loadLevel,
     Hydration_Status: appState.hydrationStatus,
-    Tomorrow_Focus: tomorrowFocus,
-    NuTuenSai_Reminder: reminder,
+    // The signed reading carries the observations. New rows have no separate advice.
+    Tomorrow_Focus: "",
+    NuTuenSai_Reminder: "",
     Practice_Root: practiceContext?.root || "",
     Practice_Type: practiceContext?.type || "",
     Practice_Minutes: practiceContext?.minutes ?? "",
@@ -9452,12 +9380,8 @@ const reflectionRootFields = [
   "Reflection_Root_Declaration"
 ];
 
-const reflectionLogFields = [
-  ...reflectionRootFields,
-  "Reflection_Text",
-  "Tomorrow_Focus",
-  "NuTuenSai_Reminder"
-];
+const reflectionLogFields = [...reflectionRootFields, "Reflection_Text"];
+const legacyGuidanceFields = ["Tomorrow_Focus", "NuTuenSai_Reminder"];
 
 function hasDailyLogValue(value) {
   if (value === null || value === undefined) return false;
@@ -9548,8 +9472,7 @@ function hasSavedMindNoteLayer(row) {
 
 function hasSavedReflectionLayer(row) {
   if (!row) return false;
-  // Tomorrow_Focus and NuTuenSai_Reminder can be derived before Reflection save,
-  // so Reflection status is anchored to the actual stored reflection text.
+  // Earlier guidance is independent of the saved reading.
   return hasDailyLogValue(row.Reflection_Text);
 }
 
@@ -9834,7 +9757,10 @@ function setDailyLog(rows, { allowMalformedRecovery = false, expectedRawValue, d
         if (dailySave && row !== dailySave.row) return row;
         const normalized = normalizeLogRow(row);
         if (typeof dailySave?.reflectionText === "string") normalized.Reflection_Text = dailySave.reflectionText;
-        if (dailySave) copyDailyLogFields(normalized, row, reflectionRootFields);
+        if (dailySave) {
+          copyDailyLogFields(normalized, row, reflectionRootFields);
+          copyDailyLogFields(normalized, row, legacyGuidanceFields);
+        }
         return normalized;
       })
       .sort((a, b) => String(a.Date).localeCompare(String(b.Date)));
@@ -9940,7 +9866,9 @@ function normalizeLogRow(row) {
   normalized.Date = normalizeExcelDate(normalized.Date);
   legacyTextLikeFields.forEach((fieldName) => {
     if (fieldName in normalized) {
-      normalized[fieldName] = cleanLegacyTextValue(normalized[fieldName], fieldName);
+      const value = normalized[fieldName];
+      if (legacyGuidanceFields.includes(fieldName) && !isLegacyArtifactValue(value, fieldName)) return;
+      normalized[fieldName] = cleanLegacyTextValue(value, fieldName);
     }
   });
   const legacySupportNeed = cleanLegacyTextValue(row.Support_Need ?? "", "Support_Need");
@@ -10198,13 +10126,18 @@ function saveCurrentDailyLog({ saveSource = "reflection" } = {}) {
   }
 
   if (existingIndex >= 0) {
-    const shouldReplace = confirm(t("replaceConfirm"));
+    const hasEarlierGuidance = legacyGuidanceFields.some(field => String(previous[field] ?? "").trim());
+    const notice = hasEarlierGuidance ? t("keepEarlierGuidance") + "\n\n" : "";
+    const shouldReplace = confirm(notice + t("replaceConfirm"));
     if (!shouldReplace) {
       document.querySelector("#saveStatus").textContent = t("replaceCancelled");
       return;
     }
     rows[existingIndex] = mergeDailyLogRow(previous, row, saveSource);
     if (saveSource !== "reflection" || invalidate) copyDailyLogFields(rows[existingIndex], previous, reflectionRootFields);
+    // Older guidance has no authorship or source proof. Preserve the original
+    // values through normalization, including on explicit Reflection Save.
+    copyDailyLogFields(rows[existingIndex], previous, legacyGuidanceFields);
   } else {
     rows.push(row);
   }
@@ -10254,6 +10187,13 @@ function clearDailyLog() {
   document.querySelector("#saveStatus").textContent = t("clearedDailyLog");
 }
 
+function displayDailyLogCell(column, value) {
+  if (legacyGuidanceFields.includes(column) && String(value ?? "").trim()) {
+    return t("earlierGuidance") + " · " + value;
+  }
+  return localizeLogCell(column, value);
+}
+
 function renderDailyLogTable() {
   const storageState = getDailyLogStorageState();
   const isMalformed = storageState.status === "malformed";
@@ -10290,7 +10230,7 @@ function renderDailyLogTable() {
       : t("logCountPlural", { count: rows.length });
   body.innerHTML = rows.map((row) => `
     <tr>
-      ${DAILY_LOG_COLUMNS.map((column) => `<td>${escapeHtml(localizeLogCell(column, row[column]))}</td>`).join("")}
+      ${DAILY_LOG_COLUMNS.map((column) => `<td>${escapeHtml(displayDailyLogCell(column, row[column]))}</td>`).join("")}
     </tr>
   `).join("");
   emptyState.classList.toggle("is-hidden", isMalformed || isUnavailable || rows.length > 0);
@@ -11022,18 +10962,18 @@ function buildColumnGuideRows() {
       column: "Tomorrow_Focus",
       thai: "โฟกัสพรุ่งนี้",
       english: "Tomorrow focus",
-      meaning: "คำชวนดูแลต่อวันถัดไปแบบสั้น",
-      aiNote: "Read as gentle next self-care cue, not instruction.",
-      example: "ให้ recovery มาก่อนการเพิ่มรอบใหม่"
+      meaning: "ข้อความโฟกัสพรุ่งนี้จากบันทึกเดิม",
+      aiNote: "Earlier text may predate edits. New entries leave this field empty.",
+      example: ""
     }),
     row({
       sheet: "Daily_Log",
       column: "NuTuenSai_Reminder",
       thai: "ข้อความเตือนใจ NuTuenSai",
       english: "NuTuenSai reminder",
-      meaning: "ข้อความสะท้อน pattern ของวันแบบอ่อนโยน",
-      aiNote: "Pattern reflection only. Do not treat as diagnosis or therapy.",
-      example: "วันนี้ใช้สมองและสายตาต่อเนื่อง"
+      meaning: "ข้อความเตือนใจจากบันทึกเดิม",
+      aiNote: "Earlier text may predate edits. New entries leave this field empty.",
+      example: ""
     }),
     row({
       sheet: "Daily_Log",
