@@ -123,7 +123,7 @@ const translations = {
     eyebrow: "Personal mindful dashboard",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6.2 — In Tune with Life",
+    version: "v2.6.3 — In Tune with Life",
     tabOverview: "ภาพรวม",
     tabAbout: "เกี่ยวกับ",
     period: {
@@ -258,7 +258,7 @@ const translations = {
     dataGuideRecordTitle: "บันทึกตามจังหวะชีวิต",
     dataGuideRecordText: "ระหว่างวัน คุณสามารถบันทึกน้ำ เครื่องดื่ม การพักผ่อน กิจกรรม และภาวะใจได้ตามสะดวก ไม่จำเป็นต้องกรอกข้อมูลให้ครบทุกช่อง",
     dataGuideSaveTitle: "บันทึกลง Daily Log",
-    dataGuideSaveText: "บันทึกได้หลายครั้งระหว่างวัน เมื่อบันทึกซ้ำ ระบบจะขอยืนยันและอัปเดตเฉพาะส่วนที่เลือกของวันนั้น วันอื่นยังอยู่เหมือนเดิม กดบันทึกลง Daily Log เพื่อเก็บข้อมูล อย่าพึ่งพาฉบับร่างเพียงอย่างเดียว",
+    dataGuideSaveText: "บันทึกได้หลายครั้งระหว่างวัน เมื่อบันทึกซ้ำ ระบบจะแสดงกลุ่มข้อมูลที่จะเปลี่ยนในวันนั้นเพื่อให้คุณยืนยัน วันอื่นยังอยู่เหมือนเดิม กดบันทึกลง Daily Log เพื่อเก็บข้อมูล อย่าพึ่งพาฉบับร่างเพียงอย่างเดียว",
     dataGuideExportTitle: "ส่งออก Excel เพื่อเก็บสำรอง",
     dataGuideExportText: "ไปที่ ภาพรวม → Log & Excel → Export Master Excel เพื่อส่งออกประวัติที่รองรับในเครื่องนี้ เก็บไฟล์พร้อมวันที่เป็นระยะ เปิดตรวจสอบไฟล์ใหม่ก่อนแทนที่ไฟล์สำรองเดิม การแทนที่ไฟล์ไม่เปลี่ยนบันทึกใน MHB\n\nExcel ไม่ได้สำรองทุกอย่าง เช่น ฉบับร่าง การตั้งค่าการใส่ใจ และข้อมูลมื้ออาหารทั้งหมด",
     dataGuideImportTitle: "นำข้อมูลไปใช้อีกอุปกรณ์",
@@ -376,7 +376,7 @@ const translations = {
     backToTodayStepOne: "กลับ Today 1/2",
     backToTodayStepTwo: "กลับ Mind Note 2/2",
     logViewTitle: "Log & Export",
-    logViewHelper: "เติมข้อมูลได้ตลอดวัน บันทึกซ้ำจะอัปเดตเฉพาะส่วนที่บันทึกของวันที่เลือก บันทึกวันใหม่แล้วข้อมูลเมื่อวานยังอยู่",
+    logViewHelper: "เติมข้อมูลได้ตลอดวัน ตรวจสอบกลุ่มข้อมูลก่อนยืนยันการเปลี่ยนแปลงของวันที่เลือก บันทึกวันใหม่แล้วข้อมูลเมื่อวานยังอยู่",
     logControlsTitle: "Excel Import / Export",
     fieldReviewViewTitle: "ประมวลจังหวะจาก Daily_Log",
     fieldReviewViewHelper: "สรุปข้อมูลที่บันทึกไว้ในช่วงที่เลือกด้วยกฎและสถิติภายในแอป",
@@ -773,7 +773,6 @@ const translations = {
     restoreCurrentFormDone: "เรียกข้อมูลจาก Daily Log กลับมาในฟอร์มแล้ว ยังไม่ได้บันทึกซ้ำ",
     restoreCurrentFormEmpty: "ยังไม่มี Daily Log ให้เรียกกลับ",
     restoreCurrentFormCancelled: "ยังไม่เรียกข้อมูลกลับมา ฟอร์มปัจจุบันยังอยู่เหมือนเดิม",
-    replaceConfirm: "วันนี้มี Daily Log อยู่แล้ว ระบบจะอัปเดตข้อมูลจากหน้านี้และเก็บข้อมูลเดิมส่วนอื่นไว้ ต้องการดำเนินการต่อไหม",
     replaceCancelled: "ยังไม่อัปเดต Daily Log เดิม ไม่ต้องรีบตัดสินใจก็ได้",
     savedDailyLog: "บันทึกลง Daily Log แล้ว ไม่ต้องแบกต่อในหัวแล้วนะ",
     clearConfirm: "ต้องการล้าง Daily Log ทั้งหมดใน browser นี้ไหม?",
@@ -1314,7 +1313,7 @@ const translations = {
     eyebrow: "Personal mindful dashboard",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6.2 — In Tune with Life",
+    version: "v2.6.3 — In Tune with Life",
     tabOverview: "Overview",
     tabAbout: "About",
     period: {
@@ -1449,7 +1448,7 @@ const translations = {
     dataGuideRecordTitle: "Record at your own pace",
     dataGuideRecordText: "Record water, drinks, rest, activity, and mind state when it suits you. You do not need to fill every field.",
     dataGuideSaveTitle: "Save to Daily Log",
-    dataGuideSaveText: "Save as often as you like. When you save again, MHB asks you to confirm and updates only the part you’re saving for that date. Other dates stay intact. Use Save to Daily Log to keep your entries. Drafts can be lost.",
+    dataGuideSaveText: "Save as often as you like. When you save again, MHB asks you to confirm and shows which groups will change for that date. Other dates stay intact. Use Save to Daily Log to keep your entries. Drafts can be lost.",
     dataGuideExportTitle: "Export Excel for safekeeping",
     dataGuideExportText: "Go to Overview → Log & Excel → Export Master Excel to export the supported history stored here. Keep dated backups regularly. Open and check the new file before replacing an older backup. Replacing a file leaves your MHB records untouched.\n\nExcel leaves out some local data, including drafts, awareness settings and full meal details.",
     dataGuideImportTitle: "Use your records on another device",
@@ -1567,7 +1566,7 @@ const translations = {
     backToTodayStepOne: "Back to Today 1/2",
     backToTodayStepTwo: "Back to Mind Note 2/2",
     logViewTitle: "Log & Export",
-    logViewHelper: "Update your entries throughout the day. Saving again updates that part of the selected date. Saving a new date keeps yesterday’s record.",
+    logViewHelper: "Update your entries throughout the day. Review the groups shown before updating a date. Saving a new date keeps yesterday’s record.",
     logControlsTitle: "Excel Import / Export",
     fieldReviewViewTitle: "Read rhythm from Daily_Log",
     fieldReviewViewHelper: "Local rules and descriptive statistics summarize saved data for the selected period.",
@@ -1964,7 +1963,6 @@ const translations = {
     restoreCurrentFormDone: "Daily Log data restored into the current form. It has not been saved again.",
     restoreCurrentFormEmpty: "No saved Daily Log is available to restore.",
     restoreCurrentFormCancelled: "Restore cancelled. The current form is unchanged.",
-    replaceConfirm: "A Daily Log already exists for today. The app will update this section and keep other saved sections. Continue?",
     replaceCancelled: "Not updating the existing Daily Log. No need to rush the decision.",
     savedDailyLog: "Saved to Daily Log. You do not have to carry it all in your head now.",
     clearConfirm: "Clear all Daily Log data in this browser?",
@@ -2505,7 +2503,7 @@ const translations = {
     eyebrow: "个人正念健康仪表板",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6.2 — In Tune with Life",
+    version: "v2.6.3 — In Tune with Life",
     tabOverview: "概览",
     tabAbout: "关于",
     period: {
@@ -2640,7 +2638,7 @@ const translations = {
     dataGuideRecordTitle: "按自己的节奏记录",
     dataGuideRecordText: "按方便的时间记录饮水、饮品、休息、活动和心境，不必填写所有项目。",
     dataGuideSaveTitle: "保存到 Daily Log",
-    dataGuideSaveText: "一天中可以多次保存。再次保存时，MHB 会请你确认，只更新所选日期本次保存的部分，其他日期保持不变。请用“保存到 Daily Log”保留记录，草稿可能丢失。",
+    dataGuideSaveText: "一天中可以多次保存。再次保存时，MHB 会列出所选日期将更新的项目，请你确认，其他日期保持不变。请用“保存到 Daily Log”保留记录，草稿可能丢失。",
     dataGuideExportTitle: "导出 Excel 以便保存",
     dataGuideExportText: "前往 概览 → 记录与 Excel → 导出 Master Excel，导出本机保存的受支持记录。建议定期保存带日期的备份。先打开并核对新文件，再替换旧备份。替换文件不会改变 MHB 中的记录。\n\nExcel 无法备份所有本地数据，例如草稿、关注设置和完整的餐食详情。",
     dataGuideImportTitle: "在另一台设备使用记录",
@@ -2758,7 +2756,7 @@ const translations = {
     backToTodayStepOne: "返回 Today 1/2",
     backToTodayStepTwo: "返回 Mind Note 2/2",
     logViewTitle: "记录与导出",
-    logViewHelper: "一天中可以随时补充记录。再次保存只更新所选日期的相应部分。保存新一天的记录会保留昨天的内容。",
+    logViewHelper: "一天中可以随时补充记录。再次保存前，请确认所选日期将更新的项目。保存新一天的记录会保留昨天的内容。",
     logControlsTitle: "Excel 导入 / 导出",
     fieldReviewViewTitle: "从 Daily_Log 读取节奏",
     fieldReviewViewHelper: "通过本地规则和描述性统计汇总所选期间的已保存数据。",
@@ -3155,7 +3153,6 @@ const translations = {
     restoreCurrentFormDone: "已将 Daily Log 数据恢复到当前表单。尚未再次保存。",
     restoreCurrentFormEmpty: "没有可恢复的 Daily Log。",
     restoreCurrentFormCancelled: "已取消恢复。当前表单保持不变。",
-    replaceConfirm: "今天已有 Daily Log。应用会更新当前部分，并保留其他已保存部分。继续吗？",
     replaceCancelled: "没有更新已有的 Daily Log。不需要急着决定。",
     savedDailyLog: "已保存到 Daily Log。现在不用再把它都放在脑子里了。",
     clearConfirm: "要清空这个浏览器里的所有 Daily Log 吗？",
@@ -4133,6 +4130,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (document.hidden) return;
     updateNewYearGreeting();
     refreshRecordingDate();
+    updateReadingAlignment();
     updateReflectionInvitation();
     refreshYesterdaySurface();
     refreshPeriod();
@@ -4142,6 +4140,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("focus", resume);
   window.addEventListener("storage", event => {
     if (event.key === DAILY_LOG_KEY) invalidateReflectionFromOtherTab(event);
+    if (!event.key || event.key === DAILY_LOG_KEY) updateReadingAlignment();
     if (!event.key || [DAILY_LOG_KEY, USER_INTENTION_PROFILE_KEY].includes(event.key)) refreshPeriod();
     if (!event.key || event.key === DAILY_LOG_KEY || event.key === window.MHBAwarenessPreferences?.key) {
       refreshYesterdaySurface();
@@ -6342,6 +6341,7 @@ function bindEvents() {
   });
 
   document.querySelector("#generateReflection").addEventListener("click", generateReflectionWithPulse);
+  document.querySelector("#reviewSaveSources")?.addEventListener("click", reviewSaveSources);
   document.querySelector("#clearReflection").addEventListener("click", clearGeneratedReflection);
   if (MEAL_ENABLED) document.querySelector("#returnToMealDraft")?.addEventListener("click", returnToMealDraft);
   else document.querySelector("#manageHistoricalMeals")?.addEventListener("click", toggleHistoricalMealManagement);
@@ -7509,6 +7509,7 @@ function updateReflectionPreview() {
 }
 
 function updateReflectionStatus() {
+  updateReadingAlignment();
   const hasReflection = Boolean(appState.generatedReflection.trim());
   const boundRoot = getGeneratedPreview()?.root?.root;
   const previousReading = !boundRoot || boundRoot !== selectedReflectionRoot || reflectionSourceChanged();
@@ -9818,14 +9819,10 @@ function setDailyLog(rows, { allowMalformedRecovery = false, expectedRawValue, d
       .map(row => {
         // A single-day save must preserve unrelated records and the exact
         // reflection wording. Workbook imports keep their existing normalization.
-        if (dailySave && row !== dailySave.row) return row;
-        const normalized = normalizeLogRow(row);
-        if (typeof dailySave?.reflectionText === "string") normalized.Reflection_Text = dailySave.reflectionText;
-        if (dailySave) {
-          copyDailyLogFields(normalized, row, reflectionRootFields);
-          copyDailyLogFields(normalized, row, legacyGuidanceFields);
-        }
-        return normalized;
+        if (!dailySave) return normalizeLogRow(row);
+        if (row !== dailySave.row) return row;
+        return typeof dailySave.reflectionText === "string"
+          ? { ...row, Reflection_Text: dailySave.reflectionText } : row;
       })
       .sort((a, b) => String(a.Date).localeCompare(String(b.Date)));
     const serialized = JSON.stringify(cleanRows);
@@ -10151,13 +10148,161 @@ function hasIncompleteNumericInput() {
     hours.validity?.badInput || minutes.validity?.badInput);
 }
 
+// Compare complete save groups. Never infer a deletion from a blank draft.
+function dailySourceGroups() {
+  return [
+    [dailyCopy("การนอน พลังงาน และภาวะใจ", "Sleep, energy and mind", "睡眠、精力和心情"), "state", ["Energy","Mind","Sleep","Sleep_Hours"]],
+    [dailyCopy("น้ำ", "Water", "饮水"), "hydration", ["Water_ml"]],
+    [dailyCopy("เครื่องดื่ม", "Drinks", "饮品"), "drinks", ["Drinks","Drink_Profile_JSON"]],
+    [dailyCopy("กิจกรรมและที่มาของพลังงาน", "Activity and energy causes", "活动和精力原因"), "load", ["Activities","Run_Detail_JSON","Energy_Causes"]],
+    [dailyCopy("บันทึกใจ", "Mind Note", "心情笔记"), "note", ["Mind_Note_Text","Mind_Note_Feeling","Mind_Note_Support"]],
+    [dailyCopy("การภาวนา", "Practice", "练习"), "practice", ["Practice_Root","Practice_Type","Practice_Minutes","Practice_Note","Practice_Context_JSON"]]
+  ].map(([label, key, fields], index) => ({ label, key, fields, columns: todaySignalMergeGroups[index]?.fields || fields }));
+}
+
+function dailySourceDiff(previous, next) {
+  const before = normalizeLogRow(previous || {});
+  const after = normalizeLogRow(next);
+  const changed = [], removed = [];
+  const present = (field, value) => field === "Water_ml" ? Number(value) > 0
+    : value === 0 || hasDailyLogValue(value);
+  for (const group of dailySourceGroups()) {
+    const lost = group.fields.some(field => {
+      if (!present(field, before[field])) return false;
+      if (!present(field, after[field])) return true;
+      if (field === "Run_Detail_JSON") {
+        const nextDetail = parseRunDetailJson(after[field]);
+        return Object.keys(parseRunDetailJson(before[field])).some(key => !(key in nextDetail));
+      }
+      if (field === "Drink_Profile_JSON") return parseDrinkProfilesForRestore(after).length < parseDrinkProfilesForRestore(before).length;
+      if (["Activities", "Energy_Causes", "Drinks"].includes(field)) {
+        return splitLogValues(after[field]).length < splitLogValues(before[field]).length;
+      }
+      return false;
+    });
+    if (lost) removed.push(group);
+    if (lost || group.fields.some(field => {
+      const a = before[field], b = after[field];
+      if (!present(field, a) && !present(field, b)) return false;
+      return String(a) !== String(b);
+    })) changed.push(group);
+  }
+  return { changed, removed };
+}
+
+function duplicateDateMessage() {
+  return dailyCopy("พบหลายรายการในวันที่เลือก ยังไม่ได้บันทึก", "Multiple entries for this date. Nothing saved.", "所选日期有多条记录，未保存。");
+}
+
+function selectedLogRows(storage) {
+  return storage.records.filter(row => normalizeExcelDate(row.Date) === appState.date);
+}
+
+function reflectionSaveState(storage = getDailyLogStorageState()) {
+  const rows = selectedLogRows(storage);
+  if (rows.length > 1) return { unavailable: duplicateDateMessage() };
+  if (!["missing", "ok"].includes(storage.status)) return { unavailable: t("livingLogUnavailable") };
+  const saved = rows[0];
+  const incoming = buildDailyLogRow({ includeReflectionRoot: true });
+  const reading = getGeneratedPreview();
+  const retained = Boolean(saved && incoming.Reflection_Text && (saved.Reflection_Text ?? saved.Reflection) === incoming.Reflection_Text
+    && (!reading?.root || reflectionRootFields.every(field => saved[field] === incoming[field])));
+  return { ...dailySourceDiff(saved, incoming), retained, verified: Boolean(reading?.root),
+    stale: reflectionSourceChanged() };
+}
+
+function groupNames(groups) {
+  return groups.map(group => group.label).join(" · ");
+}
+
+function reviewSaveSources() {
+  const key = document.querySelector("#reviewSaveSources").dataset.group;
+  const second = key === "practice" || key === "note";
+  goToTodayStep(second ? 2 : 1);
+  if (!second) setActiveTodaySignal(key);
+  const target = second ? (key === "practice" ? ".practice-context-card" : "#mindNoteText")
+    : '[data-today-signal="' + key + '"]';
+  const element = document.querySelector(target);
+  if (element) {
+    if (element.tabIndex < 0) element.tabIndex = -1;
+    element.focus();
+  }
+}
+
+function updateReadingAlignment() {
+  if (currentView !== "reflection") return;
+  const panel = document.querySelector("#readingAlignment");
+  if (!panel) return;
+  const text = document.querySelector("#readingAlignmentText");
+  const button = document.querySelector("#reviewSaveSources");
+  const messages = [];
+  let group;
+  if (!isGeneratingReflection && appState.generatedReflection.trim()) {
+    const state = reflectionSaveState();
+    if (hasIncompleteNumericInput()) messages.push(t("incompleteNumber"));
+    else if (state.unavailable) messages.push(state.unavailable);
+    else {
+      group = state.changed[0];
+      if (group) messages.push(dailyCopy("ข้อมูลในฟอร์มต่างจาก Daily Log", "Form differs from Daily Log", "表单与日记不同") + " · " + groupNames(state.changed));
+      if (state.stale) {
+        messages.push(dailyCopy("ข้อความนี้อ้างอิงข้อมูลก่อนแก้ไข", "This reading uses earlier information.", "这份回顾使用了修改前的记录。"));
+        // The user can return to the saved values after generating from an edit.
+        const reading = getGeneratedPreview();
+        const current = dailyReflectionSource(reading.root?.root);
+        const index = current.signals.findIndex((value, i) => value !== reading.source.signals[i]);
+        const groups = dailySourceGroups();
+        const key = current.mind !== reading.source.mind ? "note" : "practice";
+        group = index >= 0 ? groups[index] : groups.find(item => item.key === key);
+      } else if (!state.verified) messages.push(unknownReadingMessage());
+      else if (group) messages.push(dailyCopy("ข้อความนี้อ้างอิงข้อมูลในฟอร์ม", "This reading uses the form.", "这份回顾依据当前表单生成。"));
+      if (!state.retained) messages.push(dailyCopy("ยังไม่ได้บันทึกข้อความนี้", "This reading is unsaved.", "这份回顾尚未保存。"));
+    }
+  }
+  const message = messages.join("\n");
+  panel.hidden = !message;
+  document.querySelector("#saveDailyLog").setAttribute("aria-describedby", message
+    ? "reflectionSaveBehavior readingAlignmentText" : "reflectionSaveBehavior");
+  if (text.textContent !== message) text.textContent = message;
+  button.hidden = !group;
+  if (group) {
+    button.dataset.group = group.key;
+    button.textContent = dailyCopy("ตรวจสอบ", "Review", "查看") + (currentLanguage === "en" ? " " : "") + group.label;
+  }
+}
+
+function unknownReadingMessage() {
+  return dailyCopy("ยืนยันที่มาของข้อความเดิมไม่ได้", "The source of this earlier text is unverified.", "无法核实原文所依据的记录。");
+}
+
+function confirmDailyChanges(date, diff, reflection, previous, verified) {
+  const lines = [date];
+  if (legacyGuidanceFields.some(field => String(previous?.[field] ?? "").trim())) lines.push(t("keepEarlierGuidance"));
+  if (diff.changed.length) lines.push(dailyCopy("บันทึกข้อมูลในกลุ่มต่อไปนี้", "Save the form values in these groups", "保存以下各组的表单内容") + "\n" + groupNames(diff.changed));
+  if (diff.removed.length) lines.push(dailyCopy("ข้อมูลเดิมบางส่วนจะถูกลบในกลุ่ม", "This will remove saved entries or details from", "将删除以下组中的部分原有记录") + "\n" + groupNames(diff.removed));
+  if (previous) lines.push(dailyCopy("ข้อมูลกลุ่มอื่นจะคงเดิม", "Other groups stay unchanged.", "其他组保持不变。"));
+  if (reflection) {
+    if (!verified) lines.push(unknownReadingMessage());
+    lines.push((previous?.Reflection_Text ?? previous?.Reflection)
+      ? dailyCopy("แทนที่ข้อความที่บันทึกไว้ด้วยข้อความที่แสดงหรือไม่", "Replace the saved reading with the displayed text?", "用当前显示的文字替换已保存的回顾吗？")
+      : dailyCopy("บันทึกข้อความที่แสดงด้วยหรือไม่", "Save the displayed reading?", "保存当前显示的回顾吗？"));
+  } else {
+    lines.push(dailyCopy("เก็บข้อความสะท้อนเดิมไว้ บันทึกข้อมูลหรือไม่", "Keep any saved reading and save these observations?", "保留原有回顾并保存这些记录吗？"));
+  }
+  return confirm(lines.join("\n\n"));
+}
+
 function saveCurrentDailyLog({ saveSource = "reflection" } = {}) {
   document.querySelector("#saveStatus").textContent = "";
   if (hasIncompleteNumericInput()) {
     document.querySelector("#saveStatus").textContent = t("incompleteNumber");
     return;
   }
+  const requestedDate = appState.date;
   if (!prepareRecordingDateForSave()) return;
+  if (saveSource === "reflection" && appState.date !== requestedDate) {
+    document.querySelector("#saveStatus").textContent = dailyCopy("วันที่เปลี่ยนแล้ว โปรดตรวจสอบก่อนบันทึก", "Date changed. Review before saving.", "日期已更改，请核对后再保存。");
+    return;
+  }
   const storageState = getDailyLogStorageState();
   if (storageState.status === "unavailable") {
     document.querySelector("#saveStatus").textContent = t("dailyLogSaveFailed");
@@ -10173,43 +10318,87 @@ function saveCurrentDailyLog({ saveSource = "reflection" } = {}) {
     return;
   }
 
-  const row = buildDailyLogRow({ includeReflectionRoot: saveSource === "reflection" });
+  const reflection = saveSource === "reflection";
   const rows = storageState.records;
-  const existingIndex = rows.findIndex((item) => item.Date === row.Date);
-  const affectedLayer = existingIndex >= 0 ? saveSource : "reflection";
+  const matches = selectedLogRows(storageState);
+  const status = document.querySelector("#saveStatus");
+  if (matches.length > 1) {
+    status.textContent = duplicateDateMessage();
+    return;
+  }
+  const previous = matches[0];
+  const existingIndex = rows.indexOf(previous);
+  const row = buildDailyLogRow({ includeReflectionRoot: reflection });
+  const affectedLayer = previous ? saveSource : "reflection";
   const invalidate = reflectionSourceChanged(row, affectedLayer);
   const cancelPending = pendingReflection && reflectionSourceChanged(row, affectedLayer, pendingReflection);
-  const previous = rows[existingIndex];
-  const reflectionText = saveSource === "reflection" && !invalidate ? row.Reflection_Text : previous?.Reflection_Text;
-  if (invalidate && saveSource === "reflection") {
-    copyDailyLogFields(row, previous || {}, reflectionLogFields);
-  } else if (saveSource === "reflection" && !getGeneratedPreview()?.root && previous?.Reflection_Text === reflectionText) {
-    // A restored or unclassified reading can retain an existing association
-    // only when its exact words already belong to this saved date.
-    copyDailyLogFields(row, previous, reflectionRootFields);
+  const reading = getGeneratedPreview();
+  if (reflection && invalidate) {
+    status.textContent = dailyCopy("ยังไม่ได้บันทึก ตรวจสอบข้อมูลแล้วกดวงกลมเพื่อสะท้อนใหม่", "Nothing saved. Review the form and use the Orb to generate a new reading.", "未保存。请核对表单，点击圆球重新生成回顾。");
+    updateReflectionStatus();
+    return;
   }
 
-  if (existingIndex >= 0) {
-    const hasEarlierGuidance = legacyGuidanceFields.some(field => String(previous[field] ?? "").trim());
-    const notice = hasEarlierGuidance ? t("keepEarlierGuidance") + "\n\n" : "";
-    const shouldReplace = confirm(notice + t("replaceConfirm"));
-    if (!shouldReplace) {
-      document.querySelector("#saveStatus").textContent = t("replaceCancelled");
+  const planned = previous ? mergeDailyLogRow(previous, row, saveSource) : normalizeLogRow(row);
+  const diff = dailySourceDiff(previous, planned);
+  const reflectionText = reflection ? row.Reflection_Text : (previous?.Reflection_Text ?? previous?.Reflection);
+  if (previous) {
+    // Keep untouched groups together, including their previously derived fields.
+    for (const group of dailySourceGroups()) {
+      if (diff.changed.some(change => change.key === group.key)) continue;
+      for (const column of group.columns) {
+        if (Object.hasOwn(previous, column)) planned[column] = previous[column];
+      }
+    }
+    if (!reflection || (!reading?.root && (previous.Reflection_Text ?? previous.Reflection) === reflectionText)) {
+      copyDailyLogFields(planned, previous, reflectionRootFields);
+    }
+    copyDailyLogFields(planned, previous, legacyGuidanceFields);
+  }
+
+  if (reflection) {
+    if (diff.removed.length || (!reading?.root && diff.changed.length)) {
+      status.textContent = dailyCopy("ยังไม่ได้บันทึก ตรวจสอบและบันทึกข้อมูลที่หน้าต้นทางก่อน",
+        "Nothing saved. Review and save changes on the source screen first.",
+        "未保存。请先在原页面核对并保存修改。") + " " + groupNames(diff.removed.length ? diff.removed : diff.changed);
       return;
     }
-    rows[existingIndex] = mergeDailyLogRow(previous, row, saveSource);
-    if (saveSource !== "reflection" || invalidate) copyDailyLogFields(rows[existingIndex], previous, reflectionRootFields);
-    // Older guidance has no authorship or source proof. Preserve the original
-    // values through normalization, including on explicit Reflection Save.
-    copyDailyLogFields(rows[existingIndex], previous, legacyGuidanceFields);
-  } else {
-    rows.push(row);
+    if (reading?.root) {
+      const projected = { ...buildStateFromDailyLogRow(planned), date: planned.Date };
+      const source = dailyReflectionSource(reading.root.root, projected);
+      if (source.date !== reading.source.date || source.mind !== reading.source.mind
+        || source.practice !== reading.source.practice
+        || source.signals.some((signature, index) => signature !== reading.source.signals[index])) {
+        status.textContent = dailyCopy("ข้อมูลที่จะบันทึกไม่ตรงกับข้อความ โปรดตรวจสอบข้อมูล",
+          "The resulting record differs from the reading. Review the source entries.", "将保存的记录与回顾不一致，请核对原始记录。");
+        return;
+      }
+    }
   }
+  const includesOtherLayer = diff.changed.some(group => {
+    const mind = group.key === "practice" || group.key === "note";
+    return saveSource === "today_signals" ? mind : saveSource === "mind_note" && !mind;
+  });
+  if ((previous || includesOtherLayer || (reflection && (diff.changed.length || !reading?.root)))
+    && !confirmDailyChanges(row.Date, diff, reflection, previous, reading?.root)) {
+    status.textContent = previous ? t("replaceCancelled") : dailyCopy("ยกเลิกการบันทึกแล้ว", "Save cancelled.", "已取消保存。");
+    return;
+  }
+  // Another tab may have replaced the row during the human decision.
+  // Check before staging the draft as well as at the log write boundary.
+  const latest = getDailyLogStorageState();
+  if (latest.status !== storageState.status || latest.rawValue !== storageState.rawValue) {
+    status.textContent = t("dailyLogChanged");
+    updateReadingAlignment();
+    return;
+  }
+  if (previous) rows[existingIndex] = planned;
+  else rows.push(planned);
 
   // Retain the existing draft-first write order. A failed log write must leave
   // the preview intact, including in the draft, unless another writer intervened.
   if (!saveCurrentForm({ omitPreview: invalidate })) return;
-  const dailySave = { row: rows[existingIndex] ?? row, reflectionText };
+  const dailySave = { row: planned, reflectionText };
   if (!setDailyLog(rows, { expectedRawValue: storageState.rawValue, dailySave })) {
     if (invalidate) saveCurrentForm({ expectedRawValue: serializeCurrentForm(true) });
     return;
@@ -10221,7 +10410,13 @@ function saveCurrentDailyLog({ saveSource = "reflection" } = {}) {
   }
   if (invalidate || cancelPending) updateReflectionPreview();
   resetTodayInputStep();
-  document.querySelector("#saveStatus").textContent = t("savedDailyLog");
+  status.textContent = reflection
+    ? (reading?.root ? dailyCopy("บันทึกข้อความสะท้อนแล้ว", "Reflection saved", "回顾已保存")
+      : dailyCopy("บันทึกข้อความเดิมแล้ว", "Earlier text saved", "已保存原文")) + " · " + planned.Date
+    : [t("savedDailyLog"), planned.Date, groupNames(diff.changed),
+      reflectionText && dailyCopy("เก็บข้อความเดิมไว้", "Earlier reading kept", "已保留原有回顾")
+    ].filter(Boolean).join(" · ");
+  updateReadingAlignment();
   syncUI();
 }
 
@@ -13433,6 +13628,7 @@ function importMasterExcel(event) {
         return;
       }
       importedDailyCount = rowsWithReflections.length;
+      updateReadingAlignment();
       importedMealNotice = workbook.Sheets.Meal_Log ? t("mealLogNotImported") : "";
       dailyLogRecoveryBackupKey = "";
       if (!isCurrent()) return;

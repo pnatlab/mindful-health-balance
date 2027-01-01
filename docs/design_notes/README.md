@@ -1,5 +1,6 @@
 # Mindful Health Balance Design Notes
 
+- [Unsaved Data Awareness & Action Hierarchy](MHB_UNSAVED_DATA_AWARENESS_AND_ACTION_HIERARCHY_V0_1.md) — Discovery and v2.6.3 Slice A candidate. Guard source replacement and stale saves, distinguish draft edits from retained readings. Slice B deferred.
 - [MHB_HYDRATION_FOUNDATION_AND_AUTO_REFLECTION_REBALANCING_V0_1.md](MHB_HYDRATION_FOUNDATION_AND_AUTO_REFLECTION_REBALANCING_V0_1.md) — v2.6.2 candidate. Recorded water and separate drink counts alongside the existing Auto focus.
 - [MHB_TEMPORAL_AND_SEASONAL_UX_ALIGNMENT_V0_1.md](MHB_TEMPORAL_AND_SEASONAL_UX_ALIGNMENT_V0_1.md) — v2.6.1 candidate. Daily Orb period colors, neutral historical dates and the Jan 1–21 local-date greeting window. Pending human review.
 - [MHB_V2_6_PUBLIC_RELEASE_PREPARATION_V0_1.md](MHB_V2_6_PUBLIC_RELEASE_PREPARATION_V0_1.md) — v2.6 candidate, MHB-led AI Alignment, onboarding, New Year greeting, localized notice, workbook guidance and release checks. Pending owner approval.

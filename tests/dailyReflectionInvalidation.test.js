@@ -204,10 +204,10 @@ test('saving a stale reflection from the Reflection page preserves the earlier s
   app.generate();
   app.run('appState.waterMl = 500');
   app.press('saveDailyLog');
-  assert.equal(app.daily()[0].Water_ml, 500);
+  assert.equal(app.daily()[0].Water_ml, 250);
   assert.equal(app.daily()[0].Reflection_Text, saved.Reflection_Text);
   assert.equal(app.daily()[0].Reflection_Root, saved.Reflection_Root);
-  assert.equal(app.text(), '');
+  assert.match(app.text(), /250/);
   assert.equal(app.run('fullCalls + displayCalls'), 1);
 });
 
@@ -801,6 +801,10 @@ test('R2-A older v1 and ambiguous drafts never acquire an inferred picker root',
     modify(draft.reflectionProvenance);
     const restored = setup({ values: { [draftKey]: JSON.stringify(draft) } });
     select(restored, 'sleep_recovery');
+    restored.writes.length = 0;
+    restored.press('saveDailyLog');
+    assert.deepEqual(restored.writes, []);
+    restored.press('saveTodayFromStepTwo');
     restored.press('saveDailyLog');
     assert.equal(restored.daily()[0].Reflection_Text, original.generatedReflection);
     assert.deepEqual(rootFields.map(key => restored.daily()[0][key]), ['', '', '', '']);
@@ -1004,7 +1008,7 @@ test('R2-B changing Auto attention needs an explicit new generation and leaves o
 });
 
 test('R3-B direct activation after midnight reconciles the retained draft before composing', () => {
-  const app = setup({ daily: '[]', confirm: () => false });
+  const app = setup({ daily: '[]', confirm: (_, n) => n === 2 });
   app.run('appState.waterMl = 500');
   app.setNow('2026-11-02T00:30:00');
   app.generate();
@@ -1015,7 +1019,7 @@ test('R3-B direct activation after midnight reconciles the retained draft before
   assert.equal(app.confirmations.length, 0);
   assert.deepEqual(app.daily(), []);
   app.press('saveDailyLog');
-  assert.equal(app.confirmations.length, 1);
+  assert.equal(app.confirmations.length, 2);
   assert.equal(app.daily()[0].Date, date);
   assert.equal(app.daily()[0].Reflection_Text, app.text());
 });
@@ -1151,7 +1155,7 @@ test('R3-B activation wins over stale invitation, pulse, subsequent periods, pro
 
 test('R3-B midnight in the pulse keeps the original request and both Save choices intact', () => {
   for (const move of [true, false]) {
-    const app = setup({ daily:'[]', now:date+'T23:59:59', confirm: () => move });
+    const app = setup({ daily:'[]', now:date+'T23:59:59', confirm: (_, n) => move || n === 2 });
     app.run('appState.waterMl=500');
     app.press('generateReflection');
     const original = app.run('pendingReflection.text');
@@ -1162,7 +1166,7 @@ test('R3-B midnight in the pulse keeps the original request and both Save choice
     assert.match(original, /quiet look.*2026-11-01/);
     assert.deepEqual(app.daily(), []);
     app.press('saveDailyLog');
-    assert.equal(app.confirmations.length, 1);
+    assert.equal(app.confirmations.length, move ? 1 : 2);
     assert.equal(app.draft().generatedReflection, original);
     if (move) {
       assert.equal(app.run('appState.date'),'2026-11-02');
@@ -1547,4 +1551,183 @@ test('Reflection Save copy is localized, dated and separate from the independent
     assert.doesNotMatch(app.node('#reflectionSaveMeaning').textContent,/today|วันนี้|今天/);
     assert.equal(app.run('fullCalls'),0);
   }
+});
+
+for (const imported of [false,true]) test('Slice A protects omitted sleep and note on Reflection Save ' + (imported ? 'after import' : 'after clear'), () => {
+  const row = { Date:date, Water_ml:1200, Sleep_Hours:7, Mind_Note_Text:'Synthetic saved note' };
+  const a = setup({daily:'[]', book:{Sheets:{Daily_Log:{headers:Object.keys(row),rows:[row]}}}});
+  if (imported) {
+    a.run('appState.waterMl=250;persistCurrentFormDraft()');
+    a.import();
+  } else {
+    a.run('Object.assign(appState,{waterMl:1200,sleepHours:7,mindNoteText:"Synthetic saved note"})');
+    a.press('saveTodayFromStepOne');
+    a.run('resetDrinkProfileForm=()=>{}');
+    a.press('resetCurrentForm');
+    a.run('appState.waterMl=250');
+  }
+  a.generate();
+  const before = a.daily();
+  assert.equal(before[0].Sleep_Hours,7);
+  assert.equal(before[0].Mind_Note_Text,row.Mind_Note_Text);
+  a.writes.length=0;
+  a.press('saveDailyLog');
+  assert.deepEqual(a.daily(),before);
+  assert.deepEqual(a.writes,[]);
+  assert.match(a.status(),/Review/);
+});
+
+for (const retained of [false,true]) test('Slice A stale Save writes nothing, retained=' + retained, () => {
+  const a=setup({daily:'[]'});
+  a.run('appState.waterMl=500');
+  a.generate();
+  if (retained) a.press('saveDailyLog');
+  a.run('appState.waterMl=750;syncUIAndPersistDraft();setActiveView("reflection")');
+  const before=[...a.values];
+  a.writes.length=0;
+  a.press('saveDailyLog');
+  assert.deepEqual([...a.values],before);
+  assert.deepEqual(a.writes,[]);
+  assert.match(a.text(),/500/);
+  assert.match(a.status(),/generate/i);
+});
+
+test('Slice A distinguishes retention, generation and unsaved groups through navigation, reload and reversion', () => {
+  for (const [language, water, earlier, unsaved] of [
+    ['en', /Water/, /earlier information/, /reading is unsaved/],
+    ['th', /น้ำ/, /ก่อนแก้ไข/, /ยังไม่ได้บันทึกข้อความนี้/],
+    ['zh', /饮水/, /修改前/, /尚未保存/]
+  ]) {
+    let a = setup({ language, daily:'[]' });
+    const message = () => a.node('#readingAlignmentText').textContent;
+    a.run('appState.waterMl=500;setActiveView("reflection")');
+    a.generate();
+    assert.match(message(), unsaved);
+    assert.match(message(), water);
+    assert.doesNotMatch(message(), earlier);
+    a.press('saveDailyLog');
+    assert.equal(message(), '');
+    a.run('setActiveView("today");appState.waterMl=750;syncUIAndPersistDraft();setActiveView("reflection")');
+    assert.match(message(), earlier);
+    assert.match(message(), water);
+    assert.doesNotMatch(message(), unsaved);
+    a = a.reload();
+    a.run('setActiveView("reflection"); updateReflectionStatus()');
+    assert.match(message(), earlier);
+    a.run('appState.waterMl=500;updateReflectionStatus()');
+    assert.equal(message(), '');
+    assert.equal(a.daily()[0].Water_ml, 500);
+  }
+});
+
+test('Slice A explicit removal requires source confirmation and keeps saved text and unrelated note', () => {
+  const row = {...saved, Sleep_Hours:7, Mind_Note_Text:'Retain this note'};
+  const a = setup({daily:JSON.stringify([row]),confirm:(_,n)=>n===2});
+  a.run('appState.sleepHours="";appState.selectedState.sleep="";appState.waterMl=750');
+  a.generate();
+  a.writes.length=0;
+  a.press('saveDailyLog');
+  assert.deepEqual(a.writes, []);
+  assert.equal(a.confirmations.length, 0);
+  a.press('saveTodayFromStepOne');
+  assert.match(a.confirmations[0], /Water/);
+  assert.match(a.confirmations[0], /remove saved entries.*\nSleep/);
+  assert.deepEqual(a.writes, []);
+  assert.deepEqual(a.daily(), [row]);
+  a.press('saveTodayFromStepOne');
+  const after=a.daily()[0];
+  assert.equal(after.Sleep_Hours,'');
+  assert.equal(after.Water_ml,750);
+  assert.equal(after.Mind_Note_Text,row.Mind_Note_Text);
+  assert.equal(after.Reflection_Text,saved.Reflection_Text);
+  assert.equal(after.Reflection_Root,saved.Reflection_Root);
+});
+
+test('Slice A combined save names all groups, protects cancellation and failure, then commits signed reading', () => {
+  const a=setup({confirm:(_,n)=>n>1});
+  a.run('appState.waterMl=750;appState.mindNoteText="Sample";setActiveView("reflection")');
+  a.generate();
+  const text=a.text();
+  assert.match(a.node('#readingAlignmentText').textContent,/Water.*Mind Note/);
+  a.writes.length=0;
+  a.press('saveDailyLog');
+  assert.match(a.confirmations[0],/Water.*Mind Note/);
+  assert.deepEqual(a.writes,[]);
+  assert.deepEqual(a.daily(),[saved]);
+  a.failures.write='mindfulHealthDailyLog';
+  a.press('saveDailyLog');
+  assert.deepEqual(a.daily(),[saved]);
+  assert.equal(a.text(),text);
+  assert.equal(a.status(),a.run('t("dailyLogSaveFailed")'));
+  a.failures.write=null;
+  a.press('saveDailyLog');
+  const row=a.daily()[0];
+  assert.equal(row.Date,date);
+  assert.equal(row.Water_ml,750);
+  assert.equal(row.Mind_Note_Text,'Sample');
+  assert.equal(row.Reflection_Text,text);
+  assert.equal(row.Reflection_Root,'hydration');
+  assert.equal(a.draft().reflectionProvenance.root.root,'hydration');
+  assert.equal(a.draft().reflectionProvenance.text,text);
+  assert.match(a.status(),/Reflection saved/);
+  assert.equal(a.node('#readingAlignment').hidden,true);
+});
+
+test('Slice A rejects duplicate owners and discloses unverified restored text', () => {
+  const a=setup({daily:JSON.stringify([saved,saved])});
+  a.generate();
+  a.writes.length=0;
+  for (const action of ['saveDailyLog','saveTodayFromStepOne','saveTodayFromStepTwo']) {
+    a.press(action);
+    assert.match(a.status(),/Multiple entries/);
+    assert.deepEqual(a.writes,[]);
+  }
+  const b=setup({values:{[draftKey]:JSON.stringify({date,waterMl:250,generatedReflection:saved.Reflection_Text})}});
+  b.run('setActiveView("reflection");updateReflectionStatus()');
+  assert.match(b.node('#readingAlignmentText').textContent,/unverified/);
+  b.press('saveDailyLog');
+  assert.equal(b.daily()[0].Reflection_Root,'hydration');
+  assert.equal(b.daily()[0].Reflection_Text,saved.Reflection_Text);
+  assert.match(b.status(),/Earlier text saved/);
+});
+
+test('Slice A peer replacement during confirmation pauses before staging either write', () => {
+  const peer = [{...saved, Mind_Note_Text:'Newer entry'}];
+  const a = setup({confirm:()=>{
+    a.values.set('mindfulHealthDailyLog', JSON.stringify(peer));
+    return true;
+  }});
+  a.generate();
+  a.writes.length=0;
+  a.press('saveDailyLog');
+  assert.deepEqual(a.daily(),peer);
+  assert.deepEqual(a.writes,[]);
+  assert.equal(a.status(),a.run('t("dailyLogChanged")'));
+});
+
+test('Slice A preserves zero sleep and checks the reading separately when the form matches the log again', () => {
+  const row={...saved,Sleep_Hours:0};
+  const a=setup({daily:JSON.stringify([row])});
+  a.run('appState.waterMl=500');
+  a.generate();
+  a.run('appState.waterMl=250;setActiveView("reflection")');
+  assert.match(a.node('#readingAlignmentText').textContent,/earlier information/);
+  assert.doesNotMatch(a.node('#readingAlignmentText').textContent,/Form differs/);
+  assert.equal(a.node('#reviewSaveSources').dataset.group,'hydration');
+  a.run('appState.sleepHours="";appState.selectedState.sleep=""');
+  a.generate();
+  a.writes.length=0;
+  a.press('saveDailyLog');
+  assert.deepEqual(a.writes,[]);
+  assert.deepEqual(a.daily(),[row]);
+  a.run('appState.sleepHours=0;appState.waterMl=750');
+  a.press('saveTodayFromStepOne');
+  assert.equal(a.text(),'');
+  assert.equal(a.daily()[0].Reflection_Text,saved.Reflection_Text);
+  assert.equal(a.daily()[0].Sleep_Hours,0);
+  a.generate();
+  a.press('saveDailyLog');
+  assert.match(a.daily()[0].Reflection_Text,/750/);
+  assert.equal(a.daily()[0].Reflection_Text,a.text());
+  assert.equal(a.daily()[0].Water_ml,750);
 });

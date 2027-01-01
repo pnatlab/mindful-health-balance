@@ -37,5 +37,5 @@ test('sleep and running distance retain decimal inputs with the new shell revisi
     assert.match(input, /inputmode="decimal"/);
   }
   const worker = fs.readFileSync(path.join(__dirname, '../sw.js'), 'utf8');
-  assert.match(worker, /v0\.1\.35/);
+  assert.match(worker, /v0\.1\.36/);
 });

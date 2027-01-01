@@ -1,4 +1,4 @@
-# Mindful Health Balance v2.6.2 — In Tune with Life
+# Mindful Health Balance v2.6.3 — In Tune with Life
 
 **A lightweight, local-first application for everyday self-care and reflection.**
 
@@ -12,7 +12,7 @@ Record your daily life with meaning, revisit your experiences, and bring your ow
 
 MHB organizes your observations, derived indicators and reflections by date. You can review them without external AI. If you choose to share, inspect the workbook for sensitive details and check the receiving service’s privacy practices. MHB cannot control an external AI or guarantee its interpretation. You own the data, meaning and decisions.
 
-Save updates throughout the day. Confirming a same-date Save updates the selected layer. Saving another date keeps yesterday’s record. In **Overview → Log & Excel**, export the supported history and keep dated backups. Open and check the new file before replacing an older backup. Replacing the file leaves the app’s records untouched. Transfer is manual. Import replaces the destination Daily Log after confirmation. Excel omits drafts, awareness settings and full meal details.
+Save updates throughout the day. Review the listed groups before confirming a same-date Save. Saving another date keeps yesterday’s record. In **Overview → Log & Excel**, export the supported history and keep dated backups. Open and check the new file before replacing an older backup. Replacing the file leaves the app’s records untouched. Transfer is manual. Import replaces the destination Daily Log after confirmation. Excel omits drafts, awareness settings and full meal details.
 
 ## What This App Is
 
@@ -54,7 +54,7 @@ Use `Overview → Log & Excel → Export Master Excel` periodically. A workbook 
 
 ## Current Version
 
-**v2.6.2 — In Tune with Life** · Reflection Intention Alignment Patch candidate · PWA shell v0.1.35
+**v2.6.3 — In Tune with Life** · Save Integrity & Unsaved Data Awareness candidate · PWA shell v0.1.36
 
 Latest refinements include:
 
@@ -135,11 +135,11 @@ Daily logging is organized into three save layers:
 2. **Mind Note**: Practice Context, `Practice_Note`, Mind Note text, feeling, and support need
 3. **Reflection** includes the saved NuTuenSai text and its root metadata. Earlier guidance remains readable as historical text.
 
-Each layer can be saved separately. Same-day save uses a source-aware safe merge:
+For the selected date, review the groups shown before confirming a replacement. If several rows share a date, Save pauses to avoid guessing which one to replace. Keep a backup and review those rows in Log & Excel.
 
-- Saving Today’s Signals updates only Today’s Signals and preserves Mind Note, Practice Context, Practice Note, and Reflection.
-- Saving Mind Note updates Practice Context, Practice Note, and Mind Note while preserving existing Reflection.
-- Saving from Reflection stores the displayed signed reading for the selected date. Return to Today or Mind Note to edit observations. A changed source can retire the preview while preserving the saved reading.
+- The first entry can include observations from both Today steps. For an existing date, saving Today’s Signals leaves Mind Note and Practice intact. Saving Mind Note includes Practice and can include populated signal groups. Both keep the previously saved reading.
+- The Reflection status distinguishes form differences, earlier or unverified wording and an unsaved reading. The Orb reads the form. Generate again after edits. Save Reflection can include the listed changes and keeps the displayed text with its original perspective.
+- A stale reading or missing saved observations pause Reflection Save. Review the form and restore wanted values before editing again. To remove saved observations use the relevant source screen and review the removal prompt carefully. Clearing the form alone leaves the saved row intact.
 
 The Daily Save Status Bar shows which of the three layers have already been saved today. It is orientation only, not a completion score.
 

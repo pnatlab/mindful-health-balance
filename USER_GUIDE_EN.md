@@ -14,7 +14,7 @@ The app helps you record honest daily signals as structured local data across:
 
 This app is not a medical tool, not a diagnosis system, and not a replacement for professional care or medical follow-up.
 
-This guide describes **v2.6.2 — In Tune with Life**. Meal recording is suspended. Earlier Meal records remain separate from `Daily_Log` and eligible for Excel export to `Meal_Log`; the app does not migrate historical data or modify the protected Master workbook.
+This guide describes **v2.6.3 — In Tune with Life**. Meal recording is suspended. Earlier Meal records remain separate from `Daily_Log` and eligible for Excel export to `Meal_Log`; the app does not migrate historical data or modify the protected Master workbook.
 
 **MHB-led AI Alignment · Your Life · Your Context · Your AI**
 
@@ -143,7 +143,9 @@ Use **Use Today for this draft** to change the selected Daily date. A different 
 
 Each Daily Log save replaces stale success with the current result. Storage space, permission or verification failures retain the in-memory draft and show failure rather than success. If draft autosave fails, keep the page open and avoid reloading until you can retry. Malformed Daily Log storage still requires the local raw backup and explicit known-good workbook recovery; the app does not clear or repair it automatically.
 
-Same-day saves use a source-aware safe merge. Saving Today’s Signals updates only that layer and preserves saved Practice Context, Practice Note, Mind Note, and Reflection. Saving Mind Note 2/2 updates Practice/Mind Note fields while preserving Reflection. Reflection uses `Save Today’s Reflection` when you want to save the current reflection.
+Check the date and listed groups before confirming. The first Save can include both steps. For an existing date, Today’s Signals keeps Mind Note and Practice. Mind Note saves Practice too and can include populated signal groups. Both preserve the saved reflection.
+
+Reflection shows when the form differs from the log, when the reading uses earlier information or cannot be verified, and when the reading itself is unsaved. The Orb uses the current form. After editing, review the form and press the Orb again. Save Reflection can include the changes shown for confirmation. If saved details are missing, restore wanted values first. To remove an entry, use the source screen and check the removal prompt before agreeing. Clearing the form alone leaves the saved log intact.
 
 The Today page also has a small top step switcher for moving between `Today’s Signals 1/2` and `Mind Note 2/2`. The bottom buttons remain the main action controls after you finish each step.
 
@@ -365,7 +367,7 @@ Daily Reflection is read-only. To edit observations, return to **Today** or **Mi
 
 Use **Save to Daily Log** in Today or Mind Note to save observations while keeping any earlier saved reflection. To retain a reading, use **Save Today’s Reflection** or the dated Save action. The displayed text and the four root fields belong to the same request.
 
-You can read several perspectives. A normal Daily Log retains one reflection per date. Only the latest successful explicit Reflection Save for that date replaces the earlier choice. Generating, changing the picker and clearing the preview leave the saved choice intact. Confirm before replacing an existing entry. Older duplicate dates remain separate rows and a same-date Save updates the first match.
+You can read several perspectives. A normal Daily Log retains one reflection per date. Only the latest successful explicit Reflection Save for that date replaces the earlier choice. Generating, changing the picker and clearing the preview leave the saved choice intact. Confirm before replacing an existing entry. When multiple rows share a date, Save pauses. Keep a backup and review those rows in Log & Excel.
 
 ## 18. Daily Log Table
 
