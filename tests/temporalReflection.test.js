@@ -126,7 +126,8 @@ test('R3-B rich and sparse, seven requests by four periods by three languages pl
             if (root === 'hydration') assert.match(text, /2,?000/);
             if (root === 'practice_context') assert.match(text, /8/);
             if (frame.pairedEnergy) assert.match(text, /4\.5/);
-            bodies.add(text.split('\n\n').slice(1).join(' '));
+            // New readings lead directly with facts. Exclude only the Night date anchor.
+            bodies.add(period === 'night' ? text.split('\n\n').slice(1).join(' ') : text);
           } else {
             assert.deepEqual(plan.primary, []);
             assert.doesNotMatch(text, /Light Load|Rest day|0 ml|0 hours|[?？]/);

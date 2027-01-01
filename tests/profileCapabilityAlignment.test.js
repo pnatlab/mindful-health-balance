@@ -37,7 +37,7 @@ test('profile release exposes name, address and limited Thai tone; extended cont
   }
 });
 
-test('live tone samples use the actual Thai endings and leave the saved profile and readings alone', () => {
+test('live tone samples use a fixed Thai Daily example and the actual Overview ending and leave the saved profile and readings alone', () => {
   const tones = ['', 'gentle', 'concise', 'data_first', 'friendly', 'mindful'];
   for (const language of ['th', 'en', 'zh']) {
     const f = open({ language });
@@ -62,9 +62,11 @@ test('live tone samples use the actual Thai endings and leave the saved profile 
           if (!tone) assert.equal(sample, run('t("profileToneNone")'));
           else if (language !== 'th') assert.equal(sample, run('t("profileToneUnavailable")'));
           else {
-            const daily = run('ensureReflectionSignature(buildPersonalizedReflectionClosing({preferredTone:"' + tone + '"}))');
+            const daily = run('ensureReflectionSignature(expressDailyPlan({focus:"hydration",status:"supported",primary:[{kind:"water",ml:500}],support:[],boundaries:[],frame:{perspective:"alongside"}}, {address:"",tone:"' + tone + '"}))');
             const overview = f.context.window.MHBLivingOverviewReflection.thaiStyle({ preferredTone: tone }).closing;
-            assert.equal(sample, 'รายวัน · ' + daily + '\nภาพรวมช่วงเวลา · ' + overview);
+            assert.equal(sample, 'รายวัน (ตัวอย่างสมมติ) · ' + daily + '\nภาพรวมช่วงเวลา · ' + overview);
+            assert.match(sample,/500 มล/);
+            assert.doesNotMatch(sample,/250|Synthetic|เมฆ/);
           }
         }
       }
@@ -84,7 +86,9 @@ test('active profile edit and clear preserve raw dormant values and existing hea
   assert.equal(f.node('#intentionDisplayName').value, legacy.displayName);
   assert.match(f.node('#todayHydrationWelcomeMain').textContent, /คุณ Synthetic name/);
   assert.match(f.run('buildReflection()'), /คุณ Synthetic name/);
-  assert.match(f.run('buildReflectionDisplay()'), /วันนี้อ่านได้เท่านี้พอค่ะ/);
+  const initial = f.run('buildReflectionDisplay()');
+  assert.equal(initial, f.run('buildReflection()'));
+  assert.match(initial, /น้ำ 250 มล/);
   f.node('#intentionDisplayName').value = 'Edited synthetic';
   f.node('#intentionAddressStyle').value = 'name_only';
   f.node('#intentionPreferredTone').value = 'gentle';
@@ -96,7 +100,8 @@ test('active profile edit and clear preserve raw dormant values and existing hea
   for (const field of ['birthDate', 'birthYear', 'userContextNote', 'doNotAssumeNote', 'customAddressStyle', 'futureField']) assert.deepEqual(updated[field], legacy[field]);
   assert.match(f.node('#todayHydrationWelcomeMain').textContent, /Edited synthetic/);
   assert.match(f.run('buildReflection()'), /Edited synthetic/);
-  assert.match(f.run('buildReflection()'), /พอเห็นจังหวะวันนี้เท่านี้ก็ได้ค่ะ/);
+  assert.match(f.run('buildReflection()'), /Edited syntheticคะ .*250 มล. นะคะ/);
+  assert.doesNotMatch(f.run('buildReflection()'), /พี่|คุณ Edited/);
   assert.doesNotMatch(f.run('buildReflection()'), /Synthetic context|Synthetic boundary/);
   const row = f.run('buildUserIntentionProfileExportRow(getSavedUserIntentionProfileForExport().profile)');
   assert.equal(row.Birth_Date, legacy.birthDate);

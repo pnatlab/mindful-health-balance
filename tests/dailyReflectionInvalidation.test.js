@@ -53,9 +53,11 @@ test('sparse-day continuity preserves the earlier topic without inferring a curr
       app.run('setSelectedReflectionRoot("auto")');
       assert.equal(app.run("getPreviousLogContinuityCue(buildSignals().continuity.rows).key"), cue);
       app.generate();
-      const body = app.run(`t("lowDataReflection.${cue}")`).replace(/^สวัสดีค่ะ\s*/, "");
-      assert.ok(app.text().includes(body));
-      assert.ok(app.preview().includes(body));
+      const body = app.text();
+      const topics = {previousLoad: /activity|กิจกรรม|活动/, previousWater: /water|น้ำ|饮水/, previousSleep: /sleep|การนอน|睡眠/};
+      assert.match(body, topics[cue]);
+      assert.match(body, /Earlier|ก่อนหน้า|之前/);
+      assert.equal(app.preview(), body);
       assert.doesNotMatch(body, /ร่างกาย|พัก|เร่งเพิ่มงาน|recovery|rest|恢复|休息/i);
       assert.deepEqual(app.daily(), history);
       const reloaded = app.reload();
@@ -149,7 +151,7 @@ test('saved daily signals and Mind Note invalidate only their relevant layers', 
   }
 });
 
-test('unnamed Thai readings retain their original line breaks and duplicate lines before the closing', () => {
+test('unnamed Thai readings keep saved wording across tone edits, with concise phrasing only on regeneration', () => {
   const app = setup({ language: 'th' });
   const { run, node, press } = app;
   app.useProductionProfileForm();
@@ -167,13 +169,20 @@ test('unnamed Thai readings retain their original line breaks and duplicate line
   assert.deepEqual(app.reload().draft().reflectionProvenance, provenance);
   run('clearGeneratedReflection()');
   app.generate();
-  const closing = node('#intentionTonePreview').textContent.split('\n')[0].replace('รายวัน · ', '');
-  for (const [index, output] of [app.preview(), app.text()].entries()) {
-    assert.equal(output, original[index].replace(/ 🩵$/, '') + '\n\n' + closing);
+  assert.match(node('#intentionTonePreview').textContent, /ตัวอย่างสมมติ.*500/);
+  assert.equal(app.text(), app.preview());
+  assert.equal(app.daily()[0].Reflection_Text, original[1]);
+  for (const output of [app.preview(), app.text()]) {
+    assert.match(output, /7 ชั่วโมง/);
+    assert.match(output, /เดินเยอะ/);
+    assert.doesNotMatch(output, /500|วันนี้อ่านได้เท่านี้/);
+    assert.ok(output.length < original[1].length);
   }
-  const repeated = 'บันทึก\n\nบันทึก\nบันทึก';
-  assert.equal(run('personalizeReflectionOutput(' + JSON.stringify(repeated) + ')'),
-    repeated + '\n\n' + closing);
+  // Identical human-authored words are content. Never deduplicate them.
+  run('appState.mindNoteText="บันทึก  บันทึก  บันทึก"');
+  select(app,'mind_state');
+  app.generate();
+  assert.ok(app.text().includes('“บันทึก  บันทึก  บันทึก”'));
 });
 
 test('Mind Note saves that skip an empty signal group preserve the matching reading', () => {
@@ -672,6 +681,7 @@ test('R2-A a same-date restore preserves saved words without inferring a new roo
 
 test('R2-A Auto stays Auto until a new manual request completes', () => {
   const app = setup();
+  app.run('appState.sleepHours=4.5; appState.selectedState.energy="ดี"');
   select(app, 'auto');
   app.generate();
   const old = app.text();
@@ -683,6 +693,9 @@ test('R2-A Auto stays Auto until a new manual request completes', () => {
   assert.equal(app.daily()[0].Reflection_Text, saved.Reflection_Text);
   app.finish();
   assert.notEqual(app.text(), old);
+  assert.match(old, /4\.5 hours/);
+  assert.match(app.text(), /250 ml/);
+  assert.doesNotMatch(app.text(), /4\.5 hours/);
   app.press('saveDailyLog');
   assert.equal(app.daily()[0].Reflection_Root, 'hydration');
   assert.equal(app.daily()[0].Reflection_Text, app.text());
@@ -805,8 +818,10 @@ test('R2-A sparse manual roots stop at the missing topic when only supporting ev
       app.generate();
       assert.equal(app.text(), app.draft().reflectionProvenance.display);
       if (root === 'auto') continue;
-      assert.ok(app.text().includes(app.run('t("reflectionRootHintThin")')), root);
-      assert.ok(app.text().includes(app.run('getRootAwareReflectionOpening(selectedReflectionRoot)')));
+      assert.match(app.text(), /enough recorded detail|ข้อมูลไม่พอ|还不足以/);
+      const label = app.run('getReflectionRootOptionLabel(selectedReflectionRoot)');
+      assert.ok(app.text().toLowerCase().includes(label.toLowerCase()), root);
+      assert.equal(app.draft().reflectionProvenance.root.root, root);
       assert.doesNotMatch(app.text(), /500|Light Load/);
     }
   }
@@ -1094,7 +1109,7 @@ test('R3-B activation wins over stale invitation, pulse, subsequent periods, pro
   app.setNow(date + 'T12:00:00');
   app.press('generateReflection');
   const pending = app.run('pendingReflection.text');
-  assert.match(pending, /Which entry catches your attention now/);
+  assert.match(pending, /which entry catches your attention\?/i);
   assert.equal(button.textContent,'Check in today');
   app.setNow(date + 'T17:00:00');
   app.run('updateReflectionInvitation()');
@@ -1161,10 +1176,10 @@ test('R3-B December 31 synthetic Auto readings retain facts, focus, provenance a
   const owner = '2026-12-31';
   const next = '2027-01-01';
   for (const [date, day, time, expected] of [
-    [owner,owner,'09:30',/so far/], [owner,owner,'14:30',/Alongside/],
+    [owner,owner,'09:30',/so far/i], [owner,owner,'14:30',/Alongside/],
     [owner,owner,'19:19',/Looking back/], [owner,owner,'23:30',/quiet look.*2026-12-31/],
-    [owner,next,'00:30',/Let’s look.*2026-12-31/], [next,next,'00:30',/quiet look.*2027-01-01/],
-    [owner,'2027-05-10','19:19',/Let’s look.*2026-12-31/]
+    [owner,next,'00:30',/Your entry for 2026-12-31/], [next,next,'00:30',/quiet look.*2027-01-01/],
+    [owner,'2027-05-10','19:19',/Your entry for 2026-12-31/]
   ]) {
     const app = setup({daily:'[]',now:date+'T09:30'});
     select(app,'auto');
@@ -1222,5 +1237,56 @@ test('R3-B sparse Night Auto keeps earlier topics without requests for more logg
     assert.match(app.text(), /water|น้ำ|饮水/);
     assert.doesNotMatch(app.text(), /750|add one|ลองเติม|ถ้าอยากเติม|写下/i);
     assert.ok(app.text().includes(date));
+  }
+});
+
+test('R4 identical one-fact text still changes generation identity only on explicit completion', async () => {
+  const app = setup({ daily:'[]', now:date+'T09:30' });
+  app.run('appState.waterMl=500');
+  select(app,'auto');
+  app.generate();
+  const original = app.draft().reflectionProvenance;
+  select(app,'hydration');
+  app.press('saveDailyLog');
+  assert.equal(app.daily()[0].Reflection_Root,'auto');
+  app.press('generateReflection');
+  assert.equal(app.run('getGeneratedPreview().root.root'),'auto');
+  app.finish();
+  app.render();
+  const next = app.draft().reflectionProvenance;
+  assert.equal(next.text, original.text);
+  assert.equal(app.preview(),next.text);
+  assert.equal(next.root.root,'hydration');
+  assert.notEqual(next.root.declaration,original.root.declaration);
+  app.press('saveDailyLog');
+  const sheets = await exportSheets(app);
+  for (const row of [app.daily()[0], sheets.Daily_Log.rows[0], sheets.Reflections.rows[0]]) {
+    assert.deepEqual(rootFields.map(key=>row[key]),[next.root.root,next.root.label,next.root.source,next.root.declaration]);
+  }
+  assert.equal(sheets.Reflections.rows[0].Reflection_Text,next.text);
+  assert.deepEqual(app.reload().draft().reflectionProvenance,next);
+});
+
+test('R4 legacy workbook fields remain distinct from signed text across partial saves', async () => {
+  const app = setup({ daily:'[]' });
+  app.run('appState.sleepHours=4.5;appState.selectedState.energy="ดี";appState.energyCauses=["unknown"]');
+  select(app,'sleep_recovery');
+  app.generate();
+  app.press('saveDailyLog');
+  const first = app.daily()[0];
+  assert.match(first.Reflection_Text,/Not sure yet/);
+  assert.doesNotMatch(first.Reflection_Text,/recovery first/i);
+  assert.ok(first.Tomorrow_Focus && first.NuTuenSai_Reminder);
+  app.run('appState.sleepHours=8; appState.selectedState.sleep="ดี"; persistCurrentFormDraft()');
+  app.press('saveTodayFromStepOne');
+  assert.equal(app.text(),'');
+  const saved = app.daily()[0];
+  assert.equal(Number(saved.Sleep_Hours),8);
+  const sheets = await exportSheets(app);
+  assert.equal(sheets.Reflections.rows[0].Reflection_Text, first.Reflection_Text);
+  for (const field of ['Tomorrow_Focus','NuTuenSai_Reminder']) {
+    assert.equal(saved[field],first[field]);
+    assert.equal(sheets.Daily_Log.rows[0][field],first[field]);
+    assert.equal(Object.hasOwn(sheets.Reflections.rows[0],field),false);
   }
 });

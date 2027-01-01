@@ -60,6 +60,7 @@ test('locale, address and tone affect expression only, across all seven requests
   const base = fixture(rich);
   const plans = roots.map(root => base.read(root).plan);
   for (const language of languages) {
+    const neutral = fixture(rich, { language });
     for (const [i, preferredTone] of ['', 'gentle', 'concise', 'data_first', 'friendly', 'mindful'].entries()) {
       const profile = { displayName: 'Synthetic', addressStyle: ['polite_name','name_only','senior_name'][i % 3], preferredTone };
       const app = fixture(rich, { language, profile });
@@ -67,7 +68,11 @@ test('locale, address and tone affect expression only, across all seven requests
         const { plan, text } = app.read(root);
         assert.deepEqual(plan, plans[index]);
         assert.equal(text.includes('Synthetic'), language === 'th');
-        if (language === 'th' && preferredTone) assert.ok(text.endsWith(app.run('buildPersonalizedReflectionClosing(getUserIntentionProfileForReflection(), {addressUsed:true})')));
+        if (language === 'th') {
+          const address = app.run('formatUserAddress(getUserIntentionProfileForReflection())');
+          assert.equal(text.split(address).length, 2);
+          assert.equal(app.run('dailyVoice(getUserIntentionProfileForReflection()).tone'), preferredTone);
+        } else assert.equal(text, neutral.read(root).text);
         if (root === 'load_activity') assert.match(text, /3\.25.*25/);
         if (root === 'practice_context') assert.match(text, /8/);
         if (root === 'drinks_caffeine_sweetness') assert.ok(text.includes(app.run('t("options.caffeine.medium")')));

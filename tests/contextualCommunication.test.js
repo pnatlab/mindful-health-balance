@@ -1,0 +1,179 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { syntheticApp } = require('./helpers/syntheticApp');
+
+const roots = ['auto', 'hydration', 'sleep_recovery', 'load_activity', 'drinks_caffeine_sweetness', 'mind_state', 'practice_context'];
+const tones = ['', 'gentle', 'concise', 'data_first', 'friendly', 'mindful'];
+const addresses = ['senior_name', 'polite_name', 'name_only'];
+const languages = ['th', 'en', 'zh'];
+const date = '2026-12-31';
+const times = ['09:30', '14:30', '19:19', '23:30', 'historical'];
+const rich = {
+  waterMl: 2000, sleepHours: 4.5, energyCauses: ['unknown'], selectedState: { energy: 'ดี' },
+  activities: ['lightCodingAiAssist','rest'], drinkProfiles: [{type:'black_coffee', caffeine:'medium', sweetness:'none'}],
+  mindNoteFeeling: 'learning', mindNoteSupport: 'thank_self', practiceRoot: 'body', practiceType: 'breath_awareness', practiceMinutes: 8
+};
+const clone = obj => JSON.parse(JSON.stringify(obj));
+function fixture(fields, language = 'en', profile = {}) {
+  const app = syntheticApp({language, now: date + 'T09:30', values: {
+    mhb_user_intention_profile_v1: JSON.stringify({schemaVersion: '1.0', ...profile})
+  }});
+  const {selectedState, ...rest} = fields;
+  app.run('Object.assign(appState,' + JSON.stringify(rest) + '); Object.assign(appState.selectedState,' + JSON.stringify(selectedState || {}) + ')');
+  app.read = (root, time = '19:19') => {
+    app.setNow(time === 'historical' ? '2027-01-14T09:30' : date + 'T' + time);
+    app.run('selectedReflectionRoot = ' + JSON.stringify(root));
+    const result = app.run(`(() => {
+      const temporal = reflectionTemporalContext(appState.date);
+      const signals = buildSignals({forReflection:true, temporal});
+      const plan = frameDailyReflection(planDailyReflection(selectedReflectionRoot, signals), temporal);
+      const original = JSON.stringify(plan);
+      const text = expressDailyPlan(plan, dailyVoice(getUserIntentionProfileForReflection()));
+      return {plan, text, unchanged:original === JSON.stringify(plan), replay:buildReflection(temporal)};
+    })()`);
+    assert.equal(result.unchanged, true);
+    assert.equal(result.text, result.replay);
+    assert.doesNotMatch(result.text, /undefined|NaN|\[object Object\]|options\.|This round|We can begin|รอบนี้หนู|วันนี้.*วันนี้|这一轮/);
+    return clone(result);
+  };
+  return app;
+}
+
+test('R4 every Thai tone and address preserves all seven plans, dates, uncertainty and recorded choices', () => {
+  const reference = fixture(rich);
+  const expected = times.map(time => roots.map(root => reference.read(root,time).plan));
+  for (const addressStyle of addresses) {
+    for (const preferredTone of tones) {
+      const app = fixture(rich,'th',{displayName:'เมฆ',addressStyle,preferredTone});
+      const address = {senior_name:'พี่ เมฆ',polite_name:'คุณ เมฆ',name_only:'เมฆ'}[addressStyle];
+      for (const [i,time] of times.entries()) {
+        for (const [j,root] of roots.entries()) {
+          const {plan,text} = app.read(root,time);
+          assert.deepEqual(plan,expected[i][j]);
+          assert.ok(text.includes(address));
+          assert.equal(text.split('เมฆ').length,2);
+          if (addressStyle !== 'senior_name') assert.doesNotMatch(text,/พี่/);
+          if (addressStyle === 'name_only') assert.doesNotMatch(text,/คุณ เมฆ/);
+          assert.equal(text.split(date).length - 1, ['historical','23:30'].includes(time) ? 1 : 0);
+          if (time === 'historical') assert.doesNotMatch(text,/วันนี้|พรุ่งนี้/);
+          if (['auto','sleep_recovery'].includes(root)) assert.match(text,/4\.5.*ดี.*ยังไม่แน่ใจ/);
+          if (['auto','load_activity'].includes(root)) assert.match(text,/โค้ดดิ้ง.*วันพัก/);
+          if (['hydration','drinks_caffeine_sweetness'].includes(root)) {
+            assert.match(text,/2,000/);
+            assert.match(text,/กาแฟดำ/);
+          }
+          if (root === 'drinks_caffeine_sweetness') assert.match(text,/คาเฟอีน.*กลาง.*ความหวาน.*ไม่หวาน/);
+          if (root === 'mind_state') assert.match(text,/กำลังเรียนรู้.*ขอบคุณตัวเอง/);
+          if (root === 'practice_context') assert.match(text,/รู้ลมหายใจ.*8 นาที/);
+        }
+      }
+      assert.deepEqual(app.writes,[]);
+    }
+  }
+});
+
+test('R4 voice shapes Thai facts and limits without a boilerplate ending or English/Chinese preference leak', () => {
+  for (const language of languages) {
+    const readings = tones.map(preferredTone => fixture(rich, language, {preferredTone, displayName:'เมฆ', addressStyle:'polite_name'}).read('auto').text);
+    if (language !== 'th') {
+      assert.equal(new Set(readings).size,1);
+      assert.doesNotMatch(readings[0], /เมฆ|พี่/);
+      continue;
+    }
+    assert.equal(new Set(readings).size,6);
+    assert.ok(readings[2].length < readings[0].length);
+    for (const text of readings) {
+      assert.match(text,/4\.5.*ดี.*ยังไม่แน่ใจ/);
+      assert.doesNotMatch(text,/อ่านได้เท่านี้|กลับมาดูแลตัวเอง|ไม่ต้องรีบสรุปทุกอย่าง/);
+    }
+    assert.match(readings[1], /เมฆคะ/);
+    assert.match(readings[3], /4\.5 ชั่วโมง · พลังงาน/);
+    assert.match(readings[4], /เราเห็นว่า/);
+    assert.match(readings[5], /สังเกตได้/);
+  }
+  assert.match(fixture({},'th',{addressStyle:'name_only'}).read('auto').text,/^พี่/);
+});
+
+test('R4 full author quotations survive every voice, while long, multiline and nested notes stay private', () => {
+  const quote = 'พี่  คุณ $& วันที่เดิม 🧵';
+  for (const preferredTone of tones) {
+    const profile = {displayName:'เมฆ', addressStyle:'name_only', preferredTone};
+    for (const [root,key] of [['mind_state','mindNoteText'],['practice_context','practiceNote']]) {
+      const app = fixture({[key]:quote},'th',profile);
+      assert.ok(app.read(root).text.includes('“' + quote + '”'));
+      assert.doesNotMatch(app.read('auto').text,/วันที่เดิม/);
+      for (const note of [quote + 'x'.repeat(91), quote+'\nsecond',quote+' “nested”']) {
+        const {text,plan} = fixture({[key]:note},'th',profile).read(root);
+        assert.equal(plan.primary[0].quote,null);
+        assert.doesNotMatch(text,/วันที่เดิม|พี่|…/);
+      }
+    }
+  }
+});
+
+test('R4 rich paragraphs keep each relationship once and only offer permitted, proportionate questions', () => {
+  for (const language of languages) {
+    const app = fixture(rich,language);
+    for (const time of times) for (const root of roots) {
+      const {plan,text} = app.read(root,time);
+      const possible = (root === 'hydration' && time === '14:30') || (root === 'load_activity' && time === '19:19');
+      const questions = text.match(/\?|？|ไหมคะ|บ้างคะ/g) || [];
+      assert.equal(questions.length,possible ? 1 : 0, text);
+      if (possible) assert.ok(plan.frame.invitation);
+      assert.equal(new Set(text.split('\n\n')).size,text.split('\n\n').length);
+      if (plan.frame.pairedEnergy) {
+        const pair = text.split('\n\n').find(p => p.includes('4.5'));
+        assert.ok(pair.includes(app.run('t("options.energyCauses.unknown")')));
+        assert.equal(text.split('4.5').length,2);
+      }
+      if (root === 'hydration') assert.doesNotMatch(text,/caffeine|คาเฟอีน|咖啡因/i);
+      if (time === 'historical' || time === '23:30') assert.doesNotMatch(text,/tomorrow|add one|bedtime|พรุ่งนี้|明天/);
+    }
+  }
+});
+
+test('R4 explicit zero, a conflict and a sparse request never elicit a replacement topic', () => {
+  for (const language of languages) {
+    const blank = fixture({},language);
+    const zero = fixture({sleepHours:0},language);
+    const conflicting = fixture({sleepHours:4.5, selectedState:{sleep:'ดี'}},language);
+    for (const time of times) {
+      const missing = blank.read('sleep_recovery',time);
+      assert.equal(missing.plan.status,'missing');
+      assert.doesNotMatch(missing.text,/0 hours|0 ชั่วโมง|0 小时/);
+      assert.match(zero.read('sleep_recovery',time).text,/0 hours|0 ชั่วโมง|0 小时/);
+      const conflict = conflicting.read('sleep_recovery',time);
+      assert.equal(conflict.plan.status,'conflict');
+      assert.match(conflict.text,/disagree|ไม่ตรงกัน|不一致/);
+      assert.doesNotMatch(conflict.text,/4\.5/);
+      for (const root of roots) {
+        const {text,plan} = blank.read(root,time);
+        assert.equal(plan.requested,root);
+        assert.equal(text.split('\n\n').length, ['historical','23:30'].includes(time) ? 2 : 1);
+        assert.doesNotMatch(text,/Light Load|rest day|add one|วันพัก|休息日/i);
+      }
+    }
+  }
+});
+
+test('R4 Auto attention stays stable when another topic is rich, even if variety would be welcome', () => {
+  for (const time of times) {
+    const a = fixture(rich).read('auto',time);
+    const b = fixture({...rich,practiceMinutes:18,waterMl:500,mindNoteText:'Synthetic detail'}).read('auto',time);
+    assert.equal(a.plan.reason,'unexplainedEnergy');
+    assert.equal(a.plan.focus,'sleep_recovery');
+    assert.equal(a.text,b.text);
+    assert.equal(fixture({...rich,energyCauses:[]}).read('auto',time).plan.reason,'expressedNeed');
+    assert.equal(fixture({practiceType:'breath_awareness',practiceMinutes:8}).read('auto',time).plan.focus,null);
+  }
+});
+
+test('R4 the renderer relies only on the framed plan and explicit voice', () => {
+  const app = fixture(rich);
+  const { plan, text } = app.read('auto');
+  app.context.frozenPlan = plan;
+  app.failures.read = '*';
+  app.run('appState=null; buildSignals=planDailyReflection=chooseDailyAttention=()=>{throw Error("unplanned evidence access")}');
+  assert.equal(app.run('expressDailyPlan(frozenPlan, {tone:"",address:""})'),text);
+  assert.deepEqual(app.writes,[]);
+});
