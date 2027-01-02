@@ -153,7 +153,7 @@ const translations = {
     eyebrow: "Personal mindful dashboard",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6.5 — In Tune with Life",
+    version: "v2.6.6 — In Tune with Life",
     tabOverview: "ภาพรวม",
     tabAbout: "เกี่ยวกับ",
     period: {
@@ -1343,7 +1343,7 @@ const translations = {
     eyebrow: "Personal mindful dashboard",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6.5 — In Tune with Life",
+    version: "v2.6.6 — In Tune with Life",
     tabOverview: "Overview",
     tabAbout: "About",
     period: {
@@ -2533,7 +2533,7 @@ const translations = {
     eyebrow: "个人正念健康仪表板",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6.5 — In Tune with Life",
+    version: "v2.6.6 — In Tune with Life",
     tabOverview: "概览",
     tabAbout: "关于",
     period: {
@@ -4121,7 +4121,7 @@ let historicalMealManagementOpen = false;
 let isGeneratingReflection = false;
 let reflectionGenerationTimerId;
 let pendingReflection = null;
-const REFLECTION_GENERATION_DELAY_MS = 850;
+const REFLECTION_GENERATION_DELAY_MS = 520;
 const REFLECTION_SIGNATURE = "🩵";
 const FIELD_REVIEW_DEFAULT_TIMEFRAME = "30";
 document.addEventListener("DOMContentLoaded", () => {
@@ -4157,6 +4157,7 @@ document.addEventListener("DOMContentLoaded", () => {
   syncUI();
   renderDailyLogTable();
   const resume = () => {
+    finishReflectionReveal();
     if (document.hidden) return;
     updateNewYearGreeting();
     refreshRecordingDate();
@@ -5547,6 +5548,7 @@ function getReflectionRootMetadata(root = selectedReflectionRoot, lang = current
 
 function setSelectedReflectionRoot(root) {
   const nextRoot = isSupportedReflectionRoot(root) ? root : "auto";
+  if (selectedReflectionRoot !== nextRoot) finishReflectionReveal();
   const interrupted = selectedReflectionRoot !== nextRoot && pendingReflection;
   if (interrupted) cancelPendingReflection();
   selectedReflectionRoot = nextRoot;
@@ -5589,11 +5591,13 @@ function applyThemePreference(preference = currentThemePreference) {
 
 function setThemePreference(preference) {
   if (!["auto", "light", "dark"].includes(preference)) return;
+  finishReflectionReveal();
   applyThemePreference(preference);
 }
 
 function setLanguagePreference(language) {
   if (!translations[language]) return false;
+  finishReflectionReveal();
   currentLanguage = language;
   localStorage.setItem(LANGUAGE_KEY, currentLanguage);
   updateLanguageToggle();
@@ -6664,6 +6668,7 @@ function hideWelcome({ remember = true, instant = false } = {}) {
 
 	function setActiveView(view) {
     if (!["today", "intention-profile", "reflection", "overview", "field-review", "log", "about"].includes(view)) return;
+    if (view !== currentView) finishReflectionReveal();
 	  if (view !== "log") closeHistoricalMealManagement();
 	  if (view === "today") {
 	    clearMealDraftReflectionBridge();
@@ -7506,7 +7511,11 @@ function goToTodayStep(step) {
   setTodayInputStep(step);
 }
 
-function updateReflectionPreview() {
+function finishReflectionReveal() {
+  document.querySelector("#reflectionPreviewText")?.classList.remove("is-revealed");
+}
+
+function updateReflectionPreview({ reveal = false } = {}) {
   const reflectionText = appState.generatedReflection || "";
   const hasReflection = reflectionText.trim().length > 0;
   const generated = getGeneratedPreview();
@@ -7530,10 +7539,16 @@ function updateReflectionPreview() {
   if (emptyState) emptyState.classList.toggle("is-hidden", hasReflection || isGeneratingReflection);
   updateReflectionStatus();
   if (previewText) {
-    if (generated) renderReflectionPreviewText(previewText, generated.display);
-    else previewText.textContent = reflectionText;
-    previewText.classList.toggle("is-hidden", !hasReflection || isGeneratingReflection);
-    previewText.classList.toggle("is-revealed", hasReflection && !isGeneratingReflection);
+    const visible = hasReflection && !isGeneratingReflection;
+    const play = reveal && visible && generated && currentView === "reflection" && !document.hidden
+      && !window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    if (!visible || !generated) {
+      previewText.textContent = reflectionText;
+    } else if (previewText.textContent !== generated.display || !previewText.firstElementChild) {
+      renderReflectionPreviewText(previewText, generated.display);
+    }
+    previewText.classList.toggle("is-hidden", !visible);
+    previewText.classList.toggle("is-revealed", Boolean(play));
   }
   if (clearButton) {
     clearButton.classList.toggle("is-hidden", !hasReflection || isGeneratingReflection);
@@ -7543,6 +7558,7 @@ function updateReflectionPreview() {
 
 function updateReflectionStatus() {
   updateReadingAlignment();
+  if (reflectionSourceChanged()) finishReflectionReveal();
   const hasReflection = Boolean(appState.generatedReflection.trim());
   const boundRoot = getGeneratedPreview()?.root?.root;
   const previousReading = !boundRoot || boundRoot !== selectedReflectionRoot || reflectionSourceChanged();
@@ -7599,14 +7615,19 @@ function updateReflectionInvitation(context = reflectionTemporalContext(appState
 
 function renderReflectionPreviewText(element, text) {
   element.textContent = "";
-  const paragraphs = String(text || "").split(/\n{2,}/).map((part) => part.trim()).filter(Boolean);
+  const paragraphs = text.split(/(\n{2,})/);
   const fragment = document.createDocumentFragment();
 
   paragraphs.forEach((paragraph, index) => {
+    // Keep the exact separators in the DOM and animate intact paragraphs.
+    if (index % 2) {
+      fragment.append(paragraph);
+      return;
+    }
     const line = document.createElement("span");
     line.className = "reflection-preview-line";
     line.textContent = paragraph;
-    line.style.setProperty("--reveal-delay", `${Math.min(index * 120, 540)}ms`);
+    line.style.setProperty("--reveal-delay", `${Math.min(index * 70, 280)}ms`);
     fragment.append(line);
   });
 
@@ -9322,7 +9343,7 @@ function generateReflectionWithPulse() {
     appState.generatedReflection = reading.text;
     appState.reflectionProvenance = reading;
     resolveMealReflectionContextAfterGeneration();
-    updateReflectionPreview();
+    updateReflectionPreview({ reveal: true });
     if (transferFocus && currentView === "reflection" && document.activeElement === document.body) {
       document.querySelector("#reflectionPreviewStatus")?.focus({ preventScroll: true });
     }
@@ -9362,7 +9383,7 @@ function ensureReflectionSignature(text) {
 
 function getReflectionGenerationDelay() {
   const prefersReducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-  return prefersReducedMotion ? 120 : REFLECTION_GENERATION_DELAY_MS;
+  return prefersReducedMotion ? 0 : REFLECTION_GENERATION_DELAY_MS;
 }
 
 function buildReflection(temporal = reflectionTemporalContext(appState.date)) {

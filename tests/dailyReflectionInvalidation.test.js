@@ -12,7 +12,7 @@ function setup(options = {}) {
   const { context, node, run, listeners } = app;
   const paragraphs = [];
   context.document.body = { dataset: {} };
-  context.document.createDocumentFragment = () => ({ append: span => paragraphs.push(span.textContent) });
+  context.document.createDocumentFragment = () => ({ append: span => { if (typeof span !== "string") paragraphs.push(span.textContent); } });
   context.document.createElement = () => ({ style: { setProperty() {} } });
   node('#reflectionPreviewText').append = () => {};
   context.setTimeout = callback => { app.finish = callback; return 1; };
@@ -1792,4 +1792,59 @@ test('Historical restored text can be retained while its source remains unverifi
   app.run('setRecordingDate("2026-11-01"); updateReflectionStatus()');
   assert.equal(app.node('#reflectionSaveStatus').textContent, '');
   assert.equal(app.node('#readingAlignment').hidden, true);
+});
+
+test('Only an explicit completed generation reveals the reading and Save during reveal retains all words', () => {
+  const app = setup({daily:'[]'});
+  const preview = app.node('#reflectionPreviewText');
+  const classes = new Set();
+  preview.classList = {
+    toggle(name, active) { if (active) classes.add(name); else classes.delete(name); },
+    remove(name) { classes.delete(name); }
+  };
+  app.run('appState.waterMl=500;setActiveView("reflection")');
+  app.press('generateReflection');
+  assert.equal(classes.has('is-revealed'),false);
+  app.finish();
+  assert.equal(classes.has('is-revealed'),true);
+  const text = app.text();
+  const provenance = app.draft().reflectionProvenance;
+  app.run('updateReadingAlignment()');
+  assert.equal(classes.has('is-revealed'),true);
+  app.press('saveDailyLog');
+  assert.equal(app.daily()[0].Reflection_Text,text);
+  assert.equal(app.daily()[0].Reflection_Root,provenance.root.root);
+  assert.deepEqual(app.draft().reflectionProvenance,provenance);
+  app.render();
+  assert.equal(classes.has('is-revealed'),false);
+  app.run('setActiveView("today");setActiveView("reflection")');
+  assert.equal(classes.has('is-revealed'),false);
+  assert.equal(app.run('fullCalls'),1);
+});
+
+test('Reduced motion has no presentation wait or reveal class', () => {
+  const app = setup();
+  app.context.window.matchMedia = () => ({matches:true});
+  const classes = new Set();
+  app.node('#reflectionPreviewText').classList.toggle = (name, active) => {
+    if (active) classes.add(name); else classes.delete(name);
+  };
+  app.run('setActiveView("reflection")');
+  assert.equal(app.run('getReflectionGenerationDelay()'),0);
+  app.press('generateReflection');
+  app.finish();
+  assert.equal(classes.has('is-revealed'),false);
+  assert.equal(app.text(),app.draft().reflectionProvenance.text);
+});
+
+test('Paragraph reveal retains Unicode and original separators with bounded staggering', () => {
+  const app = setup();
+  const parts = [];
+  const delays = [];
+  app.context.document.createDocumentFragment = () => ({append: part => parts.push(part)});
+  app.context.document.createElement = () => ({style:{setProperty(key,value) { delays.push(value); }}});
+  const text = 'น้ำหอม 🌿\n\n今天。\n\nA pause.\n\n🩵\n\n👩‍👩‍👧‍👦';
+  app.run('renderReflectionPreviewText(document.querySelector("#reflectionPreviewText"),'+JSON.stringify(text)+')');
+  assert.equal(parts.map(p=>typeof p === 'string' ? p : p.textContent).join(''),text);
+  assert.deepEqual(delays,['0ms','140ms','280ms','280ms','280ms']);
 });
