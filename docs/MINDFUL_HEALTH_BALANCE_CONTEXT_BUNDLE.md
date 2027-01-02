@@ -4,7 +4,9 @@ This bundle combines the key design notes for Mindful Health Balance v1.9 and th
 
 ## Current release context (v2.6.6 — In Tune with Life)
 
-**[Living Reflection](design_notes/MHB_LIVING_REFLECTION_TEMPORAL_REVEAL_REFINEMENT_V0_1.md) · Observation & Stabilization.** Candidate v2.6.6 uses shell v0.1.39. Explicit generation requests a bounded paragraph reveal. Restored text appears settled. Reduced motion has zero configured delay. The existing update notice continues.
+**[Human Language & Meaning Alignment](design_notes/MHB_HUMAN_LANGUAGE_AND_MEANING_ALIGNMENT_V0_1.md) · Round A design review.** Pages run 36 deployed cf4fa72 with shell v0.1.39. Daily Default and Gentle join คะ directly to names. Overview uses separate wording and date denominators. The proposed next round clarifies these without modifying evidence or saved readings. v2.6.7 is provisional.
+
+**[Living Reflection](design_notes/MHB_LIVING_REFLECTION_TEMPORAL_REVEAL_REFINEMENT_V0_1.md) · Observation & Stabilization.** Public v2.6.6 uses shell v0.1.39. Explicit generation requests a bounded paragraph reveal. Restored text appears settled. Reduced motion has zero configured delay. The existing update notice continues.
 
 **[Reflection Reading Space](design_notes/MHB_REFLECTION_READING_SPACE_AND_SAVE_STATUS_HIERARCHY_V0_1.md) · Observation & Stabilization.** Pages run 35 deployed v2.6.5 at 4031706 with shell v0.1.38. Retention appears beside Save. Source differences and review remain beside the reading. The existing notice continues.
 
