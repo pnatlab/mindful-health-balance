@@ -153,7 +153,7 @@ const translations = {
     eyebrow: "Personal mindful dashboard",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6.4 — In Tune with Life",
+    version: "v2.6.5 — In Tune with Life",
     tabOverview: "ภาพรวม",
     tabAbout: "เกี่ยวกับ",
     period: {
@@ -1343,7 +1343,7 @@ const translations = {
     eyebrow: "Personal mindful dashboard",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6.4 — In Tune with Life",
+    version: "v2.6.5 — In Tune with Life",
     tabOverview: "Overview",
     tabAbout: "About",
     period: {
@@ -2533,7 +2533,7 @@ const translations = {
     eyebrow: "个人正念健康仪表板",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6.4 — In Tune with Life",
+    version: "v2.6.5 — In Tune with Life",
     tabOverview: "概览",
     tabAbout: "关于",
     period: {
@@ -10276,7 +10276,10 @@ function updateReadingAlignment() {
   if (!panel) return;
   const text = document.querySelector("#readingAlignmentText");
   const button = document.querySelector("#reviewSaveSources");
+  const saveStatus = document.querySelector("#reflectionSaveStatus");
   const messages = [];
+  let retention = "";
+  let announceRetention = false;
   let group;
   if (!isGeneratingReflection && appState.generatedReflection.trim()) {
     const state = reflectionSaveState();
@@ -10296,13 +10299,23 @@ function updateReadingAlignment() {
         group = index >= 0 ? groups[index] : groups.find(item => item.key === key);
       } else if (!state.verified) messages.push(unknownReadingMessage());
       else if (group) messages.push(dailyCopy("ข้อความนี้อ้างอิงข้อมูลในฟอร์ม", "This reading uses the form.", "这份回顾依据当前表单生成。"));
-      if (!state.retained) messages.push(dailyCopy("ยังไม่ได้บันทึกข้อความนี้", "This reading is unsaved.", "这份回顾尚未保存。"));
+      retention = state.retained
+        ? dailyCopy("มีข้อความนี้ใน Daily Log แล้ว", "This reading is in Daily Log.", "这份回顾已保存在日记中。")
+        : dailyCopy("ยังไม่ได้บันทึกข้อความนี้", "This reading is unsaved.", "这份回顾尚未保存。");
+      // The global save result announces success. Avoid a second announcement
+      // when the reading also has an integrity message.
+      announceRetention = !state.retained && messages.length === 0;
     }
   }
   const message = messages.join("\n");
   panel.hidden = !message;
-  document.querySelector("#saveDailyLog").setAttribute("aria-describedby", message
-    ? "reflectionSaveBehavior readingAlignmentText" : "reflectionSaveBehavior");
+  const descriptions = ["reflectionSaveBehavior"];
+  if (message) descriptions.push("readingAlignmentText");
+  if (retention) descriptions.push("reflectionSaveStatus");
+  document.querySelector("#saveDailyLog").setAttribute("aria-describedby", descriptions.join(" "));
+  const live = announceRetention ? "polite" : "off";
+  if (saveStatus.getAttribute?.("aria-live") !== live) saveStatus.setAttribute("aria-live", live);
+  if (saveStatus.textContent !== retention) saveStatus.textContent = retention;
   if (text.textContent !== message) text.textContent = message;
   button.hidden = !group;
   if (group) {

@@ -8957,6 +8957,14 @@ body[data-theme="dark"] #yesterdayContext { background: var(--reminder-bg); }
 .reflection-save-controls .reflection-shortcuts { flex: 1; }
 .reflection-save-action { flex: 1; min-width: 0; display: grid; gap: 8px; }
 .reflection-save-action .section-helper { margin: 0; font-size: .9rem; white-space: pre-line; }
+#reflectionSaveStatus {
+  margin: 0;
+  color: var(--text-main);
+  font-size: .9rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#reflectionSaveStatus:empty { display: none; }
 .reflection-save-action #saveDailyLog { width: 100%; white-space: normal; }
 #clearReflection { min-height: 44px; }
 

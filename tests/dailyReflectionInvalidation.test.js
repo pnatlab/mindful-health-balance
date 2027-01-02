@@ -1540,7 +1540,7 @@ test('Saved root history excludes unknown, incomplete and duplicate associations
 test('Reflection Save copy is localized, dated and separate from the independent note', () => {
   const html = fs.readFileSync(require.resolve('../index.html'),'utf8');
   assert.match(html,/id="reflectionViewTitle"[^]*?id="reflectionSaveMeaning"[^]*?data-i18n="reflectionViewHelper"/);
-  assert.match(html,/id="reflectionSaveBehavior"[^]*?<\/p>\s*<button[^>]*id="saveDailyLog" aria-describedby="reflectionSaveBehavior"/);
+  assert.match(html,/id="reflectionSaveBehavior"[^]*?<\/p>\s*<p id="reflectionSaveStatus"[^>]*><\/p>\s*<button[^>]*id="saveDailyLog" aria-describedby="reflectionSaveBehavior"/);
   for(const language of ['th','en','zh']){
     const app = setup({language,now:date+'T09:30'});
     app.render();
@@ -1602,7 +1602,8 @@ test('Slice A distinguishes retention, generation and unsaved groups through nav
     const message = () => a.node('#readingAlignmentText').textContent;
     a.run('appState.waterMl=500;setActiveView("reflection")');
     a.generate();
-    assert.match(message(), unsaved);
+    assert.match(a.node('#reflectionSaveStatus').textContent, unsaved);
+    assert.doesNotMatch(message(), unsaved);
     assert.match(message(), water);
     assert.doesNotMatch(message(), earlier);
     a.press('saveDailyLog');
@@ -1610,7 +1611,7 @@ test('Slice A distinguishes retention, generation and unsaved groups through nav
     a.run('setActiveView("today");appState.waterMl=750;syncUIAndPersistDraft();setActiveView("reflection")');
     assert.match(message(), earlier);
     assert.match(message(), water);
-    assert.doesNotMatch(message(), unsaved);
+    assert.doesNotMatch(a.node('#reflectionSaveStatus').textContent, unsaved);
     a = a.reload();
     a.run('setActiveView("reflection"); updateReflectionStatus()');
     assert.match(message(), earlier);
@@ -1730,4 +1731,65 @@ test('Slice A preserves zero sleep and checks the reading separately when the fo
   assert.match(a.daily()[0].Reflection_Text,/750/);
   assert.equal(a.daily()[0].Reflection_Text,a.text());
   assert.equal(a.daily()[0].Water_ml,750);
+});
+
+test('Reading space separates ordinary retention from integrity and describes both on Save', () => {
+  const html = fs.readFileSync(require.resolve('../index.html'), 'utf8');
+  assert.ok(html.indexOf('id="readingAlignment"') < html.indexOf('id="reflectionPreviewText"'));
+  assert.ok(html.indexOf('class="reflection-save-action"') < html.indexOf('id="reflectionSaveStatus"'));
+  const app = setup({ daily: JSON.stringify([{ Date: date, Water_ml: 500 }]) });
+  app.run('setActiveView("reflection")');
+  app.generate();
+  const status = app.node('#reflectionSaveStatus');
+  const panel = app.node('#readingAlignment');
+  const save = app.node('#saveDailyLog');
+  assert.equal(panel.hidden, true);
+  assert.match(status.textContent, /unsaved/);
+  assert.equal(status.attributes['aria-live'], 'polite');
+  assert.equal(save.attributes['aria-describedby'], 'reflectionSaveBehavior reflectionSaveStatus');
+  const before = [...app.values];
+  app.writes.length = 0;
+  app.run('updateReflectionStatus(); updateReflectionStatus()');
+  assert.deepEqual(app.writes, []);
+  assert.deepEqual([...app.values], before);
+  app.failures.write = 'mindfulHealthDailyLog';
+  app.press('saveDailyLog');
+  assert.equal(app.status(), app.run('t("dailyLogSaveFailed")'));
+  assert.match(status.textContent, /unsaved/);
+  assert.equal(app.daily()[0].Reflection_Text, undefined);
+  app.failures.write = null;
+  app.press('saveDailyLog');
+  assert.match(status.textContent, /in Daily Log/);
+  assert.equal(status.attributes['aria-live'], 'off');
+  assert.equal(app.daily()[0].Reflection_Text, app.text());
+  const savedRow = app.daily();
+  const restored = app.reload();
+  restored.run('setActiveView("reflection")');
+  assert.match(restored.node('#reflectionSaveStatus').textContent, /in Daily Log/);
+  select(restored, 'sleep_recovery');
+  assert.match(restored.node('#reflectionSaveStatus').textContent, /in Daily Log/);
+  restored.generate();
+  assert.match(restored.node('#reflectionSaveStatus').textContent, /unsaved/);
+  restored.run('appState.waterMl=750; updateReflectionStatus()');
+  assert.match(restored.node('#readingAlignmentText').textContent, /Water.*\n.*earlier/);
+  assert.match(restored.node('#reflectionSaveStatus').textContent, /unsaved/);
+  assert.equal(restored.node('#saveDailyLog').attributes['aria-describedby'],
+    'reflectionSaveBehavior readingAlignmentText reflectionSaveStatus');
+  restored.press('clearReflection');
+  assert.equal(restored.node('#reflectionSaveStatus').textContent, '');
+  assert.equal(restored.node('#readingAlignment').hidden, true);
+  assert.deepEqual(restored.daily(), savedRow);
+});
+
+test('Historical restored text can be retained while its source remains unverified', () => {
+  const row = { ...saved, Date: '2026-10-30' };
+  const app = setup({daily: JSON.stringify([row])});
+  app.run('setRecordingDate("2026-10-30"); restoreCurrentFormFromDailyLog(); setActiveView("reflection")');
+  assert.match(app.node('#readingAlignmentText').textContent, /unverified/);
+  assert.match(app.node('#reflectionSaveStatus').textContent, /in Daily Log/);
+  assert.equal(app.text(), row.Reflection_Text);
+  assert.deepEqual(app.daily(), [row]);
+  app.run('setRecordingDate("2026-11-01"); updateReflectionStatus()');
+  assert.equal(app.node('#reflectionSaveStatus').textContent, '');
+  assert.equal(app.node('#readingAlignment').hidden, true);
 });

@@ -14,7 +14,7 @@ Mindful Health Balance by MSxAI 是一款轻量、本地优先的日常自我照
 
 它不是医疗诊断工具，也不能代替医生、专业照护或既定的医疗随访。
 
-本指南说明 **v2.6.4 — In Tune with Life**。当前暂停餐食记录。此前保存的餐食仍独立于 `Daily_Log`，可按原有契约导出到 `Meal_Log`；应用不会自动迁移历史数据或修改受保护的 Master 工作簿。
+本指南说明 **v2.6.5 — In Tune with Life**。当前暂停餐食记录。此前保存的餐食仍独立于 `Daily_Log`，可按原有契约导出到 `Meal_Log`；应用不会自动迁移历史数据或修改受保护的 Master 工作簿。
 
 **MHB-led AI Alignment · Your Life · Your Context · Your AI**
 

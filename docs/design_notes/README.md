@@ -1,5 +1,6 @@
 # Mindful Health Balance Design Notes
 
+- [Reflection Reading Space & Save Status Hierarchy](MHB_REFLECTION_READING_SPACE_AND_SAVE_STATUS_HIERARCHY_V0_1.md) — v2.6.5 candidate. Ordinary retention beside Save and actionable comparisons beside the reading.
 - [v2.6.4 Combined Product Update Notice](MHB_V2_6_4_PRODUCT_UPDATE_NOTICE_V0_1.md) — Save protection, clearer grouping and everyday actions in TH, EN and ZH. Pending review.
 - [Visual Hierarchy & Semantic Grouping](MHB_VISUAL_HIERARCHY_AND_SEMANTIC_GROUPING_V0_1.md) — Slice B candidate, v2.6.4.
 - [Unsaved Data Awareness & Action Hierarchy](MHB_UNSAVED_DATA_AWARENESS_AND_ACTION_HIERARCHY_V0_1.md) — Discovery and v2.6.3 Slice A candidate. Guard source replacement and stale saves, distinguish draft edits from retained readings. Slice B deferred.

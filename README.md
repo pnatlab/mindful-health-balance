@@ -1,4 +1,4 @@
-# Mindful Health Balance v2.6.4 — In Tune with Life
+# Mindful Health Balance v2.6.5 — In Tune with Life
 
 **A lightweight, local-first application for everyday self-care and reflection.**
 
@@ -54,7 +54,7 @@ Use `Overview → Log & Excel → Export Master Excel` periodically. A workbook 
 
 ## Current Version
 
-**v2.6.4 — In Tune with Life** · Visual Hierarchy & Semantic Grouping candidate · PWA shell v0.1.37
+**v2.6.5 — In Tune with Life** · Reflection Reading Space & Save Status Hierarchy candidate · PWA shell v0.1.38
 
 Latest refinements include:
 
