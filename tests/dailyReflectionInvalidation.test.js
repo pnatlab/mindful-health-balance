@@ -1890,3 +1890,36 @@ test('B1 an older signed reading survives preference changes and reload until ex
   assert.equal(changed.daily()[0].Reflection_Text,changed.text());
   assert.equal(changed.daily()[0].Reflection_Root,'hydration');
 });
+
+test('LP-2A keeps a stale reading separate from a matching form and gives rejection priority over a match', () => {
+  const app = setup({ daily: JSON.stringify([saved]) });
+  app.run('appState.waterMl=500;setActiveView("reflection")');
+  app.generate();
+  app.run('appState.waterMl=250;updateReflectionStatus();updateLivingPresence()');
+  assert.match(app.node('#readingAlignmentText').textContent, /earlier information/);
+  assert.equal(app.node('#livingPresence').dataset.state, 'matched');
+  assert.equal(app.node('#livingPresenceSave').hidden, true);
+  const before = [...app.values];
+  app.writes.length = 0;
+  app.press('saveDailyLog');
+  assert.deepEqual(app.writes, []);
+  assert.deepEqual([...app.values], before);
+  assert.equal(app.node('#livingPresence').dataset.state, 'integrity');
+  assert.equal(app.node('#livingPresenceHeart').hidden, true);
+  assert.match(app.text(), /500/);
+  app.run('setActiveView("today")');
+  assert.equal(app.node('#livingPresence').dataset.state, 'integrity');
+});
+
+test('LP-2A a successful reading-only Save does not announce a new source save', () => {
+  const app = setup({ daily: JSON.stringify([saved]) });
+  app.run('setActiveView("reflection")');
+  app.generate();
+  const text = app.text();
+  app.press('saveDailyLog');
+  assert.equal(app.daily()[0].Reflection_Text, text);
+  assert.equal(app.daily()[0].Water_ml, saved.Water_ml);
+  assert.equal(app.node('#livingPresence').dataset.state, 'matched');
+  assert.equal(app.node('#livingPresenceAnnouncement').textContent, '');
+  assert.equal(app.node('#livingPresenceSave').hidden, true);
+});

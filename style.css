@@ -8817,6 +8817,91 @@ body[data-theme="dark"] #periodGlass::after {
 .living-legend dt span:first-child { width: 18px; text-align: center; flex-shrink: 0; }
 .living-legend dd { margin: 2px 0 0; color: var(--text-soft); font-size: .81rem; line-height: 1.4; overflow-wrap: anywhere; }
 .living-legend > div[data-present="true"] dd { color: var(--text-main); }
+/* Living Presence carries the current comparison. The Orb retains its signal colors. */
+.living-presence {
+  --presence-bg: #f0f1f8;
+  --presence-border: #d7d9e8;
+  --presence-text: #555e78;
+  position: relative;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--presence-border);
+  border-radius: 21px;
+  background: var(--presence-bg);
+  color: var(--presence-text);
+  font-size: .92rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease;
+}
+.living-presence:is([data-state="matched"], [data-state="saved"]) {
+  --presence-bg: #e5f3fd;
+  --presence-border: #b8d9ef;
+  --presence-text: #284f70;
+}
+.living-presence:is([data-state="unsaved"], [data-state="cleared"]) {
+  --presence-bg: #fff0df;
+  --presence-border: #e9c69f;
+  --presence-text: #79512e;
+}
+body[data-theme="dark"] .living-presence {
+  --presence-bg: #292e43;
+  --presence-border: #474f69;
+  --presence-text: #e0e4fa;
+}
+body[data-theme="dark"] .living-presence:is([data-state="matched"], [data-state="saved"]) {
+  --presence-bg: #1b354e;
+  --presence-border: #396281;
+  --presence-text: #d7eeff;
+}
+body[data-theme="dark"] .living-presence:is([data-state="unsaved"], [data-state="cleared"]) {
+  --presence-bg: #3c3026;
+  --presence-border: #74553c;
+  --presence-text: #ffdfbc;
+}
+.living-presence::before {
+  content: "";
+  position: absolute;
+  left: 20%;
+  top: -7px;
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+  border-top: 1px solid var(--presence-border);
+  border-left: 1px solid var(--presence-border);
+  background: inherit;
+  transition: inherit;
+}
+.living-presence p { margin: 0; color: inherit; font: inherit; }
+#livingPresenceSave {
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  text-align: start;
+  white-space: normal;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#livingPresenceSave:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.living-presence [hidden] { display: none; }
+#livingPresenceAnnouncement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .living-presence, .living-presence::before { transition: none; }
+}
+
 .living-balance .daily-save-status, body[data-theme="dark"] .living-balance .daily-save-status {
   width: auto; margin: 0; padding: 8px 0; border: 0; box-shadow: none; background: none; font-size: .8rem; flex-wrap: nowrap;
 }

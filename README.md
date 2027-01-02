@@ -1,4 +1,4 @@
-# Mindful Health Balance v2.6.7 — In Tune with Life
+# Mindful Health Balance v2.6.8 — In Tune with Life
 
 **A lightweight, local-first application for everyday self-care and reflection.**
 
@@ -54,9 +54,11 @@ Use `Overview → Log & Excel → Export Master Excel` periodically. A workbook 
 
 ## Current Version
 
-**v2.6.7 — In Tune with Life** · Language & Communication Patch candidate · PWA shell v0.1.40
+**v2.6.8 — In Tune with Life** · Living Presence · Experience Patch candidate · PWA shell v0.1.41
 
 Daily Reflection uses clearer Thai forms of address and describes uncertainty in the user’s own terms. Living Overview explains which dates contributed to the water average and which could be compared using activity records. The comparison describes recorded amounts. It cannot establish how much water someone needs. Previously saved readings keep their original wording.
+
+Living Presence appears below the Living Balance Orb. When you edit an entry, the message tells you whether those changes still need saving. The link takes you to the existing Save button. You decide when to press it. Blue marks a confirmed save or a verified match, amber draws attention to changes and lavender keeps the display quiet or highlights a need to review.
 
 Latest refinements include:
 
@@ -100,7 +102,7 @@ The app currently has five main views:
 - `Profile`: optional local name, address, Thai Reflection tone and Gentle Yesterday Context
 - `About`: Record, Reflect and Understand, system disclosure, local data ownership, language, theme and Open Welcome. Language and theme can also be changed directly from Welcome.
 
-The three experiences Record, Reflect and Understand can each be used independently. Today’s Living Balance uses the currently displayed form, while the status line reports existing saved Daily Log layers. Each of seven visual layers appears only when its own input exists. There is no combined score. The four Daily Signal cards show the existing three-dot availability state and concise current-form values; their empty, partial and complete states describe input presence only. Mind Note shows your own text, and the existing edit and explicit Save actions remain authoritative.
+The three experiences Record, Reflect and Understand can each be used independently. Living Balance shows the current form. Living Presence compares its entries with the selected date’s Daily Log. The coverage line lists which sections have saved information. Each of seven visual layers appears only when its own input exists. There is no combined score. The four Daily Signal cards show the existing three-dot availability state and concise current-form values; their empty, partial and complete states describe input presence only. Mind Note shows your own text, and the existing edit and explicit Save actions remain authoritative.
 
 ## Core Principle
 

@@ -14,7 +14,7 @@ The app helps you record honest daily signals as structured local data across:
 
 This app is not a medical tool, not a diagnosis system, and not a replacement for professional care or medical follow-up.
 
-This guide describes **v2.6.7 — In Tune with Life**. Meal recording is suspended. Earlier Meal records remain separate from `Daily_Log` and eligible for Excel export to `Meal_Log`; the app does not migrate historical data or modify the protected Master workbook.
+This guide describes **v2.6.8 — In Tune with Life**. Meal recording is suspended. Earlier Meal records remain separate from `Daily_Log` and eligible for Excel export to `Meal_Log`; the app does not migrate historical data or modify the protected Master workbook.
 
 **MHB-led AI Alignment · Your Life · Your Context · Your AI**
 
@@ -107,6 +107,8 @@ After Welcome, the app is organized into five main views:
 - `About` for the Record, Reflect and Understand introduction, system disclosures, language, theme and Open Welcome.
 
 Living Balance shows the selected date’s current form: water, drinks, sleep, activities, energy, mind and practice. Each entered dimension has its own visual layer and readable value. Blank dimensions remain unentered, and the Daily Log line reports previously saved layers for that date. Mind Note previews your own words, identifies text that matches the saved note, and opens the existing editor. Save explicitly when ready. Record, Reflect and Understand may be used independently.
+
+Living Presence below the Orb compares your current entries with Daily Log for the selected date. Blue means a confirmed save or a verified match. Amber draws attention to changes that still need review or saving. Lavender appears when the form is empty or an issue needs attention. Go to “Save to Daily Log” takes you to the existing button. Press it when you’re ready. Reopening a draft does not confirm a Daily Log save.
 
 Switching views does not reset current inputs and does not delete saved Daily Logs.
 

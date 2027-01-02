@@ -14,7 +14,7 @@ Mindful Health Balance by MSxAI 是一款轻量、本地优先的日常自我照
 
 它不是医疗诊断工具，也不能代替医生、专业照护或既定的医疗随访。
 
-本指南说明 **v2.6.7 — In Tune with Life**。当前暂停餐食记录。此前保存的餐食仍独立于 `Daily_Log`，可按原有契约导出到 `Meal_Log`；应用不会自动迁移历史数据或修改受保护的 Master 工作簿。
+本指南说明 **v2.6.8 — In Tune with Life**。当前暂停餐食记录。此前保存的餐食仍独立于 `Daily_Log`，可按原有契约导出到 `Meal_Log`；应用不会自动迁移历史数据或修改受保护的 Master 工作簿。
 
 **MHB-led AI Alignment · Your Life · Your Context · Your AI**
 
@@ -95,6 +95,8 @@ TH | EN | 中文
 - `关于`：Record、Reflect、Understand 的介绍、系统说明、语言、主题和欢迎页
 
 Living Balance 显示所选日期的当前表单：饮水、饮品、睡眠、活动、精力、心境与观照练习。每项已填写的信号有独立图层和文字值，空白代表未填写。Daily Log 状态单独显示该日期已保存的各部分。Mind Note 保留您的原文、显示保存状态，并可打开原有编辑器；准备好后再明确保存。记录、反思与了解全貌可以独立使用。
+
+圆球下方的 Living Presence 会比较当前填写的内容与所选日期的 Daily Log。蓝色表示已确认保存或当前内容与记录一致，琥珀色提示需要核对或保存的改动，淡紫色用于空白表单或需要先处理的问题。点击前往“保存到 Daily Log”会定位到原来的按钮。准备好后再亲自点击保存。重新打开草稿并不代表已保存到 Daily Log。
 
 切换 view 不会清除当前表单，也不会删除已有 Daily Log。
 

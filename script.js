@@ -153,7 +153,7 @@ const translations = {
     eyebrow: "Personal mindful dashboard",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6.7 — In Tune with Life",
+    version: "v2.6.8 — In Tune with Life",
     tabOverview: "ภาพรวม",
     tabAbout: "เกี่ยวกับ",
     period: {
@@ -265,7 +265,54 @@ const translations = {
     livingEnergy: "พลังงาน",
     livingMind: "ใจ",
     livingPractice: "การฝึกใจ",
-    livingNotRecorded: "ยังไม่ได้บันทึก",
+    livingNotRecorded: "ยังไม่ได้กรอก",
+    presence: {
+      quiet: "วันนี้ค่อย ๆ เริ่มต้นในจังหวะของตัวเองนะคะ",
+      unsaved: "{subject}ยังไม่ได้บันทึกใน Daily Log ค่ะ",
+      edited: "{subject}ที่แก้ไขยังไม่ได้บันทึกค่ะ",
+      different: "{subject}ที่แสดงต่างจากใน Daily Log ค่ะ",
+      cleared: "ฟอร์มว่างอยู่ ข้อมูลเดิมยังอยู่ใน Daily Log ค่ะ",
+      removed: "ข้อมูลบางส่วนถูกล้างจากฟอร์มค่ะ ตรวจสอบก่อนบันทึกนะคะ",
+      saved: "บันทึกข้อมูลที่แสดงลง Daily Log แล้วค่ะ",
+      matched: "ข้อมูลที่แสดงตรงกับ Daily Log แล้วนะคะ",
+      historical: "ข้อมูลที่แสดงของวันที่ {date} ตรงกับ Daily Log แล้วค่ะ",
+      earlier: "ร่างวันที่ {date} รอเลือกวันที่เมื่อกดบันทึกค่ะ",
+      dateReview: "โปรดตรวจสอบวันที่บันทึกก่อนค่ะ",
+      failed: "ยังยืนยันการบันทึก Daily Log ไม่ได้ค่ะ โปรดตรวจสอบข้อมูล",
+      rejected: "ยังไม่ได้บันทึกค่ะ โปรดตรวจสอบข้อมูลก่อนลองอีกครั้ง",
+      cancelled: "ยกเลิกการบันทึกแล้วค่ะ",
+      go: "ไปที่ “{label}”",
+      water: "ปริมาณน้ำ",
+      drinks: "เครื่องดื่ม",
+      sleep: "ข้อมูลการนอน",
+      energy: "ระดับพลังงาน",
+      mind: "ภาวะใจ",
+      activity: "กิจกรรม",
+      causes: "เหตุผลที่เกี่ยวกับพลังงาน",
+      practice: "ข้อมูลการภาวนา",
+      note: "ข้อมูลใน Mind Note",
+      several: "ข้อมูลบางส่วน",
+      both: "{first} และ{second}",
+      morning: "เช้านี้มีบันทึก{items}",
+      daytime: "ระหว่างวันนี้มีบันทึก{items}",
+      evening: "ช่วงเย็นนี้มีบันทึก{items}",
+      night: "คืนนี้มีบันทึก{items}",
+      waterAmount: "น้ำ {value} มล.",
+      sleepHours: "การนอน {value} ชั่วโมง",
+      sleepChoice: "การนอน “{value}”",
+      activityName: "กิจกรรม{value}",
+      drinkCount: "เครื่องดื่ม {value} รายการ",
+      energyValue: "ระดับพลังงาน “{value}”",
+      mindValue: "ภาวะใจ “{value}”",
+      practiceTime: "การภาวนา {value} นาที",
+      practiceType: "การภาวนา “{value}”",
+      review: "ตรวจสอบข้อมูลที่กรอกก่อนบันทึกนะคะ",
+      matchedSignals: "ข้อมูลที่แสดงตรงกับ Daily Log แล้วนะคะ",
+      savedSignals: "ข้อมูลที่กรอกไว้บันทึกเรียบร้อยแล้วค่ะ",
+      matchedShort: "ตรงกับ Daily Log",
+      savedShort: "บันทึกลง Daily Log แล้ว",
+      savedHistorical: "บันทึกข้อมูลวันที่ {date} ลง Daily Log แล้วค่ะ",
+    },
     livingCount: "{count} รายการ",
     livingReadNote: "อ่านทั้งหมด",
     livingNoteEmpty: "ยังไม่มีข้อความ เขียนเมื่ออยากเขียนก็พอค่ะ",
@@ -1361,7 +1408,7 @@ const translations = {
     eyebrow: "Personal mindful dashboard",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6.7 — In Tune with Life",
+    version: "v2.6.8 — In Tune with Life",
     tabOverview: "Overview",
     tabAbout: "About",
     period: {
@@ -1473,7 +1520,56 @@ const translations = {
     livingEnergy: "Energy",
     livingMind: "Mind",
     livingPractice: "Practice",
-    livingNotRecorded: "Not entered",
+    livingNotRecorded: "Not entered yet",
+    presence: {
+      quiet: "Start at your own pace.",
+      unsaved: "{subject} haven’t been saved to Daily Log yet.",
+      edited: "Changes to {subject} haven’t been saved yet.",
+      different: "{subject} differ from Daily Log.",
+      cleared: "The form is empty. Your saved entries are still in Daily Log.",
+      removed: "Some entries were cleared from the form. Review them before saving.",
+      saved: "Your entries were saved to Daily Log.",
+      matched: "Your current entries match Daily Log.",
+      historical: "The entries for {date} match Daily Log.",
+      earlier: "This draft belongs to {date}. Choose the date when saving.",
+      dateReview: "Check the recording date before saving.",
+      failed: "The Daily Log save couldn’t be confirmed. Check your entries.",
+      rejected: "Nothing was saved. Review your entries before trying again.",
+      cancelled: "Save cancelled.",
+      go: "Go to “{label}”",
+      water: "Water entries",
+      drinks: "Drink entries",
+      sleep: "Sleep entries",
+      energy: "Energy entries",
+      mind: "Mind state entries",
+      activity: "Activity entries",
+      causes: "Energy context entries",
+      practice: "Practice entries",
+      note: "Mind Note entries",
+      several: "Some entries",
+      both: "{first} and {second}",
+      morning: "This morning, your daily log shows {items}.",
+      daytime: "So far today, you’ve logged {items}.",
+      evening: "Looking back this evening, today’s log shows {items}.",
+      night: "Tonight, your daily log shows {items}.",
+      waterAmount: "{value} ml of water",
+      sleepHours: "{value} hours of sleep",
+      oneHour: "1 hour of sleep",
+      sleepChoice: "sleep rated “{value}”",
+      activityName: "activity “{value}”",
+      drinkCount: "{value} drink entries",
+      oneDrink: "one drink entry",
+      energyValue: "energy rated “{value}”",
+      mindValue: "mind state “{value}”",
+      practiceTime: "{value} minutes of practice",
+      practiceType: "practice “{value}”",
+      review: "Review the entries before saving.",
+      matchedSignals: "Your current entries match Daily Log.",
+      savedSignals: "Your entries were saved to Daily Log.",
+      matchedShort: "Matches Daily Log.",
+      savedShort: "Saved to Daily Log.",
+      savedHistorical: "Entries for {date} were saved to Daily Log.",
+    },
     livingCount: "{count} entries",
     livingReadNote: "Read full note",
     livingNoteEmpty: "No note yet. Write whenever you feel ready.",
@@ -2569,7 +2665,7 @@ const translations = {
     eyebrow: "个人正念健康仪表板",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6.7 — In Tune with Life",
+    version: "v2.6.8 — In Tune with Life",
     tabOverview: "概览",
     tabAbout: "关于",
     period: {
@@ -2681,7 +2777,54 @@ const translations = {
     livingEnergy: "精力",
     livingMind: "心境",
     livingPractice: "观照练习",
-    livingNotRecorded: "未填写",
+    livingNotRecorded: "尚未填写",
+    presence: {
+      quiet: "按自己的节奏开始记录就好。",
+      unsaved: "{subject}尚未保存到 Daily Log。",
+      edited: "{subject}的改动尚未保存。",
+      different: "当前显示的{subject}与 Daily Log 中的记录不同。",
+      cleared: "表单已清空，原记录仍在 Daily Log 中。",
+      removed: "部分内容已从表单中清除，保存前请先核对。",
+      saved: "填写的内容已保存到 Daily Log。",
+      matched: "当前填写的内容与 Daily Log 一致。",
+      historical: "{date}的记录与 Daily Log 一致。",
+      earlier: "这份草稿属于{date}，请在保存时选择日期。",
+      dateReview: "请先核对记录日期。",
+      failed: "暂时无法确认 Daily Log 是否已保存，请核对记录。",
+      rejected: "未保存，请核对内容后再试。",
+      cancelled: "已取消保存。",
+      go: "前往“{label}”",
+      water: "饮水量",
+      drinks: "饮品",
+      sleep: "睡眠记录",
+      energy: "精力状态",
+      mind: "心情状态",
+      activity: "活动与休息",
+      causes: "精力相关信息",
+      practice: "练习记录",
+      note: "心念记录",
+      several: "部分内容",
+      both: "{first}和{second}",
+      morning: "早上回看，今天的记录里有{items}。",
+      daytime: "到目前为止，今天记下了{items}。",
+      evening: "傍晚回看，今天的记录里有{items}。",
+      night: "今晚回看，今天的记录里有{items}。",
+      waterAmount: "饮水 {value} 毫升",
+      sleepHours: "睡眠 {value} 小时",
+      sleepChoice: "睡眠评价为“{value}”",
+      activityName: "活动“{value}”",
+      drinkCount: "{value} 项饮品",
+      energyValue: "精力评价为“{value}”",
+      mindValue: "心境“{value}”",
+      practiceTime: "练习 {value} 分钟",
+      practiceType: "练习“{value}”",
+      review: "保存前请核对填写的内容。",
+      matchedSignals: "当前填写的内容与 Daily Log 一致。",
+      savedSignals: "填写的内容已保存到 Daily Log。",
+      matchedShort: "与 Daily Log 一致。",
+      savedShort: "已保存到 Daily Log。",
+      savedHistorical: "{date}的记录已保存到 Daily Log。",
+    },
     livingCount: "{count} 项",
     livingReadNote: "阅读全文",
     livingNoteEmpty: "暂时没有文字，想写时再写就好。",
@@ -4157,6 +4300,10 @@ let stateOrbIntervalId;
 let drinkReflectionAcknowledgementState = DRINK_REFLECTION_ACKNOWLEDGEMENT?.createState?.() || { isOpen: false, message: "", triggerCount: 0 };
 let drinkReflectionModalTrigger = null;
 let currentView = "today";
+// This transient outcome only describes the current operation. Alignment is always recomputed.
+let presenceOutcome = null;
+let focusingPresenceSave = false;
+let savingDailyLog = false;
 let periodReading = null;
 let todayInputStep = 1;
 let todayInputStepResetAfterSave = false;
@@ -4214,7 +4361,9 @@ document.addEventListener("DOMContentLoaded", () => {
     finishReflectionReveal();
     if (document.hidden) return;
     updateNewYearGreeting();
+    clearPresenceConfirmation();
     refreshRecordingDate();
+    updateDailySaveStatus();
     updateReadingAlignment();
     updateReflectionInvitation();
     refreshYesterdaySurface();
@@ -4225,7 +4374,12 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("focus", resume);
   window.addEventListener("storage", event => {
     if (event.key === DAILY_LOG_KEY) invalidateReflectionFromOtherTab(event);
+    if (!event.key || event.key === DAILY_LOG_KEY) {
+      presenceOutcome = null;
+      updateDailySaveStatus();
+    }
     if (!event.key || event.key === DAILY_LOG_KEY) updateReadingAlignment();
+    if (event.key === USER_INTENTION_PROFILE_KEY) updateLivingPresence();
     if (!event.key || [DAILY_LOG_KEY, USER_INTENTION_PROFILE_KEY].includes(event.key)) refreshPeriod();
     if (!event.key || event.key === DAILY_LOG_KEY || event.key === window.MHBAwarenessPreferences?.key) {
       refreshYesterdaySurface();
@@ -4234,7 +4388,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelector("#yesterdayContext details")?.addEventListener("toggle", event => {
     if (event.target.open) refreshYesterdaySurface();
   });
-  document.addEventListener("focusin", () => refreshRecordingDate());
+  document.addEventListener("focusin", event => {
+    if (!focusingPresenceSave && event?.target?.id !== "livingPresenceSave") refreshRecordingDate();
+  });
   // Resolve a clean overnight form before the first control mutates its draft.
   document.addEventListener("pointerdown", reconcileRecordingGesture, true);
   document.addEventListener("keydown", reconcileRecordingGesture, true);
@@ -4827,6 +4983,7 @@ function saveUserIntentionProfile(profile, { includeExtended = false } = {}) {
   } catch {
     return { ok: false, errors: [t("profileWriteFailed")] };
   }
+  updateLivingPresence();
   return { ok: true, errors: [], profile: normalizeUserIntentionProfile(next) };
 }
 
@@ -5675,6 +5832,7 @@ function setLanguagePreference(language) {
   currentLanguage = language;
   localStorage.setItem(LANGUAGE_KEY, currentLanguage);
   updateLanguageToggle();
+  updateDailySaveStatus();
   return true;
 }
 
@@ -5737,6 +5895,17 @@ function startTodayStateOrbRefresh() {
     if (currentView === "overview" && localCalendarDate(now) !== periodDate) refreshPeriod();
     if (document.hidden) return;
     updateNewYearGreeting(now);
+    if (currentView === "today") {
+      const temporal = reflectionTemporalContext(appState.date, now);
+      const cloud = document.querySelector("#livingPresence");
+      if (temporal.localDate !== todayIso) {
+        refreshRecordingDate({ currentIso: temporal.localDate });
+        updateDailySaveStatus();
+      } else if (cloud?.dataset.period !== (temporal.period || temporal.scope)) {
+        clearPresenceConfirmation();
+        updateLivingPresence(temporal);
+      }
+    }
     if (currentView === "reflection") {
       const currentIso = localCalendarDate(now);
       if (currentIso !== todayIso) refreshRecordingDate({ currentIso });
@@ -6077,6 +6246,7 @@ function setRecordingDate(date, { explicit = true, preserveDraft = true } = {}) 
       }
       stopReflectionGeneration();
       appState = destination.state;
+      presenceOutcome = null;
       setSelectedReflectionRoot(getGeneratedPreview()?.root?.root || "auto");
       clearNumericEdits();
       mealComposerUI?.setDate(date, { preserveDraft });
@@ -6103,6 +6273,7 @@ function setRecordingDate(date, { explicit = true, preserveDraft = true } = {}) 
       clearNumericEdits();
     } else appState.generatedReflection = "";
     appState.date = date;
+    presenceOutcome = null;
     setSelectedReflectionRoot(getGeneratedPreview()?.root?.root || "auto");
     mealComposerUI?.setDate(date, { preserveDraft });
     // Date selection itself never persists a destination draft, including blanks.
@@ -6116,6 +6287,8 @@ function setRecordingDate(date, { explicit = true, preserveDraft = true } = {}) 
 }
 
 function reconcileRecordingGesture(event = {}) {
+  // The navigation control must not resolve a date or move a draft.
+  if (event.target?.id === "livingPresenceSave") return;
   const orb = event.target === document.querySelector("#generateReflection");
   if (!event.repeat) {
     reflectionGesture = orb && (event.type === "pointerdown" || ["Enter", " "].includes(event.key))
@@ -6461,7 +6634,7 @@ function bindEvents() {
     appState.mindNoteText = event.target.value;
     renderLivingNote();
     markTodayMindNoteFlowActive();
-    persistCurrentFormDraft();
+    persistCurrentFormDraft({ sourceEdit: true });
   });
 
   document.querySelector("#practiceRootList")?.addEventListener("click", (event) => {
@@ -6499,7 +6672,7 @@ function bindEvents() {
   document.querySelector("#practiceNoteInput")?.addEventListener("input", (event) => {
     appState.practiceNote = event.target.value;
     markTodayMindNoteFlowActive();
-    persistCurrentFormDraft();
+    persistCurrentFormDraft({ sourceEdit: true });
   });
 
   document.querySelectorAll("[data-mind-note-field]").forEach((button) => {
@@ -6519,6 +6692,7 @@ function bindEvents() {
   document.querySelector("#goReflectionFromToday").addEventListener("click", goToReflectionFromToday);
   document.querySelector("#backToTodayStepOne").addEventListener("click", () => goToTodayStep(1));
   document.querySelector("#backToTodayStepTwo").addEventListener("click", () => goToTodayStep(2));
+  document.querySelector("#livingPresenceSave").addEventListener("click", focusPresenceSave);
   document.querySelector("#saveTodayFromStepOne").addEventListener("click", () => saveTodayLog({ source: "today_1" }));
   document.querySelector("#saveTodayFromStepTwo").addEventListener("click", () => saveTodayLog({ source: "today_2" }));
   document.querySelector("#saveDailyLog").addEventListener("click", saveToDailyLog);
@@ -6750,6 +6924,10 @@ function hideWelcome({ remember = true, instant = false } = {}) {
 	  }
 	  currentView = view;
 	  updateViewPanels();
+    if (view === "today") {
+      clearPresenceConfirmation();
+      updateDailySaveStatus();
+    }
     refreshYesterdaySurface();
     if (view === "reflection") updateReflectionStatus();
     if (view === "overview") refreshPeriod();
@@ -7067,15 +7245,19 @@ function syncUI() {
   updateTodayInputStepUI();
   updateTodaySignalCockpitUI();
   updateInputActiveCards();
-  updateDailySaveStatus();
 }
 
-function persistCurrentFormDraft() {
+function persistCurrentFormDraft({ sourceEdit = false } = {}) {
   document.querySelector("#saveStatus").textContent = "";
-  return saveCurrentForm();
+  const saved = saveCurrentForm();
+  if (sourceEdit) presenceOutcome = { date: appState.date, kind: "edited" };
+  if (!saved) presenceOutcome = { date: appState.date, kind: "draftFailed" };
+  updateLivingPresence();
+  return saved;
 }
 
 function syncUIAndPersistDraft() {
+  presenceOutcome = { date: appState.date, kind: "edited" };
   syncUI();
   persistCurrentFormDraft();
 }
@@ -7330,6 +7512,162 @@ function getTodaySignalProgress(signalKey, state = appState) {
 
 // Presentation-only projection of the currently displayed form. A layer is
 // present when its own source is present; no score, threshold or weighting.
+function clearPresenceConfirmation() {
+  if (presenceOutcome?.kind === "saved") presenceOutcome = null;
+}
+
+function presenceSubject(groups) {
+  const names = [];
+  for (const group of groups) {
+    if (group.key === "state") {
+      if (group.changedFields.some(field => field === "Sleep" || field === "Sleep_Hours")) names.push("sleep");
+      if (group.changedFields.includes("Energy")) names.push("energy");
+      if (group.changedFields.includes("Mind")) names.push("mind");
+    } else if (group.key === "load") {
+      if (group.changedFields.some(field => field !== "Energy_Causes")) names.push("activity");
+      if (group.changedFields.includes("Energy_Causes")) names.push("causes");
+    } else {
+      names.push(group.key === "hydration" ? "water" : group.key);
+    }
+  }
+  if (names.length === 1) return t("presence." + names[0]);
+  if (names.length === 2) {
+    const second = t("presence." + names[1]);
+    return t("presence.both", {
+      first: t("presence." + names[0]), second: currentLanguage === "en" ? second.toLowerCase() : second
+    });
+  }
+  return t("presence.several");
+}
+
+// Use only admitted, current observations. No plan, historical analysis or note text.
+function presenceObservations(facts, period) {
+  const { water, activities, sleep, drinks, energy, mind, practice } = facts;
+  const items = [];
+  const add = (key, value) => items.push(t("presence." + key, { value }));
+  if (water) add("waterAmount", formatNumberForLocale(water.ml));
+  if (activities.length) add("activityName", t("options.activities." + activities[0]));
+  if (items.length === 2) return items;
+  if (sleep && (period === "morning" || !items.length)) {
+    if (sleep.kind === "hours") {
+      add(currentLanguage === "en" && sleep.hours === 1 ? "oneHour" : "sleepHours", formatNumberForLocale(sleep.hours));
+    } else add("sleepChoice", localizeStateValue("Sleep", sleep.category));
+  } else if (drinks.length) {
+    add(currentLanguage === "en" && drinks.length === 1 ? "oneDrink" : "drinkCount", drinks.length);
+  } else if (!items.length && energy) {
+    add("energyValue", localizeStateValue("Energy", energy.rating));
+  } else if (!items.length) {
+    const overall = mind.find(entry => entry.kind === "overallMind");
+    const session = practice.find(entry => entry.kind === "practice");
+    if (overall) add("mindValue", localizeStateValue("Mind", overall.value));
+    else if (session?.minutes) add("practiceTime", formatNumberForLocale(session.minutes));
+    else if (session?.type) add("practiceType", t("options.practiceTypes." + session.type));
+  }
+  return items;
+}
+
+function alignedPresenceText(temporal, state, facts, signalsOnly, date) {
+  if (temporal.scope === "historical") {
+    return t(state === "saved" ? "presence.savedHistorical" : "presence.historical", { date });
+  }
+  const { tone, address } = dailyVoice(currentLanguage === "th" ? readStoredUserIntentionProfile().raw : null);
+  const compact = tone === "concise" || tone === "data_first";
+  const suffix = compact ? "Short" : signalsOnly ? "Signals" : "";
+  const status = t("presence." + state + suffix);
+  const items = presenceObservations(facts, temporal.period);
+  if (!items.length) return status;
+  const context = items.length === 1 ? items[0] : t("presence.both", { first: items[0], second: items[1] });
+  const lead = address && !compact ? address + (tone === "" || tone === "gentle" ? " คะ " : " ") : "";
+  const text = t("presence." + temporal.period, { items: context });
+  return lead + text + (currentLanguage === "zh" ? "" : " ") + status;
+}
+
+function livingPresenceState(temporal, storage) {
+  const outcome = presenceOutcome?.date === appState.date ? presenceOutcome.kind : null;
+  const integrity = text => ({ state: "integrity", text });
+  if (outcome === "draftFailed") return integrity(t("draftSaveFailed"));
+  if (hasIncompleteNumericInput()) return integrity(t("incompleteNumber"));
+  const comparison = currentSourceComparison(storage);
+  if (comparison.unavailable) return integrity(comparison.unavailable);
+  if (outcome === "failed" || outcome === "rejected") return integrity(t("presence." + outcome));
+  if (temporal.scope === "future" || temporal.scope === "unavailable") return integrity(t("presence.dateReview"));
+
+  const date = new Date(appState.date + "T12:00:00").toLocaleDateString(translations[currentLanguage].locale,
+    { year: "numeric", month: "short", day: "numeric" });
+  const { saved, incoming, changed, removed } = comparison;
+  const hasNote = hasSavedMindNoteLayer(incoming);
+  const meaningful = hasSavedTodaySignals(incoming) || hasNote;
+  if (recordingDateDecisionPending || (recordingDateFollowsToday && temporal.scope === "historical")) {
+    return { state: "unresolved", text: t("presence.earlier", { date }), action: meaningful && !removed.length };
+  }
+  if (outcome === "cancelled") return integrity(t("presence.cancelled"));
+
+  const prefix = temporal.scope === "historical" ? date + " · " : "";
+  const signals = currentObservationSignals();
+  admitReflectionEvidence(signals, temporal);
+  if (Object.keys(signals.limits).length) return integrity(t("presence.review"));
+  if (removed.length) {
+    const key = meaningful ? "removed" : "cleared";
+    return { state: "cleared", text: prefix + t("presence." + key) };
+  }
+  if (changed.length) {
+    const key = saved ? (outcome === "edited" ? "edited" : "different") : "unsaved";
+    const step = changed.some(group => group.key === "note" || group.key === "practice") ? 2 : 1;
+    const subject = presenceSubject(changed);
+    return { state: "unsaved", text: prefix + t("presence." + key, {
+      subject: currentLanguage === "en" && key === "edited" ? subject.toLowerCase() : subject
+    }), action: true, step };
+  }
+  if (!meaningful) return { state: "quiet", text: prefix + t("presence.quiet") };
+
+  const state = outcome === "saved" ? "saved" : "matched";
+  const facts = dailyReflectionFacts(signals, "auto");
+  return { state, text: alignedPresenceText(temporal, state, facts, !hasNote, date) };
+}
+
+function updateLivingPresence(temporal = reflectionTemporalContext(appState.date), storage) {
+  const cloud = document.querySelector("#livingPresence");
+  if (!cloud?.dataset || savingDailyLog) return;
+  const previous = cloud.dataset.state;
+  const { state, text, action, step } = livingPresenceState(temporal, storage ?? getDailyLogStorageState());
+  const message = document.querySelector("#livingPresenceText");
+  const button = document.querySelector("#livingPresenceSave");
+  const heart = document.querySelector("#livingPresenceHeart");
+  cloud.dataset.period = temporal.period || temporal.scope;
+  if (previous !== state) cloud.dataset.state = state;
+  if (message.textContent !== text) message.textContent = text;
+  heart.hidden = state === "integrity" || state === "unresolved";
+  button.hidden = !action;
+  if (action) {
+    button.dataset.step = String(step || todayInputStep);
+    const label = t("presence.go", { label: t("saveTodayLog") });
+    if (button.textContent !== label) button.textContent = label;
+  }
+  // Save and error results already have a live owner in #saveStatus.
+  if (previous !== state && currentView === "today" && !document.hidden) {
+    const announce = previous && (state === "unsaved" || state === "unresolved" ||
+      (previous === "unsaved" && state === "matched"));
+    const region = document.querySelector("#livingPresenceAnnouncement");
+    const announcement = announce ? text : "";
+    if (region.textContent !== announcement) region.textContent = announcement;
+  }
+}
+
+function focusPresenceSave() {
+  const link = document.querySelector("#livingPresenceSave");
+  if (link.hidden) return;
+  const step = Number(link.dataset.step);
+  if (step !== todayInputStep) setTodayInputStep(step);
+  const target = document.querySelector(step === 2 ? "#saveTodayFromStepTwo" : "#saveTodayFromStepOne");
+  focusingPresenceSave = true;
+  try {
+    target.focus({ preventScroll: true });
+    target.scrollIntoView?.({ behavior: getTodayScrollBehavior(), block: "center" });
+  } finally {
+    focusingPresenceSave = false;
+  }
+}
+
 function getLivingBalanceSignals(state = appState) {
   const selected = state.selectedState || {};
   const water = Number(state.waterMl || 0);
@@ -7366,14 +7704,15 @@ function renderLivingBalance() {
     if (item) item.dataset.present = String(Boolean(value));
     if (label) label.textContent = value || t("livingNotRecorded");
   });
-  renderLivingNote();
+  updateDailySaveStatus();
 }
 
-function renderLivingNote() {
+function renderLivingNote(storage = getDailyLogStorageState()) {
   const text = String(appState.mindNoteText || "");
   const hasText = Boolean(text.trim());
-  const logReadable = !hasMalformedDailyLogStorage();
-  const saved = logReadable ? String(getTodaySavedLogRow()?.Mind_Note_Text || "") : "";
+  const row = selectedDailyRow(storage);
+  const logReadable = !row.unavailable;
+  const saved = row.saved ? String(normalizeLogRow(row.saved).Mind_Note_Text || "") : "";
   const details = document.querySelector("#livingNoteDetails");
   const full = document.querySelector("#livingNoteFull");
   const excerpt = document.querySelector("#livingNoteExcerpt");
@@ -8826,21 +9165,25 @@ function getLoadFeedback() {
   return t("loadLightWithNote");
 }
 
-function buildSignals({ forReflection = false, temporal } = {}) {
+function currentObservationSignals() {
   const loadScore = calculateLoadScore();
   const drinkScores = getDrinkScores();
   const sleepDetail = getSleepDetailSignal();
   const runDetail = getRunDetailSignal();
-  const signals = {
+  return {
     sleepDetail,
     runDetail,
     hydration: getHydrationSignal(),
     drinkLoad: getDrinkLoadSignal(drinkScores),
     recoveryLoad: getRecoveryLoadSignal(loadScore),
     energySleep: getEnergySleepSignal(loadScore, sleepDetail),
-    mindNote: getMindNoteSignal(),
-    dailyLogGap: getDailyLogGapContext(appState.date)
+    mindNote: getMindNoteSignal()
   };
+}
+
+function buildSignals({ forReflection = false, temporal } = {}) {
+  const signals = currentObservationSignals();
+  signals.dailyLogGap = getDailyLogGapContext(appState.date);
   if (forReflection) admitReflectionEvidence(signals, temporal);
   const previous = getPreviousLogContext(appState.date);
   // Multiple rows for one date cannot establish an independent recurrence
@@ -9670,10 +10013,11 @@ function mergeDailyLogRow(existingRow, incomingRow, saveSource = "reflection") {
   return normalizeLogRow(merged);
 }
 
-function getTodaySavedLogRow() {
-  return getDailyLog()
-    .map(normalizeLogRow)
-    .find((row) => row.Date === appState.date);
+function selectedDailyRow(storage) {
+  if (!["missing", "ok"].includes(storage.status)) return { unavailable: t("livingLogUnavailable") };
+  const rows = selectedLogRows(storage);
+  if (rows.length > 1) return { unavailable: duplicateDateMessage() };
+  return { saved: rows[0] };
 }
 
 function hasSavedTodaySignals(row) {
@@ -9713,11 +10057,10 @@ function hasSavedReflectionLayer(row) {
   return hasDailyLogValue(row.Reflection_Text);
 }
 
-function getDailySaveStatusState() {
-  if (hasMalformedDailyLogStorage()) {
-    return { state: "empty", text: t("livingLogUnavailable") };
-  }
-  const row = getTodaySavedLogRow();
+function getDailySaveStatusState(storage = getDailyLogStorageState()) {
+  const { saved, unavailable } = selectedDailyRow(storage);
+  if (unavailable) return { state: "empty", text: unavailable };
+  const row = saved && normalizeLogRow(saved);
   if (!row) {
     return {
       state: "empty",
@@ -9772,12 +10115,14 @@ function updateDailySaveStatus() {
   const text = document.querySelector("#dailySaveStatusText");
   if (!status || !text) return;
 
-  const statusState = getDailySaveStatusState();
+  const storage = getDailyLogStorageState();
+  const statusState = getDailySaveStatusState(storage);
   status.classList.toggle("is-empty", statusState.state === "empty");
   status.classList.toggle("is-partial", statusState.state === "partial");
   status.classList.toggle("is-saved", statusState.state === "saved");
-  text.textContent = statusState.text;
-  renderLivingNote();
+  if (text.textContent !== statusState.text) text.textContent = statusState.text;
+  renderLivingNote(storage);
+  updateLivingPresence(reflectionTemporalContext(appState.date), storage);
 }
 
 function markCurrentFormClearedToday() {
@@ -9821,10 +10166,12 @@ function resetCurrentForm() {
   clearNumericEdits();
   localStorage.removeItem(storageKey(appState.date));
   markCurrentFormClearedToday();
+  presenceOutcome = null;
   resetTodayInputStep();
   resetDrinkProfileForm();
   syncUI();
   document.querySelector("#saveStatus").textContent = t("resetCurrentFormDone");
+  updateLivingPresence();
 }
 
 function hasCurrentFormDataForRestore(state = appState) {
@@ -9876,10 +10223,12 @@ function restoreCurrentFormFromDailyLog() {
 
   loadDailyLogRowIntoCurrentState(row);
   const draftSaved = saveCurrentForm();
+  presenceOutcome = draftSaved ? null : { date: appState.date, kind: "draftFailed" };
   renderPracticeTypeOptions();
   resetDrinkProfileForm();
   syncUI();
   if (saveStatus) saveStatus.textContent = t(draftSaved ? "restoreCurrentFormDone" : "restoreDraftSaveFailed");
+  updateLivingPresence();
 }
 
 function parseDrinkProfilesForRestore(row) {
@@ -10353,11 +10702,12 @@ function dailySourceDiff(previous, next) {
       return false;
     });
     if (lost) removed.push(group);
-    if (lost || group.fields.some(field => {
+    const changedFields = group.fields.filter(field => {
       const a = before[field], b = after[field];
       if (!present(field, a) && !present(field, b)) return false;
       return String(a) !== String(b);
-    })) changed.push(group);
+    });
+    if (lost || changedFields.length) changed.push({ ...group, changedFields });
   }
   return { changed, removed };
 }
@@ -10370,16 +10720,21 @@ function selectedLogRows(storage) {
   return storage.records.filter(row => normalizeExcelDate(row.Date) === appState.date);
 }
 
+function currentSourceComparison(storage, includeReflectionRoot = false) {
+  const { saved, unavailable } = selectedDailyRow(storage);
+  if (unavailable) return { unavailable };
+  const incoming = buildDailyLogRow({ includeReflectionRoot });
+  return { saved, incoming, ...dailySourceDiff(saved, incoming) };
+}
+
 function reflectionSaveState(storage = getDailyLogStorageState()) {
-  const rows = selectedLogRows(storage);
-  if (rows.length > 1) return { unavailable: duplicateDateMessage() };
-  if (!["missing", "ok"].includes(storage.status)) return { unavailable: t("livingLogUnavailable") };
-  const saved = rows[0];
-  const incoming = buildDailyLogRow({ includeReflectionRoot: true });
+  const comparison = currentSourceComparison(storage, true);
+  if (comparison.unavailable) return comparison;
+  const { saved, incoming, changed, removed } = comparison;
   const reading = getGeneratedPreview();
   const retained = Boolean(saved && incoming.Reflection_Text && (saved.Reflection_Text ?? saved.Reflection) === incoming.Reflection_Text
     && (!reading?.root || reflectionRootFields.every(field => saved[field] === incoming[field])));
-  return { ...dailySourceDiff(saved, incoming), retained, verified: Boolean(reading?.root),
+  return { changed, removed, retained, verified: Boolean(reading?.root),
     stale: reflectionSourceChanged() };
 }
 
@@ -10476,31 +10831,42 @@ function confirmDailyChanges(date, diff, reflection, previous, verified) {
   return confirm(lines.join("\n\n"));
 }
 
-function saveCurrentDailyLog({ saveSource = "reflection" } = {}) {
+function saveCurrentDailyLog(options) {
+  savingDailyLog = true;
+  try {
+    const kind = commitDailyLog(options) ?? "rejected";
+    presenceOutcome = { date: appState.date, kind };
+  } finally {
+    savingDailyLog = false;
+    updateLivingPresence();
+  }
+}
+
+function commitDailyLog({ saveSource = "reflection" } = {}) {
   document.querySelector("#saveStatus").textContent = "";
   if (hasIncompleteNumericInput()) {
     document.querySelector("#saveStatus").textContent = t("incompleteNumber");
-    return;
+    return "rejected";
   }
   const requestedDate = appState.date;
-  if (!prepareRecordingDateForSave()) return;
+  if (!prepareRecordingDateForSave()) return "rejected";
   if (saveSource === "reflection" && appState.date !== requestedDate) {
     document.querySelector("#saveStatus").textContent = dailyCopy("วันที่เปลี่ยนแล้ว โปรดตรวจสอบก่อนบันทึก", "Date changed. Review before saving.", "日期已更改，请核对后再保存。");
-    return;
+    return "rejected";
   }
   const storageState = getDailyLogStorageState();
   if (storageState.status === "unavailable") {
     document.querySelector("#saveStatus").textContent = t("dailyLogSaveFailed");
-    return;
+    return "failed";
   }
   if (storageState.status === "malformed") {
     showDailyLogWriteBlocked();
-    return;
+    return "rejected";
   }
 
   if (saveSource === "reflection" && (isGeneratingReflection || !appState.generatedReflection.trim())) {
     document.querySelector("#saveStatus").textContent = t("reflectionPlaceholder");
-    return;
+    return "rejected";
   }
 
   const reflection = saveSource === "reflection";
@@ -10521,7 +10887,7 @@ function saveCurrentDailyLog({ saveSource = "reflection" } = {}) {
   if (reflection && invalidate) {
     status.textContent = dailyCopy("ยังไม่ได้บันทึก ตรวจสอบข้อมูลแล้วกดวงกลมเพื่อสะท้อนใหม่", "Nothing saved. Review the form and use the Orb to generate a new reading.", "未保存。请核对表单，点击圆球重新生成回顾。");
     updateReflectionStatus();
-    return;
+    return "rejected";
   }
 
   const planned = previous ? mergeDailyLogRow(previous, row, saveSource) : normalizeLogRow(row);
@@ -10546,7 +10912,7 @@ function saveCurrentDailyLog({ saveSource = "reflection" } = {}) {
       status.textContent = dailyCopy("ยังไม่ได้บันทึก ตรวจสอบและบันทึกข้อมูลที่หน้าต้นทางก่อน",
         "Nothing saved. Review and save changes on the source screen first.",
         "未保存。请先在原页面核对并保存修改。") + " " + groupNames(diff.removed.length ? diff.removed : diff.changed);
-      return;
+      return "rejected";
     }
     if (reading?.root) {
       const projected = { ...buildStateFromDailyLogRow(planned), date: planned.Date };
@@ -10556,7 +10922,7 @@ function saveCurrentDailyLog({ saveSource = "reflection" } = {}) {
         || source.signals.some((signature, index) => signature !== reading.source.signals[index])) {
         status.textContent = dailyCopy("ข้อมูลที่จะบันทึกไม่ตรงกับข้อความ โปรดตรวจสอบข้อมูล",
           "The resulting record differs from the reading. Review the source entries.", "将保存的记录与回顾不一致，请核对原始记录。");
-        return;
+        return "rejected";
       }
     }
   }
@@ -10567,7 +10933,7 @@ function saveCurrentDailyLog({ saveSource = "reflection" } = {}) {
   if ((previous || includesOtherLayer || (reflection && (diff.changed.length || !reading?.root)))
     && !confirmDailyChanges(row.Date, diff, reflection, previous, reading?.root)) {
     status.textContent = previous ? t("replaceCancelled") : dailyCopy("ยกเลิกการบันทึกแล้ว", "Save cancelled.", "已取消保存。");
-    return;
+    return "cancelled";
   }
   // Another tab may have replaced the row during the human decision.
   // Check before staging the draft as well as at the log write boundary.
@@ -10575,18 +10941,18 @@ function saveCurrentDailyLog({ saveSource = "reflection" } = {}) {
   if (latest.status !== storageState.status || latest.rawValue !== storageState.rawValue) {
     status.textContent = t("dailyLogChanged");
     updateReadingAlignment();
-    return;
+    return "rejected";
   }
   if (previous) rows[existingIndex] = planned;
   else rows.push(planned);
 
   // Retain the existing draft-first write order. A failed log write must leave
   // the preview intact, including in the draft, unless another writer intervened.
-  if (!saveCurrentForm({ omitPreview: invalidate })) return;
+  if (!saveCurrentForm({ omitPreview: invalidate })) return "draftFailed";
   const dailySave = { row: planned, reflectionText };
   if (!setDailyLog(rows, { expectedRawValue: storageState.rawValue, dailySave })) {
     if (invalidate) saveCurrentForm({ expectedRawValue: serializeCurrentForm(true) });
-    return;
+    return "failed";
   }
   if (cancelPending) cancelPendingReflection();
   if (invalidate) {
@@ -10603,6 +10969,7 @@ function saveCurrentDailyLog({ saveSource = "reflection" } = {}) {
     ].filter(Boolean).join(" · ");
   updateReadingAlignment();
   syncUI();
+  return diff.changed.length ? "saved" : "matched";
 }
 
 function saveToDailyLog() {
@@ -13812,6 +14179,8 @@ function importMasterExcel(event) {
       if (!setDailyLog(rowsWithReflections, { allowMalformedRecovery: isRecoveryImport, expectedRawValue: existingState.rawValue })) {
         return;
       }
+      presenceOutcome = null;
+      updateLivingPresence();
       importedDailyCount = rowsWithReflections.length;
       updateReadingAlignment();
       importedMealNotice = workbook.Sheets.Meal_Log ? t("mealLogNotImported") : "";

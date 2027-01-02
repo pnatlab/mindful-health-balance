@@ -191,7 +191,7 @@ test('the shared manual-only release configuration is cached in both entry point
     assert.deepEqual(calls, [meal && enabled ? 'initialize' : './index.html']);
   }
   const { CACHE_NAME, SHELL_ASSETS } = getWorkerConstants();
-  assert.equal(CACHE_NAME, 'mhb-app-shell-v0.1.40');
+  assert.equal(CACHE_NAME, 'mhb-app-shell-v0.1.41');
   for (const module of ['livingOverviewEvidence', 'livingOverviewReflection']) {
     assert.ok(SHELL_ASSETS.includes(`./js/${module}.js`));
     assert.ok(index.indexOf(`src="js/${module}.js"`) >= 0);
@@ -209,7 +209,7 @@ test('the current product identity is aligned across locales and distinct from t
     }
   });
   const persistedBefore = [...fixture.values.entries()];
-  const productLabel = 'v2.6.7 — In Tune with Life';
+  const productLabel = 'v2.6.8 — In Tune with Life';
   assert.equal(fixture.context.window.MHBAppCapabilities.meal, false);
   assert.equal(fixture.run('MEAL_ENABLED'), false);
 
@@ -219,11 +219,11 @@ test('the current product identity is aligned across locales and distinct from t
   }
 
   const index = read('index.html');
-  assert.match(index, /<p class="version" data-i18n="version">v2\.6\.7 — In Tune with Life<\/p>/);
+  assert.match(index, /<p class="version" data-i18n="version">v2\.6\.8 — In Tune with Life<\/p>/);
   assert.doesNotMatch(index, /v2\.3/);
 
   const { CACHE_NAME } = getWorkerConstants();
-  assert.equal(CACHE_NAME, 'mhb-app-shell-v0.1.40');
+  assert.equal(CACHE_NAME, 'mhb-app-shell-v0.1.41');
   assert.notEqual(CACHE_NAME, productLabel);
 
   for (const guide of ['USER_GUIDE_EN.md', 'USER_GUIDE_TH.md', 'USER_GUIDE_ZH.md']) {
@@ -231,8 +231,8 @@ test('the current product identity is aligned across locales and distinct from t
     assert.ok(guideText.includes(productLabel), `${guide} current product label`);
     assert.doesNotMatch(guideText, /MHB 2\.3/);
   }
-  assert.match(read('README.md'), /\*\*v2\.6\.7 — In Tune with Life\*\*/);
-  assert.match(read('docs/MINDFUL_HEALTH_BALANCE_CONTEXT_BUNDLE.md'), /v2\.6\.7 — In Tune with Life/);
+  assert.match(read('README.md'), /\*\*v2\.6\.8 — In Tune with Life\*\*/);
+  assert.match(read('docs/MINDFUL_HEALTH_BALANCE_CONTEXT_BUNDLE.md'), /v2\.6\.8 — In Tune with Life/);
   assert.match(read('docs/design_notes/MHB_BACK_TO_THE_CORE_V0_1.md'), /P1\.4 remains the engineering milestone/);
   assert.deepEqual([...fixture.values.entries()], persistedBefore, 'synthetic records and profile are unchanged');
   assert.deepEqual(fixture.writes, [], 'the version label does not write to personal storage');

@@ -1,6 +1,8 @@
 # Mindful Health Balance Design Notes
 
-- [Human Language & Meaning Alignment · Rounds A, B.1, B.2 and C](MHB_HUMAN_LANGUAGE_AND_MEANING_ALIGNMENT_V0_1.md) — Daily composition and Living Overview coverage, activity comparisons and evidence disclosure. Integrated v2.6.7 candidate and shell v0.1.40 await Human Owner review.
+- [Living Presence & Contextual Save Awareness · LP-0 through LP-3](MHB_LIVING_PRESENCE_AND_CONTEXTUAL_SAVE_AWARENESS_V0_1.md) — Option B implemented for review. One contextual message compares displayed observations with the selected date’s saved row and offers a focus-only route to Save. LP-3 refined the wording and qualified v2.6.8 with shell v0.1.41 for Human Owner review. The natural upgrade from v0.1.40 preserved all nine observed synthetic storage values.
+
+- [Human Language & Meaning Alignment · Rounds A, B.1, B.2 and C](MHB_HUMAN_LANGUAGE_AND_MEANING_ALIGNMENT_V0_1.md) — Daily composition and Living Overview coverage, activity comparisons and evidence disclosure. v2.6.7 and shell v0.1.40 published through Pages #37. Physical and linguistic acceptance remain separate.
 - [Living Reflection · Temporal Reveal Refinement](MHB_LIVING_REFLECTION_TEMPORAL_REVEAL_REFINEMENT_V0_1.md) — v2.6.6 candidate. Bounded Daily reveal for explicit generation.
 - [Reflection Reading Space & Save Status Hierarchy](MHB_REFLECTION_READING_SPACE_AND_SAVE_STATUS_HIERARCHY_V0_1.md) — v2.6.5 candidate. Ordinary retention beside Save and actionable comparisons beside the reading.
 - [v2.6.4 Combined Product Update Notice](MHB_V2_6_4_PRODUCT_UPDATE_NOTICE_V0_1.md) — Save protection, clearer grouping and everyday actions in TH, EN and ZH. Pending review.
