@@ -254,7 +254,7 @@ test('same four saved records retain three distinct hydration denominators and d
   const result = app.readings[0];
   assert.equal(result.trace['hydration.water'].denominator, 2);
   assert.equal(result.claims[0].facts.average, 2500);
-  assert.match(node('#periodFacts').innerHTML, /2 of 3 recorded dates.*Mean 2500 ml per date/);
+  assert.match(node('#periodFacts').innerHTML, /2 of 3 recorded dates.*Mean 2,500 ml per date/);
   assert.match(node('#periodFacts').innerHTML, /ambiguous 1/);
   run('setActiveView("field-review")');
   assert.equal(run('getFieldReviewStats(getDailyLog()).waterValues.length'), 3);
@@ -321,4 +321,55 @@ test('legacy Signal Engine still evaluates six pairs and ranks only five, with r
   assert.match(html, /32 paired records/);
   assert.match(html, /Up to 5 of 6 pairs/);
   assert.doesNotMatch(html, /paired days/);
+});
+
+test("localized comparison details use the same dates as the reading, with no writes or repeated composition", () => {
+  const data = [
+    { Date: '2025-12-01', Water_ml: 2400, Activities: 'officeWork' },
+    { Date: '2025-12-02', Water_ml: 2500 },
+    { Date: '2025-12-03', Water_ml: 3000, Activities: 'rest' }
+  ];
+  for (const [language, band, activity, load] of [
+    ['th', /2,400–2,800 มล. · อยู่ในช่วง/, /ไม่มีบันทึกกิจกรรม/, /แต่ไม่มีคะแนน/],
+    ['en', /2,400–2,800 ml · Within range/, /No activity recorded/, /None was recorded/],
+    ['zh', /2,400–2,800 毫升 · 在范围内/, /未记录活动/, /没有记录/]
+  ]) {
+    const { node, run, values, writes, readings } = setup(data, language);
+    node('#periodFocus').value = 'hydration';
+    const before = [...values];
+    const count = writes.length;
+    run('readPeriod()');
+    assert.equal(node('#periodEvidence').open, false);
+    const html = node('#periodFacts').innerHTML;
+    for (const pattern of [band, activity, load]) assert.match(html, pattern);
+    assert.doesNotMatch(html, /missingActivity|missingLoad|hydration\.reference/);
+    node('#periodEvidence').open = true;
+    run('readPeriod()');
+    assert.equal(node('#periodEvidence').open, false);
+    run('readPeriod()');
+    assert.equal(readings.length, 1);
+    assert.equal(node('#periodFacts').innerHTML, html);
+    assert.deepEqual([...values], before);
+    assert.equal(writes.length, count);
+  }
+});
+
+test("Overview uses the raw Profile address choice without changing the stored value", () => {
+  const { node, run, values, writes } = setup(rows, 'th');
+  const key = 'mhb_user_intention_profile_v1';
+  node('#periodFocus').value = 'hydration';
+  const count = writes.length;
+  for (const [displayName, addressStyle, customAddressStyle, expected] of [
+    ['ตูน', 'senior_name', '', 'พี่ตูน คะ '], ['Toon', 'polite_name', '', 'คุณ Toon คะ '],
+    ['เมฆ May', 'name_only', '', 'เมฆ May คะ '], ['Nok Dee', 'senior_name', '', 'พี่ Nok Dee คะ '],
+    ['Toon', 'custom', 'คุณ {name}', 'คุณ Toon คะ '], ['Toon', 'custom', 'คุณครู', 'จาก '],
+    ['Toon', 'unknown', '', 'จาก '], ['', 'polite_name', '', 'จาก ']
+  ]) {
+    const raw = JSON.stringify({ displayName, addressStyle, customAddressStyle });
+    values.set(key, raw);
+    run('refreshPeriod("profile"); readPeriod()');
+    assert.ok(node('#periodText').textContent.startsWith(expected));
+    assert.equal(values.get(key), raw);
+  }
+  assert.equal(writes.length, count);
 });

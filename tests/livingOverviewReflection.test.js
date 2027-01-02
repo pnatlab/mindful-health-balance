@@ -196,7 +196,7 @@ test("no profile defaults turn missing beverage attributes into a claim of abste
 
 test("Thai presentation uses only supported name, address and closing preferences without affecting evidence", () => {
   const snapshot = evidence(paired);
-  const names = { name_only: "นที ", polite_name: "คุณ นที ", senior_name: "พี่ นที " };
+  const names = { name_only: "นที คะ ", polite_name: "คุณนที คะ ", senior_name: "พี่นที คะ " };
   const baseline = composePeriodReflection(snapshot);
   for (const [addressStyle, prefix] of Object.entries(names)) {
     const personalization = { displayName: " นที ", addressStyle, preferredTone: "gentle",
@@ -306,4 +306,79 @@ test("attention uses unambiguous date coverage and never promotes disputed value
   assert.deepEqual(result.claims[1].facts, { min: 2000, max: 2500, average: 2250 });
   assert.deepEqual(result.limitations[0].evidenceIds, ["hydration.water"]);
   assert.deepEqual(result.trace["hydration.water"].indices, [2, 3]);
+});
+
+test("the seven-date water reading and trace share the admitted comparison and explain the two omissions", () => {
+  const rows = [1000, 2000, 2500, 3000, 4000, 2500, 3000].map((Water_ml, i) => row(i + 10, {
+    Water_ml, Activities: ["rest", "officeWork", "officeWork", "rest", "officeWork", "", "rest"][i],
+    Load_Score: [0, 1, 1, 0, 1, 1, ""][i]
+  }));
+  const snapshot = evidence(rows, 7);
+  const before = JSON.stringify(snapshot);
+  const { reference } = snapshot.domains.hydration;
+  for (const language of languages) {
+    const result = composePeriodReflection(snapshot, { focus: "hydration", language });
+    assert.deepEqual(result.selectedEvidenceIds, ["hydration.water", "hydration.reference"]);
+    assert.deepEqual(result.claims.map(c => c.facts), [
+      { average: 2571, min: 1000, max: 4000 }, { below: 2, within: 1, above: 2 }
+    ]);
+    const trace = result.trace["hydration.reference"];
+    assert.equal(trace.denominator, 5);
+    assert.equal(trace.dateDetails.length, 7);
+    assert.deepEqual(trace.dateDetails.slice(0, 5), reference.date.observations.map(({ date, value }, i) =>
+      ({ date, ml: rows[i].Water_ml, ...value })));
+    assert.deepEqual(trace.dateDetails.slice(5), [
+      { date: rows[5].Date, ml: 2500, reason: "missingActivity" },
+      { date: rows[6].Date, ml: 3000, reason: "missingLoad" }
+    ]);
+    assert.match(result.text, /2,571.*1,000.*4,000/);
+    assert.match(result.text, /5.*7.*2.*1.*2|7.*5.*2.*1.*2/);
+    assert.match(result.text, /ไม่ได้บอกว่าร่างกายต้องการน้ำเท่าไร|don’t tell you how much water|不能说明身体需要多少水/);
+    assert.doesNotMatch(result.text, /dehydrated|recommended|ควรดื่ม|建议饮水/);
+  }
+  assert.equal(JSON.stringify(snapshot), before);
+});
+
+test("all three comparison categories reconcile, including zero counts and exact endpoints", () => {
+  for (const [values, expected] of [
+    [[1000, 1999.99], [2, 0, 0]], [[2000, 2400], [0, 2, 0]],
+    [[2400.01, 4000], [0, 0, 2]], [[2000], [0, 1, 0]]
+  ]) {
+    const rows = values.map((Water_ml, i) => row(i + 1, { Water_ml, Activities: "rest", Load_Score: 0 }));
+    for (const language of languages) {
+      const result = reflect(rows, "hydration", language);
+      const { below, within, above } = result.claims[1].facts;
+      assert.deepEqual([below, within, above], expected);
+      assert.equal(below + within + above, result.trace["hydration.reference"].denominator);
+      assert.match(result.claims[1].text, new RegExp(expected.join(".*")));
+    }
+    if (rows.length === 1) assert.deepEqual(reflect(rows).selectedEvidenceIds, ["hydration.water"]);
+  }
+});
+
+test("water coverage distinguishes missing, zero, unusable and disputed dates without inventing ranges", () => {
+  const rows = [
+    row(1, {}), row(2, { Water_ml: 0 }), row(3, { Water_ml: -1 }),
+    row(4, { Water_ml: 1500, Activities: "unknown" }),
+    row(5, { Water_ml: 2000, Activities: "rest", Load_Score: "?" }),
+    row(6, { Water_ml: 2000, Activities: "officeWork" }), row(6, { Water_ml: 2000, Activities: "officeWork" }),
+    row(7, { Water_ml: 2000, Activities: "officeWork" }), row(7, { Water_ml: 3000, Activities: "officeWork" }),
+    row(8, { Water_ml: 2500, Activities: "officeWork" }), row(8, { Water_ml: 2500, Activities: "rest", Load_Score: 0 })
+  ];
+  const result = reflect(rows, "hydration");
+  assert.equal(result.coverage.selectedCount, 11);
+  assert.equal(result.coverage.uniqueDateCount, 8);
+  assert.equal(result.trace["hydration.water"].denominator, 4);
+  const details = result.trace["hydration.reference"].dateDetails;
+  assert.deepEqual(details.map(d => d.reason || d.comparison),
+    ["missingWater", "zeroWater", "invalidWater", "unusableActivity", "unusableLoad", "below", "conflict", "conflict"]);
+  assert.equal(details[6].ml, undefined);
+  assert.equal(details[7].ml, 2500);
+  assert.equal(details[7].min, undefined);
+  const without = reflect(rows.slice(0, 5), "hydration");
+  assert.deepEqual(without.selectedEvidenceIds, ["hydration.water"]);
+  assert.doesNotMatch(without.text, /comparison range/);
+  assert.equal(without.trace["hydration.water"].dateDetails[3].reason, "unusableActivity");
+  const split = composePeriodReflection(evidence([...rows.slice(5), row(9, {}), row(10, {})], 7), { focus: "hydration" });
+  assert.equal(split.trace["hydration.water"].dateDetails[0].reason, "partial");
 });

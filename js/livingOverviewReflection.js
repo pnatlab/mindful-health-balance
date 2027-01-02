@@ -35,15 +35,20 @@
     if (index < 0) throw new RangeError("Unsupported reflection language");
     const say = (th, en, zh) => [th, en, zh][index];
     const label = key => labels[key][index];
-    const days = n => say(n + " วัน", n + (n === 1 ? " date" : " dates"), n + " 天");
-    const records = n => say(n + " บันทึก", n + (n === 1 ? " record" : " records"), n + " 条记录");
-    return { say, label, days, records };
+    const number = value => value.toLocaleString(say("th-TH", "en-US", "zh-CN"), { maximumSignificantDigits: 21 });
+    const days = n => number(n) + say(" วัน", n === 1 ? " date" : " dates", " 天");
+    const records = n => number(n) + say(" บันทึก", n === 1 ? " record" : " records", " 条记录");
+    return { say, label, days, records, number };
   }
 
-  function thaiStyle({ displayName, addressStyle, preferredTone }) {
+  function thaiStyle({ displayName, addressStyle, preferredTone, resolvedAddress }) {
+    // The app supplies its resolved Profile address. Standalone callers can pass a known style.
     const name = typeof displayName === "string" ? displayName.trim() : "";
-    const prefix = ["name_only", "name"].includes(addressStyle) ? "" :
-      ["polite_name", "formal"].includes(addressStyle) ? "คุณ " : "พี่ ";
+    const title = ["senior_name", "sibling"].includes(addressStyle) ? "พี่" :
+      ["polite_name", "formal"].includes(addressStyle) ? "คุณ" : "";
+    const separator = /^[\u0e01-\u0e4e]+$/u.test(name) ? "" : " ";
+    const address = resolvedAddress ?? (title && name ? title + separator + name :
+      ["name_only", "name"].includes(addressStyle) ? name : "");
     const closing = {
       gentle: "ค่อย ๆ อ่านเท่าที่อยากอ่านก็พอนะคะ",
       concise: "เท่านี้ก่อนนะคะ",
@@ -53,7 +58,7 @@
     };
     const aliases = { evidence: "data_first", companion: "friendly", practice_gentle: "mindful" };
     const tone = Object.hasOwn(aliases, preferredTone) ? aliases[preferredTone] : preferredTone;
-    return { opening: name ? prefix + name + " " : "", closing: Object.hasOwn(closing, tone) ? closing[tone] : "" };
+    return { opening: address ? address + " คะ " : "", closing: Object.hasOwn(closing, tone) ? closing[tone] : "" };
   }
 
   function pickThemes(domains, focus) {
@@ -73,7 +78,7 @@
     return b.date.eligibleCount - a.date.eligibleCount || a.date.conflictCount - b.date.conflictCount;
   }
 
-  function describe(metric, { say, days, label }) {
+  function describe(metric, { say, days, label, number }) {
     const { observations, eligibleCount: n, trueCount, min, max, average } = metric.date;
     const values = observations.map(o => o.value);
     const first = values[0];
@@ -82,28 +87,28 @@
     switch (key) {
       case "water":
         if (n === 1) return ["waterSnapshot", { ml: first }, say(
-          `มีปริมาณน้ำที่อ่านได้เพียงวันเดียว คือ ${first} มล. หนูเลยขอเล่าเฉพาะวันนั้นนะคะ`,
-          `Only one date has a usable water amount of ${first} ml. That gives us a snapshot of that date.`,
-          `只有一天有可用的饮水量记录，为 ${first} 毫升。我们能看到的只是那一天。`)];
+          `มีเพียงวันเดียวที่ใช้ข้อมูลปริมาณน้ำได้ วันนั้นบันทึกไว้ ${number(first)} มล. ค่ะ`,
+          `Only one date had a usable water amount. You recorded ${number(first)} ml that day.`,
+          `只有 1 天的饮水记录可用，那天记录了 ${number(first)} 毫升。`)];
         if (min === max) return ["sameWaterAmount", { ml: min }, say(
-          `ทั้ง ${count}ที่มีปริมาณน้ำให้เทียบกัน บันทึกไว้เท่ากันที่ ${min} มล. ค่ะ`,
-          `The same amount, ${min} ml, appears on all ${count} with a positive water entry.`,
-          `有饮水量且数值大于零的 ${count}里，每天都记录了 ${min} 毫升。`)];
+          `ทั้ง ${count}ที่มีปริมาณน้ำมากกว่าศูนย์ บันทึกไว้เท่ากันที่ ${number(min)} มล. ค่ะ`,
+          `On all ${count} with a positive water entry, you recorded ${number(min)} ml each day.`,
+          `有 ${count}的饮水量大于零，每天都记录了 ${number(min)} 毫升。`)];
         return ["positiveWaterMean", { average, min, max }, say(
-          `ถ้าดูเฉพาะ ${count}ที่บันทึกปริมาณน้ำไว้มากกว่าศูนย์ ค่าเฉลี่ยอยู่ที่ ${average} มล. ต่อวันค่ะ พอดูทีละวัน ตัวเลขมีตั้งแต่ ${min} ถึง ${max} มล.`,
-          `Across the ${count} with a positive water amount, the average was ${average} ml. The individual entries ranged from ${min} to ${max} ml.`,
-          `只看饮水量大于零的 ${count}，平均每天记录了 ${average} 毫升。分开看，每天的记录在 ${min} 到 ${max} 毫升之间。`)];
+          `จาก ${count}ที่บันทึกน้ำไว้มากกว่าศูนย์ เฉลี่ยวันละ ${number(average)} มล. โดยแต่ละวันบันทึกไว้ ${number(min)}–${number(max)} มล. ค่ะ`,
+          `Across ${count} with a positive water amount, you recorded an average of ${number(average)} ml per day, ranging from ${number(min)} to ${number(max)} ml.`,
+          `有 ${count}的饮水量大于零，日均记录 ${number(average)} 毫升，每天的记录在 ${number(min)} 至 ${number(max)} 毫升之间。`)];
       case "hours": {
         const low = values.reduce((a, b) => Math.min(a, b));
         const high = values.reduce((a, b) => Math.max(a, b));
         if (low === high) return ["sleepDuration", { hours: low }, say(
-          `มีบันทึกเวลานอน ${low} ชั่วโมงอยู่ ${count}ค่ะ`,
-          `Sleep was logged as ${low} ${low === 1 ? "hour" : "hours"} on ${count}.`,
-          `有 ${count}的睡眠时长记为 ${low} 小时。`)];
+          `มีบันทึกเวลานอน ${number(low)} ชั่วโมงอยู่ ${count}ค่ะ`,
+          `Sleep was logged as ${number(low)} ${low === 1 ? "hour" : "hours"} on ${count}.`,
+          `有 ${count}的睡眠时长记为 ${number(low)} 小时。`)];
         return ["sleepVariation", { min: low, max: high }, say(
-          `ใน ${count}ที่มีข้อมูล เวลานอนที่บันทึกไว้มีตั้งแต่ ${low} ถึง ${high} ชั่วโมงค่ะ`,
-          `Across ${count}, recorded sleep ranged from ${low} to ${high} hours.`,
-          `${count}的睡眠记录中，时长从 ${low} 到 ${high} 小时不等。`)];
+          `ใน ${count}ที่มีข้อมูล เวลานอนที่บันทึกไว้มีตั้งแต่ ${number(low)} ถึง ${number(high)} ชั่วโมงค่ะ`,
+          `Across ${count}, recorded sleep ranged from ${number(low)} to ${number(high)} hours.`,
+          `${count}的睡眠记录中，时长从 ${number(low)} 到 ${number(high)} 小时不等。`)];
       }
       case "sleep":
         if (new Set(values).size > 1) return ["sleepCategory", { varied: true }, say(
@@ -116,18 +121,18 @@
           `有 ${count} 记录了睡眠等级，我们可以保留这些描述，无需推算时长。`)];
       case "lowRecovery":
         return ["recoveryCue", { count: trueCount }, say(
-          `มีข้อมูลที่แอปใช้สังเกตเรื่องการพักผ่อนน้อย ${trueCount} จาก ${count}ที่อ่านได้ค่ะ`,
-          `The app flagged a possible lack of rest on ${trueCount} of ${count} with recovery information.`,
-          `在有恢复信息的 ${count}中，应用在其中 ${trueCount} 天识别到休息偏少的线索。`)];
+          `MHB พบสัญญาณว่าอาจพักผ่อนน้อย ${number(trueCount)} จาก ${count}ที่มีข้อมูลการพักผ่อนค่ะ`,
+          `The app flagged a possible lack of rest on ${number(trueCount)} of ${count} with recovery information.`,
+          `在有恢复信息的 ${count}中，应用在其中 ${number(trueCount)} 天识别到休息偏少的线索。`)];
       case "highLoad":
         if (!trueCount) return ["loadCoverage", { count: n }, say(
-          `มีข้อมูลภาระกิจกรรมอยู่ ${count} ส่วนแต่ละวันรู้สึกใช้แรงแค่ไหน คนที่ผ่านวันนั้นมาคงรู้ดีที่สุดค่ะ`,
-          `There are activity load estimates for ${count}. Only you know how those days felt.`,
-          `有 ${count}的活动负荷估算。那些日子的实际感受，只有你最清楚。`)];
+          `มีข้อมูลภาระกิจกรรมอยู่ ${count} ตัวเลขนี้บอกไม่ได้ว่าแต่ละวันรู้สึกเหนื่อยแค่ไหนค่ะ`,
+          `MHB estimated activity load for ${count}. The estimate can’t tell us how those days felt.`,
+          `有 ${count}的活动负荷估算。这些估算无法说明你当时的感受。`)];
         return ["highLoad", { count: trueCount }, say(
-          `จาก ${count}ที่มีข้อมูลภาระกิจกรรม แอปประเมินว่าอยู่ในระดับสูง ${trueCount} วันค่ะ ส่วนวันไหนรู้สึกหนักแค่ไหน ตัวเลขนี้บอกแทนเราไม่ได้`,
-          `Of ${count} with activity load estimates, ${trueCount} fell in the app’s high category. That estimate can’t tell us how demanding those days felt.`,
-          `在有活动负荷估算的 ${count}中，应用将其中 ${trueCount} 天归为较高负荷。单凭这个估算，无法判断当时实际有多累。`)];
+          `จาก ${count}ที่มีข้อมูลภาระกิจกรรม แอปประเมินว่าอยู่ในระดับสูง ${number(trueCount)} วันค่ะ ส่วนวันไหนรู้สึกหนักแค่ไหน ตัวเลขนี้บอกแทนเราไม่ได้`,
+          `Of ${count} with activity load estimates, ${number(trueCount)} fell in the app’s high category. That estimate can’t tell us how demanding those days felt.`,
+          `在有活动负荷估算的 ${count}中，应用将其中 ${number(trueCount)} 天归为较高负荷。单凭这个估算，无法判断当时实际有多累。`)];
       case "activity":
       case "drinks":
         return ["recordedSelection", { count: n }, say(
@@ -147,9 +152,9 @@
           high: say("สูง", "high", "高")
         }[level];
         return ["drinkLevel", { varied, level }, say(
-          `ในบันทึกเครื่องดื่ม ${count}ที่ระบุ${label(key)}ไว้ ช่องนี้แสดงว่า “${levelName}” ค่ะ`,
+          `ใน ${count}ที่บันทึก${label(key)}ของเครื่องดื่มไว้ ระบุว่า “${levelName}” ค่ะ`,
           `On ${count} with recorded ${label(key)}, the drink entries show “${levelName}”.`,
-          `有 ${count}记录了饮品的${label(key)}，这一栏标为“${levelName}”。`)];
+          `有 ${count}记录了饮品的${label(key)}，记录为“${levelName}”。`)];
       }
       case "sugarScore":
       case "caffeineScore":
@@ -172,16 +177,30 @@
     }
   }
 
-  function contextFor(metric, evidence, { say, days }) {
+  function contextFor(metric, evidence, { say, days, number }) {
     if (metric.metric === "water") {
       const reference = evidence.domains.hydration.reference;
       const { status, comparisons, eligibleCount } = reference.date;
       if (status !== "eligible" || !eligibleCount) return null;
-      const { within } = comparisons;
-      return [reference, "contextualRange", { ...comparisons }, say(
-        `ใน ${days(eligibleCount)}ที่มีบริบทกิจกรรมพอให้เทียบได้ มี ${days(within)}ที่ปริมาณน้ำอยู่ในช่วงอ้างอิงของแอปค่ะ`,
-        `Activity context was available for ${days(eligibleCount)}. The recorded amount was within the app’s reference range on ${days(within)}.`,
-        `有 ${days(eligibleCount)} 的活动信息足够用来比较，其中 ${days(within)} 的饮水量在应用的参考范围内。`)];
+      const { below, within, above } = comparisons;
+      const total = metric.date.eligibleCount;
+      const coverage = total === 1 ? say(
+        "MHB เลือกช่วงเปรียบเทียบจากกิจกรรมที่บันทึกไว้ในวันนั้นได้",
+        "MHB could choose a comparison range from that day’s recorded activity",
+        "MHB 根据当天记录的活动选出了饮水量对照范围") : say(
+        `MHB เลือกช่วงเปรียบเทียบตามกิจกรรมที่บันทึกไว้ได้ ${number(eligibleCount)} จาก ${number(total)} วัน`,
+        `MHB could use activity information to choose a water comparison range for ${number(eligibleCount)} of those ${number(total)} dates`,
+        `在这 ${number(total)} 天里，有 ${number(eligibleCount)} 天的活动信息足够让 MHB 选出当天的饮水量对照范围`);
+      const distribution = say(
+        `ต่ำกว่าช่วง ${number(below)} วัน อยู่ในช่วง ${number(within)} วัน และสูงกว่าช่วง ${number(above)} วัน`,
+        `The recorded amounts fell below their ranges on ${days(below)}, within them on ${days(within)} and above them on ${days(above)}`,
+        `${number(below)} 天低于当天的范围，${number(within)} 天在范围内，${number(above)} 天高于范围`);
+      const limit = say(
+        "การเปรียบเทียบนี้ไม่ได้บอกว่าร่างกายต้องการน้ำเท่าไรนะคะ",
+        "These ranges don’t tell you how much water your body needs.",
+        "这些范围只用于比较记录，不能说明身体需要多少水。");
+      return [reference, "contextualRange", { ...comparisons },
+        coverage + say("ค่ะ ", ". ", "。") + distribution + say(" ", ". ", "。") + limit];
     }
     if (metric.domain !== "activity" && metric.domain !== "sleep") return null;
     const pair = evidence.coOccurrences.filter(p => p.date.status === "eligible" && p.date.count > 0
@@ -193,9 +212,9 @@
     const cue = recovery ? say("สัญญาณเรื่องการพักผ่อนน้อย", "a low-rest cue", "休息偏少的线索")
       : say("การระบุว่าพลังงานต่ำ", "a low energy entry", "精力偏低的记录");
     return [pair, "sameRecord", { count }, say(
-      `ใน ${days(denominator)}ที่ภาระกิจกรรมสูงและมีข้อมูลให้เทียบ พบ${cue}ในบันทึกเดียวกัน ${days(count)}ค่ะ`,
-      `Among ${days(denominator)} with high estimated load and enough context to compare, ${days(count)} had ${cue} in the same entry.`,
-      `在负荷估算较高且信息可供对照的 ${days(denominator)}中，有 ${days(count)}在同一条记录里也出现了${cue}。`)];
+      `จาก ${days(denominator)}ที่ MHB ประเมินว่าภาระกิจกรรมสูงและมีข้อมูลทั้งสองเรื่อง พบ${cue}ในบันทึกเดียวกัน ${days(count)}ค่ะ`,
+      `Of the ${days(denominator)} with high estimated load and both observations, ${days(count)} also showed ${cue} in the same entry.`,
+      `在活动负荷估算较高且两项都有记录的 ${days(denominator)}中，有 ${days(count)}在同一条记录里也出现了${cue}。`)];
   }
 
   // Fixed correspondence with the O2-A pair inventory. Never interpret an unknown pair.
@@ -249,6 +268,41 @@
       "If you like, you could revisit what was happening on dates with different amounts.",
       "如果愿意，可以回想一下饮水记录不同的那些日子。");
     return null;
+  }
+
+  // Project admitted dates and recorded reasons only. The evidence module owns the bands and classifications.
+  function waterDateDetails(evidence, compare) {
+    const { water, reference } = evidence.domains.hydration;
+    const amounts = new Map(water.date.observations.map(({ date, value }) => [date, value]));
+    const bands = new Map(reference.date.observations.map(({ date, value }) => [date, value]));
+    const explainUnavailable = reference.date.eligibleCount === 0;
+    const showReasons = compare || explainUnavailable;
+    const excludedDates = showReasons ? [...water.date.exclusions, ...reference.date.exclusions] : water.date.exclusions;
+    const exclusions = new Map(excludedDates.map(({ date, reason }) => [date, reason]));
+    const reasons = new Map();
+    for (const { date, fields } of evidence.rows) {
+      if (!reasons.has(date)) reasons.set(date, new Set());
+      const { water, reference, activity, load } = fields;
+      const why = reasons.get(date);
+      if (water.reason === "normalized_zero") why.add("zeroWater");
+      else if (water.state === "missing") why.add("missingWater");
+      else if (water.state === "invalid") why.add("invalidWater");
+      else if (showReasons && reference.reason === "activity_context_unavailable") {
+        why.add(activity.state === "missing" ? "missingActivity" : "unusableActivity");
+      } else if (showReasons && reference.reason === "load_context_unavailable") {
+        why.add(load.state === "missing" ? "missingLoad" : "unusableLoad");
+      }
+    }
+    return [...reasons].map(([date, why]) => {
+      const detail = { date };
+      if (amounts.has(date)) detail.ml = amounts.get(date);
+      if (compare && bands.has(date)) return { ...detail, ...bands.get(date) };
+      const excluded = exclusions.get(date);
+      if (!compare && amounts.has(date) && !excluded && (!explainUnavailable || !why.size)) return detail;
+      if (excluded) detail.reason = excluded === "partial_date" ? "partial" : "conflict";
+      else detail.reason = why.size === 1 ? [...why][0] : why.size ? "mixed" : "unknown";
+      return detail;
+    });
   }
 
   function metricTrace(metric) {
@@ -333,6 +387,10 @@
         `There isn’t enough information here to reflect on ${label(focus)} yet.`,
         `所选记录里还没有足够的信息来回顾${label(focus)}。`), considered.map(m => m.id));
     }
+    const comparison = trace["hydration.reference"];
+    const water = trace["hydration.water"];
+    if (comparison) comparison.dateDetails = waterDateDetails(evidence, true);
+    else if (water) water.dateDetails = waterDateDetails(evidence, false);
     const conflicts = considered.filter(m => m.exclusions?.some(e => e.reason !== "partial_date"));
     if (conflicts.length) qualify("conflicting_dates", say(
       "ข้อมูลบางรายการในวันเดียวกันต่างกัน จึงเว้นส่วนนั้นไว้ค่ะ",
@@ -343,17 +401,26 @@
       "Only part of the first date was selected, so it was left out of the daily comparison.",
       "第一天只选入了部分记录，因此按天查看时略过了这一天。"), ["coverage"]);
     const ambiguous = considered.filter(m => m.recordExclusions?.ambiguous);
+    const onlyComparison = ambiguous.length === 1 && ambiguous[0] === comparison;
     if (ambiguous.length === 1 && ambiguous[0].id === "hydration.water") qualify("ambiguous", say(
       "ส่วนค่าศูนย์อาจมาจากช่องว่าง หนูจึงเว้นค่านั้นไว้ค่ะ",
       "A zero can come from a blank entry, so zero values were left out.",
       "零值可能来自空白记录，因此没有计入。"), ["hydration.water"]);
-    else if (ambiguous.length) qualify("ambiguous", say(
-      "บางค่ายังบอกความหมายได้ไม่ชัด จึงเว้นไว้ก่อนนะคะ",
-      "Some values were left out because their meaning is unclear.",
-      "有些值的含义还不明确，因此已略过。"), ambiguous.map(m => m.id));
+    else if (onlyComparison) {
+      // The comparison already states its coverage. Keep the qualification for the disclosure.
+      qualify("ambiguous", say(
+        "บางวันเลือกช่วงเปรียบเทียบไม่ได้",
+        "A comparison range was unavailable on some dates.",
+        "部分日期无法选出对照范围。"), [comparison.id]);
+    } else if (ambiguous.length) qualify("ambiguous", say(
+      "บางรายการยังไม่ชัดเจน จึงไม่นำมาคำนวณในส่วนที่เกี่ยวข้องค่ะ",
+      "Some entries were unclear and were left out of the affected results.",
+      "部分记录含义不明，未计入相关结果。"), ambiguous.map(m => m.id));
 
     const style = language === "th" ? thaiStyle(personalization) : { opening: "", closing: "" };
-    const paragraphs = [...claims, ...limitations].map(item => item.text);
+    const paragraphs = [...claims, ...limitations]
+      .filter(item => !(onlyComparison && item.code === "ambiguous"))
+      .map(item => item.text);
     paragraphs[0] = style.opening + paragraphs[0];
     if (style.closing) paragraphs.push(style.closing);
     return {

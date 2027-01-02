@@ -185,7 +185,25 @@ const translations = {
       autoHint: "โหมดอัตโนมัติเริ่มจากเรื่องที่มีข้อมูลใช้ได้หลายวันก่อน",
       basis: "ใช้ข้อมูล {count} จาก {days} วันที่มีบันทึก",
       water: "ปริมาณน้ำที่บันทึกไว้มากกว่าศูนย์",
-      reference: "เทียบช่วงอ้างอิงตามกิจกรรม",
+      reference: "เปรียบเทียบปริมาณน้ำตามกิจกรรม",
+      noComparison: "วันที่มีปริมาณน้ำด้านล่างยังใช้คำนวณได้ แต่เลือกช่วงเปรียบเทียบตามกิจกรรมไม่ได้",
+      comparisonInfo: "MHB เลือกช่วงจากกิจกรรมที่บันทึกไว้ บางกิจกรรมต้องใช้คะแนนภาระกิจกรรมด้วย ค่าที่ตรงกับขอบทั้งสองด้านนับว่าอยู่ในช่วง",
+      waterDate: "{date} · {ml} มล.",
+      bandDate: "{min}–{max} มล. · {position}",
+      below: "ต่ำกว่าช่วง",
+      within: "อยู่ในช่วง",
+      above: "สูงกว่าช่วง",
+      missingWater: "ไม่มีบันทึกปริมาณน้ำ",
+      zeroWater: "ค่า 0 อาจมาจากช่องว่าง จึงเว้นไว้",
+      invalidWater: "อ่านปริมาณน้ำไม่ได้",
+      missingActivity: "ไม่มีบันทึกกิจกรรม",
+      unusableActivity: "ใช้ข้อมูลกิจกรรมเลือกช่วงไม่ได้",
+      missingLoad: "กิจกรรมนี้ต้องใช้คะแนนภาระกิจกรรม แต่ไม่มีคะแนน",
+      unusableLoad: "กิจกรรมนี้ต้องใช้คะแนนภาระกิจกรรม แต่คะแนนที่มีใช้ไม่ได้",
+      partial: "เลือกบันทึกของวันนี้มาเพียงบางส่วน",
+      conflict: "บันทึกวันเดียวกันมีข้อมูลขัดกัน",
+      mixed: "มีหลายเหตุผลที่ใช้ข้อมูลวันนี้ไม่ได้",
+      unknown: "ไม่ทราบเหตุผลที่เว้นวันนี้",
       hours: "เวลานอน",
       category: "ระดับการนอน",
       recovery: "ข้อมูลการพักผ่อน",
@@ -202,7 +220,7 @@ const translations = {
       moderate: "ระดับปานกลาง",
       tentative: "ข้อสังเกตเบื้องต้นจากจำนวนคู่ที่มี",
       observed: "พบในชุดข้อมูลนี้",
-      omitted: "{pair} · บางค่าอาจมาจากช่องว่างหรือมีความหมายไม่ชัด",
+      omitted: "การเทียบข้อมูลเป็นคู่ · {pair} · บางค่าอาจมาจากช่องว่างหรือมีความหมายไม่ชัด",
       pair: "{first} กับ {second}",
       minutes: "เวลาฝึก",
       caffeineScore: "ค่าคาเฟอีนที่แอปประเมิน",
@@ -1375,7 +1393,25 @@ const translations = {
       autoHint: "Auto starts with topics supported on more dates.",
       basis: "Usable dates · {count} of {days} recorded dates",
       water: "Positive water amounts",
-      reference: "Activity-based reference range",
+      reference: "Water comparison by activity",
+      noComparison: "The water amounts below still count. No activity-based range was available for comparison.",
+      comparisonInfo: "MHB uses recorded activities and, for some activities, a usable load score. Both endpoints count as within the range.",
+      waterDate: "{date} · {ml} ml",
+      bandDate: "{min}–{max} ml · {position}",
+      below: "Below range",
+      within: "Within range",
+      above: "Above range",
+      missingWater: "No water amount recorded",
+      zeroWater: "Zero may represent a blank entry",
+      invalidWater: "Water amount is invalid",
+      missingActivity: "No activity recorded",
+      unusableActivity: "Activity information could not be used",
+      missingLoad: "This activity needs a load score. None was recorded.",
+      unusableLoad: "This activity needs a usable load score",
+      partial: "Only part of this date was selected",
+      conflict: "Entries on this date disagree",
+      mixed: "Several entries could not be used for different reasons",
+      unknown: "Reason for omission unavailable",
       hours: "Sleep duration",
       category: "Sleep category",
       recovery: "Recovery cues",
@@ -1392,7 +1428,7 @@ const translations = {
       moderate: "moderate",
       tentative: "Tentative given the sample size",
       observed: "Observed in this sample",
-      omitted: "{pair} · some values may come from blanks recorded as zeros or have unclear origins",
+      omitted: "Paired records · {pair} · some values may come from blanks recorded as zeros or have unclear origins",
       pair: "{first} and {second}",
       minutes: "Practice time",
       caffeineScore: "Estimated caffeine",
@@ -2565,7 +2601,25 @@ const translations = {
       autoHint: "自动模式优先查看有较多可用日期的主题。",
       basis: "可用日期 · 记录涉及的 {days} 天中有 {count} 天",
       water: "大于零的饮水量",
-      reference: "按活动对照参考范围",
+      reference: "按活动比较饮水量",
+      noComparison: "下方的饮水量仍计入结果，但无法按活动选出对照范围。",
+      comparisonInfo: "MHB 根据记录的活动选择范围，部分活动还需要可用的活动负荷分数。上下限都算在范围内。",
+      waterDate: "{date} · {ml} 毫升",
+      bandDate: "{min}–{max} 毫升 · {position}",
+      below: "低于范围",
+      within: "在范围内",
+      above: "高于范围",
+      missingWater: "未记录饮水量",
+      zeroWater: "零值可能来自空白项",
+      invalidWater: "饮水量无效",
+      missingActivity: "未记录活动",
+      unusableActivity: "活动信息无法用于选择范围",
+      missingLoad: "这项活动需要负荷分数，但没有记录",
+      unusableLoad: "这项活动需要可用的负荷分数",
+      partial: "只选入了这一天的部分记录",
+      conflict: "当天的记录有冲突",
+      mixed: "当天的记录因不同原因无法使用",
+      unknown: "无法确定略过这一天的原因",
       hours: "睡眠时长",
       category: "睡眠等级",
       recovery: "恢复线索",
@@ -2582,7 +2636,7 @@ const translations = {
       moderate: "中等",
       tentative: "样本量有限，属于初步观察",
       observed: "在本组记录中观察到",
-      omitted: "{pair} · 部分数值可能来自空白项或含义不明",
+      omitted: "成对记录 · {pair} · 部分数值可能来自空白项或含义不明",
       pair: "{first}与{second}",
       minutes: "练习时长",
       caffeineScore: "估算的咖啡因水平",
@@ -6776,8 +6830,10 @@ function refreshPeriod(event) {
   const focus = document.querySelector("#periodFocus").value;
   const referenceDate = localCalendarDate();
   periodDate = referenceDate;
-  const { displayName, addressStyle, preferredTone } = getUserIntentionProfileForReflection();
-  const personalization = { displayName, addressStyle, preferredTone };
+  const { profile, raw } = readStoredUserIntentionProfile();
+  const { displayName, addressStyle, preferredTone } = profile;
+  const resolvedAddress = raw ? formatUserAddress(raw, { daily: true }) : "";
+  const personalization = { displayName, addressStyle, preferredTone, resolvedAddress };
   const identity = JSON.stringify([limit, focus, currentLanguage, referenceDate, personalization]);
   const unavailable = log.status === "malformed" || log.status === "unavailable";
   const status = document.querySelector("#periodCoverage");
@@ -6826,6 +6882,20 @@ function readPeriod() {
   setPeriodVisible(true, true);
 }
 
+function formatPeriodNumber(value) {
+  return value.toLocaleString(translations[currentLanguage].locale, { maximumSignificantDigits: 21 });
+}
+
+function periodWaterDateLine({ date, ml, min, max, comparison, reason }) {
+  const label = formatPeriodDate(date);
+  const entry = ml === undefined ? label : t("period.waterDate", { date: label, ml: formatPeriodNumber(ml) });
+  if (reason) return entry + " · " + t("period." + reason);
+  if (!comparison) return entry;
+  return entry + " · " + t("period.bandDate", {
+    min: formatPeriodNumber(min), max: formatPeriodNumber(max), position: t("period." + comparison)
+  });
+}
+
 function periodEvidenceLines(result) {
   const { coverage, claims, trace, relationships, limitations, focus } = result;
   const sections = [];
@@ -6838,6 +6908,9 @@ function periodEvidenceLines(result) {
   if (!claims.length) {
     const lines = focus !== "auto" && coverage.selectedCount
       ? [t("period.basis", { count: 0, days: coverage.uniqueDateCount })] : [];
+    if (focus === "hydration" && trace["hydration.water"]) {
+      for (const date of trace["hydration.water"].dateDetails) lines.push(periodWaterDateLine(date));
+    }
     sections.push(periodEvidenceSection(t("period.noClaim"), lines));
   }
   for (const id of new Set(result.selectedEvidenceIds)) {
@@ -6870,19 +6943,36 @@ function periodEvidenceLines(result) {
       contextualRange: "ranges", positiveWaterMean: "mean", highLoad: "highDays", recoveryCue: "lowDays",
       waterSnapshot: "amount", sameWaterAmount: "amount", sleepDuration: "duration", sleepVariation: "durationRange"
     };
-    if (summaries[rule]) lines.push(t("period." + summaries[rule], { ...facts, total: source.denominator }));
-    if (source.dates.length <= 3) lines.push(source.dates.map(formatPeriodDate).join(" · "));
+    if (summaries[rule]) {
+      const display = { ...facts, total: source.denominator };
+      for (const [key, value] of Object.entries(display)) {
+        if (Number.isFinite(value)) display[key] = formatPeriodNumber(value);
+      }
+      lines.push(t("period." + summaries[rule], display));
+    }
+    if (rule === "contextualRange") lines.push(t("period.comparisonInfo"));
+    else if (source.dateDetails?.some(date => date.ml !== undefined && date.reason)) {
+      lines.push(t("period.noComparison"));
+    }
+    if (source.dateDetails) {
+      for (const date of source.dateDetails) lines.push(periodWaterDateLine(date));
+    } else if (key !== "water" && source.dates.length <= 3) {
+      lines.push(source.dates.map(formatPeriodDate).join(" · "));
+    }
     const counts = source.recordExclusions;
     if (counts.missing || counts.ambiguous || counts.invalid) details.push(t("period.details", { topic, ...counts }));
     for (const exclusion of source.exclusions) {
-      if (exclusion.reason !== "partial_date") {
+      if (!source.dateDetails && exclusion.reason !== "partial_date") {
         details.push(topic + " · " + t("period.dateExclusion", { date: formatPeriodDate(exclusion.date) }));
       }
     }
     sections.push(periodEvidenceSection(topic, lines));
   }
   for (const limitation of limitations) {
-    if (limitation.code !== "empty" && limitation.code !== "insufficient") omitted.push(limitation.text);
+    if (limitation.code === "ambiguous" && limitation.evidenceIds[0] === "hydration.reference") continue;
+    if (limitation.code !== "empty" && limitation.code !== "insufficient") {
+      omitted.push(limitation.text);
+    }
   }
   if (coverage.invalidDateCount || coverage.futureDateCount) {
     omitted.push(t("period.excluded", { invalid: coverage.invalidDateCount, future: coverage.futureDateCount }));

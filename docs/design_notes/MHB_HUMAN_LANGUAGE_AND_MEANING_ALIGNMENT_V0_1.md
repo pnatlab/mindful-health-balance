@@ -380,3 +380,260 @@ Chrome 159 used isolated loopback contexts with service workers blocked and exte
 Round B.1 is an internal implementation slice. Keep v2.6.6 and v0.1.39 for this isolated work. Keep TH/EN/ZH v2-6-4-care-and-clarity and its acknowledgment. No separate announcement or independent publication. A publicly deployed cache version must never serve different assets.
 
 Round B.2 requires separate authorization. Use the existing Overview comparison evidence and disclosure design above. Preserve the independent Overview voice and the Daily contract. Recheck the combined candidate, then apply the provisional v2.6.7 — In Tune with Life and v0.1.40 versions and qualify a natural upgrade from public v0.1.39. Physical iPhone, installed PWA, VoiceOver and fluent-language acceptance remain pending. Prioritize Thai address boundaries, the explicit uncertainty sentence and the clarity of the Chinese phrasing. No broader tone expansion in this slice.
+
+## Round B.2 · Living Overview language and meaning comprehension
+
+The Human Owner’s iPhone observation prompted a question about two denominators. The seven-date example below is synthetic. Its two exclusions describe only this fixture.
+
+### Baseline and scope
+
+Clean main at 8120189, parent 6b81aa4, two commits ahead of origin/main and live main cf4fa729388b247285318065785c686c1370e2a9. Pages #36 succeeded. The public index, script, stylesheet, worker and both Overview modules matched that public commit. The starting suite passed 359/359. This internal slice retains v2.6.6 — In Tune with Life, shell v0.1.39 and the TH/EN/ZH notice v2-6-4-care-and-clarity.
+
+### What the reading counts
+
+Latest 7, 14 and 30 select saved records. All selects all eligible records. The existing header reports the actual date span, record count and distinct dates. Gaps are possible. The evidence module handles invalid and future dates, duplicate rows, conflicting measurements and a date split by the selection boundary. The daily summaries use admitted dates. Exploratory relationships use paired records. A same-entry observation uses the existing count of comparable high-load dates.
+
+The water summary uses positive amounts on eligible dates. A normalized zero can represent a blank. The activity comparison uses the smaller set with a usable daily range. Recognized activities select existing bands. Some activities require a usable load score. In the fixture, office work selects 2,400–2,800 ml and rest with a recorded zero load selects 2,000–2,400 ml. Both endpoints are inclusive. The ranges compare entries and cannot determine fluid requirements.
+
+The composer retains the existing selection, ranking, context limits, invitations and relationship rules. When the comparison is selected, the main reading gives both denominators, all three counts and the interpretation limit. An unavailable comparison stays out of the main reading. Auto still withholds a single comparison. The disclosure can explain why no range was available while retaining the amounts used for the water summary.
+
+The presentation trace now carries dateDetails from the admitted observations, exclusions and row-level reasons. The disclosure uses the original classification, never the rounded display value. It distinguishes missing water, ambiguous zero, invalid water, unavailable activity, required load, disagreement and a split date. Mixed or unavailable explanations remain qualified. A disputed amount is withheld. A valid water value can remain visible when only the comparison is disputed. The existing expandable panel remains closed by default. Daily values and paired records have separate labels.
+
+The app passes the raw Profile choice through the B.1 address formatter. Thai uses one vocative with a space before คะ. Latin and mixed-script names retain a title boundary. Known custom patterns work through the shared helper. Unresolved choices use a neutral opening. English and Chinese retain their existing unaddressed composition. Thai closing preferences continue independently of evidence. Full multilingual tone expansion remains deferred. Display formatting groups digits without changing calculation precision, units, dates or stored values.
+
+### Generated comparisons
+
+Each pair uses identical inputs. The baseline is 8120189. The candidate uses the working files. The scope of every comparison is the selected records. The language examples await fluent review.
+
+#### Thai · seven recorded dates
+
+**Baseline**
+
+> พี่ Toon ถ้าดูเฉพาะ 7 วันที่บันทึกปริมาณน้ำไว้มากกว่าศูนย์ ค่าเฉลี่ยอยู่ที่ 2571 มล. ต่อวันค่ะ พอดูทีละวัน ตัวเลขมีตั้งแต่ 1000 ถึง 4000 มล.
+>
+> ใน 5 วันที่มีบริบทกิจกรรมพอให้เทียบได้ มี 1 วันที่ปริมาณน้ำอยู่ในช่วงอ้างอิงของแอปค่ะ
+>
+> บางค่ายังบอกความหมายได้ไม่ชัด จึงเว้นไว้ก่อนนะคะ
+
+**Candidate**
+
+> พี่ Toon คะ จาก 7 วันที่บันทึกน้ำไว้มากกว่าศูนย์ เฉลี่ยวันละ 2,571 มล. โดยแต่ละวันบันทึกไว้ 1,000–4,000 มล. ค่ะ
+>
+> MHB เลือกช่วงเปรียบเทียบตามกิจกรรมที่บันทึกไว้ได้ 5 จาก 7 วันค่ะ ต่ำกว่าช่วง 2 วัน อยู่ในช่วง 1 วัน และสูงกว่าช่วง 2 วัน การเปรียบเทียบนี้ไม่ได้บอกว่าร่างกายต้องการน้ำเท่าไรนะคะ
+
+The vocative separates Toon from คะ. Five of seven dates contribute to the comparison. The other two still contribute to the mean.
+
+#### English · same dates
+
+**Baseline**
+
+> Across the 7 dates with a positive water amount, the average was 2571 ml. The individual entries ranged from 1000 to 4000 ml.
+>
+> Activity context was available for 5 dates. The recorded amount was within the app’s reference range on 1 date.
+>
+> Some values were left out because their meaning is unclear.
+
+**Candidate**
+
+> Across 7 dates with a positive water amount, you recorded an average of 2,571 ml per day, ranging from 1,000 to 4,000 ml.
+>
+> MHB could use activity information to choose a water comparison range for 5 of those 7 dates. The recorded amounts fell below their ranges on 2 dates, within them on 1 date and above them on 2 dates. These ranges don’t tell you how much water your body needs.
+
+The distribution accounts for all five comparisons. The range belongs to each date and gives no estimate of bodily need.
+
+#### Simplified Chinese · same dates
+
+**Baseline**
+
+> 只看饮水量大于零的 7 天，平均每天记录了 2571 毫升。分开看，每天的记录在 1000 到 4000 毫升之间。
+>
+> 有 5 天 的活动信息足够用来比较，其中 1 天 的饮水量在应用的参考范围内。
+>
+> 有些值的含义还不明确，因此已略过。
+
+**Candidate**
+
+> 有 7 天的饮水量大于零，日均记录 2,571 毫升，每天的记录在 1,000 至 4,000 毫升之间。
+>
+> 在这 7 天里，有 5 天的活动信息足够让 MHB 选出当天的饮水量对照范围。2 天低于当天的范围，1 天在范围内，2 天高于范围。这些范围只用于比较记录，不能说明身体需要多少水。
+
+The wording connects the two date counts, removes the gap before 的 and preserves all three classifications.
+
+#### Full coverage
+
+**Baseline**
+
+> Across the 7 dates with a positive water amount, the average was 2571 ml. The individual entries ranged from 1000 to 4000 ml.
+>
+> Activity context was available for 7 dates. The recorded amount was within the app’s reference range on 2 dates.
+
+**Candidate**
+
+> Across 7 dates with a positive water amount, you recorded an average of 2,571 ml per day, ranging from 1,000 to 4,000 ml.
+>
+> MHB could use activity information to choose a water comparison range for 7 of those 7 dates. The recorded amounts fell below their ranges on 2 dates, within them on 2 dates and above them on 3 dates. These ranges don’t tell you how much water your body needs.
+
+Office activity on all seven dates gives seven comparisons. The water measurements stay fixed. The separate bands produce 2 below, 2 within and 3 above.
+
+#### One comparison
+
+**Baseline**
+
+> Across the 7 dates with a positive water amount, the average was 2571 ml. The individual entries ranged from 1000 to 4000 ml.
+>
+> Activity context was available for 1 date. The recorded amount was within the app’s reference range on 0 dates.
+>
+> Some values were left out because their meaning is unclear.
+
+**Candidate**
+
+> Across 7 dates with a positive water amount, you recorded an average of 2,571 ml per day, ranging from 1,000 to 4,000 ml.
+>
+> MHB could use activity information to choose a water comparison range for 1 of those 7 dates. The recorded amounts fell below their ranges on 1 date, within them on 0 dates and above them on 0 dates. These ranges don’t tell you how much water your body needs.
+
+One day contributes to the comparison. The two zero counts describe that single comparison only.
+
+#### No comparison
+
+**Baseline**
+
+> พี่ Toon ถ้าดูเฉพาะ 7 วันที่บันทึกปริมาณน้ำไว้มากกว่าศูนย์ ค่าเฉลี่ยอยู่ที่ 2571 มล. ต่อวันค่ะ พอดูทีละวัน ตัวเลขมีตั้งแต่ 1000 ถึง 4000 มล.
+
+**Candidate**
+
+> พี่ Toon คะ จาก 7 วันที่บันทึกน้ำไว้มากกว่าศูนย์ เฉลี่ยวันละ 2,571 มล. โดยแต่ละวันบันทึกไว้ 1,000–4,000 มล. ค่ะ
+
+The water summary stands alone. The disclosure explains that activity was missing on every date.
+
+#### Sparse observations
+
+**Baseline**
+
+> 只有一天有可用的饮水量记录，为 1900 毫升。我们能看到的只是那一天。
+>
+> 零值可能来自空白记录，因此没有计入。
+
+**Candidate**
+
+> 只有 1 天的饮水记录可用，那天记录了 1,900 毫升。
+>
+> 零值可能来自空白记录，因此没有计入。
+
+Only one date contributes 1,900 ml. A zero may represent a blank and stays outside the calculation.
+
+#### Paired observations
+
+**Baseline**
+
+> พี่ Toon จาก 12 วันที่มีข้อมูลภาระกิจกรรม แอปประเมินว่าอยู่ในระดับสูง 7 วันค่ะ ส่วนวันไหนรู้สึกหนักแค่ไหน ตัวเลขนี้บอกแทนเราไม่ได้
+>
+> เมื่อเทียบ 12 บันทึกที่มีข้อมูลทั้งคู่ ปริมาณน้ำที่บันทึกกับภาระกิจกรรมที่แอปประเมินมักไปในทิศทางเดียวกันค่ะ เป็นเพียงข้อสังเกตเบื้องต้น ยังบอกไม่ได้ว่าอะไรเป็นสาเหตุของอะไร
+
+**Candidate**
+
+> พี่ Toon คะ จาก 12 วันที่มีข้อมูลภาระกิจกรรม แอปประเมินว่าอยู่ในระดับสูง 7 วันค่ะ ส่วนวันไหนรู้สึกหนักแค่ไหน ตัวเลขนี้บอกแทนเราไม่ได้
+>
+> เมื่อเทียบ 12 บันทึกที่มีข้อมูลทั้งคู่ ปริมาณน้ำที่บันทึกกับภาระกิจกรรมที่แอปประเมินมักไปในทิศทางเดียวกันค่ะ เป็นเพียงข้อสังเกตเบื้องต้น ยังบอกไม่ได้ว่าอะไรเป็นสาเหตุของอะไร
+
+Seven high estimates among twelve dates and twelve paired records have different bases. Their shared direction cannot establish cause.
+
+#### Thai-script senior address
+
+**Baseline**
+
+> พี่ เมฆ ถ้าดูเฉพาะ 7 วันที่บันทึกปริมาณน้ำไว้มากกว่าศูนย์ ค่าเฉลี่ยอยู่ที่ 2571 มล. ต่อวันค่ะ พอดูทีละวัน ตัวเลขมีตั้งแต่ 1000 ถึง 4000 มล.
+>
+> ใน 5 วันที่มีบริบทกิจกรรมพอให้เทียบได้ มี 1 วันที่ปริมาณน้ำอยู่ในช่วงอ้างอิงของแอปค่ะ
+>
+> บางค่ายังบอกความหมายได้ไม่ชัด จึงเว้นไว้ก่อนนะคะ
+
+**Candidate**
+
+> พี่เมฆ คะ จาก 7 วันที่บันทึกน้ำไว้มากกว่าศูนย์ เฉลี่ยวันละ 2,571 มล. โดยแต่ละวันบันทึกไว้ 1,000–4,000 มล. ค่ะ
+>
+> MHB เลือกช่วงเปรียบเทียบตามกิจกรรมที่บันทึกไว้ได้ 5 จาก 7 วันค่ะ ต่ำกว่าช่วง 2 วัน อยู่ในช่วง 1 วัน และสูงกว่าช่วง 2 วัน การเปรียบเทียบนี้ไม่ได้บอกว่าร่างกายต้องการน้ำเท่าไรนะคะ
+
+The title joins the Thai name. The vocative has a separate boundary.
+
+#### Name only
+
+**Baseline**
+
+> Toon ถ้าดูเฉพาะ 7 วันที่บันทึกปริมาณน้ำไว้มากกว่าศูนย์ ค่าเฉลี่ยอยู่ที่ 2571 มล. ต่อวันค่ะ พอดูทีละวัน ตัวเลขมีตั้งแต่ 1000 ถึง 4000 มล.
+>
+> ใน 5 วันที่มีบริบทกิจกรรมพอให้เทียบได้ มี 1 วันที่ปริมาณน้ำอยู่ในช่วงอ้างอิงของแอปค่ะ
+>
+> บางค่ายังบอกความหมายได้ไม่ชัด จึงเว้นไว้ก่อนนะคะ
+
+**Candidate**
+
+> Toon คะ จาก 7 วันที่บันทึกน้ำไว้มากกว่าศูนย์ เฉลี่ยวันละ 2,571 มล. โดยแต่ละวันบันทึกไว้ 1,000–4,000 มล. ค่ะ
+>
+> MHB เลือกช่วงเปรียบเทียบตามกิจกรรมที่บันทึกไว้ได้ 5 จาก 7 วันค่ะ ต่ำกว่าช่วง 2 วัน อยู่ในช่วง 1 วัน และสูงกว่าช่วง 2 วัน การเปรียบเทียบนี้ไม่ได้บอกว่าร่างกายต้องการน้ำเท่าไรนะคะ
+
+The name appears once with no inferred title.
+
+#### Unresolved legacy custom address
+
+**Baseline**
+
+> พี่ Toon ถ้าดูเฉพาะ 7 วันที่บันทึกปริมาณน้ำไว้มากกว่าศูนย์ ค่าเฉลี่ยอยู่ที่ 2571 มล. ต่อวันค่ะ พอดูทีละวัน ตัวเลขมีตั้งแต่ 1000 ถึง 4000 มล.
+>
+> ใน 5 วันที่มีบริบทกิจกรรมพอให้เทียบได้ มี 1 วันที่ปริมาณน้ำอยู่ในช่วงอ้างอิงของแอปค่ะ
+>
+> บางค่ายังบอกความหมายได้ไม่ชัด จึงเว้นไว้ก่อนนะคะ
+
+**Candidate**
+
+> จาก 7 วันที่บันทึกน้ำไว้มากกว่าศูนย์ เฉลี่ยวันละ 2,571 มล. โดยแต่ละวันบันทึกไว้ 1,000–4,000 มล. ค่ะ
+>
+> MHB เลือกช่วงเปรียบเทียบตามกิจกรรมที่บันทึกไว้ได้ 5 จาก 7 วันค่ะ ต่ำกว่าช่วง 2 วัน อยู่ในช่วง 1 วัน และสูงกว่าช่วง 2 วัน การเปรียบเทียบนี้ไม่ได้บอกว่าร่างกายต้องการน้ำเท่าไรนะคะ
+
+An unsupported expression gives a neutral opening. The stored choice stays intact.
+
+### Expanded evidence for the seven-date fixture
+
+**Baseline · English disclosure before opening More detail**
+
+> Positive water amounts
+> Usable dates · 7 of 7 recorded dates
+> Mean 2571 ml per date · range 1000–4000 ml
+> Activity-based reference range
+> Usable dates · 5 of 7 recorded dates
+> Dates below 2 · within 1 · above 2
+> Excluded information
+> Some values were left out because their meaning is unclear.
+> Hydration and Estimated activity load · some values may come from blanks recorded as zeros or have unclear origins
+
+**Candidate · English disclosure before opening More detail**
+
+> Positive water amounts
+> Usable dates · 7 of 7 recorded dates
+> Mean 2,571 ml per date · range 1,000–4,000 ml
+> Water comparison by activity
+> Usable dates · 5 of 7 recorded dates
+> Dates below 2 · within 1 · above 2
+> MHB uses recorded activities and, for some activities, a usable load score. Both endpoints count as within the range.
+> Dec 10, 2026 · 1,000 ml · 2,000–2,400 ml · Below range
+> Dec 11, 2026 · 2,000 ml · 2,400–2,800 ml · Below range
+> Dec 12, 2026 · 2,500 ml · 2,400–2,800 ml · Within range
+> Dec 13, 2026 · 3,000 ml · 2,000–2,400 ml · Above range
+> Dec 14, 2026 · 4,000 ml · 2,400–2,800 ml · Above range
+> Dec 15, 2026 · 2,500 ml · No activity recorded
+> Dec 16, 2026 · 3,000 ml · This activity needs a load score. None was recorded.
+> Excluded information
+> Paired records · Hydration and Estimated activity load · some values may come from blanks recorded as zeros or have unclear origins
+
+### Qualification
+
+- Baseline 359/359. Candidate 364/364, including five new tests. Focused Overview 52/52 and Daily 120/120. No failures, skips or cancellations. JavaScript syntax and git diff whitespace checks passed.
+- 15 synthetic fixture sets across 7, 14, 30 and all, six focus modes and three languages produced 1,080 paired Overview readings. Coverage, selected IDs, claim rules and numeric facts, previous trace fields, relationship decisions, limitations and invitations matched. All 255 selected comparisons reconciled with the date classifications. The evidence module is unchanged.
+- The 387 B.1 cases matched exactly for generated text, framed plans, source signatures and root metadata. The integrated suite covered six Thai tones, historical retention, explicit regeneration, canonical text, mid-reveal Save, invalidation, reveal timing, reduced motion and Save Status. Slice A P0 clear/import and P1 stale Save rejection checks retained zero unintended writes.
+- Synthetic storage snapshots and write counters stayed unchanged during Overview generation, disclosure, close and reopen. The cached result was reused. Changing the period invalidated the visible reading. Existing tests cover changes to saved data, language and Profile.
+- Isolated Chrome 159 used loopback, blocked service workers and external requests, and synthetic storage. Thai 390 dark, Thai 320 light at 125%, Chinese 390 light at 125% with reduced motion and English 1280 dark each produced paired main and expanded screenshots. Keyboard activation, visible focus, named reading region, disclosure toggle, cache reuse and zero horizontal overflow passed. The reduced-motion case had no Orb animation. Sixteen captures remain outside the repository.
+
+### Remaining acceptance and release gate
+
+Physical iPhone, VoiceOver and fluent TH/EN/ZH review remain pending. Check the density of long date lists and the clarity of zero categories at narrow widths. A separate Daily review should consider replacing “ส่วนที่มาของพลังงาน ระบุไว้ว่า ‘ยังไม่แน่ใจ’” with “สำหรับเหตุผลที่รู้สึกมีพลังงานระดับนี้ เลือกไว้ว่า ‘ยังไม่แน่ใจ’”. This identifies the reason for the recorded energy state and preserves the selected uncertainty. Human Owner approval is required for that wording.
+
+Classify the integrated work as a Language & Communication Patch. Recommend retaining the existing localized notice and acknowledgment. A separate gate should verify the combined candidate, apply provisional v2.6.7 and shell v0.1.40, then qualify a natural upgrade from public v0.1.39 with synthetic storage, provenance, acknowledgment and offline checks. The current public cache version must never serve different deployed assets.
