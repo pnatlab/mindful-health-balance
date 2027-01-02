@@ -6,7 +6,7 @@ const { createStore, key: awarenessKey } = require('../js/awarenessPreferences')
 const html = require('node:fs').readFileSync(require.resolve('../index.html'), 'utf8');
 
 const key = 'mindfulHealthReleaseNotice';
-const noticeId = 'v2-6-in-tune-with-life';
+const noticeId = 'v2-6-4-care-and-clarity';
 const returning = {
   mindfulHealthTheme: 'light',
   mindfulHealthDailyLog: JSON.stringify([{ Date: '2026-10-31', Water_ml: 500 }]),
@@ -55,16 +55,19 @@ for (const action of ['acknowledgeRelease', 'dismissRelease']) {
 test('all locales provide concise release content for Welcome and About', () => {
   const f = syntheticApp();
   assert.equal(f.run('releaseNotice.id'), noticeId);
-  const titles = { th: 'มีอะไรใหม่ใน v2.6', en: 'What’s new in v2.6', zh: 'v2.6 新变化' };
+  const titles = { th: 'ดูแลตัวเองได้ง่ายขึ้นอีกนิด 🩵', en: 'A little easier to care for yourself 🩵', zh: '让照顾自己变得更轻松一点 🩵' };
   for (const language of ['th', 'en', 'zh']) {
     f.run(`currentLanguage = '${language}'`);
     const note = f.run('releaseNotice[currentLanguage]');
     assert.ok(note.description && note.highlights.length === 3);
     assert.equal(f.run('translations[currentLanguage].releaseTitle'), titles[language]);
-    assert.match(note.description, /NuTuenSai/);
-    assert.match(note.highlights[0], /Excel/);
-    assert.match(note.highlights[1], /วันที่|dates|日期/);
-    assert.match(note.highlights[2], /AI/);
+    assert.match(note.highlights[0][1], /Reflection|reflection|回顾/);
+    assert.match(note.highlights[1][1], /สี|Colors|颜色/);
+    assert.match(note.highlights[2][1], /น้ำ|water|饮水/);
+    assert.ok(note.highlights.every(([heading, body]) => heading && body));
+    assert.match(note.closing, /☀️🍵📘/);
+    assert.equal(note.closing.split('\n').length, 2);
+    assert.equal(html.match(/With care, pnat &amp; NuTuenSai 🩵/g).length, 2);
     for (const field of ['purpose','aboutAlignment','logContext','yearWish','yearCare','yearSpace','yearClosing']) {
       assert.ok(f.run('t("' + field + '")'));
     }
@@ -121,7 +124,7 @@ test('New Year greeting stays independent of the announcement and has no acknowl
 });
 
 test('21-day greeting follows local dates on Welcome entry and the existing foreground minute refresh', () => {
-  for (const acknowledgment of ['earlier-notice', noticeId]) {
+  for (const acknowledgment of ['earlier-notice', 'v2-6-in-tune-with-life', noticeId]) {
     const f = openWelcome({ ...returning, [key]: acknowledgment, [awarenessKey]: 'synthetic-consent' });
     const card = f.node('.new-year-card');
     const before = [...f.values];
@@ -197,4 +200,28 @@ test('a visible-page resume expires the greeting without storage or notice chang
   assert.equal(f.node('#welcomeRelease').hidden, true);
   assert.equal(f.values.get(awarenessKey), 'synthetic-consent');
   assert.deepEqual(f.writes, []);
+});
+
+test('both notice surfaces render the same three localized benefits and closing after language changes', () => {
+  const app = openWelcome({ ...returning, [key]: 'v2-6-in-tune-with-life' });
+  const surfaces = Array.from({ length: 2 }, () => {
+    const list = { replaceChildren() { this.items = []; }, append(item) { this.items.push(item); } };
+    const fields = { p: {}, ul: list, '.release-closing': {} };
+    return { fields, querySelector: selector => fields[selector] };
+  });
+  const document = app.context.document;
+  document.querySelectorAll = selector => selector === '[data-release-note]' ? surfaces : [];
+  document.createElement = () => ({ append(label, body) { this.parts = [label.textContent, body]; } });
+  app.writes.length = 0;
+  for (const language of ['th', 'en', 'zh']) {
+    app.run("currentLanguage = '" + language + "'; renderReleaseNotice()");
+    const note = app.run('releaseNotice[currentLanguage]');
+    for (const { fields } of surfaces) {
+      assert.equal(fields.p.textContent, note.description);
+      assert.deepEqual(fields.ul.items.map(item => item.parts), JSON.parse(JSON.stringify(note.highlights)));
+      assert.equal(fields['.release-closing'].textContent, note.closing);
+    }
+  }
+  assert.deepEqual(app.writes, []);
+  assert.equal(app.values.get(key), 'v2-6-in-tune-with-life');
 });

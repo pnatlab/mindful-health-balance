@@ -117,7 +117,7 @@ Earlier birth date/year, context and boundary notes remain in browser storage an
 
 ### Gentle Yesterday Context
 
-**Profile → Awareness from the previous day** lets you choose what to notice before Daily Reflection. It starts **Off**. Choosing **Got it** or **Dismiss** on Welcome only closes the update notice. You can read it again in **About → What’s new in v2.6**.
+**Profile → Awareness from the previous day** lets you choose what to notice before Daily Reflection. It starts **Off**. Choosing **Got it** or **Dismiss** on Welcome only closes the update notice. You can read it again in **About → A little easier to care for yourself 🩵**.
 
 - **Auto** uses both MHB rules. It highlights recorded water above zero and up to 1,500 ml, or activity load of at least 6 MHB points.
 - **Custom** lets you choose water, activity load, or both. For water, use the MHB rule or choose **My target**. The app highlights positive recorded amounts strictly below your target. For example, 1,800 ml appears with a 2,000 ml target, while 2,000 ml does not. You can select 500–4,000 ml in 250 ml steps. Load keeps the same rule.

@@ -4,6 +4,8 @@ This bundle combines the key design notes for Mindful Health Balance v1.9 and th
 
 ## Current release context (v2.6.4 — In Tune with Life)
 
+**[Combined Product Update](design_notes/MHB_V2_6_4_PRODUCT_UPDATE_NOTICE_V0_1.md) · pending review.** The v2.6.4 candidate includes the v2.6.3 save safeguards and Slice B. Welcome and About share TH/EN/ZH copy under `v2-6-4-care-and-clarity`. The prior ID stays until acknowledgment or dismissal. First visits use About. Public shell v0.1.36, unpublished candidate v0.1.37.
+
 **[Slice B](design_notes/MHB_VISUAL_HIERARCHY_AND_SEMANTIC_GROUPING_V0_1.md) · v0.1.37 shell.** Candidate for review over deployed Slice A at 06a8fb5. Daily grouping, pressed states and visual priority only. No change to save or reflection semantics.
 
 **Historical Slice A candidate · shell v0.1.36 · pending review.** See the implementation addendum in the discovery note below. Public baseline remains v2.6.2. Compare the selected form with a unique saved row, the reading with its generation snapshot, and the displayed text and root with the retained choice independently. Pause stale or destructive Reflection Save before writes. Review named groups before combined saves. Keep unverified text unverified. Slice B remains deferred. Keep the existing notice and acknowledgment.

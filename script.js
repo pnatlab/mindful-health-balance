@@ -54,30 +54,60 @@ let excelImportGeneration = 0;
 
 // Change the ID only when publishing a meaningful announcement.
 const releaseNotice = {
-  "id": "v2-6-in-tune-with-life",
+  "id": "v2-6-4-care-and-clarity",
   "th": {
-    "description": "เลือกทบทวนได้ 7 มุมมอง NuTuenSai สะท้อนจากสิ่งที่บันทึกและช่วงเวลาที่คุณกดอ่าน ด้วยภาษาที่เป็นธรรมชาติและบอกความไม่แน่ใจไว้อย่างชัดเจน",
+    "description": "เราค่อย ๆ ปรับพื้นที่เล็ก ๆ แห่งนี้ให้ใช้งานง่ายขึ้น และช่วยดูแลสิ่งที่คุณเลือกบันทึกไว้",
     "highlights": [
-      "อ่านได้หลายครั้ง เก็บคำสะท้อนที่บันทึกสำเร็จล่าสุดของวันที่เลือกไว้หนึ่งมุมมอง Excel สรุปวันที่เก็บไว้ แยก Auto จากมุมมองที่เลือกเองเมื่อมีข้อมูลยืนยัน",
-      "หากจับคู่คำสะท้อนย้อนหลังไม่ได้ชัดเจน ระบบจะหยุดนำเข้าและบอกวันที่ที่ต้องตรวจสอบ ไฟล์เดิมที่รองรับยังใช้ได้",
-      "ทบทวนได้เองโดยไม่ต้องใช้ AI หากอยากให้ AI ช่วยอ่านบริบท คุณเลือกได้ว่าจะแชร์อะไร"
-    ]
+      [
+        "บันทึกข้อมูลอย่างมั่นใจขึ้น",
+        "เราช่วยปกป้องข้อมูลเดิมได้ดีขึ้น และแจ้งให้คุณเห็นเมื่อ Reflection ยังอ้างอิงข้อมูลก่อนแก้ไขในฟอร์ม"
+      ],
+      [
+        "แต่ละเรื่องมีพื้นที่ของตัวเอง",
+        "สีและการจัดกลุ่มช่วยให้แยกคำถามเรื่องร่างกาย ความรู้สึก และสิ่งที่ใจต้องการได้ง่ายขึ้น"
+      ],
+      [
+        "ปุ่มสำคัญ มองเห็นง่ายขึ้น",
+        "ปุ่มเพิ่มน้ำกดได้ง่ายขึ้น ปุ่มบันทึกเด่นขึ้น แยกจากปุ่มไปหน้าถัดไปและปุ่มที่ใช้เป็นครั้งคราว"
+      ]
+    ],
+    "closing": "ไม่ต้องรีบเปลี่ยนแปลงตัวเองทุกวัน\nอย่าลืมดูแลตัวเองด้วยน๊าา ☀️🍵📘"
   },
   "en": {
-    "description": "Choose from seven perspectives. NuTuenSai now reflects on what you recorded in the context of when you ask, with more natural language and room for uncertainty.",
+    "description": "We’ve made this little space easier to use and added safeguards for what you choose to keep.",
     "highlights": [
-      "Read as often as you like. Keep the last reflection you successfully saved for each date. Excel counts saved perspectives, separating Auto from manual choices when the record supports it.",
-      "MHB stops an import and shows the dates to check when earlier reflections can’t be matched safely. Supported older workbooks still work.",
-      "Review your history on your own. If you want help from an AI, you decide what to share."
-    ]
+      [
+        "Save with more confidence",
+        "MHB helps protect saved entries and shows when a reflection still uses information from before you edited the form."
+      ],
+      [
+        "Room for each question",
+        "Colors and grouping help you tell apart questions about your body, how you feel and what you need."
+      ],
+      [
+        "Spot the buttons you use most",
+        "It’s easier to add water. Save stands out from navigation and occasional actions like Reset."
+      ]
+    ],
+    "closing": "There’s no rush to change something about yourself every day.\nTake good care of yourself ☀️🍵📘"
   },
   "zh": {
-    "description": "你可以从七个角度回顾生活。NuTuenSai 会结合记录和你发起回顾的时间，用更自然的语言表达，也会保留不确定之处。",
+    "description": "我们一点点调整这个小空间，让它更好用，也更好地守护你选择留下的记录。",
     "highlights": [
-      "可以多次阅读，每个日期保留最后一次成功保存的回顾。Excel 统计保留的角度，有明确记录时会区分自动模式和手动选择。",
-      "无法安全匹配历史回顾时，MHB 会停止导入并列出需要核对的日期。原先支持的旧工作簿仍可使用。",
-      "无需 AI 也能自己回顾。想请 AI 帮忙时，由你决定分享什么。"
-    ]
+      [
+        "保存时更安心",
+        "MHB 加强了对已保存记录的保护。当回顾仍依据表单修改前的内容时，会提醒你。"
+      ],
+      [
+        "每个问题都有自己的空间",
+        "不同的颜色和分组让你更容易区分身体状况、感受和内心需要这几类问题。"
+      ],
+      [
+        "常用按钮更醒目",
+        "添加饮水量更方便了。保存按钮更突出，容易和翻页、重置等按钮区分开。"
+      ]
+    ],
+    "closing": "不用急着每天都改变自己。\n记得好好照顾自己呀 ☀️🍵📘"
   }
 };
 
@@ -572,7 +602,7 @@ const translations = {
     welcomeKicker: "PNAT2026 HEALTH BALANCE",
     welcomeTitle: "ยินดีต้อนรับกลับมา",
     firstWelcomeTitle: "ยินดีต้อนรับ",
-    releaseTitle: "มีอะไรใหม่ใน v2.6",
+    releaseTitle: "ดูแลตัวเองได้ง่ายขึ้นอีกนิด 🩵",
     releaseAcknowledge: "รับทราบ",
     releaseDismiss: "ปิดประกาศ",
     purpose: "บันทึกชีวิตประจำวันอย่างมีความหมาย เพื่อกลับมาทบทวนตัวเอง และนำบริบทของคุณไปทำงานร่วมกับ AI ได้เมื่อคุณต้องการ",
@@ -1762,7 +1792,7 @@ const translations = {
     welcomeKicker: "PNAT2026 HEALTH BALANCE",
     welcomeTitle: "Welcome back,",
     firstWelcomeTitle: "Welcome",
-    releaseTitle: "What’s new in v2.6",
+    releaseTitle: "A little easier to care for yourself 🩵",
     releaseAcknowledge: "Got it",
     releaseDismiss: "Dismiss",
     purpose: "Record your daily life with meaning, revisit your experiences, and bring your own context to an AI of your choice whenever you wish.",
@@ -2952,7 +2982,7 @@ const translations = {
     welcomeKicker: "PNAT2026 HEALTH BALANCE",
     welcomeTitle: "欢迎回来",
     firstWelcomeTitle: "欢迎",
-    releaseTitle: "v2.6 新变化",
+    releaseTitle: "让照顾自己变得更轻松一点 🩵",
     releaseAcknowledge: "知道了",
     releaseDismiss: "关闭通知",
     purpose: "用心记录日常，回顾自己的经历。需要时，你可以把自己的生活背景分享给你选择的 AI。",
@@ -6550,11 +6580,14 @@ function renderReleaseNotice() {
     container.querySelector("p").textContent = note.description;
     const list = container.querySelector("ul");
     list.replaceChildren();
-    for (const highlight of note.highlights.slice(0, 3)) {
+    for (const [heading, body] of note.highlights.slice(0, 3)) {
       const item = document.createElement("li");
-      item.textContent = highlight;
+      const label = document.createElement("strong");
+      label.textContent = heading;
+      item.append(label, body);
       list.append(item);
     }
+    container.querySelector(".release-closing").textContent = note.closing;
   });
 }
 

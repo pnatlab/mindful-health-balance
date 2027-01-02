@@ -201,7 +201,7 @@ See [Capability & UX Alignment](docs/design_notes/MHB_CAPABILITY_AND_UX_ALIGNMEN
 
 ### Gentle Yesterday Context
 
-In **Profile → Awareness from the previous day**, choose what you want to see above Daily Reflection. The default is **Off**. The Welcome notice is informational. **Got it** and **Dismiss** close it, and **About → What’s new in v2.6** keeps it available.
+In **Profile → Awareness from the previous day**, choose what you want to see above Daily Reflection. The default is **Off**. The Welcome notice is informational. **Got it** and **Dismiss** close it, and **About → A little easier to care for yourself 🩵** keeps it available.
 
 - **Auto** highlights positive recorded water up to 1,500 ml and activity load of 6 or more MHB points.
 - **Custom** lets you choose one or both topics. Keep the MHB water rule or choose **My target**. A positive recorded amount must be strictly below your target to appear. Targets range from 500 to 4,000 ml in 250 ml steps. Activity load uses the same fixed rule.
