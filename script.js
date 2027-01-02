@@ -123,7 +123,7 @@ const translations = {
     eyebrow: "Personal mindful dashboard",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6.3 — In Tune with Life",
+    version: "v2.6.4 — In Tune with Life",
     tabOverview: "ภาพรวม",
     tabAbout: "เกี่ยวกับ",
     period: {
@@ -1313,7 +1313,7 @@ const translations = {
     eyebrow: "Personal mindful dashboard",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6.3 — In Tune with Life",
+    version: "v2.6.4 — In Tune with Life",
     tabOverview: "Overview",
     tabAbout: "About",
     period: {
@@ -2503,7 +2503,7 @@ const translations = {
     eyebrow: "个人正念健康仪表板",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6.3 — In Tune with Life",
+    version: "v2.6.4 — In Tune with Life",
     tabOverview: "概览",
     tabAbout: "关于",
     period: {
@@ -7674,13 +7674,17 @@ function handleDrinkReflectionAcknowledgementKeydown(event) {
 
 function updateActivityUI() {
   document.querySelectorAll("[data-activity]").forEach((button) => {
-    button.classList.toggle("is-active", appState.activities.includes(button.dataset.activity));
+    const pressed = appState.activities.includes(button.dataset.activity);
+    button.classList.toggle("is-active", pressed);
+    button.setAttribute("aria-pressed", String(pressed));
   });
 }
 
 function updateEnergyCauseUI() {
   document.querySelectorAll("[data-energy-cause]").forEach((button) => {
-    button.classList.toggle("is-active", appState.energyCauses.includes(button.dataset.energyCause));
+    const pressed = appState.energyCauses.includes(button.dataset.energyCause);
+    button.classList.toggle("is-active", pressed);
+    button.setAttribute("aria-pressed", String(pressed));
   });
 }
 
@@ -8119,10 +8123,14 @@ function updatePracticeUI() {
   renderPracticeTypeOptions();
 
   document.querySelectorAll("[data-practice-root]").forEach((button) => {
-    button.classList.toggle("is-active", button.dataset.practiceRoot === visibleRoot);
+    const pressed = button.dataset.practiceRoot === visibleRoot;
+    button.classList.toggle("is-active", pressed);
+    button.setAttribute("aria-pressed", String(pressed));
   });
   document.querySelectorAll("[data-practice-type]").forEach((button) => {
-    button.classList.toggle("is-active", button.dataset.practiceType === safeType);
+    const pressed = button.dataset.practiceType === safeType;
+    button.classList.toggle("is-active", pressed);
+    button.setAttribute("aria-pressed", String(pressed));
   });
 
   const durationParts = splitPracticeDuration(appState.practiceMinutes);

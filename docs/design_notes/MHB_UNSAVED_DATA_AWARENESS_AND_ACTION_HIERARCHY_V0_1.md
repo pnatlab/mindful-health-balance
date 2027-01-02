@@ -197,3 +197,7 @@ Examples from Chrome after changing saved 500 ml to 750 ml:
 - Served committed v0.1.35 then working v0.1.36. Worker waited across two clients, activated naturally after closure and left only v0.1.36. Nine synthetic storage keys matched exactly, including notice, awareness, draft provenance and saved log. Two offline reloads, offline generation and explicit Hydration replacement passed with earlier history preserved.
 - Urgent Data Integrity & Save Safety Patch. Under the release protocol treat this workflow change as a Product Update for communication. Recommend a short TH/EN/ZH notice explaining pause, review, regenerate and confirm, subject to separate owner approval. Existing localized notice ID v2-6-in-tune-with-life and acknowledgment stay unchanged.
 - Before release, review the grouped confirmations and duplicate-date pause. Check both reproductions, cancel, Restore, deliberate removal, retained midnight and offline retry on isolated iPhone Safari and installed PWA. Check VoiceOver reading order, focus and announcements, native Excel round trip and fluent-language review separately. Slice B action weight, Reset placement and navigation styling remain deferred. No reflection reasoning, Overview, GYC, Signal Engine, workbook schema or seasonal changes.
+
+## Slice B follow-up
+
+[Visual Hierarchy & Semantic Grouping](MHB_VISUAL_HIERARCHY_AND_SEMANTIC_GROUPING_V0_1.md) implements the separately authorized visual pass, preserving the Slice A save contract. Earlier deferrals above describe the original review.

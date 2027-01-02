@@ -9256,3 +9256,118 @@ body[data-theme="dark"] #yesterdayContext { background: var(--reminder-bg); }
     padding: 14px;
   }
 }
+
+/* Daily questions share one selection language across contexts. */
+[data-view-panel="today"], .reflection-actions, #readingAlignment {
+  --question: #be9bdb;
+  --option: #fff;
+  --edge: #60657e;
+  --mark: #483e85;
+  --action: #50458e;
+}
+body[data-theme="dark"] :is([data-view-panel="today"], .reflection-actions, #readingAlignment) {
+  --option: #22243d;
+  --edge: #b2b6d2;
+  --mark: #e1dcff;
+  --action: #6555aa;
+}
+.today-hydration-hero { --question: #65b8e5; }
+.drink-profile-card { --question: #dfa875; }
+.load-recovery-card, .practice-context-card, .today-state-card .choice-group { --question: #7ac7b2; }
+.today-state-card [data-field="sleep"] { --question: #a69ae6; }
+.today-state-card [data-field="mind"], .mind-note-choice-section { --question: #9abdd9; }
+.mind-note-support-section { --question: #be9bdb; }
+.mind-note-card .mind-note-choice-section, .today-state-card .choice-group, #readingAlignment {
+  background: color-mix(in srgb, var(--question) 26%, var(--option));
+  border: 1px solid color-mix(in srgb, var(--question) 62%, var(--option));
+  border-radius: 18px;
+  padding: clamp(12px, 2vw, 20px);
+  min-width: 0;
+}
+.mind-note-card .mind-note-choice-section { margin-top: 20px; }
+.mind-note-card .mind-note-choice-section > .choice-label, .today-state-card .choice-label {
+  font-size: 1.04rem;
+  font-weight: 750;
+  color: var(--text-main);
+}
+.mind-note-card .mind-note-feeling-cluster { border: none; padding: 0; gap: 6px; min-width: 0; }
+.mind-note-card .mind-note-feeling-groups { gap: 16px; }
+.mind-note-card .mind-note-group-label { font-size: .86rem; font-weight: 550; color: var(--text-main); }
+.mind-note-card .segmented.wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 7px;
+  align-items: stretch;
+}
+.mind-note-card .mind-note-choice-section button { text-align: start; justify-content: flex-start; padding: 9px 11px; }
+body [data-view-panel="today"] :is(.choice-group button, .activity-button, [data-water]),
+body .today-actions .control-buttons button, body .reflection-actions button {
+  min-height: 44px;
+  min-width: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+  color: var(--text-main);
+  background: var(--option);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  box-shadow: none;
+}
+body [data-view-panel="today"] :is(.choice-group, .activity-grid) button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--question) 44%, var(--option));
+  color: var(--text-main);
+  border-color: var(--mark);
+  box-shadow: inset 0 0 0 2px var(--mark);
+  font-weight: 750;
+}
+body [data-view-panel="today"] :is(.choice-group, .activity-grid) button[aria-pressed="true"]::after {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-inline: 8px 3px;
+  flex-shrink: 0;
+}
+body [data-view-panel="today"] .today-signal-detail-card:is(.drink-profile-card,.load-recovery-card,.today-hydration-hero),
+body [data-view-panel="today"] .practice-context-card { border-top: 4px solid var(--question); }
+.today-hydration-hero .button-row { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+body [data-view-panel="today"] .button-row [data-water] {
+  padding: 10px 4px;
+  background: color-mix(in srgb, var(--question) 25%, var(--option));
+  font-weight: 700;
+}
+body #resetWater, body .today-actions :is(#resetCurrentForm,#restoreCurrentForm), body #clearReflection {
+  min-height: 44px;
+  min-width: 44px;
+  background: transparent;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--text-main);
+  font-size: .9rem;
+  box-shadow: none;
+}
+body #resetWater { grid-column: 1 / -1; width: fit-content; justify-self: end; padding: 6px 12px; }
+body .today-actions .control-buttons button.btn-save-log, body .reflection-actions #saveDailyLog {
+  background: var(--action);
+  color: white;
+  border-color: transparent;
+  font-weight: 750;
+  min-height: 50px;
+}
+#readingAlignment { border-inline-start: 4px solid var(--mark); }
+body :is([data-view-panel="today"], [data-view-panel="reflection"]) button:focus-visible {
+  outline: 3px solid var(--text-main);
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  body .today-actions .control-buttons :is(.btn-save-log,#goTodayStepTwo,#goReflectionFromToday) { flex-basis: 100%; }
+  body .reflection-actions #saveDailyLog { width: 100%; }
+  .mind-note-card .mind-note-feeling-groups { grid-template-columns: 1fr; }
+  .mind-note-card .segmented.wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mind-note-card .mind-note-choice-section button { padding-inline: 7px; }
+  body .today-actions :is(#resetCurrentForm,#restoreCurrentForm) { padding-inline: 4px; }
+}
