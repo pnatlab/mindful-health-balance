@@ -14,7 +14,7 @@ The app helps you record honest daily signals as structured local data across:
 
 This app is not a medical tool, not a diagnosis system, and not a replacement for professional care or medical follow-up.
 
-This guide describes **v2.6.6 — In Tune with Life**. Meal recording is suspended. Earlier Meal records remain separate from `Daily_Log` and eligible for Excel export to `Meal_Log`; the app does not migrate historical data or modify the protected Master workbook.
+This guide describes **v2.6.7 — In Tune with Life**. Meal recording is suspended. Earlier Meal records remain separate from `Daily_Log` and eligible for Excel export to `Meal_Log`; the app does not migrate historical data or modify the protected Master workbook.
 
 **MHB-led AI Alignment · Your Life · Your Context · Your AI**
 
@@ -101,6 +101,7 @@ After Welcome, the app is organized into five main views:
 - `Reflection` for the Reflection orb, compact focus selector, read-only review and optional `Save Today’s Reflection`
 - After you save changed daily signals or Mind Note, the generated reading returns to the Daily Orb. Press it to read the updated information. Saving the same information keeps the reading. Source saves preserve previously edited drafts and the reflection already in Daily Log. This also works after reopening the app. Older drafts with an uncertain origin stay in place. To start again, choose **Clear Reflection**, then **Reflect**.
 - Open **Overview** and choose the latest 7, 14 or 30 saved records, or all eligible records. The date range shows when you recorded them. Several entries can share a date. Choose a focus and press **Reflect**. Auto starts with topics supported on more dates. Open **What shaped this reflection?** for the counts and limits behind the reading. A change to the selection or saved data clears the reading. You can generate it again.
+- The water average uses dates with a usable amount above zero. A date can count toward the average even if activity information or a required load score is missing. Open the explanation to see each date’s amount and the reason for any omitted comparison. The ranges cannot tell you how much water your body needs.
 - Press **Close reflection** to fold the evidence and return to the orb. Press **Reflect** again to reopen the same reading if its context still matches. The color follows your chosen topic. At the end of **What shaped this reflection?**, choose **Explore your data** for Local Field Review, Guided Field Rooms and Signal Engine. **Log & Excel** remains available from Overview.
 - `Profile` for optional name, form of address, Thai Reflection tone and previous-day awareness
 - `About` for the Record, Reflect and Understand introduction, system disclosures, language, theme and Open Welcome.

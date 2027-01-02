@@ -153,7 +153,7 @@ const translations = {
     eyebrow: "Personal mindful dashboard",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6.6 — In Tune with Life",
+    version: "v2.6.7 — In Tune with Life",
     tabOverview: "ภาพรวม",
     tabAbout: "เกี่ยวกับ",
     period: {
@@ -1361,7 +1361,7 @@ const translations = {
     eyebrow: "Personal mindful dashboard",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6.6 — In Tune with Life",
+    version: "v2.6.7 — In Tune with Life",
     tabOverview: "Overview",
     tabAbout: "About",
     period: {
@@ -2569,7 +2569,7 @@ const translations = {
     eyebrow: "个人正念健康仪表板",
     appShortTitle: "Mindful Health Balance",
     title: "Mindful Health Balance by MSxAI",
-    version: "v2.6.6 — In Tune with Life",
+    version: "v2.6.7 — In Tune with Life",
     tabOverview: "概览",
     tabAbout: "关于",
     period: {
@@ -5353,7 +5353,7 @@ function expressEnergyContext(item, tone) {
   if (item.uncertain) {
     const reason = dailyOption("energyCauses", "unknown");
     const brief = tone === "concise" || tone === "data_first";
-    parts.push(dailyCopy(brief ? `· ที่มาของพลังงาน ${reason}` : `ส่วนที่มาของพลังงาน ระบุไว้ว่า ${reason}`,
+    parts.push(dailyCopy(brief ? `· เหตุผลที่รู้สึกมีพลังงานระดับนี้ ${reason}` : `สำหรับเหตุผลที่รู้สึกมีพลังงานระดับนี้ เลือกไว้ว่า ${reason}`,
       `You marked the reason as ${reason}.`, `关于精力状态的原因，你选了${reason}。`));
   }
   return dailySentences(...parts);

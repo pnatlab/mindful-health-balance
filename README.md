@@ -1,4 +1,4 @@
-# Mindful Health Balance v2.6.6 — In Tune with Life
+# Mindful Health Balance v2.6.7 — In Tune with Life
 
 **A lightweight, local-first application for everyday self-care and reflection.**
 
@@ -54,7 +54,9 @@ Use `Overview → Log & Excel → Export Master Excel` periodically. A workbook 
 
 ## Current Version
 
-**v2.6.6 — In Tune with Life** · Living Reflection: Temporal Reveal Refinement candidate · PWA shell v0.1.39
+**v2.6.7 — In Tune with Life** · Language & Communication Patch candidate · PWA shell v0.1.40
+
+Daily Reflection uses clearer Thai forms of address and describes uncertainty in the user’s own terms. Living Overview explains which dates contributed to the water average and which could be compared using activity records. The comparison describes recorded amounts. It cannot establish how much water someone needs. Previously saved readings keep their original wording.
 
 Latest refinements include:
 

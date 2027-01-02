@@ -91,11 +91,11 @@
           `Only one date had a usable water amount. You recorded ${number(first)} ml that day.`,
           `只有 1 天的饮水记录可用，那天记录了 ${number(first)} 毫升。`)];
         if (min === max) return ["sameWaterAmount", { ml: min }, say(
-          `ทั้ง ${count}ที่มีปริมาณน้ำมากกว่าศูนย์ บันทึกไว้เท่ากันที่ ${number(min)} มล. ค่ะ`,
+          `ใน ${count}ที่มีบันทึกปริมาณน้ำ (ไม่นับค่า 0) บันทึกไว้เท่ากันที่ ${number(min)} มล. ค่ะ`,
           `On all ${count} with a positive water entry, you recorded ${number(min)} ml each day.`,
           `有 ${count}的饮水量大于零，每天都记录了 ${number(min)} 毫升。`)];
         return ["positiveWaterMean", { average, min, max }, say(
-          `จาก ${count}ที่บันทึกน้ำไว้มากกว่าศูนย์ เฉลี่ยวันละ ${number(average)} มล. โดยแต่ละวันบันทึกไว้ ${number(min)}–${number(max)} มล. ค่ะ`,
+          `จาก ${count}ที่มีบันทึกปริมาณน้ำ (ไม่นับค่า 0) เฉลี่ยวันละ ${number(average)} มล. โดยแต่ละวันบันทึกไว้ ${number(min)}–${number(max)} มล. ค่ะ`,
           `Across ${count} with a positive water amount, you recorded an average of ${number(average)} ml per day, ranging from ${number(min)} to ${number(max)} ml.`,
           `有 ${count}的饮水量大于零，日均记录 ${number(average)} 毫升，每天的记录在 ${number(min)} 至 ${number(max)} 毫升之间。`)];
       case "hours": {

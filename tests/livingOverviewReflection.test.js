@@ -382,3 +382,16 @@ test("water coverage distinguishes missing, zero, unusable and disputed dates wi
   const split = composePeriodReflection(evidence([...rows.slice(5), row(9, {}), row(10, {})], 7), { focus: "hydration" });
   assert.equal(split.trace["hydration.water"].dateDetails[0].reason, "partial");
 });
+
+test("C Thai water wording excludes zero and missing dates for both equal and varied amounts", () => {
+  for (const second of [1000, 2000]) {
+    const result = reflect([row(1, { Water_ml: 1000 }), row(2, { Water_ml: second }),
+      row(3, { Water_ml: 0 }), row(4, {})], "hydration", "th");
+    assert.equal(result.coverage.uniqueDateCount, 4);
+    assert.equal(result.trace["hydration.water"].denominator, 2);
+    assert.match(result.text, /2 วันที่มีบันทึกปริมาณน้ำ \(ไม่นับค่า 0\)/);
+    assert.match(result.text, /1,000 มล\.|1,000–2,000 มล\./);
+    assert.equal(result.claims.length, 1);
+    assert.equal(result.limitations[0].code, "ambiguous");
+  }
+});

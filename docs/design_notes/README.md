@@ -1,6 +1,6 @@
 # Mindful Health Balance Design Notes
 
-- [Human Language & Meaning Alignment · Rounds A, B.1 and B.2](MHB_HUMAN_LANGUAGE_AND_MEANING_ALIGNMENT_V0_1.md) — Daily composition and Living Overview coverage, activity comparisons and evidence disclosure. Integrated release preparation awaits review.
+- [Human Language & Meaning Alignment · Rounds A, B.1, B.2 and C](MHB_HUMAN_LANGUAGE_AND_MEANING_ALIGNMENT_V0_1.md) — Daily composition and Living Overview coverage, activity comparisons and evidence disclosure. Integrated v2.6.7 candidate and shell v0.1.40 await Human Owner review.
 - [Living Reflection · Temporal Reveal Refinement](MHB_LIVING_REFLECTION_TEMPORAL_REVEAL_REFINEMENT_V0_1.md) — v2.6.6 candidate. Bounded Daily reveal for explicit generation.
 - [Reflection Reading Space & Save Status Hierarchy](MHB_REFLECTION_READING_SPACE_AND_SAVE_STATUS_HIERARCHY_V0_1.md) — v2.6.5 candidate. Ordinary retention beside Save and actionable comparisons beside the reading.
 - [v2.6.4 Combined Product Update Notice](MHB_V2_6_4_PRODUCT_UPDATE_NOTICE_V0_1.md) — Save protection, clearer grouping and everyday actions in TH, EN and ZH. Pending review.

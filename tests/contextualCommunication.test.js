@@ -312,6 +312,21 @@ test('B1 Thai particles and explicit uncertainty remain separate from quotes and
     assert.ok(mixed.text.includes(app.run('t("options.energyCauses.unknown")')));
     if (language === 'en') assert.match(reading.text, /You marked the reason as “Not sure yet”/);
     if (language === 'zh') assert.match(reading.text, /你选了“还不确定”/);
-    if (language === 'th') assert.match(reading.text, /พี่ Toon คะ [\s\S]*ระบุไว้ว่า “ยังไม่แน่ใจ”/);
+    if (language === 'th') assert.match(reading.text, /พี่ Toon คะ [\s\S]*สำหรับเหตุผลที่รู้สึกมีพลังงานระดับนี้ เลือกไว้ว่า “ยังไม่แน่ใจ”/);
+  }
+});
+
+test('C Thai energy uncertainty refers to the recorded state in full and compact readings', () => {
+  for (const preferredTone of tones) {
+    const app = fixture(rich, 'th', { preferredTone, displayName: 'ตูน', addressStyle: 'name_only' });
+    const compact = ['concise', 'data_first'].includes(preferredTone);
+    const wording = compact ? '· เหตุผลที่รู้สึกมีพลังงานระดับนี้' : 'สำหรับเหตุผลที่รู้สึกมีพลังงานระดับนี้ เลือกไว้ว่า';
+    for (const time of ['09:30', 'historical']) {
+      const { text, plan } = app.read('sleep_recovery', time);
+      assert.equal(plan.support[0].uncertain, true);
+      assert.ok(text.includes(wording + ' “ยังไม่แน่ใจ”'));
+      assert.doesNotMatch(text, /ที่มาของพลังงาน|พี่ตูน/);
+      if (time === 'historical') assert.doesNotMatch(text, /วันนี้/);
+    }
   }
 });

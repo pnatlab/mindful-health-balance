@@ -637,3 +637,80 @@ An unsupported expression gives a neutral opening. The stored choice stays intac
 Physical iPhone, VoiceOver and fluent TH/EN/ZH review remain pending. Check the density of long date lists and the clarity of zero categories at narrow widths. A separate Daily review should consider replacing “ส่วนที่มาของพลังงาน ระบุไว้ว่า ‘ยังไม่แน่ใจ’” with “สำหรับเหตุผลที่รู้สึกมีพลังงานระดับนี้ เลือกไว้ว่า ‘ยังไม่แน่ใจ’”. This identifies the reason for the recorded energy state and preserves the selected uncertainty. Human Owner approval is required for that wording.
 
 Classify the integrated work as a Language & Communication Patch. Recommend retaining the existing localized notice and acknowledgment. A separate gate should verify the combined candidate, apply provisional v2.6.7 and shell v0.1.40, then qualify a natural upgrade from public v0.1.39 with synthetic storage, provenance, acknowledgment and offline checks. The current public cache version must never serve different deployed assets.
+
+## Round C · Integrated release preparation
+
+**Ready for Human Owner release review — v2.6.7 · In Tune with Life · Language & Communication Patch · shell v0.1.40**
+
+### Verified starting point
+
+Clean main at b27e7364cacebcfcd2a038f746f66403fca96bb1 followed 8120189 and 6b81aa4, three commits ahead of origin/main. Both the tracking reference and the remote main resolved to cf4fa729388b247285318065785c686c1370e2a9. GitHub Pages run 36 succeeded at that commit. The public root, 44 named shell files and worker matched the corresponding Git bytes across 46 responses. The starting suite passed 364/364 on v2.6.6 and shell v0.1.39.
+
+The title, Welcome, About, three locale labels, README and guides now identify the candidate. The worker changes only its shell version. The public deployment remains at v2.6.6. The existing TH/EN/ZH v2-6-4-care-and-clarity notice, dismissal and acknowledgment behavior remain in effect. No separate announcement is recommended. The local January 1–21, 2027 greeting expires on January 22. The notice and seasonal code matched the public commit.
+
+### Final language decisions
+
+Daily Reflection now refers to the reason for the recorded energy state. The compact forms retain their short separator and the original quoted selection. Historical framing remains date-specific. The English wording already refers to the reason and the Chinese wording explicitly refers to the energy state. Both remain intact. Full English and Chinese tone differentiation remains deferred.
+
+**Daily · baseline**
+
+> พี่ Toon คะ เมื่อมองบันทึกวันนี้ หนูเห็นว่า นอน 4.5 ชั่วโมง และบันทึกว่ารู้สึกมีพลังงานระดับ “ดี” ส่วนที่มาของพลังงาน ระบุไว้ว่า “ยังไม่แน่ใจ” ทั้งสองอย่างอยู่ด้วยกันได้ โดยไม่ต้องรีบหาคำอธิบายนะคะ 🩵
+
+**Daily · candidate**
+
+> พี่ Toon คะ เมื่อมองบันทึกวันนี้ หนูเห็นว่า นอน 4.5 ชั่วโมง และบันทึกว่ารู้สึกมีพลังงานระดับ “ดี” สำหรับเหตุผลที่รู้สึกมีพลังงานระดับนี้ เลือกไว้ว่า “ยังไม่แน่ใจ” ทั้งสองอย่างอยู่ด้วยกันได้ โดยไม่ต้องรีบหาคำอธิบายนะคะ 🩵
+
+**Compact candidate**
+
+> พี่ Toon สรุปจากบันทึก นอน 4.5 ชั่วโมง · พลังงาน “ดี” · เหตุผลที่รู้สึกมีพลังงานระดับนี้ “ยังไม่แน่ใจ” ทั้งสองอย่างอยู่ด้วยกันได้ โดยไม่ต้องรีบหาคำอธิบายนะคะ 🩵
+
+**Historical candidate**
+
+> บันทึกวันที่ 2026-12-29
+>
+> พี่ pnat คะ นอน 4.5 ชั่วโมง และบันทึกว่ารู้สึกมีพลังงานระดับ “ดี” สำหรับเหตุผลที่รู้สึกมีพลังงานระดับนี้ เลือกไว้ว่า “ยังไม่แน่ใจ” ทั้งสองอย่างอยู่ด้วยกันได้ โดยไม่ต้องรีบหาคำอธิบายนะคะ 🩵
+
+The Thai Overview now identifies recorded water amounts and explicitly excludes zero. The same wording applies to equal and varied amounts. Missing, invalid, ambiguous and disputed observations follow the existing admission rules. English and Chinese retain their positive-water qualifiers. The detailed disclosure preserves its explicit definition. The displayed values describe entries and cannot establish physiological intake or need.
+
+**Overview · baseline**
+
+> พี่ Toon คะ จาก 7 วันที่บันทึกน้ำไว้มากกว่าศูนย์ เฉลี่ยวันละ 2,571 มล. โดยแต่ละวันบันทึกไว้ 1,000–4,000 มล. ค่ะ
+>
+> MHB เลือกช่วงเปรียบเทียบตามกิจกรรมที่บันทึกไว้ได้ 5 จาก 7 วันค่ะ ต่ำกว่าช่วง 2 วัน อยู่ในช่วง 1 วัน และสูงกว่าช่วง 2 วัน การเปรียบเทียบนี้ไม่ได้บอกว่าร่างกายต้องการน้ำเท่าไรนะคะ
+
+**Overview · candidate**
+
+> พี่ Toon คะ จาก 7 วันที่มีบันทึกปริมาณน้ำ (ไม่นับค่า 0) เฉลี่ยวันละ 2,571 มล. โดยแต่ละวันบันทึกไว้ 1,000–4,000 มล. ค่ะ
+>
+> MHB เลือกช่วงเปรียบเทียบตามกิจกรรมที่บันทึกไว้ได้ 5 จาก 7 วันค่ะ ต่ำกว่าช่วง 2 วัน อยู่ในช่วง 1 วัน และสูงกว่าช่วง 2 วัน การเปรียบเทียบนี้ไม่ได้บอกว่าร่างกายต้องการน้ำเท่าไรนะคะ
+
+### Integrated evidence
+
+- The 387 Daily cases matched B.1 before the edit. Afterward all plans, temporal framing, source signatures and root tuples matched. Exactly 27 readings changed, each through the authorized Thai substitution. The remaining 360 texts matched exactly. The matrix includes seven roots, six Thai tones, five temporal contexts, three languages, addressing variants, missing observations and quotations.
+- All 1,080 Overview cases matched B.2 for selection, facts, coverage, trace including date details, relationships, limits and invitations. Exactly 96 Thai readings changed only in the water phrase. All 255 selected comparisons reconciled with the original classifications and denominators. All 45 rendered evidence panels matched. Overview open, expand, collapse and reopen preserved storage, reused the cached reading and invalidated on a changed selection.
+- The final suite passed 366/366 with zero failures, skips or cancellations. The integrated selection passed 209/209. Two new tests cover Thai energy attribution and water coverage. Updated the phrase assertion and product and cache assertions. The first full run flagged two remaining v0.1.39 expectations in responsible sharing and sleep-first check-in. Both now assert v0.1.40. No assertions were relaxed. JavaScript syntax and whitespace checks passed. The earlier unexplained R3-B process failure remains a historical limitation.
+- Slice A protected sleep and Mind Note after clear and import. Stale saves with and without retained readings produced zero unintended writes. The suite covered unknown provenance, invalidation, retention status and explicit replacement. Browser checks preserved the signed text on Profile and language changes and reload. Saving during reveal retained the full canonical text. Historical restoration appeared settled.
+
+### Natural upgrade and offline use
+
+Chrome 159 used a fresh synthetic context on a loopback origin. The server read the public Git assets first and then the candidate. Both workers cached 45 entries whose hashes matched their respective files. The new worker waited while two controlled clients continued to serve the old script. Closing one client left the worker waiting. Closing the last client allowed natural activation. Only the old MHB cache was removed. An unrelated cache and its sentinel survived.
+
+The old app saved two readings, Manual Sleep & Recovery and Auto, plus a third date with saved observations and a generated draft. The nine observed localStorage values matched byte for byte after activation and both offline reloads. These were mindfulHealthDailyLog, three dated mindfulHealthBalance drafts, mhb_user_intention_profile_v1, mhb_awareness_preferences_v1, mindfulHealthLanguage, mindfulHealthTheme and mindfulHealthReleaseNotice. The Thai Profile, gentle tone, consent, root metadata, signed words, draft provenance and acknowledgment survived. There was no migration, forced activation, forced reload or storage clearing.
+
+Offline navigation, historical Restore, explicit generation and Save on the third date, and Overview generation and evidence toggling passed. The two earlier readings retained their original words. SheetJS was unavailable in this offline context. Its external dependency remains outside the cached shell.
+
+### Excel and browser qualification
+
+SheetJS 0.20.3 serialized and parsed synthetic XLSX bytes in memory. On identical inputs, the public and candidate exports matched every cell, sheet order and column order across Daily_Log, Summary, Reflections, Field_Context, Field_Review, Column_Guide, AI_Context, User_Intention_Profile and Meal_Log. A separate round trip retained the new signed reading, multilingual legacy text, numeric values, root tuples, Profile choices and same-date Restore. Field_Context counted three known dates, one Auto, two Sleep & Recovery and one unknown. A conflicting duplicate date and a cancelled import each produced zero writes. The workbook carries saved text and root metadata. Draft provenance stays local. Native Microsoft Excel acceptance remains pending.
+
+Chrome emulation covered Thai at 390 px dark and 320 px light with 125% text, Chinese at 390 px light with 125% text and reduced motion, and English desktop at 1280 px dark. Keyboard activation, named reading region, visible focus, Save description, disclosure state and 35-date evidence lists passed without horizontal overflow. The normal pulse remained 520 ms and reduced motion used 0 ms. January 1 and 21 showed the greeting. December 31, January 22 and January 1, 2028 hid it. The 24 paired captures use identical inputs and remain outside the repository.
+
+### Human acceptance before publication
+
+- On an isolated candidate, check Thai and Latin names, all Profile choices, uncertainty wording, the reveal and Save, then change Profile and language and restore the earlier reading. Review seven water dates and five comparisons with the 2/1/2 distribution. Expand the evidence and check the two missing-context explanations.
+- Check VoiceOver order, enlarged text, keyboard focus and the long list on a physical iPhone. Review the Thai repetition of “รู้สึกมีพลังงานระดับนี้” and the zero qualifier with fluent readers. Review English and Chinese separately.
+- For a browser-only preview, serve only the shell allowlist on a trusted local network. Use an isolated origin and synthetic records. A plain HTTP LAN preview cannot qualify installed offline behavior. Use a separate secure origin for installed testing.
+- In native Excel, open a synthetic export, resave a separate copy and import it into an isolated candidate. Verify text, roots, date counts and Profile. Confirm that the conflicting-date fixture is rejected.
+- After separately authorized publication, check natural update, retained records and acknowledgment, greeting visibility for the local date, then offline reopening. Keep production storage and the existing installation intact.
+
+The complete release diff contains only the intended runtime, test and documentation files. The master workbook, dependencies, health records, storage snapshots and private browser artifacts are outside the diff. Publication requires Human Owner authorization.
