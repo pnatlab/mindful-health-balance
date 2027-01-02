@@ -101,7 +101,7 @@ test('active profile edit and clear preserve raw dormant values and existing hea
   for (const field of ['birthDate', 'birthYear', 'userContextNote', 'doNotAssumeNote', 'customAddressStyle', 'futureField']) assert.deepEqual(updated[field], legacy[field]);
   assert.match(f.node('#todayHydrationWelcomeMain').textContent, /Edited synthetic/);
   assert.match(f.run('buildReflection()'), /Edited synthetic/);
-  assert.match(f.run('buildReflection()'), /Edited syntheticคะ .*250 มล. นะคะ/);
+  assert.match(f.run('buildReflection()'), /Edited synthetic คะ .*250 มล. นะคะ/);
   assert.doesNotMatch(f.run('buildReflection()'), /พี่|คุณ Edited/);
   assert.doesNotMatch(f.run('buildReflection()'), /Synthetic context|Synthetic boundary/);
   const row = f.run('buildUserIntentionProfileExportRow(getSavedUserIntentionProfileForExport().profile)');

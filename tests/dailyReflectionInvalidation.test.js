@@ -1848,3 +1848,45 @@ test('Paragraph reveal retains Unicode and original separators with bounded stag
   assert.equal(parts.map(p=>typeof p === 'string' ? p : p.textContent).join(''),text);
   assert.deepEqual(delays,['0ms','140ms','280ms','280ms','280ms']);
 });
+
+test('B1 an older signed reading survives preference changes and reload until explicit regeneration and Save', async () => {
+  const key = 'mhb_user_intention_profile_v1';
+  const app = setup({language:'th',daily:'[]',values:{
+    [key]:JSON.stringify({schemaVersion:'1.0', displayName:'Toon',addressStyle:'senior_name',preferredTone:'gentle'})
+  }});
+  app.run('appState.waterMl=1000;setActiveView("reflection")');
+  app.generate();
+  const old = 'พี่ Toonคะ บันทึกน้ำไว้ 1,000 มล. นะคะ 🩵';
+  // Substitute the earlier release's signed words without changing its evidence or tuple.
+  const draft = app.draft();
+  draft.generatedReflection = old;
+  draft.reflectionProvenance.text = old;
+  draft.reflectionProvenance.display = old;
+  app.values.set(draftKey, JSON.stringify(draft));
+  const restored = app.reload();
+  restored.render();
+  assert.equal(restored.preview(),old);
+  restored.press('saveDailyLog');
+  const committed = restored.values.get('mindfulHealthDailyLog');
+  restored.values.set(key,JSON.stringify({schemaVersion:'1.0',displayName:'ตูน',addressStyle:'polite_name'}));
+  const changed = restored.reload();
+  changed.run('setActiveView("reflection")');
+  changed.render();
+  assert.equal(changed.text(),old);
+  assert.deepEqual(changed.draft().reflectionProvenance,draft.reflectionProvenance);
+  assert.equal(changed.values.get('mindfulHealthDailyLog'),committed);
+  assert.equal(changed.run('fullCalls'),0);
+  const sheets = await exportSheets(changed);
+  assert.equal(sheets.Reflections.rows[0].Reflection_Text,old);
+  changed.press('clearReflection');
+  changed.press('generateReflection');
+  changed.finish();
+  assert.match(changed.text(),/คุณตูน คะ/);
+  assert.equal(changed.values.get('mindfulHealthDailyLog'),committed);
+  assert.deepEqual(changed.draft().reflectionProvenance.source,draft.reflectionProvenance.source);
+  changed.press('saveDailyLog');
+  const next = await exportSheets(changed);
+  assert.equal(next.Reflections.rows[0].Reflection_Text,changed.text());
+  assert.equal(changed.daily()[0].Reflection_Text,changed.text());
+  assert.equal(changed.daily()[0].Reflection_Root,'hydration');
+});

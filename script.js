@@ -4677,13 +4677,29 @@ function getUserIntentionProfileForReflection() {
   return normalizeUserIntentionProfile(loadUserIntentionProfile());
 }
 
-function formatUserAddress(profile = getDefaultUserIntentionProfile()) {
+function formatUserAddress(profile = getDefaultUserIntentionProfile(), { daily = false } = {}) {
   const normalized = normalizeUserIntentionProfile(profile);
-  const name = normalized.displayName.trim();
-  if (!name) return "พี่";
-  if (normalized.addressStyle === "polite_name") return `คุณ ${name}`;
-  if (normalized.addressStyle === "name_only") return name;
-  return `พี่ ${name}`;
+  const name = normalized.displayName;
+  if (!name) return daily ? "" : "พี่";
+  let style = normalized.addressStyle;
+  if (daily) {
+    if (typeof profile.displayName !== "string" || /[\u0000-\u001f\u007f]/.test(name)) return "";
+    // Only the documented address patterns have an unambiguous meaning.
+    // Check the raw choice before the shared legacy normalization maps it to senior.
+    if (profile.addressStyle === "custom") {
+      const pattern = normalized.customAddressStyle;
+      if (pattern === "พี่ {name}") style = "senior_name";
+      else if (pattern === "คุณ {name}") style = "polite_name";
+      else if (pattern === "{name}") style = "name_only";
+      else return "";
+    } else if (!["senior_name", "polite_name", "name_only", "sibling", "formal", "name"].includes(profile.addressStyle)) {
+      return "";
+    }
+  }
+  if (style === "name_only") return name;
+  const title = style === "polite_name" ? "คุณ" : "พี่";
+  const separator = daily && /^[\u0e01-\u0e4e]+$/u.test(name) ? "" : " ";
+  return title + separator + name;
 }
 
 function getTodayHydrationWelcomeAddress() {
@@ -4705,12 +4721,13 @@ function renderTodayHydrationWelcome() {
 // Thai personalization applies to authored phrases only. Never rewrite a finished note.
 function dailyVoice(profile) {
   if (currentLanguage !== "th") return { tone: "", address: "" };
-  const tone = normalizeUserIntentionTone(profile.preferredTone);
-  return { tone, address: formatUserAddress(profile) };
+  const tone = normalizeUserIntentionTone(profile?.preferredTone);
+  return { tone, address: profile ? formatUserAddress(profile, { daily: true }) : "" };
 }
 
 function thaiDailyLead({ tone, address }, perspective, supported, pairedEnergy) {
-  const name = address ? address + (!tone || tone === "gentle" ? "คะ " : " ") : "";
+  const direct = !tone || tone === "gentle";
+  const name = address ? address + (direct ? " คะ " : " ") : "";
   if (!supported) return name;
   const scope = { soFar: "จนถึงตอนนี้", review: "เมื่อมองย้อนกลับไป" }[perspective];
   if (!tone) {
@@ -4719,11 +4736,11 @@ function thaiDailyLead({ tone, address }, perspective, supported, pairedEnergy) 
     return name + (scope ? scope + " " : "") + "หนูเห็นว่า ";
   }
   const prefix = {
-    gentle: scope ? scope + " หนูขอชวนมองเบา ๆ นะคะ" : "",
+    gentle: scope ? scope + " ค่อย ๆ ดูบันทึกกันนะคะ" : "",
     concise: { soFar: "ตอนนี้", review: "ย้อนดูวันนี้" }[perspective],
     data_first: { soFar: "ข้อมูลที่บันทึกถึงตอนนี้", review: "สรุปจากบันทึก" }[perspective] || "ตามบันทึก",
-    friendly: scope ? scope + " เราเห็นว่า" : "ในบันทึกนี้เราเห็นว่า",
-    mindful: scope ? scope + " สิ่งที่สังเกตได้คือ" : "สิ่งที่สังเกตได้จากบันทึกนี้คือ"
+    friendly: scope ? scope + " เราเห็นว่า" : "เราเห็นว่า",
+    mindful: scope ? scope + " สิ่งที่สังเกตได้คือ" : "สิ่งที่สังเกตได้คือ"
   };
   const lead = prefix[tone];
   return name + (lead ? lead + " " : "");
@@ -5264,7 +5281,7 @@ function dailySentences(...parts) {
 }
 
 function dailyList(labels) {
-  if (currentLanguage !== "th" || labels.length < 2) return joinListNaturally(labels);
+  if (currentLanguage !== "th") return joinListNaturally(labels);
   return labels.slice(0, -1).join(" ") + " และ " + labels.at(-1);
 }
 
@@ -5277,12 +5294,13 @@ function expressEnergyContext(item, tone) {
   if (item.attributed.length) {
     const choices = dailyList(item.attributed.map(key => dailyOption("energyCauses", key)));
     parts.push(dailyCopy(`สิ่งที่เลือกไว้ว่าอาจเกี่ยวกับพลังงานคือ ${choices}`,
-      `You marked ${choices} as possible context for your energy.`, `你认为精力可能与${choices}有关。`));
+      `You selected ${choices} as possible context for how energetic you felt.`, `你选择了${choices}，表示这些因素可能与精力状态有关。`));
   }
   if (item.uncertain) {
     const reason = dailyOption("energyCauses", "unknown");
-    parts.push(dailyCopy(tone === "concise" ? `· สาเหตุ ${reason}` : `ส่วนเหตุผลที่รู้สึกแบบนั้น เลือกไว้ว่า ${reason}`,
-      `As for why, you chose ${reason}.`, `至于原因，你选了${reason}。`));
+    const brief = tone === "concise" || tone === "data_first";
+    parts.push(dailyCopy(brief ? `· ที่มาของพลังงาน ${reason}` : `ส่วนที่มาของพลังงาน ระบุไว้ว่า ${reason}`,
+      `You marked the reason as ${reason}.`, `关于精力状态的原因，你选了${reason}。`));
   }
   return dailySentences(...parts);
 }
@@ -5295,14 +5313,14 @@ function expressSleepPair(sleep, energy, { perspective }, tone) {
   const rest = hours ? `${value} of sleep` : `a sleep rating of ${value}`;
   const english = {
     soFar: `So far, you’ve logged ${rest} and rated your energy ${rating}.`,
-    alongside: `Alongside ${rest}, you rated your energy ${rating}.`,
+    alongside: `Alongside the entry for ${rest}, you rated your energy ${rating}.`,
     review: `Looking back, you recorded ${rest} and rated your energy ${rating}.`
   };
   const zhLead = { soFar: "目前的记录里，", review: "回看记录，" }[perspective] || "";
   const thaiSleep = hours ? `นอน ${count} ชั่วโมง` : `การนอน ${value}`;
   const compact = tone === "concise" || tone === "data_first";
   const pair = dailyCopy(compact ? `${thaiSleep} · พลังงาน ${rating}`
-    : `${thaiSleep} และบันทึกว่ารู้สึกมีพลังงานระดับ ${rating}${tone === "gentle" ? " นะคะ" : ""}`,
+    : `${thaiSleep} และบันทึกว่ารู้สึกมีพลังงานระดับ ${rating}`,
     english[perspective] || `You recorded ${rest} and rated your energy ${rating}.`,
     zhLead + (hours ? `睡眠时长为 ${count} 小时` : `睡眠评价是${value}`) + `，精力评价是${rating}。`);
   return dailySentences(pair, expressEnergyContext(energy, tone));
@@ -5329,9 +5347,9 @@ function expressDailyObservation(item, perspective, tone) {
         const n = number(item.drinkCount);
         const entries = item.drinkCount === 1 ? "drink entry" : "drink entries";
         const en = soFar ? "So far, you’ve logged" : review ? "Looking back, you logged" : "You logged";
-        const zh = soFar ? "目前" : review ? "回看记录，" : "";
+        const zh = soFar ? "目前" : review ? "回看这一天，" : "";
         return say(brief ? `น้ำ ${ml} มล. · เครื่องดื่ม ${n} รายการ`
-          : `บันทึกน้ำไว้ ${ml} มล. และแยกบันทึกเครื่องดื่มไว้ ${n} รายการค่ะ`,
+          : `บันทึกน้ำไว้ ${ml} มล. และมีบันทึกเครื่องดื่มแยกอีก ${n} รายการค่ะ`,
           `${en} ${ml} ml of water and ${n} separate ${entries}.`,
           `${zh}记录了 ${ml} 毫升水，另有 ${n} 条饮品记录。`);
       }
@@ -5384,10 +5402,11 @@ function expressDailyObservation(item, perspective, tone) {
       if (item.caffeine) details.push(say("คาเฟอีน ", "caffeine ", "咖啡因") + option("caffeine", item.caffeine));
       if (item.sweetness) details.push(say("ความหวาน ", "sweetness ", "甜度") + option("sweetness", item.sweetness));
       if (!details.length) return say(brief ? `เครื่องดื่ม ${name}` : `บันทึกเครื่องดื่มไว้เป็น ${name} ค่ะ`, `You logged ${name} as a drink.`, `饮品记录里有${name}。`);
-      const labels = dailyList(details);
-      if (soFar) return currentLanguage === "zh" ? `目前${name}这条记录标了${labels}。` : `So far, your ${name} entry lists ${labels}.`;
-      if (review) return currentLanguage === "zh" ? `回看${name}这条记录，你标了${labels}。` : `Looking back at the ${name} entry, you marked ${labels}.`;
-      return say(brief ? `${name} · ${labels}` : `สำหรับ ${name} เลือก${labels} ไว้ค่ะ`, `The ${name} entry lists ${labels}.`, `${name}这条记录标了${labels}。`);
+      const labels = currentLanguage === "th" && details.length > 1
+        ? details.join(" และ") : dailyList(details);
+      if (soFar) return currentLanguage === "zh" ? `目前，${name}这条记录里标注了${labels}。` : `So far, your ${name} entry lists ${labels}.`;
+      if (review) return currentLanguage === "zh" ? `回看${name}这条记录，你标注了${labels}。` : `Looking back at the ${name} entry, you marked ${labels}.`;
+      return say(brief ? `${name} · ${labels}` : `สำหรับ ${name} เลือก${labels} ไว้ค่ะ`, `The ${name} entry lists ${labels}.`, `${name}这条记录里标注了${labels}。`);
     }
     case "overallMind": {
       const label = quote(localizeStateValue("Mind", item.value));
@@ -5403,10 +5422,10 @@ function expressDailyObservation(item, perspective, tone) {
       return say(brief ? `สิ่งที่ต้องการ ${label}` : `สิ่งที่อยากให้ตัวเองคือ ${label}`, `You chose ${label} as the support you wanted.`, `你希望得到的支持是${label}。`);
     }
     case "mindNote":
-      return item.quote ? say("ในบันทึกใจ เขียนไว้ว่า ", "In your Mind Note you wrote ", "你在心情笔记中写下了") + quote(item.quote)
-        : say("มีข้อความที่เขียนไว้ในบันทึกใจค่ะ", "You wrote a Mind Note.", "心情笔记里保留了你的原话。");
+      return item.quote ? say("ในบันทึกใจเขียนไว้ว่า ", "In your Mind Note you wrote ", "你在心情笔记中写下了") + quote(item.quote)
+        : say("มีข้อความที่เขียนไว้ในบันทึกใจค่ะ", "You wrote a Mind Note.", "你写了一条心情笔记。");
     case "practiceNote":
-      return item.quote ? say("ในบันทึกการภาวนา เขียนไว้ว่า ", "In your practice note you wrote ", "你在练习笔记中写下了") + quote(item.quote)
+      return item.quote ? say("ในบันทึกการภาวนาเขียนไว้ว่า ", "In your practice note you wrote ", "你在练习笔记中写下了") + quote(item.quote)
         : say("มีข้อความในบันทึกการภาวนาค่ะ", "You included a practice note.", "你还写了练习笔记。");
     case "practice": {
       const name = item.type ? option("practiceTypes", item.type) : say("การภาวนา", "practice", "练习");
@@ -5438,8 +5457,8 @@ function expressPrimaryObservations(items, perspective, tone, relation) {
       const enLead = i ? "In your Mind Note" : { soFar: "In your Mind Note so far", review: "Looking back at your Mind Note" }[perspective] || "In your Mind Note";
       const zhLead = i ? "" : { soFar: "目前，", review: "回看心情笔记，" }[perspective] || "";
       parts.push(dailyCopy(tone === "concise" || tone === "data_first" ? `ความรู้สึก ${feeling} · สิ่งที่ต้องการ ${need}`
-        : `ในบันทึกใจ ความรู้สึกที่เลือกคือ ${feeling} และสิ่งที่อยากให้ตัวเองคือ ${need}`,
-        `${enLead}, you chose ${feeling} for the feeling and ${need} for what you need.`,
+        : `${items[i - 1]?.kind === "mindNote" ? "" : "ในบันทึกใจ "}ความรู้สึกที่เลือกคือ ${feeling} และสิ่งที่อยากให้ตัวเองคือ ${need}`,
+        `${enLead}, you marked your feeling as ${feeling} and chose ${need} as the support you wanted.`,
         `${zhLead}你记录的感受是${feeling}，希望得到的支持是${need}。`));
       i++;
     } else {
@@ -5466,7 +5485,8 @@ function expressDailyLimit(plan, tone) {
   }
   const label = getReflectionRootOptionLabel(plan.requested);
   const conflict = plan.status === "conflict";
-  return dailyCopy(`เรื่อง${label} ${conflict ? "ข้อมูลที่บันทึกไว้ไม่ตรงกัน จึงยังสะท้อนเรื่องนี้ไม่ได้ค่ะ" : "ยังมีข้อมูลไม่พอที่จะสะท้อนค่ะ"}`,
+  return dailyCopy(conflict ? `ข้อมูลเรื่อง${label}ที่บันทึกไว้ไม่ตรงกัน จึงยังสรุปไม่ได้ค่ะ`
+    : `เรื่อง${label} ยังมีข้อมูลไม่พอให้ทบทวนค่ะ`,
     conflict ? `The entries for ${label.toLowerCase()} disagree, so there isn’t enough recorded detail to draw a conclusion.`
       : `There isn’t enough recorded detail to reflect on ${label.toLowerCase()}.`,
     conflict ? `“${label}”的记录不一致，暂时无法据此回顾。` : `关于“${label}”的记录还不足以回顾。`);
@@ -5485,7 +5505,7 @@ function expressDailyBoundary(key, { perspective }, tone) {
         "You can leave the meaning of this practice open.", "练习对你意味着什么，可以先不下结论。")
         : dailyCopy("ความหมายของการภาวนาเป็นเรื่องของแต่ละคนค่ะ", "Only you can say what the practice meant to you.", "练习的意义由你自己来理解。");
     case "noDurationTarget":
-      return dailyCopy("ช่วงสั้น ๆ นี้ไม่จำเป็นต้องเทียบกับเป้าหมายค่ะ", "A short practice needs no comparison with a target.", "这段短练习无须和目标时长比较。");
+      return dailyCopy("ช่วงสั้น ๆ นี้ไม่จำเป็นต้องเทียบกับเป้าหมาย", "A short practice needs no comparison with a target.", "这段短练习无须和目标时长比较。");
     case "durationOnly":
       return dailyCopy("เวลาที่บันทึกไว้บอกเพียงระยะเวลาที่ภาวนาค่ะ", "The minutes describe only how long you practiced.", "分钟数只说明练习的时长。");
     case "noWaterTarget":
@@ -5519,10 +5539,10 @@ function expressDailyPlan(plan, voice) {
       return dailyCopy(`ส่วน ${drink} แยกไว้อีกรายการค่ะ`, `${drink} has its own entry.`, `${drink}另有一条记录。`);
     }
     const ml = formatNumberForLocale(item.ml);
-    return dailyCopy(`บันทึกน้ำแยกไว้ ${ml} มล. ค่ะ`, `Water was logged separately at ${ml} ml.`, `另记饮水 ${ml} 毫升。`);
+    return dailyCopy(`ส่วนปริมาณน้ำบันทึกแยกไว้ ${ml} มล.`, `Water was logged separately at ${ml} ml.`, `饮水量另行记录为 ${ml} 毫升。`);
   });
   if (relation === "differentPerspectives") {
-    main.push(dailyCopy(tone === "concise" ? "ทั้งสองอย่างอยู่ด้วยกันได้ค่ะ" : "ทั้งสองอย่างอยู่ด้วยกันได้นะคะ โดยไม่ต้องรีบหาคำอธิบาย",
+    main.push(dailyCopy(tone === "concise" ? "ทั้งสองอย่างอยู่ด้วยกันได้ค่ะ" : "ทั้งสองอย่างอยู่ด้วยกันได้ โดยไม่ต้องรีบหาคำอธิบายนะคะ",
       "There’s room for both observations without having to explain them.", "这两项记录可以并存，不必急着解释。"));
   } else if (relation === "twoPerspectives") {
     main.push(dailyCopy("ภาพรวมของใจกับความรู้สึกในบันทึกเป็นคนละมุมกันได้ค่ะ",
@@ -9390,7 +9410,7 @@ function buildReflection(temporal = reflectionTemporalContext(appState.date)) {
   if (temporal.selectedDate !== appState.date || !["current", "historical"].includes(temporal.scope)) return "";
   const signals = buildSignals({ forReflection: true, temporal });
   const plan = frameDailyReflection(planDailyReflection(selectedReflectionRoot, signals), temporal);
-  const voice = dailyVoice(currentLanguage === "th" ? getUserIntentionProfileForReflection() : {});
+  const voice = dailyVoice(currentLanguage === "th" ? readStoredUserIntentionProfile().raw : null);
   return expressDailyPlan(plan, voice);
 }
 

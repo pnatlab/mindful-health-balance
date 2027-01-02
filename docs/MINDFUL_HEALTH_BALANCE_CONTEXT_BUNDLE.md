@@ -4,7 +4,7 @@ This bundle combines the key design notes for Mindful Health Balance v1.9 and th
 
 ## Current release context (v2.6.6 — In Tune with Life)
 
-**[Human Language & Meaning Alignment](design_notes/MHB_HUMAN_LANGUAGE_AND_MEANING_ALIGNMENT_V0_1.md) · Round A design review.** Pages run 36 deployed cf4fa72 with shell v0.1.39. Daily Default and Gentle join คะ directly to names. Overview uses separate wording and date denominators. The proposed next round clarifies these without modifying evidence or saved readings. v2.6.7 is provisional.
+**[Human Language & Meaning Alignment](design_notes/MHB_HUMAN_LANGUAGE_AND_MEANING_ALIGNMENT_V0_1.md) · Round A and B.1.** Pages run 36 deployed cf4fa72 with shell v0.1.39. Round B.1 separates Thai vocatives, uses neutral fallback for unresolved addresses and clarifies Daily uncertainty in TH/EN/ZH. All 387 paired plans, signatures and root tuples matched. 359/359 tests passed. Internal slice only. Overview remains reserved for separately authorized B.2. Integrated v2.6.7 and shell v0.1.40 are provisional. Do not deploy the working script with public shell v0.1.39.
 
 **[Living Reflection](design_notes/MHB_LIVING_REFLECTION_TEMPORAL_REVEAL_REFINEMENT_V0_1.md) · Observation & Stabilization.** Public v2.6.6 uses shell v0.1.39. Explicit generation requests a bounded paragraph reveal. Restored text appears settled. Reduced motion has zero configured delay. The existing update notice continues.
 
